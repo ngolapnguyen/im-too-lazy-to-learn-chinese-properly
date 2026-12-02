@@ -101,11 +101,6 @@ export function SettingsScreen() {
             value={settings.autoPlay ? 'BẬT' : 'TẮT'}
             onClick={() => toggle('autoPlay')}
           />
-          <SettingToggle
-            label="Giọng đọc"
-            value={settings.voiceGender === 'male' ? 'Nam' : 'Nữ'}
-            onClick={() => patch({ voiceGender: settings.voiceGender === 'male' ? 'female' : 'male' })}
-          />
         </section>
 
         <ProgressSavePanel />
@@ -136,7 +131,13 @@ export function SettingsScreen() {
             <li>Hán-Việt &amp; mnemonics: binhbuithithanh/hanzi-sino-vietnamese (CC BY 4.0)</li>
             <li>Nghĩa Việt: ph0ngp/CVDICT (CC BY-SA 4.0)</li>
             <li>Hán-Việt âm: ph0ngp/hanviet-pinyin-wordlist (MIT)</li>
-            <li>Giọng đọc: Microsoft Edge TTS (dịch vụ công cộng)</li>
+            <li>
+              Giọng đọc:{' '}
+              <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noreferrer">
+                hugolpz/audio-cmn
+              </a>{' '}
+              (Chen Wang, Yue Tan; CC BY-SA 4.0) — TTS dự phòng: Edge XiaoxiaoNeural
+            </li>
           </ul>
           <p className="t-small faint">Chi tiết: docs/curriculum/SOURCES.md · CVDICT ShareAlike nếu phát hành app.</p>
         </section>
@@ -163,7 +164,6 @@ export function SettingsScreen() {
                 bossHp: DEFAULT_SETTINGS.bossHp,
                 showPinyinAfterMistake: DEFAULT_SETTINGS.showPinyinAfterMistake,
                 soundMuted: DEFAULT_SETTINGS.soundMuted,
-                voiceGender: DEFAULT_SETTINGS.voiceGender,
               })
             }
           >

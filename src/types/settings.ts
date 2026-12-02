@@ -1,8 +1,6 @@
 export type DifficultyPreset = 'easy' | 'medium' | 'hard'
 export type FontSize = 's' | 'm' | 'l'
 export type KeyStyle = 'num' | 'hjkl' | 'both'
-export type VoiceGender = 'female' | 'male'
-
 export interface GameSettings {
   difficulty: DifficultyPreset
   fontSize: FontSize
@@ -10,8 +8,6 @@ export interface GameSettings {
   toneColors: boolean
   voiceVolume: number
   voiceRate: number
-  /** Edge-TTS voice set */
-  voiceGender: VoiceGender
   autoPlay: boolean
   keyStyle: KeyStyle
   selectSubmits: boolean
@@ -41,7 +37,6 @@ export const DEFAULT_SETTINGS: GameSettings = {
   toneColors: true,
   voiceVolume: 0.85,
   voiceRate: 1,
-  voiceGender: 'female',
   autoPlay: true,
   keyStyle: 'both',
   selectSubmits: false,

@@ -19,11 +19,11 @@ describe('HSK 3.0 Level 1 lexicon quality', () => {
     }
   })
 
-  it('each L1 word has catalog clips (word + male)', () => {
+  it('each L1 word has a catalog clip id', () => {
     for (const w of words) {
       const id = makeAudioEntryId(w.hanzi, w.rawPinyin)
-      expect(catalogIds.has(id), `${w.hanzi} female`).toBe(true)
-      expect(catalogIds.has(`${id}__male`), `${w.hanzi} male`).toBe(true)
+      expect(catalogIds.has(id), `${w.hanzi}`).toBe(true)
+      expect(catalogIds.has(`${id}__male`), `${w.hanzi} no male duplicate`).toBe(false)
     }
   })
 })

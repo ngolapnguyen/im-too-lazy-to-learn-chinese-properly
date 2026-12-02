@@ -138,7 +138,6 @@ test.describe('progress persistence', () => {
       tutorialComplete: true,
       lessonsSeen: { 'ch1-zh-z-tones': true },
       lessonSlideProgress: { 'ch1-zh-z-tones': 6 },
-      voiceGender: 'male',
     }
     await page.evaluate(
       ({ sk, pk, data }) => {
@@ -185,7 +184,7 @@ test.describe('progress persistence', () => {
     }, exported)
 
     const round = await page.evaluate((bk) => JSON.parse(localStorage.getItem(bk) ?? '{}'), PLAYER_SAVE_KEY)
-    expect(round.settings.voiceGender).toBe('male')
+    expect(round.settings.voiceGender).toBeUndefined()
     expect(round.settings.lessonSlideProgress['ch1-zh-z-tones']).toBe(6)
     expect(round.progress.nodeIndex).toBe(2)
     expect(round.progress.chapterStars['ch1-zh-z-tones']).toBe(2)

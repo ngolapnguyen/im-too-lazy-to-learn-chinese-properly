@@ -17,15 +17,13 @@ export type AudioCatalogEntry = {
   hanzi?: string
   pinyin?: string
   rawPinyin?: string
-  voice: 'female' | 'male'
   rate: string
   source: string
   /** Relative under public/audio, e.g. hsk/l1 */
   subdir?: string
 }
 
-const FEMALE = 'zh-CN-XiaoxiaoNeural'
-const MALE = 'zh-CN-YunxiNeural'
+const TTS_VOICE = 'zh-CN-XiaoxiaoNeural'
 
 function add(
   map: Map<string, AudioCatalogEntry>,
@@ -35,7 +33,6 @@ function add(
     hanzi?: string
     pinyin?: string
     rawPinyin?: string
-    voice?: 'female' | 'male'
     subdir?: string
   },
 ) {
@@ -49,8 +46,7 @@ function add(
     hanzi: opts?.hanzi,
     pinyin: opts?.pinyin,
     rawPinyin: opts?.rawPinyin,
-    voice: opts?.voice ?? 'female',
-    rate: '-15%',
+    rate: '-10%',
     source,
     subdir: opts?.subdir,
   })
@@ -163,18 +159,10 @@ for (const ch of chapters) {
   }
 }
 
-for (const base of [...entries.values()]) {
-  if (base.voice === 'male') continue
-  const maleId = `${base.id}__male`
-  if (!entries.has(maleId)) {
-    entries.set(maleId, { ...base, id: maleId, voice: 'male' })
-  }
-}
-
 const list = [...entries.values()].sort((a, b) => a.id.localeCompare(b.id))
 const out = {
   generatedAt: new Date().toISOString(),
-  voices: { female: FEMALE, male: MALE },
+  voices: { fallback: TTS_VOICE },
   count: list.length,
   entries: list,
 }

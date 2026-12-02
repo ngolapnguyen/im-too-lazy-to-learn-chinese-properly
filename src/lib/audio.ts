@@ -22,10 +22,6 @@ function withBase(url: string | undefined): string | undefined {
   return `${audioBase}${url}`
 }
 
-function activeVoice(): 'female' | 'male' {
-  return useSettingsStore.getState().voiceGender ?? 'female'
-}
-
 function isNestedVoiceMap(
   field: Manifest['bySpeakText'] | Manifest['byHanziRaw'],
 ): field is { female: VoiceMap; male: VoiceMap } {
@@ -39,13 +35,10 @@ function isNestedVoiceMap(
   )
 }
 
-function voiceMap(
-  field: Manifest['bySpeakText'] | Manifest['byHanziRaw'],
-): VoiceMap | undefined {
+function voiceMap(field: Manifest['bySpeakText'] | Manifest['byHanziRaw']): VoiceMap | undefined {
   if (!field) return undefined
   if (isNestedVoiceMap(field)) {
-    const g = activeVoice()
-    return field[g] ?? field.female
+    return field.female
   }
   return field as VoiceMap
 }
@@ -80,10 +73,8 @@ export function resolveAudioUrl(opts: {
   const man = m()
   const byHanzi = voiceMap(man.byHanziRaw)
   const bySpeak = voiceMap(man.bySpeakText)
-  const maleId = `${id}__male`
   const files = man.files
   const pick =
-    (activeVoice() === 'male' ? files[maleId] : undefined) ??
     files[id] ??
     (opts.hanzi && opts.rawPinyin ? byHanzi?.[`${opts.hanzi}|${opts.rawPinyin}`] : undefined) ??
     (opts.hanzi ? byHanzi?.[opts.hanzi] : undefined) ??
@@ -183,7 +174,7 @@ async function playSpeechFallback(text: string): Promise<void> {
     utter.lang = 'zh-CN'
     const voice = pickZhVoice()
     if (voice) utter.voice = voice
-    utter.rate = 0.85
+    utter.rate = 0.9
     utter.onend = () => resolve()
     utter.onerror = () => resolve()
     window.speechSynthesis.cancel()

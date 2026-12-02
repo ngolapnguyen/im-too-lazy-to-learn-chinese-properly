@@ -13,6 +13,8 @@ type LegacyV1 = Partial<GameSettings> & {
   reduceMotion?: boolean
   bgmEnabled?: boolean
   crtScanlines?: boolean
+  /** Removed — ignored on load */
+  voiceGender?: string
 }
 
 function fontScaleToSize(scale?: string): FontSize {
@@ -22,7 +24,8 @@ function fontScaleToSize(scale?: string): FontSize {
 }
 
 export function migrateSettingsRaw(raw: LegacyV1): GameSettings {
-  const base = { ...DEFAULT_SETTINGS, ...raw }
+  const { voiceGender: _removedVoiceGender, ...rest } = raw
+  const base = { ...DEFAULT_SETTINGS, ...rest }
   const fontSize = base.fontSize ?? fontScaleToSize(raw.fontScale)
   const reducedMotion = base.reducedMotion ?? raw.reduceMotion ?? false
   const voiceVolume = base.voiceVolume ?? raw.soundVolume ?? DEFAULT_SETTINGS.voiceVolume
@@ -38,7 +41,6 @@ export function migrateSettingsRaw(raw: LegacyV1): GameSettings {
     timerOn,
     toneColors: base.toneColors ?? true,
     voiceRate: base.voiceRate ?? 1,
-    voiceGender: base.voiceGender ?? 'female',
     lessonSlideProgress: base.lessonSlideProgress ?? {},
     keyStyle: base.keyStyle ?? 'both',
     selectSubmits: base.selectSubmits ?? false,

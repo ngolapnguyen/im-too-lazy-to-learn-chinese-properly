@@ -40,9 +40,13 @@ Pipeline: `npm run curriculum:import -- 1` → `npm run curriculum:enrich -- 1` 
 
 ## Audio
 
-- **TTS:** Microsoft Edge TTS (free), voices `zh-CN-XiaoxiaoNeural` / `zh-CN-YunxiNeural`, **mono ~48 kbps** via ffmpeg.
-- **Layout:** HSK L1 clips under `public/audio/hsk/l1/{id}.mp3` for lazy CDN offload.
-- **CDN:** set `VITE_AUDIO_BASE_URL` (e.g. Cloudflare R2 public bucket) — paths stay `/audio/...`; app prepends base URL. Local `/public/audio` remains fallback.
+| Dataset | URL | License | Use |
+|---------|-----|---------|-----|
+| **audio-cmn** | https://github.com/hugolpz/audio-cmn | **CC BY-SA 4.0** | `64k/syllabs/cmn-{tonedPinyin}.mp3` (Chen Wang) — tones, minimal pairs, pinyin drills. `64k/hsk/cmn-{hanzi}.mp3` (Yue Tan) — HSK 3.0 L1 words & characters. Project: Hugo Lopez / PLIDAM-INALCO, Nicolas Vion. |
+
+- **Fallback TTS:** Microsoft Edge TTS `zh-CN-XiaoxiaoNeural`, rate at most **−10%**, mono ~48 kbps — L1 gaps & example sentences without a human clip.
+- **Layout:** `public/audio/human/{syllabs,hsk}/cmn-*.mp3` + `public/audio/tts/{id}.mp3` fallbacks; manifest marks `human-syllab` \| `human-hsk` \| `tatoeba` \| `tts-fallback`.
+- **CDN:** set `VITE_AUDIO_BASE_URL` — paths stay `/audio/...`; app prepends base URL.
 
 ## Levels 2–9
 

@@ -12,13 +12,11 @@ import { DsButton } from '../ds/Button'
 import { SpeakerButton } from '../ds/SpeakerButton'
 import { ToneGlyph } from '../ds/ToneGlyph'
 import { IconCheck } from '../ds/icons'
-import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGenderShortcut'
 import { HskLexiconRow } from '../ds/HskLexiconRow'
 import { StrokeOrder } from '../components/StrokeOrder'
 import { LessonMinimalPairSection } from '../components/LessonMinimalPairSection'
 import { LessonRadicalDeck } from '../components/LessonRadicalDeck'
 import { hydrateLessonDrills } from '../lib/lessonDrills'
-import type { VoiceGender } from '../types/settings'
 import { LessonUnavailableFallback } from '../components/LessonUnavailableFallback'
 import { isDeferredHskChapterId } from '../lib/saveRepair'
 
@@ -41,13 +39,9 @@ export function LessonScreen() {
   const finishLessonAndStart = useGameStore((s) => s.finishLessonAndStart)
   const setScreen = useGameStore((s) => s.setScreen)
   const markLessonSlideProgress = useSettingsStore((s) => s.markLessonSlideProgress)
-  const voiceGender = useSettingsStore((s) => s.voiceGender)
-  const patchSettings = useSettingsStore((s) => s.patch)
   const slide = lesson?.slides[idx]
   const pairDrills = slide?.minimalPairDrills ? hydrateLessonDrills(slide.minimalPairDrills) : null
   const toneRowRefs = useRef<(HTMLTableRowElement | null)[]>([])
-
-  useVoiceGenderShortcut(true)
 
   useEffect(() => {
     const savedRaw =
@@ -139,16 +133,6 @@ export function LessonScreen() {
             <span>{chTitle}</span>
           </div>
           <div className="grow" />
-          <button
-            type="button"
-            className="chip sky"
-            title="Đổi giọng đọc (V)"
-            onClick={() =>
-              patchSettings({ voiceGender: (voiceGender === 'female' ? 'male' : 'female') as VoiceGender })
-            }
-          >
-            Giọng: {voiceGenderLabel(voiceGender)} <kbd className="key inline">V</kbd>
-          </button>
           <DsButton variant="ghost" onClick={() => setScreen('chapter-select')}>
             Bản đồ
           </DsButton>

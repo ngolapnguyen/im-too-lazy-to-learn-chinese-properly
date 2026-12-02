@@ -21,8 +21,6 @@ import { PixelArt } from '../art/pixel/PixelArt'
 import { SceneBackdrop } from '../art/SceneBackdrop'
 import type { NodeType } from '../types/game'
 import { NodeReviewPanel } from '../components/NodeReviewPanel'
-import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGenderShortcut'
-
 export function GameScreen() {
   const nodeIndex = useGameStore((s) => s.nodeIndex)
   const selectedChapterId = useGameStore((s) => s.selectedChapterId)
@@ -48,10 +46,7 @@ export function GameScreen() {
   const hp = useGameStore((s) => s.hp)
   const bossHp = useGameStore((s) => s.bossHp)
   const settings = useSettingsStore()
-  const voiceGender = useSettingsStore((s) => s.voiceGender)
   const expiredOnce = useRef(false)
-
-  useVoiceGenderShortcut(!paused)
   const reviewFocusRef = useRef<HTMLElement>(null)
 
   const playNode = ch?.nodes[nodeIndex]
@@ -249,8 +244,8 @@ export function GameScreen() {
         title={nodeResolved && lastMessage ? lastMessage.replace(/\s*\[.*$/g, '') : undefined}
         detail={
           nodeResolved
-            ? `R nghe · V ${voiceGenderLabel(voiceGender)} · Tab giải · Enter tiếp · ← →`
-            : `V ${voiceGenderLabel(voiceGender)} · ← → xem lại`
+            ? `R nghe · Tab giải · Enter tiếp · ← →`
+            : `← → xem lại`
         }
         primaryAction={
           nodeResolved ? { label: 'Tiếp tục', onClick: () => advanceNode(), keyHint: 'Enter' } : undefined

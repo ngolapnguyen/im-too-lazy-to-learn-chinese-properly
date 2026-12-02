@@ -21,9 +21,13 @@ PREFIXES = ["ma1__妈", "ma2__麻", "ma3__马", "ma4__骂", "ma5__吗"]
 
 
 def find_file(prefix: str) -> Path | None:
-    for fid in files:
-        if fid.startswith(prefix):
-            return AUDIO / f"{fid}.mp3"
+    for fid, url in files.items():
+        if not fid.startswith(prefix):
+            continue
+        rel = url.lstrip("/")
+        if rel.startswith("audio/"):
+            rel = rel[len("audio/") :]
+        return AUDIO / rel
     return None
 
 

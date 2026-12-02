@@ -56,7 +56,7 @@ describe('playerSave migration', () => {
 
     const bundle = loadPlayerSave()
     expect(bundle.settings.lessonSlideProgress['ch1-zh-z-tones']).toBe(5)
-    expect(bundle.settings.voiceGender).toBe('male')
+    expect('voiceGender' in bundle.settings).toBe(false)
     expect(bundle.progress.nodeIndex).toBe(3)
     expect(bundle.progress.chapterId).toBe('ch1-zh-z-tones')
     expect(localStorage.getItem(PLAYER_SAVE_KEY)).toBeTruthy()

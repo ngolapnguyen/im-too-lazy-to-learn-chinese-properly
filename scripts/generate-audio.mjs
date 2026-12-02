@@ -28,8 +28,8 @@ if (!existsSync(catalog)) {
   process.exit(1)
 }
 
-console.log('Generating MP3 via Edge-TTS (Python)…')
-run('python3', ['scripts/edge_tts_batch.py', '--catalog', catalog, '--out', 'public/audio', '--skip-existing'])
+console.log('Integrating hugolpz/audio-cmn + TTS fallbacks…')
+run('node', ['scripts/integrate-audio-cmn.mjs'])
 
 console.log('Optional tone pitch verification…')
 const verify = spawnSync('python3', ['scripts/verify-tone-pitch.py'], {

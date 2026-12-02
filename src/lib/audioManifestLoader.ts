@@ -1,7 +1,12 @@
+import bundledManifest from '../data/audioManifest.json'
+
 export type AudioManifest = {
   files: Record<string, string>
   bySpeakText: Record<string, string> | { female: Record<string, string>; male: Record<string, string> }
   byHanziRaw: Record<string, string> | { female: Record<string, string>; male: Record<string, string> }
+  sources?: Record<string, string>
+  stats?: Record<string, number>
+  version?: number
 }
 
 let manifest: AudioManifest | null = null
@@ -19,10 +24,12 @@ export async function preloadAudioManifest(): Promise<AudioManifest> {
 }
 
 export function getAudioManifest(): AudioManifest {
-  if (!manifest) {
-    throw new Error('audio manifest not preloaded — call preloadAudioManifest() first')
+  if (manifest) return manifest
+  if (typeof window === 'undefined') {
+    manifest = bundledManifest as AudioManifest
+    return manifest
   }
-  return manifest
+  throw new Error('audio manifest not preloaded — call preloadAudioManifest() first')
 }
 
 export function audioManifestReady(): boolean {

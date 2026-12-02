@@ -47,7 +47,7 @@ function normalizeRaw(raw?: string): string | undefined {
   return raw.replace(/\s+/g, '').replace(/'/g, '')
 }
 
-/** Resolves a playable URL from manifest (female default). */
+/** Resolves a playable URL from manifest. */
 export function resolveAudioUrl(opts: {
   speakText?: string
   hanzi?: string

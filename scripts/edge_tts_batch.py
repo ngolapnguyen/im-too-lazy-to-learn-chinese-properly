@@ -63,15 +63,23 @@ async def synthesize_one(
         Path(tmp_path).unlink(missing_ok=True)
 
 
-async def run_batch(catalog_path: Path, audio_dir: Path, skip_existing: bool, concurrency: int):
+async def run_batch(
+    catalog_path: Path,
+    audio_dir: Path,
+    skip_existing: bool,
+    concurrency: int,
+    subdir: str = "",
+    write_manifest: bool = True,
+):
     data = json.loads(catalog_path.read_text(encoding="utf-8"))
     entries: list[dict] = data["entries"]
     sem = asyncio.Semaphore(concurrency)
     errors: list[tuple[str, str]] = []
 
     async def worker(entry: dict) -> None:
-        subdir = (entry.get("subdir") or "").strip("/")
-        rel = f"{subdir}/{entry['id']}.mp3" if subdir else f"{entry['id']}.mp3"
+        entry_sub = (entry.get("subdir") or "").strip("/")
+        base_sub = subdir.strip("/") or entry_sub
+        rel = f"{base_sub}/{entry['id']}.mp3" if base_sub else f"{entry['id']}.mp3"
         out_path = audio_dir / rel
         async with sem:
             eid, err = await synthesize_one(entry, out_path, skip_existing)
@@ -81,6 +89,15 @@ async def run_batch(catalog_path: Path, audio_dir: Path, skip_existing: bool, co
                 print(f"OK {eid}", flush=True)
 
     await asyncio.gather(*[worker(e) for e in entries])
+
+    if not write_manifest:
+        if errors:
+            print(f"ERRORS {len(errors)}", file=sys.stderr)
+            for eid, err in errors[:20]:
+                print(f"  {eid}: {err}", file=sys.stderr)
+            sys.exit(1)
+        print(f"Generated {len(entries)} clips under {audio_dir}", flush=True)
+        return
 
     manifest = {
         "version": 1,
@@ -128,6 +145,8 @@ def main() -> None:
     parser.add_argument("--out", default="public/audio")
     parser.add_argument("--skip-existing", action="store_true")
     parser.add_argument("--concurrency", type=int, default=6)
+    parser.add_argument("--subdir", default="", help="Force output under this subfolder (e.g. tts)")
+    parser.add_argument("--no-manifest", action="store_true", help="Skip manifest.json generation")
     args = parser.parse_args()
     asyncio.run(
         run_batch(
@@ -135,6 +154,8 @@ def main() -> None:
             Path(args.out),
             args.skip_existing,
             args.concurrency,
+            args.subdir,
+            not args.no_manifest,
         )
     )
 

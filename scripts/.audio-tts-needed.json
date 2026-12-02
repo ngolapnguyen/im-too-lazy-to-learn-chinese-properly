@@ -1,0 +1,2701 @@
+{
+  "generatedAt": "2026-12-02T18:03:59.954Z",
+  "voices": {
+    "female": "zh-CN-XiaoxiaoNeural"
+  },
+  "count": 275,
+  "entries": [
+    {
+      "id": "ài__ài__cc0e7603",
+      "speakText": "ài",
+      "hanzi": "ài",
+      "pinyin": "ài",
+      "rate": "-10%",
+      "source": "node:hsk1-u01-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "bā__bā__12ee71d3",
+      "speakText": "bā",
+      "hanzi": "bā",
+      "pinyin": "bā",
+      "rate": "-10%",
+      "source": "node:hsk1-u01-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "bà__爸__8ec5f16f",
+      "speakText": "爸",
+      "hanzi": "爸",
+      "pinyin": "bà",
+      "rate": "-10%",
+      "source": "node:ch1-n12:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "ba4__爸__8c0dd6b2",
+      "speakText": "爸",
+      "hanzi": "爸",
+      "pinyin": "bà",
+      "rawPinyin": "ba4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:爸",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "ban4-nian2__半年__998b2b97",
+      "speakText": "半年",
+      "hanzi": "半年",
+      "pinyin": "bàn nián",
+      "rawPinyin": "ban4 nian2",
+      "rate": "-10%",
+      "source": "hsk:l1:word:半年",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "běi__běi__265ec29f",
+      "speakText": "běi",
+      "hanzi": "běi",
+      "pinyin": "běi",
+      "rate": "-10%",
+      "source": "node:hsk1-u02-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "Běi-jīng__北京__7e5084d5",
+      "speakText": "北京",
+      "hanzi": "北京",
+      "pinyin": "Běi jīng",
+      "rate": "-10%",
+      "source": "node:hsk1-u02-family-n05:ex:北京",
+      "voice": "female"
+    },
+    {
+      "id": "Bei3-jing1__北京__44a7cd85",
+      "speakText": "北京",
+      "hanzi": "北京",
+      "pinyin": "Běi jīng",
+      "rawPinyin": "Bei3 jing1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:北京",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "Bei3jing1__北京__1ec124dc",
+      "speakText": "北京",
+      "hanzi": "北京",
+      "pinyin": "Běi jīng",
+      "rawPinyin": "Bei3jing1",
+      "rate": "-10%",
+      "source": "node:hsk1-u02-family-n05:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "běn__běn__4f7240ed",
+      "speakText": "běn",
+      "hanzi": "běn",
+      "pinyin": "běn",
+      "rate": "-10%",
+      "source": "node:hsk1-u02-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Bǐ__Bǐ__5886e907",
+      "speakText": "Bǐ",
+      "hanzi": "Bǐ",
+      "pinyin": "Bǐ",
+      "rate": "-10%",
+      "source": "node:hsk1-u02-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "Bié__Bié__732d3b57",
+      "speakText": "Bié",
+      "hanzi": "Bié",
+      "pinyin": "Bié",
+      "rate": "-10%",
+      "source": "node:hsk1-u02-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "bu4-ke4-qi5__不客气__ee62d5fc",
+      "speakText": "不客气",
+      "hanzi": "不客气",
+      "pinyin": "bù kè qi",
+      "rawPinyin": "bu4 ke4 qi5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:不客气",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "chá__chá__2c59e433",
+      "speakText": "chá",
+      "hanzi": "chá",
+      "pinyin": "chá",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "chā__chā__a9ba1c33",
+      "speakText": "chā",
+      "hanzi": "chā",
+      "pinyin": "chā",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "chàng__chàng__676a3173",
+      "speakText": "chàng",
+      "hanzi": "chàng",
+      "pinyin": "chàng",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "Cháng__Cháng__b1422cfd",
+      "speakText": "Cháng",
+      "hanzi": "Cháng",
+      "pinyin": "Cháng",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "chàng-gē__唱歌__288140e9",
+      "speakText": "唱歌",
+      "hanzi": "唱歌",
+      "pinyin": "chàng gē",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n07:ex:唱歌",
+      "voice": "female"
+    },
+    {
+      "id": "chang4-ge1__唱歌__54463d23",
+      "speakText": "唱歌",
+      "hanzi": "唱歌",
+      "pinyin": "chàng gē",
+      "rawPinyin": "chang4 ge1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:唱歌",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "chang4ge1__唱歌__3f76b31e",
+      "speakText": "唱歌",
+      "hanzi": "唱歌",
+      "pinyin": "chàng gē",
+      "rawPinyin": "chang4ge1",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n07:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "che1-piao4__车票__b25920ac",
+      "speakText": "车票",
+      "hanzi": "车票",
+      "pinyin": "chē piào",
+      "rawPinyin": "che1 piao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:车票",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "che1-shang4__车上__9ef3294e",
+      "speakText": "车上",
+      "hanzi": "车上",
+      "pinyin": "chē shàng",
+      "rawPinyin": "che1 shang4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:车上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "che1piao4__车票__a3c60db5",
+      "speakText": "车票",
+      "hanzi": "车票",
+      "pinyin": "chē piào",
+      "rawPinyin": "che1piao4",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n09:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "che1shang4__车上__2523e065",
+      "speakText": "车上",
+      "hanzi": "车上",
+      "pinyin": "chē shàng",
+      "rawPinyin": "che1shang4",
+      "rate": "-10%",
+      "source": "node:hsk1-u03-family-n10:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "chī-le__吃了__fe0a8326",
+      "speakText": "吃了",
+      "hanzi": "吃了",
+      "pinyin": "chī le",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u10-family-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "chi1-fan4__吃饭__109f0c4e",
+      "speakText": "吃饭",
+      "hanzi": "吃饭",
+      "pinyin": "chī fàn",
+      "rawPinyin": "chi1 fan4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:吃饭",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "chīfàn__吃饭__9c177a9f",
+      "speakText": "吃饭",
+      "hanzi": "吃饭",
+      "pinyin": "chīfàn",
+      "rate": "-10%",
+      "source": "node:ch1-n02:ex:吃饭",
+      "voice": "female"
+    },
+    {
+      "id": "chóng__chóng__22818e05",
+      "speakText": "chóng",
+      "hanzi": "chóng",
+      "pinyin": "chóng",
+      "rate": "-10%",
+      "source": "node:hsk1-u28-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "chōubào__抽报__65f8effb",
+      "speakText": "抽报",
+      "hanzi": "抽报",
+      "pinyin": "chōubào",
+      "rate": "-10%",
+      "source": "node:ch1-boss-1:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "cí__cí__22b6fccf",
+      "speakText": "cí",
+      "hanzi": "cí",
+      "pinyin": "cí",
+      "rate": "-10%",
+      "source": "node:ch1-n02:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "cóng__cóng__0d70284b",
+      "speakText": "cóng",
+      "hanzi": "cóng",
+      "pinyin": "cóng",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "Cuò__Cuò__60233db7",
+      "speakText": "Cuò",
+      "hanzi": "Cuò",
+      "pinyin": "Cuò",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "dá__dá__2dff202b",
+      "speakText": "dá",
+      "hanzi": "dá",
+      "pinyin": "dá",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "dǎ-chē__打车__d6dc8b8d",
+      "speakText": "打车",
+      "hanzi": "打车",
+      "pinyin": "dǎ chē",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n05:ex:打车",
+      "voice": "female"
+    },
+    {
+      "id": "dǎ-diàn-huà__打电话__3dea5ba4",
+      "speakText": "打电话",
+      "hanzi": "打电话",
+      "pinyin": "dǎ diàn huà",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n06:ex:打电话",
+      "voice": "female"
+    },
+    {
+      "id": "dǎ-kāi__打开__20212a84",
+      "speakText": "打开",
+      "hanzi": "打开",
+      "pinyin": "dǎ kāi",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n07:ex:打开",
+      "voice": "female"
+    },
+    {
+      "id": "da3-che1__打车__a66cc2c0",
+      "speakText": "打车",
+      "hanzi": "打车",
+      "pinyin": "dǎ chē",
+      "rawPinyin": "da3 che1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:打车",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3-dian4-hua4__打电话__d28b79c8",
+      "speakText": "打电话",
+      "hanzi": "打电话",
+      "pinyin": "dǎ diàn huà",
+      "rawPinyin": "da3 dian4 hua4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:打电话",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3-kai1__打开__34ada85d",
+      "speakText": "打开",
+      "hanzi": "打开",
+      "pinyin": "dǎ kāi",
+      "rawPinyin": "da3 kai1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:打开",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3-qiu2__打球__326edcdf",
+      "speakText": "打球",
+      "hanzi": "打球",
+      "pinyin": "dǎ qiú",
+      "rawPinyin": "da3 qiu2",
+      "rate": "-10%",
+      "source": "hsk:l1:word:打球",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3che1__打车__49132881",
+      "speakText": "打车",
+      "hanzi": "打车",
+      "pinyin": "dǎ chē",
+      "rawPinyin": "da3che1",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n05:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3dian4hua4__打电话__400b75f0",
+      "speakText": "打电话",
+      "hanzi": "打电话",
+      "pinyin": "dǎ diàn huà",
+      "rawPinyin": "da3dian4hua4",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n06:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3kai1__打开__b4ef916c",
+      "speakText": "打开",
+      "hanzi": "打开",
+      "pinyin": "dǎ kāi",
+      "rawPinyin": "da3kai1",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n07:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da3qiu2__打球__9b976b46",
+      "speakText": "打球",
+      "hanzi": "打球",
+      "pinyin": "dǎ qiú",
+      "rawPinyin": "da3qiu2",
+      "rate": "-10%",
+      "source": "node:hsk1-u04-numbers-n08:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "da4-xue2-sheng1__大学生__0c3d8bf8",
+      "speakText": "大学生",
+      "hanzi": "大学生",
+      "pinyin": "dà xué shēng",
+      "rawPinyin": "da4 xue2 sheng1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:大学生",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "děng__děng__11b8f367",
+      "speakText": "děng",
+      "hanzi": "děng",
+      "pinyin": "děng",
+      "rate": "-10%",
+      "source": "node:hsk1-u05-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "dì__dì__6ee442a3",
+      "speakText": "dì",
+      "hanzi": "dì",
+      "pinyin": "dì",
+      "rate": "-10%",
+      "source": "node:hsk1-u05-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "dì__弟__058576dc",
+      "speakText": "弟",
+      "hanzi": "弟",
+      "pinyin": "dì",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u05-numbers-w-弟",
+      "voice": "female"
+    },
+    {
+      "id": "dì-èr__第二__5ced32bc",
+      "speakText": "第二",
+      "hanzi": "第二",
+      "pinyin": "dì èr",
+      "rate": "-10%",
+      "source": "node:hsk1-u05-numbers-n06:ex:第二",
+      "voice": "female"
+    },
+    {
+      "id": "di4__弟__d3176ff1",
+      "speakText": "弟",
+      "hanzi": "弟",
+      "pinyin": "dì",
+      "rawPinyin": "di4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:弟",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "di4-er4__第二__63052750",
+      "speakText": "第二",
+      "hanzi": "第二",
+      "pinyin": "dì èr",
+      "rawPinyin": "di4 er4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:第二",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "di4-shang5__地上__0ec18d3d",
+      "speakText": "地上",
+      "hanzi": "地上",
+      "pinyin": "dì shang",
+      "rawPinyin": "di4 shang5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:地上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "di4er4__第二__fe567d05",
+      "speakText": "第二",
+      "hanzi": "第二",
+      "pinyin": "dì èr",
+      "rawPinyin": "di4er4",
+      "rate": "-10%",
+      "source": "node:hsk1-u05-numbers-n06:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "diǎn__diǎn__8252e6c7",
+      "speakText": "diǎn",
+      "hanzi": "diǎn",
+      "pinyin": "diǎn",
+      "rate": "-10%",
+      "source": "node:hsk1-u05-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "dian4-shi4-ji1__电视机__2294156e",
+      "speakText": "电视机",
+      "hanzi": "电视机",
+      "pinyin": "diàn shì jī",
+      "rawPinyin": "dian4 shi4 ji1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:电视机",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "dòu__dòu__9f81e7e5",
+      "speakText": "dòu",
+      "hanzi": "dòu",
+      "pinyin": "dòu",
+      "rate": "-10%",
+      "source": "node:hsk1-u06-greetings-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Dū__Dū__6b8c973f",
+      "speakText": "Dū",
+      "hanzi": "Dū",
+      "pinyin": "Dū",
+      "rate": "-10%",
+      "source": "node:hsk1-u06-greetings-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "duì__duì__dd339cf5",
+      "speakText": "duì",
+      "hanzi": "duì",
+      "pinyin": "duì",
+      "rate": "-10%",
+      "source": "node:hsk1-u06-greetings-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "duō__duō__75bdc90f",
+      "speakText": "duō",
+      "hanzi": "duō",
+      "pinyin": "duō",
+      "rate": "-10%",
+      "source": "node:hsk1-u06-greetings-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "fēn__fēn__ec317ee5",
+      "speakText": "fēn",
+      "hanzi": "fēn",
+      "pinyin": "fēn",
+      "rate": "-10%",
+      "source": "node:hsk1-u07-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "fēng__fēng__6e87032b",
+      "speakText": "fēng",
+      "hanzi": "fēng",
+      "pinyin": "fēng",
+      "rate": "-10%",
+      "source": "node:hsk1-u07-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "fó__佛__efd21d6d",
+      "speakText": "佛",
+      "hanzi": "佛",
+      "pinyin": "fó",
+      "rate": "-10%",
+      "source": "node:ch1-n12:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "gān__gān__834970ef",
+      "speakText": "gān",
+      "hanzi": "gān",
+      "pinyin": "gān",
+      "rate": "-10%",
+      "source": "node:hsk1-u07-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "gan4-shen2-me5__干什么__2257a560",
+      "speakText": "干什么",
+      "hanzi": "干什么",
+      "pinyin": "gàn shén me",
+      "rawPinyin": "gan4 shen2 me5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:干什么",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "gan4shen2me5__干什么__eedc7e20",
+      "speakText": "干什么",
+      "hanzi": "干什么",
+      "pinyin": "gàn shén me",
+      "rawPinyin": "gan4shen2me5",
+      "rate": "-10%",
+      "source": "node:hsk1-u07-family-n08:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "Gāo__Gāo__d0c51805",
+      "speakText": "Gāo",
+      "hanzi": "Gāo",
+      "pinyin": "Gāo",
+      "rate": "-10%",
+      "source": "node:hsk1-u07-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "ge1__哥__64fd0bf1",
+      "speakText": "哥",
+      "hanzi": "哥",
+      "pinyin": "gē",
+      "rawPinyin": "ge1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:哥",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "Guān__Guān__b23e484f",
+      "speakText": "Guān",
+      "hanzi": "Guān",
+      "pinyin": "Guān",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "guān-shàng__关上__3c0f0402",
+      "speakText": "关上",
+      "hanzi": "关上",
+      "pinyin": "guān shàng",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u08-place-w-关上",
+      "voice": "female"
+    },
+    {
+      "id": "guan1-shang4__关上__572ff8c0",
+      "speakText": "关上",
+      "hanzi": "关上",
+      "pinyin": "guān shàng",
+      "rawPinyin": "guan1 shang4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:关上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "guan1shang4__关上__3a730835",
+      "speakText": "关上",
+      "hanzi": "关上",
+      "pinyin": "guān shàng",
+      "rawPinyin": "guan1shang4",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n03:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "guì__guì__e5095a87",
+      "speakText": "guì",
+      "hanzi": "guì",
+      "pinyin": "guì",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Guó__Guó__492c5105",
+      "speakText": "Guó",
+      "hanzi": "Guó",
+      "pinyin": "Guó",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "Guō__Guō__c8706789",
+      "speakText": "Guō",
+      "hanzi": "Guō",
+      "pinyin": "Guō",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "guó-wài__国外__ba80adf4",
+      "speakText": "国外",
+      "hanzi": "国外",
+      "pinyin": "guó wài",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n07:ex:国外",
+      "voice": "female"
+    },
+    {
+      "id": "guo2-wai4__国外__44a45287",
+      "speakText": "国外",
+      "hanzi": "国外",
+      "pinyin": "guó wài",
+      "rawPinyin": "guo2 wai4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:国外",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "guo2wai4__国外__71d99730",
+      "speakText": "国外",
+      "hanzi": "国外",
+      "pinyin": "guó wài",
+      "rawPinyin": "guo2wai4",
+      "rate": "-10%",
+      "source": "node:hsk1-u08-place-n07:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "hai2-you3__还有__07628fbd",
+      "speakText": "还有",
+      "hanzi": "还有",
+      "pinyin": "hái yǒu",
+      "rawPinyin": "hai2 you3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:还有",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "háng__háng__6e683cdb",
+      "speakText": "háng",
+      "hanzi": "háng",
+      "pinyin": "háng",
+      "rate": "-10%",
+      "source": "node:hsk1-u24-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "háo__háo__78c86257",
+      "speakText": "háo",
+      "hanzi": "háo",
+      "pinyin": "háo",
+      "rate": "-10%",
+      "source": "node:hsk1-u09-food-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "hé__hé__60a4f6c3",
+      "speakText": "hé",
+      "hanzi": "hé",
+      "pinyin": "hé",
+      "rate": "-10%",
+      "source": "node:hsk1-u09-food-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "hē__hē__78259b77",
+      "speakText": "hē",
+      "hanzi": "hē",
+      "pinyin": "hē",
+      "rate": "-10%",
+      "source": "node:hsk1-u09-food-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "hěn__hěn__43990459",
+      "speakText": "hěn",
+      "hanzi": "hěn",
+      "pinyin": "hěn",
+      "rate": "-10%",
+      "source": "node:hsk1-u09-food-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "hěn-hǎo__很好__f615c17d",
+      "speakText": "很好",
+      "hanzi": "很好",
+      "pinyin": "hěn hǎo",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u04-numbers-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "hēshuǐ__喝水__ce782c99",
+      "speakText": "喝水",
+      "hanzi": "喝水",
+      "pinyin": "hēshuǐ",
+      "rate": "-10%",
+      "source": "node:ch1-n06b:ex:喝水",
+      "voice": "female"
+    },
+    {
+      "id": "hui2-dao4__回到__65b3fa34",
+      "speakText": "回到",
+      "hanzi": "回到",
+      "pinyin": "huí dào",
+      "rawPinyin": "hui2 dao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:回到",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "hui2-jia1__回家__63408185",
+      "speakText": "回家",
+      "hanzi": "回家",
+      "pinyin": "huí jiā",
+      "rawPinyin": "hui2 jia1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:回家",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jì__jì__0afee837",
+      "speakText": "jì",
+      "hanzi": "jì",
+      "pinyin": "jì",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "jī-piào__机票__29d8b86b",
+      "speakText": "机票",
+      "hanzi": "机票",
+      "pinyin": "jī piào",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u10-family-w-机票",
+      "voice": "female"
+    },
+    {
+      "id": "ji1-piao4__机票__0c8bbd2b",
+      "speakText": "机票",
+      "hanzi": "机票",
+      "pinyin": "jī piào",
+      "rawPinyin": "ji1 piao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:机票",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "ji1piao4__机票__7f6bd280",
+      "speakText": "机票",
+      "hanzi": "机票",
+      "pinyin": "jī piào",
+      "rawPinyin": "ji1piao4",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n03:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "ji4-zhu5__记住__0b6c5c58",
+      "speakText": "记住",
+      "hanzi": "记住",
+      "pinyin": "jì zhu",
+      "rawPinyin": "ji4 zhu5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:记住",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "ji4zhu5__记住__fb17ce9f",
+      "speakText": "记住",
+      "hanzi": "记住",
+      "pinyin": "jì zhu",
+      "rawPinyin": "ji4zhu5",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n08:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jiā__jiā__b1627a17",
+      "speakText": "jiā",
+      "hanzi": "jiā",
+      "pinyin": "jiā",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "jia1-li3__家里__0603cb7f",
+      "speakText": "家里",
+      "hanzi": "家里",
+      "pinyin": "jiā lǐ",
+      "rawPinyin": "jia1 li3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:家里",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jia1-ren2__家人__3990ab8e",
+      "speakText": "家人",
+      "hanzi": "家人",
+      "pinyin": "jiā rén",
+      "rawPinyin": "jia1 ren2",
+      "rate": "-10%",
+      "source": "hsk:l1:word:家人",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jia1li3__家里__f24ab5ae",
+      "speakText": "家里",
+      "hanzi": "家里",
+      "pinyin": "jiā lǐ",
+      "rawPinyin": "jia1li3",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n10:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jiān__jiān__e3cf5e67",
+      "speakText": "jiān",
+      "hanzi": "jiān",
+      "pinyin": "jiān",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "jiao4-xue2-lou2__教学楼__a94877db",
+      "speakText": "教学楼",
+      "hanzi": "教学楼",
+      "pinyin": "jiào xué lóu",
+      "rawPinyin": "jiao4 xue2 lou2",
+      "rate": "-10%",
+      "source": "hsk:l1:word:教学楼",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jie3__姐__01c165fa",
+      "speakText": "姐",
+      "hanzi": "姐",
+      "pinyin": "jiě",
+      "rawPinyin": "jie3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:姐",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "jìn__jìn__61a9acd7",
+      "speakText": "jìn",
+      "hanzi": "jìn",
+      "pinyin": "jìn",
+      "rate": "-10%",
+      "source": "node:hsk1-u11-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "jiù__jiù__265a70e7",
+      "speakText": "jiù",
+      "hanzi": "jiù",
+      "pinyin": "jiù",
+      "rate": "-10%",
+      "source": "node:hsk1-u11-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "jiǔ__jiǔ__6559a691",
+      "speakText": "jiǔ",
+      "hanzi": "jiǔ",
+      "pinyin": "jiǔ",
+      "rate": "-10%",
+      "source": "node:hsk1-u11-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "jūtǐ__拘体__b08bcc6d",
+      "speakText": "拘体",
+      "hanzi": "拘体",
+      "pinyin": "jūtǐ",
+      "rate": "-10%",
+      "source": "node:ch2-boss-1:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "kāi__kāi__f8a5e6f9",
+      "speakText": "kāi",
+      "hanzi": "kāi",
+      "pinyin": "kāi",
+      "rate": "-10%",
+      "source": "node:hsk1-u11-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "kai1-che1__开车__b52c5c0b",
+      "speakText": "开车",
+      "hanzi": "开车",
+      "pinyin": "kāi chē",
+      "rawPinyin": "kai1 che1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:开车",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "kan4-dao4__看到__ca460e7b",
+      "speakText": "看到",
+      "hanzi": "看到",
+      "pinyin": "kàn dào",
+      "rawPinyin": "kan4 dao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:看到",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "kě__kě__6079766f",
+      "speakText": "kě",
+      "hanzi": "kě",
+      "pinyin": "kě",
+      "rate": "-10%",
+      "source": "node:hsk1-u12-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "kè__kè__d45a4857",
+      "speakText": "kè",
+      "hanzi": "kè",
+      "pinyin": "kè",
+      "rate": "-10%",
+      "source": "node:hsk1-u12-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "kǒu__kǒu__2be1dbd7",
+      "speakText": "kǒu",
+      "hanzi": "kǒu",
+      "pinyin": "kǒu",
+      "rate": "-10%",
+      "source": "node:hsk1-u12-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "kuài__kuài__b4a16117",
+      "speakText": "kuài",
+      "hanzi": "kuài",
+      "pinyin": "kuài",
+      "rate": "-10%",
+      "source": "node:hsk1-u12-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "lai2-dao4__来到__11f7ea1f",
+      "speakText": "来到",
+      "hanzi": "来到",
+      "pinyin": "lái dào",
+      "rawPinyin": "lai2 dao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:来到",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "liǎng__liǎng__d0e9e8f7",
+      "speakText": "liǎng",
+      "hanzi": "liǎng",
+      "pinyin": "liǎng",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "líng__líng__97b0396b",
+      "speakText": "líng",
+      "hanzi": "líng",
+      "pinyin": "líng",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "liù__liù__7eefdc67",
+      "speakText": "liù",
+      "hanzi": "liù",
+      "pinyin": "liù",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "Lóu__Lóu__b96c0a17",
+      "speakText": "Lóu",
+      "hanzi": "Lóu",
+      "pinyin": "Lóu",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "lóu-shàng__楼上__b41c8598",
+      "speakText": "楼上",
+      "hanzi": "楼上",
+      "pinyin": "lóu shàng",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n06:ex:楼上",
+      "voice": "female"
+    },
+    {
+      "id": "lóu-xià__楼下__b8d568a4",
+      "speakText": "楼下",
+      "hanzi": "楼下",
+      "pinyin": "lóu xià",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n07:ex:楼下",
+      "voice": "female"
+    },
+    {
+      "id": "lou2-shang4__楼上__cbc38ea1",
+      "speakText": "楼上",
+      "hanzi": "楼上",
+      "pinyin": "lóu shàng",
+      "rawPinyin": "lou2 shang4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:楼上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "lou2-xia4__楼下__30dbaf07",
+      "speakText": "楼下",
+      "hanzi": "楼下",
+      "pinyin": "lóu xià",
+      "rawPinyin": "lou2 xia4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:楼下",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "lou2shang4__楼上__2d5a9d20",
+      "speakText": "楼上",
+      "hanzi": "楼上",
+      "pinyin": "lóu shàng",
+      "rawPinyin": "lou2shang4",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n06:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "lou2xia4__楼下__92674ed2",
+      "speakText": "楼下",
+      "hanzi": "楼下",
+      "pinyin": "lóu xià",
+      "rawPinyin": "lou2xia4",
+      "rate": "-10%",
+      "source": "node:hsk1-u13-numbers-n07:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "mā__妈__d7c5f693",
+      "speakText": "妈",
+      "hanzi": "妈",
+      "pinyin": "mā",
+      "rate": "-10%",
+      "source": "node:ch1-n09:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "ma5__吗__afaf66c5",
+      "speakText": "吗",
+      "hanzi": "吗",
+      "pinyin": "ma",
+      "rawPinyin": "ma5",
+      "rate": "-10%",
+      "source": "tone:tone-ma5",
+      "voice": "female"
+    },
+    {
+      "id": "mèi__mèi__341aa45f",
+      "speakText": "mèi",
+      "hanzi": "mèi",
+      "pinyin": "mèi",
+      "rate": "-10%",
+      "source": "node:hsk1-u14-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "méi__méi__a25d601d",
+      "speakText": "méi",
+      "hanzi": "méi",
+      "pinyin": "méi",
+      "rate": "-10%",
+      "source": "node:hsk1-u14-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "mèi__妹__64999bb0",
+      "speakText": "妹",
+      "hanzi": "妹",
+      "pinyin": "mèi",
+      "rate": "-10%",
+      "source": "node:hsk1-u14-family-n00:ex:妹",
+      "voice": "female"
+    },
+    {
+      "id": "mei4__妹__6e23b2bb",
+      "speakText": "妹",
+      "hanzi": "妹",
+      "pinyin": "mèi",
+      "rawPinyin": "mei4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:妹",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "men__men__2e37892f",
+      "speakText": "men",
+      "hanzi": "men",
+      "pinyin": "men",
+      "rate": "-10%",
+      "source": "node:hsk1-u14-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "Mén__Mén__6ace48d7",
+      "speakText": "Mén",
+      "hanzi": "Mén",
+      "pinyin": "Mén",
+      "rate": "-10%",
+      "source": "node:hsk1-u14-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "men2-piao4__门票__d619b035",
+      "speakText": "门票",
+      "hanzi": "门票",
+      "pinyin": "mén piào",
+      "rawPinyin": "men2 piao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:门票",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "míng__明__3270d2b4",
+      "speakText": "明",
+      "hanzi": "明",
+      "pinyin": "míng",
+      "rate": "-10%",
+      "source": "lesson:ch1-s-structure",
+      "voice": "female"
+    },
+    {
+      "id": "mó__魔__7bfd5a81",
+      "speakText": "魔",
+      "hanzi": "魔",
+      "pinyin": "mó",
+      "rate": "-10%",
+      "source": "node:ch1-n12:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "ná__ná__3756721b",
+      "speakText": "ná",
+      "hanzi": "ná",
+      "pinyin": "ná",
+      "rate": "-10%",
+      "source": "node:hsk1-u15-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "nǎ__nǎ__7c02cfe3",
+      "speakText": "nǎ",
+      "hanzi": "nǎ",
+      "pinyin": "nǎ",
+      "rate": "-10%",
+      "source": "node:hsk1-u15-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Nā__Nā__7c75b31b",
+      "speakText": "Nā",
+      "hanzi": "Nā",
+      "pinyin": "Nā",
+      "rate": "-10%",
+      "source": "node:hsk1-u15-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "nǎ-r__哪儿__7629faa7",
+      "speakText": "哪儿",
+      "hanzi": "哪儿",
+      "pinyin": "nǎ r",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u15-numbers-w-哪儿",
+      "voice": "female"
+    },
+    {
+      "id": "na3-r5__哪儿__c776e3a4",
+      "speakText": "哪儿",
+      "hanzi": "哪儿",
+      "pinyin": "nǎ r",
+      "rawPinyin": "na3 r5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:哪儿",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "na3r5__哪儿__27f188a5",
+      "speakText": "哪儿",
+      "hanzi": "哪儿",
+      "pinyin": "nǎ r",
+      "rawPinyin": "na3r5",
+      "rate": "-10%",
+      "source": "node:hsk1-u15-numbers-n04:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "na4-r5__那儿__b66c3c5a",
+      "speakText": "那儿",
+      "hanzi": "那儿",
+      "pinyin": "nà r",
+      "rawPinyin": "na4 r5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:那儿",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "na4r5__那儿__436d40f5",
+      "speakText": "那儿",
+      "hanzi": "那儿",
+      "pinyin": "nà r",
+      "rawPinyin": "na4r5",
+      "rate": "-10%",
+      "source": "node:hsk1-u15-numbers-n09:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "nǎi__nǎi__69299d35",
+      "speakText": "nǎi",
+      "hanzi": "nǎi",
+      "pinyin": "nǎi",
+      "rate": "-10%",
+      "source": "node:hsk1-u15-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "nán__nán__d8f3fecd",
+      "speakText": "nán",
+      "hanzi": "nán",
+      "pinyin": "nán",
+      "rate": "-10%",
+      "source": "node:hsk1-u16-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "nan2-hai2-r5__男孩儿__fd278b2a",
+      "speakText": "男孩儿",
+      "hanzi": "男孩儿",
+      "pinyin": "nán hái r",
+      "rawPinyin": "nan2 hai2 r5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:男孩儿",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "nan2-peng2-you5__男朋友__218a4215",
+      "speakText": "男朋友",
+      "hanzi": "男朋友",
+      "pinyin": "nán péng you",
+      "rawPinyin": "nan2 peng2 you5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:男朋友",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "nan2-sheng1__男生__1d9c8167",
+      "speakText": "男生",
+      "hanzi": "男生",
+      "pinyin": "nán shēng",
+      "rawPinyin": "nan2 sheng1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:男生",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "ne__ne__f1b81563",
+      "speakText": "ne",
+      "hanzi": "ne",
+      "pinyin": "ne",
+      "rate": "-10%",
+      "source": "node:hsk1-u16-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Néng__Néng__24ae59d7",
+      "speakText": "Néng",
+      "hanzi": "Néng",
+      "pinyin": "Néng",
+      "rate": "-10%",
+      "source": "node:hsk1-u16-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "nǐ__nǐ__d716f4d7",
+      "speakText": "nǐ",
+      "hanzi": "nǐ",
+      "pinyin": "nǐ",
+      "rate": "-10%",
+      "source": "node:hsk1-u16-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "nǐ-hǎo-ma__你好吗__a2c128e0",
+      "speakText": "你好吗",
+      "hanzi": "你好吗",
+      "pinyin": "nǐ hǎo ma",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u02-family-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "ni3-hao3__你好__1f8cb6b8",
+      "speakText": "你好",
+      "hanzi": "你好",
+      "pinyin": "nǐ hǎo",
+      "rawPinyin": "ni3 hao3",
+      "rate": "-10%",
+      "source": "node:ch1-n03:prompt",
+      "voice": "female"
+    },
+    {
+      "id": "nǐhǎo__你好__e538f48b",
+      "speakText": "你好",
+      "hanzi": "你好",
+      "pinyin": "nǐhǎo",
+      "rate": "-10%",
+      "source": "node:ch2-n10:ex:你好",
+      "voice": "female"
+    },
+    {
+      "id": "nü3-hai2-r5__女孩儿__818ba2a2",
+      "speakText": "女孩儿",
+      "hanzi": "女孩儿",
+      "pinyin": "nǚ hái r",
+      "rawPinyin": "nü3 hai2 r5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:女孩儿",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "nü3-peng2-you5__女朋友__8115b82d",
+      "speakText": "女朋友",
+      "hanzi": "女朋友",
+      "pinyin": "nǚ péng you",
+      "rawPinyin": "nü3 peng2 you5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:女朋友",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "nü3-sheng1__女生__64d1fdcf",
+      "speakText": "女生",
+      "hanzi": "女生",
+      "pinyin": "nǚ shēng",
+      "rawPinyin": "nü3 sheng1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:女生",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "piào__piào__edc0b4d7",
+      "speakText": "piào",
+      "hanzi": "piào",
+      "pinyin": "piào",
+      "rate": "-10%",
+      "source": "node:hsk1-u17-greetings-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "qǐ__qǐ__6a914473",
+      "speakText": "qǐ",
+      "hanzi": "qǐ",
+      "pinyin": "qǐ",
+      "rate": "-10%",
+      "source": "node:hsk1-u17-greetings-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "qián__qián__cfaa53a7",
+      "speakText": "qián",
+      "hanzi": "qián",
+      "pinyin": "qián",
+      "rate": "-10%",
+      "source": "node:hsk1-u17-greetings-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "qian2-bao1__钱包__a28afaa8",
+      "speakText": "钱包",
+      "hanzi": "钱包",
+      "pinyin": "qián bāo",
+      "rawPinyin": "qian2 bao1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:钱包",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "qing3-jin4__请进__0712800f",
+      "speakText": "请进",
+      "hanzi": "请进",
+      "pinyin": "qǐng jìn",
+      "rawPinyin": "qing3 jin4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:请进",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "qing3-zuo4__请坐__6f16af6f",
+      "speakText": "请坐",
+      "hanzi": "请坐",
+      "pinyin": "qǐng zuò",
+      "rawPinyin": "qing3 zuo4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:请坐",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "qùtǐ__去体__7113f4c7",
+      "speakText": "去体",
+      "hanzi": "去体",
+      "pinyin": "qùtǐ",
+      "rate": "-10%",
+      "source": "node:ch2-boss-1:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "rè__rè__0c425a57",
+      "speakText": "rè",
+      "hanzi": "rè",
+      "pinyin": "rè",
+      "rate": "-10%",
+      "source": "node:hsk1-u18-family-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "rén__rén__f02cf43d",
+      "speakText": "rén",
+      "hanzi": "rén",
+      "pinyin": "rén",
+      "rate": "-10%",
+      "source": "node:hsk1-u18-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Rì__Rì__e5c546b7",
+      "speakText": "Rì",
+      "hanzi": "Rì",
+      "pinyin": "Rì",
+      "rate": "-10%",
+      "source": "node:hsk1-u18-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "Rìběn__日本__29713199",
+      "speakText": "日本",
+      "hanzi": "日本",
+      "pinyin": "Rìběn",
+      "rate": "-10%",
+      "source": "node:ch2-n06:ex:日本",
+      "voice": "female"
+    },
+    {
+      "id": "ròu__ròu__c880e58d",
+      "speakText": "ròu",
+      "hanzi": "ròu",
+      "pinyin": "ròu",
+      "rate": "-10%",
+      "source": "node:hsk1-u18-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "sān-ge-rén__三个人__ae1022b1",
+      "speakText": "三个人",
+      "hanzi": "三个人",
+      "pinyin": "sān ge rén",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u05-numbers-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "shàng-wǎng__上网__91db05f5",
+      "speakText": "上网",
+      "hanzi": "上网",
+      "pinyin": "shàng wǎng",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u19-numbers-w-上网",
+      "voice": "female"
+    },
+    {
+      "id": "shang4-che1__上车__9744d8d6",
+      "speakText": "上车",
+      "hanzi": "上车",
+      "pinyin": "shàng chē",
+      "rawPinyin": "shang4 che1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:上车",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shang4-ci4__上次__c3073fbc",
+      "speakText": "上次",
+      "hanzi": "上次",
+      "pinyin": "shàng cì",
+      "rawPinyin": "shang4 ci4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:上次",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shang4-wang3__上网__8bd75820",
+      "speakText": "上网",
+      "hanzi": "上网",
+      "pinyin": "shàng wǎng",
+      "rawPinyin": "shang4 wang3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:上网",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shang4wang3__上网__58f2f7d1",
+      "speakText": "上网",
+      "hanzi": "上网",
+      "pinyin": "shàng wǎng",
+      "rawPinyin": "shang4wang3",
+      "rate": "-10%",
+      "source": "node:hsk1-u19-numbers-n02:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shǎo__shǎo__7e98525f",
+      "speakText": "shǎo",
+      "hanzi": "shǎo",
+      "pinyin": "shǎo",
+      "rate": "-10%",
+      "source": "node:hsk1-u19-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "shéi__shéi__3593efab",
+      "speakText": "shéi",
+      "hanzi": "shéi",
+      "pinyin": "shéi",
+      "rate": "-10%",
+      "source": "node:hsk1-u20-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "shēn-shang__身上__cc169550",
+      "speakText": "身上",
+      "hanzi": "身上",
+      "pinyin": "shēn shang",
+      "rate": "-10%",
+      "source": "node:hsk1-u19-numbers-n06:ex:身上",
+      "voice": "female"
+    },
+    {
+      "id": "shen1-shang5__身上__d1af5898",
+      "speakText": "身上",
+      "hanzi": "身上",
+      "pinyin": "shēn shang",
+      "rawPinyin": "shen1 shang5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:身上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shen1shang5__身上__2f404bfb",
+      "speakText": "身上",
+      "hanzi": "身上",
+      "pinyin": "shēn shang",
+      "rawPinyin": "shen1shang5",
+      "rate": "-10%",
+      "source": "node:hsk1-u19-numbers-n06:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shí__shí__54499d23",
+      "speakText": "shí",
+      "hanzi": "shí",
+      "pinyin": "shí",
+      "rate": "-10%",
+      "source": "node:hsk1-u19-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "shi4-bu4-shi4__是不是__2dd8d0b5",
+      "speakText": "是不是",
+      "hanzi": "是不是",
+      "pinyin": "shì bù shì",
+      "rawPinyin": "shi4 bu4 shi4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:是不是",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shi4-chi1__试吃__ea29635d",
+      "speakText": "试吃",
+      "hanzi": "试吃",
+      "pinyin": "shìchī",
+      "rawPinyin": "shi4 chi1",
+      "rate": "-10%",
+      "source": "node:ch1-boss-2:prompt",
+      "voice": "female"
+    },
+    {
+      "id": "shìbushì__是不是__4d34c34b",
+      "speakText": "是不是",
+      "hanzi": "是不是",
+      "pinyin": "shìbushì",
+      "rate": "-10%",
+      "source": "node:ch1-n05:ex:是不是",
+      "voice": "female"
+    },
+    {
+      "id": "shǒu-jī__手机__9239c922",
+      "speakText": "手机",
+      "hanzi": "手机",
+      "pinyin": "shǒu jī",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u20-numbers-w-手机",
+      "voice": "female"
+    },
+    {
+      "id": "shou3-ji1__手机__c88e6055",
+      "speakText": "手机",
+      "hanzi": "手机",
+      "pinyin": "shǒu jī",
+      "rawPinyin": "shou3 ji1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:手机",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shou3ji1__手机__9c636c56",
+      "speakText": "手机",
+      "hanzi": "手机",
+      "pinyin": "shǒu jī",
+      "rawPinyin": "shou3ji1",
+      "rate": "-10%",
+      "source": "node:hsk1-u20-numbers-n02:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "shù__shù__509cf243",
+      "speakText": "shù",
+      "hanzi": "shù",
+      "pinyin": "shù",
+      "rate": "-10%",
+      "source": "node:hsk1-u20-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "Shū__Shū__b128ca37",
+      "speakText": "Shū",
+      "hanzi": "Shū",
+      "pinyin": "Shū",
+      "rate": "-10%",
+      "source": "node:hsk1-u20-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "Shuǐ__Shuǐ__a44452f7",
+      "speakText": "Shuǐ",
+      "hanzi": "Shuǐ",
+      "pinyin": "Shuǐ",
+      "rate": "-10%",
+      "source": "node:hsk1-u20-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "shuo1-hua4__说话__bb5605ef",
+      "speakText": "说话",
+      "hanzi": "说话",
+      "pinyin": "shuō huà",
+      "rawPinyin": "shuo1 hua4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:说话",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "tā-shì-xuésheng__他是学生__4c77e618",
+      "speakText": "他是学生",
+      "hanzi": "他是学生",
+      "pinyin": "tā shì xuésheng",
+      "rate": "-10%",
+      "source": "node:ch2-n09b:ex:他是学生",
+      "voice": "female"
+    },
+    {
+      "id": "ta1-shi4-lao3shi1__她是老师__701daa86",
+      "speakText": "她是老师",
+      "hanzi": "她是老师",
+      "pinyin": "tā shì lǎoshī",
+      "rawPinyin": "ta1 shi4 lao3shi1",
+      "rate": "-10%",
+      "source": "node:ch2-n09b:prompt",
+      "voice": "female"
+    },
+    {
+      "id": "tài__tài__ab162cd1",
+      "speakText": "tài",
+      "hanzi": "tài",
+      "pinyin": "tài",
+      "rate": "-10%",
+      "source": "node:hsk1-u21-food-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "tiān__tiān__61d40637",
+      "speakText": "tiān",
+      "hanzi": "tiān",
+      "pinyin": "tiān",
+      "rate": "-10%",
+      "source": "node:hsk1-u21-food-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "tīng-dào__听到__42ace9c1",
+      "speakText": "听到",
+      "hanzi": "听到",
+      "pinyin": "tīng dào",
+      "rate": "-10%",
+      "source": "node:hsk1-u21-food-n07:ex:听到",
+      "voice": "female"
+    },
+    {
+      "id": "ting1-dao4__听到__142ecd51",
+      "speakText": "听到",
+      "hanzi": "听到",
+      "pinyin": "tīng dào",
+      "rawPinyin": "ting1 dao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:听到",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "ting1dao4__听到__99ae3b42",
+      "speakText": "听到",
+      "hanzi": "听到",
+      "pinyin": "tīng dào",
+      "rawPinyin": "ting1dao4",
+      "rate": "-10%",
+      "source": "node:hsk1-u21-food-n07:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "wài__wài__94cb13a3",
+      "speakText": "wài",
+      "hanzi": "wài",
+      "pinyin": "wài",
+      "rate": "-10%",
+      "source": "node:hsk1-u21-food-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "wàng__wàng__a3e09797",
+      "speakText": "wàng",
+      "hanzi": "wàng",
+      "pinyin": "wàng",
+      "rate": "-10%",
+      "source": "node:hsk1-u22-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "wǎng-shàng__网上__227d0139",
+      "speakText": "网上",
+      "hanzi": "网上",
+      "pinyin": "wǎng shàng",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u22-numbers-w-网上",
+      "voice": "female"
+    },
+    {
+      "id": "wǎng-yǒu__网友__99c05da2",
+      "speakText": "网友",
+      "hanzi": "网友",
+      "pinyin": "wǎng yǒu",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u22-numbers-w-网友",
+      "voice": "female"
+    },
+    {
+      "id": "wang3-shang4__网上__da214620",
+      "speakText": "网上",
+      "hanzi": "网上",
+      "pinyin": "wǎng shàng",
+      "rawPinyin": "wang3 shang4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:网上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "wang3-you3__网友__3e0a9760",
+      "speakText": "网友",
+      "hanzi": "网友",
+      "pinyin": "wǎng yǒu",
+      "rawPinyin": "wang3 you3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:网友",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "wang3shang4__网上__c022f721",
+      "speakText": "网上",
+      "hanzi": "网上",
+      "pinyin": "wǎng shàng",
+      "rawPinyin": "wang3shang4",
+      "rate": "-10%",
+      "source": "node:hsk1-u22-numbers-n02:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "wang3you3__网友__b1271371",
+      "speakText": "网友",
+      "hanzi": "网友",
+      "pinyin": "wǎng yǒu",
+      "rawPinyin": "wang3you3",
+      "rate": "-10%",
+      "source": "node:hsk1-u22-numbers-n03:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "wèn__wèn__a3c6c1e1",
+      "speakText": "wèn",
+      "hanzi": "wèn",
+      "pinyin": "wèn",
+      "rate": "-10%",
+      "source": "node:hsk1-u22-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ__wǒ__a2303ea7",
+      "speakText": "wǒ",
+      "hanzi": "wǒ",
+      "pinyin": "wǒ",
+      "rate": "-10%",
+      "source": "node:hsk1-u22-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-chī-yú__我吃鱼__edce988b",
+      "speakText": "我吃鱼",
+      "hanzi": "我吃鱼",
+      "pinyin": "wǒ chī yú",
+      "rate": "-10%",
+      "source": "node:ch2-n10b:ex:我吃鱼",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-hē-shuǐ__我喝水__bc96aea5",
+      "speakText": "我喝水",
+      "hanzi": "我喝水",
+      "pinyin": "wǒ hē shuǐ",
+      "rate": "-10%",
+      "source": "lesson:ch1-s8",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-hěn-hǎo__我很好__dd180e3c",
+      "speakText": "我很好",
+      "hanzi": "我很好",
+      "pinyin": "wǒ hěn hǎo",
+      "rate": "-10%",
+      "source": "node:ch2-n11b:ex:我很好",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-hěn-hǎo,-nǐ-ne__我很好，你呢__52094b13",
+      "speakText": "我很好，你呢",
+      "hanzi": "我很好，你呢",
+      "pinyin": "wǒ hěn hǎo, nǐ ne",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u06-greetings-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-méiyǒu-qián__我没有钱__918ed8a6",
+      "speakText": "我没有钱",
+      "hanzi": "我没有钱",
+      "pinyin": "wǒ méiyǒu qián",
+      "rate": "-10%",
+      "source": "node:ch1-n11b:ex:我没有钱",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-shì-xuésheng__我是学生__079851e5",
+      "speakText": "我是学生",
+      "hanzi": "我是学生",
+      "pinyin": "wǒ shì xuésheng",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u01-numbers-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "wǒ-xǐhuan-Zhōngwén__我喜欢中文__ab77f105",
+      "speakText": "我喜欢中文",
+      "hanzi": "我喜欢中文",
+      "pinyin": "wǒ xǐhuan Zhōngwén",
+      "rate": "-10%",
+      "source": "node:ch1-n10b:ex:我喜欢中文",
+      "voice": "female"
+    },
+    {
+      "id": "wo3-xiang3-he1-shui3__我想喝水__abc383ba",
+      "speakText": "我想喝水",
+      "hanzi": "我想喝水",
+      "pinyin": "wǒ xiǎng hē shuǐ",
+      "rawPinyin": "wo3 xiang3 he1 shui3",
+      "rate": "-10%",
+      "source": "node:ch1-n06b:prompt",
+      "voice": "female"
+    },
+    {
+      "id": "wǔ__wǔ__ebdc85ef",
+      "speakText": "wǔ",
+      "hanzi": "wǔ",
+      "pinyin": "wǔ",
+      "rate": "-10%",
+      "source": "node:hsk1-u22-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "xi3-shou3-jian1__洗手间__3404c666",
+      "speakText": "洗手间",
+      "hanzi": "洗手间",
+      "pinyin": "xǐ shǒu jiān",
+      "rawPinyin": "xi3 shou3 jian1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:洗手间",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xià-cì__下次__a921d9fc",
+      "speakText": "下次",
+      "hanzi": "下次",
+      "pinyin": "xià cì",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u23-food-w-下次",
+      "voice": "female"
+    },
+    {
+      "id": "xià-yǔ__下雨__fcce1999",
+      "speakText": "下雨",
+      "hanzi": "下雨",
+      "pinyin": "xià yǔ",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n05:ex:下雨",
+      "voice": "female"
+    },
+    {
+      "id": "xia4-che1__下车__fb713818",
+      "speakText": "下车",
+      "hanzi": "下车",
+      "pinyin": "xià chē",
+      "rawPinyin": "xia4 che1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:下车",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xia4-ci4__下次__587f4918",
+      "speakText": "下次",
+      "hanzi": "下次",
+      "pinyin": "xià cì",
+      "rawPinyin": "xia4 ci4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:下次",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xia4-yu3__下雨__a377770c",
+      "speakText": "下雨",
+      "hanzi": "下雨",
+      "pinyin": "xià yǔ",
+      "rawPinyin": "xia4 yu3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:下雨",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xia4ci4__下次__ccd93f5f",
+      "speakText": "下次",
+      "hanzi": "下次",
+      "pinyin": "xià cì",
+      "rawPinyin": "xia4ci4",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n02:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xia4yu3__下雨__72e9cfa3",
+      "speakText": "下雨",
+      "hanzi": "下雨",
+      "pinyin": "xià yǔ",
+      "rawPinyin": "xia4yu3",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n05:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xiān__xiān__4e9d29c7",
+      "speakText": "xiān",
+      "hanzi": "xiān",
+      "pinyin": "xiān",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "xiǎng__xiǎng__981c578f",
+      "speakText": "xiǎng",
+      "hanzi": "xiǎng",
+      "pinyin": "xiǎng",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "xiǎo__xiǎo__3e7244bb",
+      "speakText": "xiǎo",
+      "hanzi": "xiǎo",
+      "pinyin": "xiǎo",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "xiào__xiào__79bd6dc7",
+      "speakText": "xiào",
+      "hanzi": "xiào",
+      "pinyin": "xiào",
+      "rate": "-10%",
+      "source": "node:hsk1-u23-food-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "Xīn__Xīn__36c38f39",
+      "speakText": "Xīn",
+      "hanzi": "Xīn",
+      "pinyin": "Xīn",
+      "rate": "-10%",
+      "source": "node:hsk1-u24-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "Xīng-qī-tiān__星期天__5c786098",
+      "speakText": "星期天",
+      "hanzi": "星期天",
+      "pinyin": "Xīng qī tiān",
+      "rate": "-10%",
+      "source": "node:hsk1-u24-numbers-n06:ex:星期天",
+      "voice": "female"
+    },
+    {
+      "id": "Xing1-qi1-tian1__星期天__c1a5bcf5",
+      "speakText": "星期天",
+      "hanzi": "星期天",
+      "pinyin": "Xīng qī tiān",
+      "rawPinyin": "Xing1 qi1 tian1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:星期天",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "Xing1qi1tian1__星期天__3b0f9fef",
+      "speakText": "星期天",
+      "hanzi": "星期天",
+      "pinyin": "Xīng qī tiān",
+      "rawPinyin": "Xing1qi1tian1",
+      "rate": "-10%",
+      "source": "node:hsk1-u24-numbers-n06:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "xiū__休__f15cead0",
+      "speakText": "休",
+      "hanzi": "休",
+      "pinyin": "xiū",
+      "rate": "-10%",
+      "source": "lesson:ch1-s7",
+      "voice": "female"
+    },
+    {
+      "id": "xué__xué__0dfe0a07",
+      "speakText": "xué",
+      "hanzi": "xué",
+      "pinyin": "xué",
+      "rate": "-10%",
+      "source": "node:hsk1-u24-numbers-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "xùtǐ__续体__cc725d78",
+      "speakText": "续体",
+      "hanzi": "续体",
+      "pinyin": "xùtǐ",
+      "rate": "-10%",
+      "source": "node:ch2-boss-1:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "yāo__yāo__776cfb41",
+      "speakText": "yāo",
+      "hanzi": "yāo",
+      "pinyin": "yāo",
+      "rate": "-10%",
+      "source": "node:hsk1-u24-numbers-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "yǐn__yǐn__11309059",
+      "speakText": "yǐn",
+      "hanzi": "yǐn",
+      "pinyin": "yǐn",
+      "rate": "-10%",
+      "source": "node:hsk1-u21-food-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "yòng__yòng__f3719f1f",
+      "speakText": "yòng",
+      "hanzi": "yòng",
+      "pinyin": "yòng",
+      "rate": "-10%",
+      "source": "node:hsk1-u25-numbers-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "yòu__yòu__d47846b3",
+      "speakText": "yòu",
+      "hanzi": "yòu",
+      "pinyin": "yòu",
+      "rate": "-10%",
+      "source": "node:hsk1-u26-greetings-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "yǒu__yǒu__da379533",
+      "speakText": "yǒu",
+      "hanzi": "yǒu",
+      "pinyin": "yǒu",
+      "rate": "-10%",
+      "source": "node:hsk1-u25-numbers-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "yǒu-méi-yǒu-shuǐ__有没有水__940a0b4a",
+      "speakText": "有没有水",
+      "hanzi": "有没有水",
+      "pinyin": "yǒu méi yǒu shuǐ",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u08-place-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "yǔ__yǔ__c4ae25eb",
+      "speakText": "yǔ",
+      "hanzi": "yǔ",
+      "pinyin": "yǔ",
+      "rate": "-10%",
+      "source": "node:hsk1-u26-greetings-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "yuǎn__yuǎn__6db9cc67",
+      "speakText": "yuǎn",
+      "hanzi": "yuǎn",
+      "pinyin": "yuǎn",
+      "rate": "-10%",
+      "source": "node:hsk1-u26-greetings-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "Yuán__Yuán__9f377f17",
+      "speakText": "Yuán",
+      "hanzi": "Yuán",
+      "pinyin": "Yuán",
+      "rate": "-10%",
+      "source": "node:hsk1-u26-greetings-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "zài-xuéxiào__在学校__e2cb853a",
+      "speakText": "在学校",
+      "hanzi": "在学校",
+      "pinyin": "zài xuéxiào",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u09-food-s-grammar",
+      "voice": "female"
+    },
+    {
+      "id": "zai4-jia1__在家__6ce1fac7",
+      "speakText": "在家",
+      "hanzi": "在家",
+      "pinyin": "zài jiā",
+      "rawPinyin": "zai4 jia1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:在家",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zao3-shang5__早上__f9e32828",
+      "speakText": "早上",
+      "hanzi": "早上",
+      "pinyin": "zǎo shang",
+      "rawPinyin": "zao3 shang5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:早上",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhāo__zhāo__1ace7377",
+      "speakText": "zhāo",
+      "hanzi": "zhāo",
+      "pinyin": "zhāo",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "zhǎo-dào__找到__c2188000",
+      "speakText": "找到",
+      "hanzi": "找到",
+      "pinyin": "zhǎo dào",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u27-time-w-找到",
+      "voice": "female"
+    },
+    {
+      "id": "zhao3-dao4__找到__9fce0e3b",
+      "speakText": "找到",
+      "hanzi": "找到",
+      "pinyin": "zhǎo dào",
+      "rawPinyin": "zhao3 dao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:找到",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhao3dao4__找到__99771388",
+      "speakText": "找到",
+      "hanzi": "找到",
+      "pinyin": "zhǎo dào",
+      "rawPinyin": "zhao3dao4",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n02:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhè__zhè__0dfecb83",
+      "speakText": "zhè",
+      "hanzi": "zhè",
+      "pinyin": "zhè",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n00:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "zhè-r__这儿__6292fc78",
+      "speakText": "这儿",
+      "hanzi": "这儿",
+      "pinyin": "zhè r",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n05:ex:这儿",
+      "voice": "female"
+    },
+    {
+      "id": "zhe4-r5__这儿__2e93845a",
+      "speakText": "这儿",
+      "hanzi": "这儿",
+      "pinyin": "zhè r",
+      "rawPinyin": "zhe4 r5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:这儿",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhe4r5__这儿__52c2ecb5",
+      "speakText": "这儿",
+      "hanzi": "这儿",
+      "pinyin": "zhè r",
+      "rawPinyin": "zhe4r5",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n05:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhēn__zhēn__bbb8e183",
+      "speakText": "zhēn",
+      "hanzi": "zhēn",
+      "pinyin": "zhēn",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "zhen1-de__真的__9b1d69d8",
+      "speakText": "真的",
+      "hanzi": "真的",
+      "pinyin": "zhēn de",
+      "rawPinyin": "zhen1 de",
+      "rate": "-10%",
+      "source": "hsk:l1:word:真的",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhen1de__真的__3897697d",
+      "speakText": "真的",
+      "hanzi": "真的",
+      "pinyin": "zhēn de",
+      "rawPinyin": "zhen1de",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n10:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhēng__zhēng__44ea17f7",
+      "speakText": "zhēng",
+      "hanzi": "zhēng",
+      "pinyin": "zhēng",
+      "rate": "-10%",
+      "source": "node:hsk1-u27-time-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "zhōng-xué-shēng__中学生__bd4ee582",
+      "speakText": "中学生",
+      "hanzi": "中学生",
+      "pinyin": "zhōng xué shēng",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u28-family-w-中学生",
+      "voice": "female"
+    },
+    {
+      "id": "Zhong1-guo2__中国__835d7dfc",
+      "speakText": "中国",
+      "hanzi": "中国",
+      "pinyin": "Zhōng guó",
+      "rawPinyin": "Zhong1 guo2",
+      "rate": "-10%",
+      "source": "hsk:l1:word:中国",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhong1-guo2__中国__901012dc",
+      "speakText": "中国",
+      "hanzi": "中国",
+      "pinyin": "Zhōngguó",
+      "rawPinyin": "zhong1 guo2",
+      "rate": "-10%",
+      "source": "node:ch1-n06:prompt",
+      "voice": "female"
+    },
+    {
+      "id": "zhong1-xue2-sheng1__中学生__3c7cf24a",
+      "speakText": "中学生",
+      "hanzi": "中学生",
+      "pinyin": "zhōng xué shēng",
+      "rawPinyin": "zhong1 xue2 sheng1",
+      "rate": "-10%",
+      "source": "hsk:l1:word:中学生",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhong1xue2sheng1__中学生__95a0c1c8",
+      "speakText": "中学生",
+      "hanzi": "中学生",
+      "pinyin": "zhōng xué shēng",
+      "rawPinyin": "zhong1xue2sheng1",
+      "rate": "-10%",
+      "source": "node:hsk1-u28-family-n03:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zhou1-bao4__周报__dfb13496",
+      "speakText": "周报",
+      "hanzi": "周报",
+      "pinyin": "zhōubào",
+      "rawPinyin": "zhou1 bao4",
+      "rate": "-10%",
+      "source": "node:ch1-boss-1:prompt",
+      "voice": "female"
+    },
+    {
+      "id": "zhōubào__周报__891c9739",
+      "speakText": "周报",
+      "hanzi": "周报",
+      "pinyin": "zhōubào",
+      "rate": "-10%",
+      "source": "node:ch1-boss-1:opt:1",
+      "voice": "female"
+    },
+    {
+      "id": "zhōupào__周泡__7ae21d7b",
+      "speakText": "周泡",
+      "hanzi": "周泡",
+      "pinyin": "zhōupào",
+      "rate": "-10%",
+      "source": "node:ch1-boss-1:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "zhù__zhù__689da889",
+      "speakText": "zhù",
+      "hanzi": "zhù",
+      "pinyin": "zhù",
+      "rate": "-10%",
+      "source": "node:hsk1-u28-family-n00:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "zǐ__zǐ__f8c5c1f7",
+      "speakText": "zǐ",
+      "hanzi": "zǐ",
+      "pinyin": "zǐ",
+      "rate": "-10%",
+      "source": "node:hsk1-u28-family-n00:opt:4",
+      "voice": "female"
+    },
+    {
+      "id": "zì__zì__fefba497",
+      "speakText": "zì",
+      "hanzi": "zì",
+      "pinyin": "zì",
+      "rate": "-10%",
+      "source": "node:hsk1-u28-family-n00:opt:3",
+      "voice": "female"
+    },
+    {
+      "id": "zī__资__9d082554",
+      "speakText": "资",
+      "hanzi": "资",
+      "pinyin": "zī",
+      "rate": "-10%",
+      "source": "node:ch1-n01:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "zou3-lu4__走路__5783e679",
+      "speakText": "走路",
+      "hanzi": "走路",
+      "pinyin": "zǒu lù",
+      "rawPinyin": "zou3 lu4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:走路",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zōubào__走报__6d81cdab",
+      "speakText": "走报",
+      "hanzi": "走报",
+      "pinyin": "zōubào",
+      "rate": "-10%",
+      "source": "node:ch1-boss-1:opt:2",
+      "voice": "female"
+    },
+    {
+      "id": "zuò-xia__坐下__0f6b364e",
+      "speakText": "坐下",
+      "hanzi": "坐下",
+      "pinyin": "zuò xia",
+      "rate": "-10%",
+      "source": "lesson:hsk1-u29-unit-29-w-坐下",
+      "voice": "female"
+    },
+    {
+      "id": "zuo4-xia5__坐下__65eabac8",
+      "speakText": "坐下",
+      "hanzi": "坐下",
+      "pinyin": "zuò xia",
+      "rawPinyin": "zuo4 xia5",
+      "rate": "-10%",
+      "source": "hsk:l1:word:坐下",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    },
+    {
+      "id": "zuo4xia5__坐下__c24297f1",
+      "speakText": "坐下",
+      "hanzi": "坐下",
+      "pinyin": "zuò xia",
+      "rawPinyin": "zuo4xia5",
+      "rate": "-10%",
+      "source": "node:hsk1-u29-unit-29-n01:prompt",
+      "subdir": "hsk/l1",
+      "voice": "female"
+    }
+  ]
+}
