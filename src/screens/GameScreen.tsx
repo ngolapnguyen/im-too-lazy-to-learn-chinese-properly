@@ -14,11 +14,16 @@ import { getAudioFallbackHint } from '../lib/audio'
 import { GameHud } from '../ds/GameHud'
 import { FeedbackDock } from '../ds/FeedbackDock'
 import { DsButton } from '../ds/Button'
-import { BossArenaSprite } from '../art/sprites/BossArenaSprite'
-import { DiscipleSprite } from '../art/sprites/DiscipleSprite'
+import { NodeHead } from '../ds/NodeHead'
+import { BossBar } from '../ds/BossBar'
+import { Hearts } from '../ds/Hearts'
+import { PixelArt } from '../art/pixel/PixelArt'
+import { SceneBackdrop } from '../art/SceneBackdrop'
+import type { NodeType } from '../types/game'
 
 export function GameScreen() {
   const node = useGameStore((s) => s.currentNode())
+  const nodeIndex = useGameStore((s) => s.nodeIndex)
   const selectedChapterId = useGameStore((s) => s.selectedChapterId)
   const chapters = useGameStore((s) => s.chapters)
   const ch = chapters.find((c) => c.id === selectedChapterId)
@@ -36,6 +41,8 @@ export function GameScreen() {
   const resumeFromPause = useGameStore((s) => s.resumeFromPause)
   const resetCurrentNode = useGameStore((s) => s.resetCurrentNode)
   const setScreen = useGameStore((s) => s.setScreen)
+  const hp = useGameStore((s) => s.hp)
+  const bossHp = useGameStore((s) => s.bossHp)
   const settings = useSettingsStore()
   const expiredOnce = useRef(false)
 
@@ -123,7 +130,9 @@ export function GameScreen() {
   if (!node || !ch) {
     return (
       <div className="screen">
-        <div className="wrap panel m-6">Không tìm thấy ải.</div>
+        <div className="wrap panel" style={{ margin: '1.5rem' }}>
+          Không tìm thấy ải.
+        </div>
       </div>
     )
   }
@@ -131,8 +140,11 @@ export function GameScreen() {
   const isSuccess = lastMessage?.startsWith('Chính xác')
   const isFail =
     lastMessage && !isSuccess && (lastMessage.includes('Sai') || lastMessage.includes('Hết giờ'))
-  const bossVariant = ch.theme === 'library' ? 'master' : 'beast'
   const dockKind = nodeResolved ? (isSuccess ? 'ok' : isFail ? 'bad' : 'info') : 'neutral'
+
+  const bossStart = ch.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id))
+  const progressTotal = bossStart === -1 ? ch.nodes.length : bossStart
+  const progressDone = Math.min(nodeIndex, progressTotal - 1)
 
   return (
     <div className="screen">
@@ -140,32 +152,39 @@ export function GameScreen() {
         timePct={timePct}
         timeLimitMs={limitMs}
         paused={paused}
-        title={ch.title}
+        title={isBoss ? `Boss · ${ch.title}` : ch.title}
         subtitle={segmentLabel(segment)}
       />
 
       {isBoss ? (
         <div className="wrap" style={{ paddingTop: '0.75rem' }}>
-          <div
-            className="panel"
-            style={{ minHeight: '11rem', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}
-          >
-            <DiscipleSprite pose={combatFx.player === 'hit' ? 'hit' : combatFx.player === 'celebrate' ? 'celebrate' : 'idle'} />
-            <BossArenaSprite state={combatFx.boss} variant={bossVariant} />
-          </div>
+          <motionStage
+            playerPose={combatFx.player}
+            bossLabel={ch.mapLabel}
+            hp={hp}
+            maxHp={settings.hp}
+            bossHp={bossHp}
+            maxBoss={settings.bossHp}
+          />
         </div>
       ) : null}
 
-      <main
-        className="wrap stack"
-        style={{ flex: 1, paddingTop: '1rem', paddingBottom: '1rem' }}
-        data-testid="content-column"
-      >
-        <div className="node-head row" style={{ justifyContent: 'space-between' }}>
-          <span className="chip sky">{node.type.replace(/_/g, ' ')}</span>
-          <span className="t-cap faint">{node.id}</span>
+      <main className="wrap stack" style={{ flex: 1, paddingTop: '1rem', paddingBottom: '1rem' }} data-testid="content-column">
+        <NodeHead
+          type={node.type as NodeType}
+          done={progressDone}
+          current={nodeIndex}
+          total={Math.max(progressTotal, 1)}
+          chipVariant={isBoss ? 'red' : 'gold'}
+        />
+        <div className={isBoss ? 'answers' : undefined} style={isBoss ? { gap: '0.5rem' } : undefined}>
+          <NodeRenderer
+            node={node}
+            timeLimitSec={limitMs ? Math.round(limitMs / 1000) : undefined}
+            paused={paused}
+            compactAnswers={isBoss}
+          />
         </div>
-        <NodeRenderer node={node} timeLimitSec={limitMs ? Math.round(limitMs / 1000) : undefined} paused={paused} />
         {getAudioFallbackHint() ? (
           <p className="t-small" style={{ color: 'var(--gold)' }} role="status">
             {getAudioFallbackHint()}
@@ -178,9 +197,7 @@ export function GameScreen() {
         title={nodeResolved && lastMessage ? lastMessage.replace(/\s*\[.*$/g, '') : undefined}
         detail={nodeResolved ? 'R nghe lại · Tab giải thích · Enter tiếp' : undefined}
         primaryAction={
-          nodeResolved
-            ? { label: 'Tiếp tục', onClick: () => advanceNode(), keyHint: 'Enter' }
-            : undefined
+          nodeResolved ? { label: 'Tiếp tục', onClick: () => advanceNode(), keyHint: 'Enter' } : undefined
         }
         secondaryActions={
           <DsButton variant="ghost" onClick={() => openPause()} keyHint="Esc">
@@ -193,4 +210,64 @@ export function GameScreen() {
       <PauseOverlay />
     </div>
   )
+}
+
+function motionStage({
+  playerPose,
+  bossLabel,
+  hp,
+  maxHp,
+  bossHp,
+  maxBoss,
+}: {
+  playerPose: 'idle' | 'hit' | 'celebrate'
+  bossLabel: string
+  hp: number
+  maxHp: number
+  bossHp: number
+  maxBoss: number
+}) {
+  const filled = Math.round((bossHp / Math.max(1, maxBoss)) * 20)
+  return (
+    <div className="stage" style={{ height: '11rem' }}>
+      <motion style={{ position: 'absolute', inset: 0 }}>
+        <SceneBackdrop width={240} height={90} moon={false} pagoda />
+      </motion>
+      <motion className="tag l">
+        <motion className="t-cap faint">Đệ tử (bạn)</motion>
+        <Hearts current={hp} max={maxHp} />
+      </motion>
+      <motion className="tag r" style={{ width: '46%' }}>
+        <motion className="row" style={{ marginBottom: '0.3rem' }}>
+          <b className="px">{bossLabel}</b>
+          <motion style={{ flex: 1 }} />
+          <motion className="mono t-small" style={{ color: 'var(--rose)', fontWeight: 700 }}>
+            {bossHp}/{maxBoss} ♥
+          </motion>
+        </motion>
+        <BossBar filled={filled} />
+      </motion>
+      <motion
+        className="actor"
+        style={{ left: '12%', width: '5.5rem', bottom: '1rem', position: 'absolute' }}
+      >
+        <PixelArt name="player" />
+      </motion>
+      <motion
+        className="actor"
+        style={{ right: '14%', width: '7rem', bottom: '1rem', position: 'absolute' }}
+      >
+        <PixelArt name="boss" />
+      </motion>
+      {playerPose === 'hit' ? (
+        <motion className="dmg" style={{ right: '34%', top: '46%', position: 'absolute' }}>
+          −1 ♥ ✦
+        </motion>
+      ) : null}
+    </motion>
+  )
+}
+
+function motion(props: React.PropsWithChildren<{ className?: string; style?: React.CSSProperties }>) {
+  return <div className={props.className} style={props.style}>{props.children}</div>
 }

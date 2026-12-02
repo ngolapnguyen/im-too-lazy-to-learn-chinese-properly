@@ -6,7 +6,6 @@ import { sfxMenuMove, sfxSuccess } from '../lib/sfx'
 import { useGameStore } from '../store/gameStore'
 import { ToneChart } from '../art/diagrams/ToneChart'
 import { RadicalComposition } from '../art/diagrams/RadicalComposition'
-import { themeForChapter } from '../art/SceneBackground'
 import { PixelArt } from '../art/pixel/PixelArt'
 import { DsButton } from '../ds/Button'
 import { SpeakerButton } from '../ds/SpeakerButton'
@@ -108,7 +107,7 @@ export function LessonScreen() {
                   {slide.body}
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {slide.showToneChart ? (
               <section className="panel">
@@ -167,7 +166,7 @@ export function LessonScreen() {
             ) : null}
 
             {slide.warmup ? <WarmupBlock warmup={slide.warmup} done={!!warmupDone[slide.warmup.id]} /> : null}
-          </motion>
+          </div>
         </div>
       </main>
 
