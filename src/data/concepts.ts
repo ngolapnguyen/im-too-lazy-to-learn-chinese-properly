@@ -1,4 +1,4 @@
-/** Curriculum concept ids — lesson must teach before any node that requires them. */
+/** Curriculum concept ids — lesson must teach before any node that requires them. HSK units add dynamic `hsk1-uNN-*` ids. */
 export type ConceptId =
   | 'pinyin-basics'
   | 'tones-chart'
@@ -23,6 +23,7 @@ export type ConceptId =
   | 'j-q-x'
   | 'd-t'
   | 'radicals-20'
+  | 'hsk-pinyin-ready'
 
 export const NODE_TYPE_BASE: Partial<Record<string, ConceptId[]>> = {
   STRICT_PINYIN_TYPING: ['pinyin-basics', 'pinyin-typing', 'tones-chart'],

@@ -1,4 +1,5 @@
 import type { Chapter, PuzzleNode, StageSegment } from '../types/game'
+import { hskLevel1ChapterIds } from './hskChapterOrder'
 
 export function nodeSegment(ch: Chapter, node: PuzzleNode): StageSegment {
   if (ch.bossNodeIds.includes(node.id)) return 'boss'
@@ -13,10 +14,23 @@ export function segmentLabel(seg: StageSegment): string {
 }
 
 export function isChapterUnlocked(ch: Chapter, completed: string[]): boolean {
-  const order = ['ch1-zh-z-tones', 'ch2-jqx-radicals']
-  const idx = order.indexOf(ch.id)
-  if (idx <= 0) return true
-  return completed.includes(order[idx - 1]!)
+  if (ch.comingSoon) return false
+
+  if (ch.track === 'hsk' && ch.hskLevel === 1 && ch.nodes.length > 0) {
+    const order = hskLevel1ChapterIds()
+    const idx = order.indexOf(ch.id)
+    if (idx < 0) return false
+    const introDone = completed.includes('ch2-jqx-radicals')
+    if (!introDone) return false
+    if (idx === 0) return true
+    return completed.includes(order[idx - 1]!)
+  }
+
+  const introOrder = ['ch1-zh-z-tones', 'ch2-jqx-radicals']
+  const idx = introOrder.indexOf(ch.id)
+  if (idx <= 0 && ch.track !== 'hsk') return true
+  if (idx > 0) return completed.includes(introOrder[idx - 1]!)
+  return false
 }
 
 export function computeStars(hpLeft: number, maxHp: number, accuracy: number): number {

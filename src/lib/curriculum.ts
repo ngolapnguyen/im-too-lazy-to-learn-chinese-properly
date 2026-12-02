@@ -3,20 +3,23 @@ import type { ChapterLesson, LessonSlide } from '../data/lessons'
 import type { ConceptId } from '../data/concepts'
 import { NODE_TYPE_BASE } from '../data/concepts'
 import { NODE_CONCEPT_REQUIRES } from '../data/nodeConcepts'
+import { hsk1NodeRequires } from '../data/curriculum/generated/hsk1-bundle'
 
-export function nodeRequiresConcepts(node: PuzzleNode): ConceptId[] {
+export function nodeRequiresConcepts(node: PuzzleNode): (ConceptId | string)[] {
+  const hsk = hsk1NodeRequires[node.id]
+  if (hsk?.length) return [...hsk]
   const explicit = NODE_CONCEPT_REQUIRES[node.id]
   if (explicit) return explicit
   const base = NODE_TYPE_BASE[node.type] ?? []
   return [...base]
 }
 
-export function slideTeachesConcepts(slide: LessonSlide): ConceptId[] {
+export function slideTeachesConcepts(slide: LessonSlide): (ConceptId | string)[] {
   return slide.teachesConcepts ?? []
 }
 
-export function cumulativeLessonConcepts(lesson: ChapterLesson, throughSlideIndex: number): Set<ConceptId> {
-  const set = new Set<ConceptId>()
+export function cumulativeLessonConcepts(lesson: ChapterLesson, throughSlideIndex: number): Set<string> {
+  const set = new Set<string>()
   lesson.slides.forEach((s, i) => {
     if (i > throughSlideIndex) return
     for (const c of slideTeachesConcepts(s)) set.add(c)
@@ -24,7 +27,7 @@ export function cumulativeLessonConcepts(lesson: ChapterLesson, throughSlideInde
   return set
 }
 
-export function firstSlideTeachingConcept(lesson: ChapterLesson, concept: ConceptId): number {
+export function firstSlideTeachingConcept(lesson: ChapterLesson, concept: ConceptId | string): number {
   const idx = lesson.slides.findIndex((s) => slideTeachesConcepts(s).includes(concept))
   return idx === -1 ? Number.POSITIVE_INFINITY : idx
 }

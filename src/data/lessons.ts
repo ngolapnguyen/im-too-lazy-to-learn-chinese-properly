@@ -12,7 +12,7 @@ export interface LessonSlide {
   id: string
   title: string
   body: string
-  teachesConcepts?: ConceptId[]
+  teachesConcepts?: (ConceptId | string)[]
   hanzi?: string
   pinyin?: string
   showToneChart?: boolean
@@ -31,7 +31,9 @@ export interface ChapterLesson {
   slides: LessonSlide[]
 }
 
-export const chapterLessons: ChapterLesson[] = [
+import { hsk1Lessons } from './curriculum/generated/hsk1-bundle'
+
+export const introLessons: ChapterLesson[] = [
   {
     chapterId: 'ch1-zh-z-tones',
     title: 'Bài học · Chương 1',
@@ -324,12 +326,15 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch2-s-syntax',
         title: 'Tìm từ sai',
-        teachesConcepts: ['syntax-hunt'],
-        body: 'Ải [Tìm lỗi]: chọn ô chữ không hợp ngữ pháp.',
+        teachesConcepts: ['syntax-hunt', 'hsk-pinyin-ready'],
+        body:
+          'Ải [Tìm lỗi]: chọn ô chữ không hợp ngữ pháp. Xong Nhập môn → mở khóa HSK 1.',
       },
     ],
   },
 ]
+
+export const chapterLessons: ChapterLesson[] = [...introLessons, ...hsk1Lessons]
 
 export const tutorialSlides: LessonSlide[] = [
   {

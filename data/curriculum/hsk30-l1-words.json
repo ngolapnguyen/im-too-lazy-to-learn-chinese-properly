@@ -1,0 +1,6890 @@
+{
+  "meta": {
+    "source": "drkameleon/complete-hsk-vocabulary",
+    "license": "MIT",
+    "url": "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/new/1.json",
+    "level": 1,
+    "count": 506,
+    "importedAt": "2026-12-02T14:38:46.366Z",
+    "pendingViReview": 506
+  },
+  "words": [
+    {
+      "hanzi": "爱",
+      "traditional": "愛",
+      "pinyin": "ài",
+      "rawPinyin": "ai4",
+      "english": "to love; to be fond of; to like",
+      "pos": [
+        "v",
+        "vn",
+        "b"
+      ],
+      "radical": "爫",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "爱好",
+      "traditional": "愛好",
+      "pinyin": "ài hào",
+      "rawPinyin": "ai4 hao4",
+      "english": "to like; to be fond of; to take pleasure in; to be keen on",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "radical": "爫",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "八",
+      "traditional": "八",
+      "pinyin": "bā",
+      "rawPinyin": "ba1",
+      "english": "eight; 8",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "八",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "爸",
+      "traditional": "爸",
+      "pinyin": "bà",
+      "rawPinyin": "ba4",
+      "english": "father",
+      "pos": [
+        "n"
+      ],
+      "radical": "父",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "爸爸",
+      "traditional": "爸爸",
+      "pinyin": "bà ba",
+      "rawPinyin": "ba4 ba5",
+      "english": "(coll.) father; dad",
+      "pos": [
+        "n"
+      ],
+      "radical": "父",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "吧",
+      "traditional": "吧",
+      "pinyin": "bā",
+      "rawPinyin": "ba1",
+      "english": "bar (loanword) (serving drinks, or providing Internet access etc)",
+      "pos": [
+        "y"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "白",
+      "traditional": "白",
+      "pinyin": "Bái",
+      "rawPinyin": "Bai2",
+      "english": "surname Bai",
+      "pos": [
+        "a",
+        "nr",
+        "d",
+        "b",
+        "v",
+        "g"
+      ],
+      "radical": "白",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "白天",
+      "traditional": "白天",
+      "pinyin": "bái tiān",
+      "rawPinyin": "bai2 tian1",
+      "english": "daytime",
+      "pos": [
+        "t"
+      ],
+      "radical": "白",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "百",
+      "traditional": "百",
+      "pinyin": "Bǎi",
+      "rawPinyin": "Bai3",
+      "english": "surname Bai",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "白",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "班",
+      "traditional": "班",
+      "pinyin": "Bān",
+      "rawPinyin": "Ban1",
+      "english": "surname Ban",
+      "pos": [
+        "n",
+        "q",
+        "nr"
+      ],
+      "radical": "王",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "半",
+      "traditional": "半",
+      "pinyin": "bàn",
+      "rawPinyin": "ban4",
+      "english": "half",
+      "pos": [
+        "m"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "半年",
+      "traditional": "半年",
+      "pinyin": "bàn nián",
+      "rawPinyin": "ban4 nian2",
+      "english": "half a year",
+      "pos": [
+        "nr"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "半天",
+      "traditional": "半天",
+      "pinyin": "bàn tiān",
+      "rawPinyin": "ban4 tian1",
+      "english": "half of the day",
+      "pos": [
+        "mq",
+        "t"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "帮",
+      "traditional": "幇",
+      "pinyin": "bāng",
+      "rawPinyin": "bang1",
+      "english": "old variant of 帮",
+      "pos": [
+        "v",
+        "q"
+      ],
+      "radical": "巾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "帮忙",
+      "traditional": "幫忙",
+      "pinyin": "bāng máng",
+      "rawPinyin": "bang1 mang2",
+      "english": "to help",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "巾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "包",
+      "traditional": "包",
+      "pinyin": "Bāo",
+      "rawPinyin": "Bao1",
+      "english": "surname Bao",
+      "pos": [
+        "v",
+        "n",
+        "q"
+      ],
+      "radical": "勹",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "包子",
+      "traditional": "包子",
+      "pinyin": "bāo zi",
+      "rawPinyin": "bao1 zi5",
+      "english": "bao (steamed stuffed bun)",
+      "pos": [
+        "n"
+      ],
+      "radical": "勹",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "杯",
+      "traditional": "杯",
+      "pinyin": "bēi",
+      "rawPinyin": "bei1",
+      "english": "cup",
+      "pos": [
+        "q",
+        "g"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "杯子",
+      "traditional": "杯子",
+      "pinyin": "bēi zi",
+      "rawPinyin": "bei1 zi5",
+      "english": "cup",
+      "pos": [
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "北",
+      "traditional": "北",
+      "pinyin": "běi",
+      "rawPinyin": "bei3",
+      "english": "north",
+      "pos": [
+        "f"
+      ],
+      "radical": "匕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "北边",
+      "traditional": "北邊",
+      "pinyin": "běi biān",
+      "rawPinyin": "bei3 bian1",
+      "english": "north",
+      "pos": [
+        "f"
+      ],
+      "radical": "匕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "北京",
+      "traditional": "北京",
+      "pinyin": "Běi jīng",
+      "rawPinyin": "Bei3 jing1",
+      "english": "Beijing, capital of the People's Republic of China",
+      "pos": [
+        "ns"
+      ],
+      "radical": "匕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "本",
+      "traditional": "本",
+      "pinyin": "běn",
+      "rawPinyin": "ben3",
+      "english": "root",
+      "pos": [
+        "r",
+        "q",
+        "d",
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "本子",
+      "traditional": "本子",
+      "pinyin": "běn zi",
+      "rawPinyin": "ben3 zi5",
+      "english": "book",
+      "pos": [
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "比",
+      "traditional": "比",
+      "pinyin": "Bǐ",
+      "rawPinyin": "Bi3",
+      "english": "Belgium",
+      "pos": [
+        "p",
+        "v",
+        "n",
+        "b"
+      ],
+      "radical": "比",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "别",
+      "traditional": "別",
+      "pinyin": "Bié",
+      "rawPinyin": "Bie2",
+      "english": "surname Bie",
+      "pos": [
+        "d",
+        "v",
+        "r",
+        "vn"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "别的",
+      "traditional": "別的",
+      "pinyin": "bié de",
+      "rawPinyin": "bie2 de5",
+      "english": "else",
+      "pos": [
+        "r"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "别人",
+      "traditional": "別人",
+      "pinyin": "bié ren",
+      "rawPinyin": "bie2 ren5",
+      "english": "other people; others; other person",
+      "pos": [
+        "r"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "病",
+      "traditional": "病",
+      "pinyin": "bìng",
+      "rawPinyin": "bing4",
+      "english": "illness",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "radical": "疒",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "病人",
+      "traditional": "病人",
+      "pinyin": "bìng rén",
+      "rawPinyin": "bing4 ren2",
+      "english": "sick person",
+      "pos": [
+        "n"
+      ],
+      "radical": "疒",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "不",
+      "traditional": "不",
+      "pinyin": "bù",
+      "rawPinyin": "bu4",
+      "english": "no; not so",
+      "pos": [
+        "d"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "不大",
+      "traditional": "不大",
+      "pinyin": "bù dà",
+      "rawPinyin": "bu4 da4",
+      "english": "not very",
+      "pos": [
+        "d"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "不对",
+      "traditional": "不對",
+      "pinyin": "bù duì",
+      "rawPinyin": "bu4 dui4",
+      "english": "incorrect",
+      "pos": [
+        "a"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "不客气",
+      "traditional": "不客氣",
+      "pinyin": "bù kè qi",
+      "rawPinyin": "bu4 ke4 qi5",
+      "english": "you're welcome",
+      "pos": [],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "不用",
+      "traditional": "不用",
+      "pinyin": "bù yòng",
+      "rawPinyin": "bu4 yong4",
+      "english": "need not",
+      "pos": [
+        "d"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "菜",
+      "traditional": "菜",
+      "pinyin": "cài",
+      "rawPinyin": "cai4",
+      "english": "dish (type of food)",
+      "pos": [
+        "n"
+      ],
+      "radical": "艹",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "茶",
+      "traditional": "茶",
+      "pinyin": "chá",
+      "rawPinyin": "cha2",
+      "english": "tea",
+      "pos": [
+        "n",
+        "g"
+      ],
+      "radical": "艹",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "差",
+      "traditional": "差",
+      "pinyin": "chā",
+      "rawPinyin": "cha1",
+      "english": "difference; discrepancy",
+      "pos": [
+        "a",
+        "v",
+        "g"
+      ],
+      "radical": "工",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "常",
+      "traditional": "常",
+      "pinyin": "Cháng",
+      "rawPinyin": "Chang2",
+      "english": "surname Chang",
+      "pos": [
+        "d",
+        "nr"
+      ],
+      "radical": "巾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "常常",
+      "traditional": "常常",
+      "pinyin": "cháng cháng",
+      "rawPinyin": "chang2 chang2",
+      "english": "frequently",
+      "pos": [
+        "d"
+      ],
+      "radical": "巾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "唱",
+      "traditional": "唱",
+      "pinyin": "chàng",
+      "rawPinyin": "chang4",
+      "english": "to sing",
+      "pos": [
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "唱歌",
+      "traditional": "唱歌",
+      "pinyin": "chàng gē",
+      "rawPinyin": "chang4 ge1",
+      "english": "to sing a song",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "车",
+      "traditional": "車",
+      "pinyin": "Chē",
+      "rawPinyin": "Che1",
+      "english": "surname Che",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "车",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "车票",
+      "traditional": "車票",
+      "pinyin": "chē piào",
+      "rawPinyin": "che1 piao4",
+      "english": "ticket (for a bus or train)",
+      "pos": [
+        "n"
+      ],
+      "radical": "车",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "车上",
+      "traditional": "車上",
+      "pinyin": "chē shàng",
+      "rawPinyin": "che1 shang4",
+      "english": "Car",
+      "pos": [
+        "s"
+      ],
+      "radical": "车",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "车站",
+      "traditional": "車站",
+      "pinyin": "chē zhàn",
+      "rawPinyin": "che1 zhan4",
+      "english": "rail station",
+      "pos": [
+        "n"
+      ],
+      "radical": "车",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "吃",
+      "traditional": "吃",
+      "pinyin": "chī",
+      "rawPinyin": "chi1",
+      "english": "to eat; to consume",
+      "pos": [
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "吃饭",
+      "traditional": "吃飯",
+      "pinyin": "chī fàn",
+      "rawPinyin": "chi1 fan4",
+      "english": "to have a meal",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "出",
+      "traditional": "出",
+      "pinyin": "chū",
+      "rawPinyin": "chu1",
+      "english": "to go out",
+      "pos": [
+        "v",
+        "q"
+      ],
+      "radical": "凵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "出来",
+      "traditional": "出來",
+      "pinyin": "chū lái",
+      "rawPinyin": "chu1 lai2",
+      "english": "to come out",
+      "pos": [
+        "v"
+      ],
+      "radical": "凵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "出去",
+      "traditional": "出去",
+      "pinyin": "chū qù",
+      "rawPinyin": "chu1 qu4",
+      "english": "to go out",
+      "pos": [
+        "v"
+      ],
+      "radical": "凵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "穿",
+      "traditional": "穿",
+      "pinyin": "chuān",
+      "rawPinyin": "chuan1",
+      "english": "to wear",
+      "pos": [
+        "v"
+      ],
+      "radical": "穴",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "床",
+      "traditional": "床",
+      "pinyin": "chuáng",
+      "rawPinyin": "chuang2",
+      "english": "bed",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "广",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "次",
+      "traditional": "次",
+      "pinyin": "cì",
+      "rawPinyin": "ci4",
+      "english": "next in sequence",
+      "pos": [
+        "qv",
+        "a",
+        "g"
+      ],
+      "radical": "欠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "从",
+      "traditional": "从",
+      "pinyin": "cóng",
+      "rawPinyin": "cong2",
+      "english": "variant of 从",
+      "pos": [
+        "p",
+        "g"
+      ],
+      "radical": "人",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "错",
+      "traditional": "錯",
+      "pinyin": "Cuò",
+      "rawPinyin": "Cuo4",
+      "english": "surname Cuo",
+      "pos": [
+        "v",
+        "n"
+      ],
+      "radical": "钅",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "打",
+      "traditional": "打",
+      "pinyin": "dá",
+      "rawPinyin": "da2",
+      "english": "dozen (loanword)",
+      "pos": [
+        "v"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "打车",
+      "traditional": "打車",
+      "pinyin": "dǎ chē",
+      "rawPinyin": "da3 che1",
+      "english": "to take a taxi (in town)",
+      "pos": [
+        "v"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "打电话",
+      "traditional": "打電話",
+      "pinyin": "dǎ diàn huà",
+      "rawPinyin": "da3 dian4 hua4",
+      "english": "to make a telephone call",
+      "pos": [
+        "v"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "打开",
+      "traditional": "打開",
+      "pinyin": "dǎ kāi",
+      "rawPinyin": "da3 kai1",
+      "english": "to open",
+      "pos": [
+        "v"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "打球",
+      "traditional": "打球",
+      "pinyin": "dǎ qiú",
+      "rawPinyin": "da3 qiu2",
+      "english": "to play ball",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "大",
+      "traditional": "大",
+      "pinyin": "dà",
+      "rawPinyin": "da4",
+      "english": "big; large; great",
+      "pos": [
+        "a",
+        "d",
+        "n",
+        "g"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "大学",
+      "traditional": "大學",
+      "pinyin": "Dà xué",
+      "rawPinyin": "Da4 xue2",
+      "english": "the Great Learning, one of the Four Books 四书 in Confucianism",
+      "pos": [
+        "n"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "大学生",
+      "traditional": "大學生",
+      "pinyin": "dà xué shēng",
+      "rawPinyin": "da4 xue2 sheng1",
+      "english": "university student",
+      "pos": [
+        "n"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "到",
+      "traditional": "到",
+      "pinyin": "dào",
+      "rawPinyin": "dao4",
+      "english": "to reach; to arrive",
+      "pos": [
+        "v",
+        "p"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "地",
+      "traditional": "地",
+      "pinyin": "de",
+      "rawPinyin": "de5",
+      "english": "-ly",
+      "pos": [
+        "u",
+        "n"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "地点",
+      "traditional": "地點",
+      "pinyin": "dì diǎn",
+      "rawPinyin": "di4 dian3",
+      "english": "place",
+      "pos": [
+        "n"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "地方",
+      "traditional": "地方",
+      "pinyin": "dì fāng",
+      "rawPinyin": "di4 fang1",
+      "english": "region",
+      "pos": [
+        "n"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "地上",
+      "traditional": "地上",
+      "pinyin": "dì shang",
+      "rawPinyin": "di4 shang5",
+      "english": "on the ground",
+      "pos": [
+        "s"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "地图",
+      "traditional": "地圖",
+      "pinyin": "dì tú",
+      "rawPinyin": "di4 tu2",
+      "english": "map",
+      "pos": [
+        "n"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "的",
+      "traditional": "的",
+      "pinyin": "de",
+      "rawPinyin": "de5",
+      "english": "of; ~'s (possessive particle)",
+      "pos": [
+        "u",
+        "n"
+      ],
+      "radical": "白",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "得到",
+      "traditional": "得到",
+      "pinyin": "dé dào",
+      "rawPinyin": "de2 dao4",
+      "english": "to get",
+      "pos": [
+        "v"
+      ],
+      "radical": "彳",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "等",
+      "traditional": "等",
+      "pinyin": "děng",
+      "rawPinyin": "deng3",
+      "english": "class",
+      "pos": [
+        "v",
+        "u"
+      ],
+      "radical": "⺮",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "弟",
+      "traditional": "弟",
+      "pinyin": "dì",
+      "rawPinyin": "di4",
+      "english": "younger brother",
+      "pos": [
+        "n"
+      ],
+      "radical": "弓",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "弟弟",
+      "traditional": "弟弟",
+      "pinyin": "dì di",
+      "rawPinyin": "di4 di5",
+      "english": "younger brother",
+      "pos": [
+        "n"
+      ],
+      "radical": "弓",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "第",
+      "traditional": "第",
+      "pinyin": "dì",
+      "rawPinyin": "di4",
+      "english": "(prefix indicating ordinal number, as in 六 \"sixth\")",
+      "pos": [
+        "m"
+      ],
+      "radical": "⺮",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "第二",
+      "traditional": "第二",
+      "pinyin": "dì èr",
+      "rawPinyin": "di4 er4",
+      "english": "second",
+      "pos": [
+        "m"
+      ],
+      "radical": "⺮",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "点",
+      "traditional": "點",
+      "pinyin": "diǎn",
+      "rawPinyin": "dian3",
+      "english": "point",
+      "pos": [
+        "qt",
+        "n",
+        "t",
+        "v"
+      ],
+      "radical": "灬",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电",
+      "traditional": "電",
+      "pinyin": "diàn",
+      "rawPinyin": "dian4",
+      "english": "lightning",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电话",
+      "traditional": "電話",
+      "pinyin": "diàn huà",
+      "rawPinyin": "dian4 hua4",
+      "english": "telephone",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电脑",
+      "traditional": "電腦",
+      "pinyin": "diàn nǎo",
+      "rawPinyin": "dian4 nao3",
+      "english": "computer",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电视",
+      "traditional": "電視",
+      "pinyin": "diàn shì",
+      "rawPinyin": "dian4 shi4",
+      "english": "television; TV",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电视机",
+      "traditional": "電視機",
+      "pinyin": "diàn shì jī",
+      "rawPinyin": "dian4 shi4 ji1",
+      "english": "television set",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电影",
+      "traditional": "電影",
+      "pinyin": "diàn yǐng",
+      "rawPinyin": "dian4 ying3",
+      "english": "movie; film",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "电影院",
+      "traditional": "電影院",
+      "pinyin": "diàn yǐng yuàn",
+      "rawPinyin": "dian4 ying3 yuan4",
+      "english": "cinema; movie theater",
+      "pos": [
+        "n"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "东",
+      "traditional": "東",
+      "pinyin": "Dōng",
+      "rawPinyin": "Dong1",
+      "english": "surname Dong",
+      "pos": [
+        "f",
+        "b"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "东边",
+      "traditional": "東邊",
+      "pinyin": "dōng bian",
+      "rawPinyin": "dong1 bian5",
+      "english": "east",
+      "pos": [
+        "f"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "东西",
+      "traditional": "東西",
+      "pinyin": "dōng xī",
+      "rawPinyin": "dong1 xi1",
+      "english": "east and west",
+      "pos": [
+        "n",
+        "f",
+        "nr"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "动",
+      "traditional": "動",
+      "pinyin": "dòng",
+      "rawPinyin": "dong4",
+      "english": "(of sth) to move",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "力",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "动作",
+      "traditional": "動作",
+      "pinyin": "dòng zuò",
+      "rawPinyin": "dong4 zuo4",
+      "english": "movement; motion; action",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "radical": "力",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "都",
+      "traditional": "都",
+      "pinyin": "Dū",
+      "rawPinyin": "Du1",
+      "english": "surname Du",
+      "pos": [
+        "d",
+        "g"
+      ],
+      "radical": "阝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "读",
+      "traditional": "讀",
+      "pinyin": "dòu",
+      "rawPinyin": "dou4",
+      "english": "comma",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "读书",
+      "traditional": "讀書",
+      "pinyin": "dú shū",
+      "rawPinyin": "du2 shu1",
+      "english": "to read a book",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "对",
+      "traditional": "對",
+      "pinyin": "duì",
+      "rawPinyin": "dui4",
+      "english": "right; correct",
+      "pos": [
+        "p",
+        "v",
+        "q",
+        "a"
+      ],
+      "radical": "寸",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "对不起",
+      "traditional": "對不起",
+      "pinyin": "duì bu qǐ",
+      "rawPinyin": "dui4 bu5 qi3",
+      "english": "I'm sorry; excuse me; I beg your pardon",
+      "pos": [
+        "v"
+      ],
+      "radical": "寸",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "多",
+      "traditional": "多",
+      "pinyin": "duō",
+      "rawPinyin": "duo1",
+      "english": "many; much",
+      "pos": [
+        "a",
+        "m",
+        "ad",
+        "d",
+        "v",
+        "g"
+      ],
+      "radical": "夕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "多少",
+      "traditional": "多少",
+      "pinyin": "duō shǎo",
+      "rawPinyin": "duo1 shao3",
+      "english": "number",
+      "pos": [
+        "r"
+      ],
+      "radical": "夕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "饿",
+      "traditional": "餓",
+      "pinyin": "è",
+      "rawPinyin": "e4",
+      "english": "to be hungry",
+      "pos": [
+        "v",
+        "a"
+      ],
+      "radical": "饣",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "儿子",
+      "traditional": "兒子",
+      "pinyin": "ér zi",
+      "rawPinyin": "er2 zi5",
+      "english": "son",
+      "pos": [
+        "n"
+      ],
+      "radical": "儿",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "二",
+      "traditional": "二",
+      "pinyin": "èr",
+      "rawPinyin": "er4",
+      "english": "two",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "二",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "饭",
+      "traditional": "飯",
+      "pinyin": "fàn",
+      "rawPinyin": "fan4",
+      "english": "cooked rice",
+      "pos": [
+        "n"
+      ],
+      "radical": "饣",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "饭店",
+      "traditional": "飯店",
+      "pinyin": "fàn diàn",
+      "rawPinyin": "fan4 dian4",
+      "english": "restaurant",
+      "pos": [
+        "n"
+      ],
+      "radical": "饣",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "房间",
+      "traditional": "房間",
+      "pinyin": "fáng jiān",
+      "rawPinyin": "fang2 jian1",
+      "english": "room",
+      "pos": [
+        "n"
+      ],
+      "radical": "户",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "房子",
+      "traditional": "房子",
+      "pinyin": "fáng zi",
+      "rawPinyin": "fang2 zi5",
+      "english": "house",
+      "pos": [
+        "n"
+      ],
+      "radical": "户",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "放",
+      "traditional": "放",
+      "pinyin": "fàng",
+      "rawPinyin": "fang4",
+      "english": "to put",
+      "pos": [
+        "v"
+      ],
+      "radical": "攵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "放假",
+      "traditional": "放假",
+      "pinyin": "fàng jià",
+      "rawPinyin": "fang4 jia4",
+      "english": "to have a holiday or vacation",
+      "pos": [
+        "v"
+      ],
+      "radical": "攵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "放学",
+      "traditional": "放學",
+      "pinyin": "fàng xué",
+      "rawPinyin": "fang4 xue2",
+      "english": "to dismiss students at the end of the school day",
+      "pos": [
+        "v"
+      ],
+      "radical": "攵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "飞",
+      "traditional": "飛",
+      "pinyin": "fēi",
+      "rawPinyin": "fei1",
+      "english": "to fly",
+      "pos": [
+        "v",
+        "g",
+        "vn"
+      ],
+      "radical": "飞",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "飞机",
+      "traditional": "飛機",
+      "pinyin": "fēi jī",
+      "rawPinyin": "fei1 ji1",
+      "english": "airplane",
+      "pos": [
+        "n"
+      ],
+      "radical": "飞",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "非常",
+      "traditional": "非常",
+      "pinyin": "fēi cháng",
+      "rawPinyin": "fei1 chang2",
+      "english": "very; really",
+      "pos": [
+        "d",
+        "b"
+      ],
+      "radical": "非",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "分",
+      "traditional": "分",
+      "pinyin": "fēn",
+      "rawPinyin": "fen1",
+      "english": "to divide; to separate",
+      "pos": [
+        "t",
+        "qt",
+        "v",
+        "g",
+        "n",
+        "d"
+      ],
+      "radical": "刀",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "风",
+      "traditional": "風",
+      "pinyin": "fēng",
+      "rawPinyin": "feng1",
+      "english": "wind",
+      "pos": [
+        "n",
+        "g"
+      ],
+      "radical": "风",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "干",
+      "traditional": "乹",
+      "pinyin": "gān",
+      "rawPinyin": "gan1",
+      "english": "old variant of 干",
+      "pos": [
+        "v",
+        "a"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "干净",
+      "traditional": "乾淨",
+      "pinyin": "gān jìng",
+      "rawPinyin": "gan1 jing4",
+      "english": "clean",
+      "pos": [
+        "a",
+        "ad"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "干什么",
+      "traditional": "幹什麼",
+      "pinyin": "gàn shén me",
+      "rawPinyin": "gan4 shen2 me5",
+      "english": "what are you doing?",
+      "pos": [
+        "v"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "高",
+      "traditional": "高",
+      "pinyin": "Gāo",
+      "rawPinyin": "Gao1",
+      "english": "surname Gao",
+      "pos": [
+        "a",
+        "ad",
+        "v",
+        "g"
+      ],
+      "radical": "高",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "高兴",
+      "traditional": "高興",
+      "pinyin": "gāo xìng",
+      "rawPinyin": "gao1 xing4",
+      "english": "happy",
+      "pos": [
+        "a",
+        "an"
+      ],
+      "radical": "高",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "告诉",
+      "traditional": "告訴",
+      "pinyin": "gào sù",
+      "rawPinyin": "gao4 su4",
+      "english": "to press charges; to file a complaint",
+      "pos": [
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "哥",
+      "traditional": "哥",
+      "pinyin": "gē",
+      "rawPinyin": "ge1",
+      "english": "elder brother",
+      "pos": [
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "哥哥",
+      "traditional": "哥哥",
+      "pinyin": "gē ge",
+      "rawPinyin": "ge1 ge5",
+      "english": "older brother",
+      "pos": [
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "歌",
+      "traditional": "歌",
+      "pinyin": "gē",
+      "rawPinyin": "ge1",
+      "english": "song",
+      "pos": [
+        "n",
+        "g"
+      ],
+      "radical": "欠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "个",
+      "traditional": "個",
+      "pinyin": "gě",
+      "rawPinyin": "ge3",
+      "english": "used in 自个儿",
+      "pos": [
+        "q",
+        "g"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "给",
+      "traditional": "給",
+      "pinyin": "gěi",
+      "rawPinyin": "gei3",
+      "english": "to",
+      "pos": [
+        "p",
+        "v",
+        "u"
+      ],
+      "radical": "纟",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "跟",
+      "traditional": "跟",
+      "pinyin": "gēn",
+      "rawPinyin": "gen1",
+      "english": "heel",
+      "pos": [
+        "p",
+        "v"
+      ],
+      "radical": "足",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "工人",
+      "traditional": "工人",
+      "pinyin": "gōng rén",
+      "rawPinyin": "gong1 ren2",
+      "english": "worker",
+      "pos": [
+        "n"
+      ],
+      "radical": "工",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "工作",
+      "traditional": "工作",
+      "pinyin": "gōng zuò",
+      "rawPinyin": "gong1 zuo4",
+      "english": "to work",
+      "pos": [
+        "vn",
+        "v",
+        "n"
+      ],
+      "radical": "工",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "关",
+      "traditional": "關",
+      "pinyin": "Guān",
+      "rawPinyin": "Guan1",
+      "english": "surname Guan",
+      "pos": [
+        "v",
+        "n",
+        "nr"
+      ],
+      "radical": "丷",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "关上",
+      "traditional": "關上",
+      "pinyin": "guān shàng",
+      "rawPinyin": "guan1 shang4",
+      "english": "to close (a door)",
+      "pos": [
+        "v"
+      ],
+      "radical": "丷",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "贵",
+      "traditional": "貴",
+      "pinyin": "guì",
+      "rawPinyin": "gui4",
+      "english": "expensive",
+      "pos": [
+        "a",
+        "r",
+        "b",
+        "g"
+      ],
+      "radical": "贝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "国",
+      "traditional": "國",
+      "pinyin": "Guó",
+      "rawPinyin": "Guo2",
+      "english": "surname Guo",
+      "pos": [
+        "n"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "国家",
+      "traditional": "國家",
+      "pinyin": "guó jiā",
+      "rawPinyin": "guo2 jia1",
+      "english": "country; nation; state",
+      "pos": [
+        "n"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "国外",
+      "traditional": "國外",
+      "pinyin": "guó wài",
+      "rawPinyin": "guo2 wai4",
+      "english": "abroad",
+      "pos": [
+        "s"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "过",
+      "traditional": "過",
+      "pinyin": "Guō",
+      "rawPinyin": "Guo1",
+      "english": "surname Guo",
+      "pos": [
+        "u",
+        "v",
+        "d",
+        "g"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "还",
+      "traditional": "還",
+      "pinyin": "Huán",
+      "rawPinyin": "Huan2",
+      "english": "surname Huan",
+      "pos": [
+        "d",
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "还是",
+      "traditional": "還是",
+      "pinyin": "hái shi",
+      "rawPinyin": "hai2 shi5",
+      "english": "still (as before)",
+      "pos": [
+        "c",
+        "d",
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "还有",
+      "traditional": "還有",
+      "pinyin": "hái yǒu",
+      "rawPinyin": "hai2 you3",
+      "english": "furthermore",
+      "pos": [
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "孩子",
+      "traditional": "孩子",
+      "pinyin": "hái zi",
+      "rawPinyin": "hai2 zi5",
+      "english": "child",
+      "pos": [
+        "n"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "汉语",
+      "traditional": "漢語",
+      "pinyin": "Hàn yǔ",
+      "rawPinyin": "Han4 yu3",
+      "english": "Chinese language",
+      "pos": [
+        "nz"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "汉字",
+      "traditional": "漢字",
+      "pinyin": "hàn zì",
+      "rawPinyin": "han4 zi4",
+      "english": "Chinese character",
+      "pos": [
+        "nz",
+        "n"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "好",
+      "traditional": "好",
+      "pinyin": "hǎo",
+      "rawPinyin": "hao3",
+      "english": "good",
+      "pos": [
+        "a",
+        "d",
+        "v"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "好吃",
+      "traditional": "好吃",
+      "pinyin": "hǎo chī",
+      "rawPinyin": "hao3 chi1",
+      "english": "tasty",
+      "pos": [
+        "a"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "好看",
+      "traditional": "好看",
+      "pinyin": "hǎo kàn",
+      "rawPinyin": "hao3 kan4",
+      "english": "good-looking",
+      "pos": [
+        "a"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "好听",
+      "traditional": "好聽",
+      "pinyin": "hǎo tīng",
+      "rawPinyin": "hao3 ting1",
+      "english": "pleasant to hear",
+      "pos": [
+        "a"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "好玩儿",
+      "traditional": "好玩兒",
+      "pinyin": "hǎo wán r",
+      "rawPinyin": "hao3 wan2 r5",
+      "english": "erhua variant of 好玩",
+      "pos": [
+        "a"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "号",
+      "traditional": "號",
+      "pinyin": "háo",
+      "rawPinyin": "hao2",
+      "english": "roar",
+      "pos": [
+        "q",
+        "n",
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "喝",
+      "traditional": "喝",
+      "pinyin": "hē",
+      "rawPinyin": "he1",
+      "english": "to drink",
+      "pos": [
+        "g",
+        "vn"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "和",
+      "traditional": "咊",
+      "pinyin": "hé",
+      "rawPinyin": "he2",
+      "english": "old variant of 和",
+      "pos": [
+        "cc",
+        "p",
+        "v",
+        "qv",
+        "g",
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "很",
+      "traditional": "很",
+      "pinyin": "hěn",
+      "rawPinyin": "hen3",
+      "english": "(adverb of degree)",
+      "pos": [
+        "d"
+      ],
+      "radical": "彳",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "后",
+      "traditional": "后",
+      "pinyin": "Hòu",
+      "rawPinyin": "Hou4",
+      "english": "surname Hou",
+      "pos": [
+        "f",
+        "g",
+        "t"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "后边",
+      "traditional": "後邊",
+      "pinyin": "hòu bian",
+      "rawPinyin": "hou4 bian5",
+      "english": "the back; the rear; the last bit",
+      "pos": [
+        "f"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "后天",
+      "traditional": "後天",
+      "pinyin": "hòu tiān",
+      "rawPinyin": "hou4 tian1",
+      "english": "the day after tomorrow",
+      "pos": [
+        "n",
+        "t"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "花",
+      "traditional": "花",
+      "pinyin": "Huā",
+      "rawPinyin": "Hua1",
+      "english": "surname Hua",
+      "pos": [
+        "v",
+        "n",
+        "a"
+      ],
+      "radical": "艹",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "话",
+      "traditional": "話",
+      "pinyin": "huà",
+      "rawPinyin": "hua4",
+      "english": "dialect",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "坏",
+      "traditional": "壞",
+      "pinyin": "huài",
+      "rawPinyin": "huai4",
+      "english": "bad",
+      "pos": [
+        "a",
+        "v"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "回",
+      "traditional": "回",
+      "pinyin": "huí",
+      "rawPinyin": "hui2",
+      "english": "to circle",
+      "pos": [
+        "v",
+        "qv"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "回答",
+      "traditional": "回答",
+      "pinyin": "huí dá",
+      "rawPinyin": "hui2 da2",
+      "english": "to reply; to answer",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "回到",
+      "traditional": "回到",
+      "pinyin": "huí dào",
+      "rawPinyin": "hui2 dao4",
+      "english": "to return to",
+      "pos": [
+        "v"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "回家",
+      "traditional": "回家",
+      "pinyin": "huí jiā",
+      "rawPinyin": "hui2 jia1",
+      "english": "to return home",
+      "pos": [
+        "v"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "回来",
+      "traditional": "回來",
+      "pinyin": "huí lai",
+      "rawPinyin": "hui2 lai5",
+      "english": "to return; to come back",
+      "pos": [
+        "v"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "回去",
+      "traditional": "回去",
+      "pinyin": "huí qu",
+      "rawPinyin": "hui2 qu5",
+      "english": "to return",
+      "pos": [
+        "v"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "会",
+      "traditional": "會",
+      "pinyin": "huì",
+      "rawPinyin": "hui4",
+      "english": "can; to have the skill; to know how to",
+      "pos": [
+        "v",
+        "n"
+      ],
+      "radical": "人",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "火车",
+      "traditional": "火車",
+      "pinyin": "huǒ chē",
+      "rawPinyin": "huo3 che1",
+      "english": "train",
+      "pos": [
+        "n"
+      ],
+      "radical": "火",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "机场",
+      "traditional": "機場",
+      "pinyin": "jī chǎng",
+      "rawPinyin": "ji1 chang3",
+      "english": "airport; airfield",
+      "pos": [
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "机票",
+      "traditional": "機票",
+      "pinyin": "jī piào",
+      "rawPinyin": "ji1 piao4",
+      "english": "air ticket",
+      "pos": [
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "鸡蛋",
+      "traditional": "雞蛋",
+      "pinyin": "jī dàn",
+      "rawPinyin": "ji1 dan4",
+      "english": "(chicken) egg",
+      "pos": [
+        "n"
+      ],
+      "radical": "鸟",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "几",
+      "traditional": "几",
+      "pinyin": "jī",
+      "rawPinyin": "ji1",
+      "english": "small table",
+      "pos": [
+        "m",
+        "d"
+      ],
+      "radical": "几",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "记",
+      "traditional": "記",
+      "pinyin": "jì",
+      "rawPinyin": "ji4",
+      "english": "to record",
+      "pos": [
+        "v",
+        "g",
+        "q"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "记得",
+      "traditional": "記得",
+      "pinyin": "jì de",
+      "rawPinyin": "ji4 de5",
+      "english": "to remember",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "记住",
+      "traditional": "記住",
+      "pinyin": "jì zhu",
+      "rawPinyin": "ji4 zhu5",
+      "english": "to remember",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "家",
+      "traditional": "傢",
+      "pinyin": "jiā",
+      "rawPinyin": "jia1",
+      "english": "used in 家伙 and 家俱",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "宀",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "家里",
+      "traditional": "家裡",
+      "pinyin": "jiā lǐ",
+      "rawPinyin": "jia1 li3",
+      "english": "home",
+      "pos": [
+        "s",
+        "n"
+      ],
+      "radical": "宀",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "家人",
+      "traditional": "家人",
+      "pinyin": "jiā rén",
+      "rawPinyin": "jia1 ren2",
+      "english": "family member",
+      "pos": [
+        "n",
+        "nr"
+      ],
+      "radical": "宀",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "间",
+      "traditional": "間",
+      "pinyin": "jiān",
+      "rawPinyin": "jian1",
+      "english": "between",
+      "pos": [
+        "q",
+        "f",
+        "v",
+        "g"
+      ],
+      "radical": "门",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "见",
+      "traditional": "見",
+      "pinyin": "jiàn",
+      "rawPinyin": "jian4",
+      "english": "to see",
+      "pos": [
+        "v",
+        "g"
+      ],
+      "radical": "见",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "见面",
+      "traditional": "見面",
+      "pinyin": "jiàn miàn",
+      "rawPinyin": "jian4 mian4",
+      "english": "to meet; to see each other",
+      "pos": [
+        "v"
+      ],
+      "radical": "见",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "叫",
+      "traditional": "叫",
+      "pinyin": "jiào",
+      "rawPinyin": "jiao4",
+      "english": "to shout",
+      "pos": [
+        "v",
+        "p",
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "教",
+      "traditional": "教",
+      "pinyin": "Jiào",
+      "rawPinyin": "Jiao4",
+      "english": "surname Jiao",
+      "pos": [
+        "v",
+        "g"
+      ],
+      "radical": "攵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "教学楼",
+      "traditional": "教學樓",
+      "pinyin": "jiào xué lóu",
+      "rawPinyin": "jiao4 xue2 lou2",
+      "english": "teaching block",
+      "pos": [
+        "n"
+      ],
+      "radical": "攵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "介绍",
+      "traditional": "介紹",
+      "pinyin": "jiè shào",
+      "rawPinyin": "jie4 shao4",
+      "english": "to introduce (sb to sb)",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "人",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "姐",
+      "traditional": "姐",
+      "pinyin": "jiě",
+      "rawPinyin": "jie3",
+      "english": "older sister",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "姐姐",
+      "traditional": "姐姐",
+      "pinyin": "jiě jie",
+      "rawPinyin": "jie3 jie5",
+      "english": "older sister",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "今年",
+      "traditional": "今年",
+      "pinyin": "jīn nián",
+      "rawPinyin": "jin1 nian2",
+      "english": "this year",
+      "pos": [
+        "t"
+      ],
+      "radical": "人",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "今天",
+      "traditional": "今天",
+      "pinyin": "jīn tiān",
+      "rawPinyin": "jin1 tian1",
+      "english": "today",
+      "pos": [
+        "t"
+      ],
+      "radical": "人",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "进",
+      "traditional": "進",
+      "pinyin": "jìn",
+      "rawPinyin": "jin4",
+      "english": "to go forward",
+      "pos": [
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "进来",
+      "traditional": "進來",
+      "pinyin": "jìn lái",
+      "rawPinyin": "jin4 lai2",
+      "english": "to come in",
+      "pos": [
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "进去",
+      "traditional": "進去",
+      "pinyin": "jìn qù",
+      "rawPinyin": "jin4 qu4",
+      "english": "to go in",
+      "pos": [
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "九",
+      "traditional": "九",
+      "pinyin": "jiǔ",
+      "rawPinyin": "jiu3",
+      "english": "nine",
+      "pos": [
+        "m",
+        "t",
+        "b"
+      ],
+      "radical": "乙",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "就",
+      "traditional": "就",
+      "pinyin": "jiù",
+      "rawPinyin": "jiu4",
+      "english": "(after a suppositional clause) in that case; then",
+      "pos": [
+        "d",
+        "p",
+        "c",
+        "v"
+      ],
+      "radical": "尢",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "觉得",
+      "traditional": "覺得",
+      "pinyin": "jué de",
+      "rawPinyin": "jue2 de5",
+      "english": "to think that ...; to feel that ...",
+      "pos": [
+        "v"
+      ],
+      "radical": "见",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "开",
+      "traditional": "開",
+      "pinyin": "kāi",
+      "rawPinyin": "kai1",
+      "english": "to open (transitive or intransitive)",
+      "pos": [
+        "v",
+        "q"
+      ],
+      "radical": "廾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "开车",
+      "traditional": "開車",
+      "pinyin": "kāi chē",
+      "rawPinyin": "kai1 che1",
+      "english": "to drive a car",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "廾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "开会",
+      "traditional": "開會",
+      "pinyin": "kāi huì",
+      "rawPinyin": "kai1 hui4",
+      "english": "to hold a meeting",
+      "pos": [
+        "v"
+      ],
+      "radical": "廾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "开玩笑",
+      "traditional": "開玩笑",
+      "pinyin": "kāi wán xiào",
+      "rawPinyin": "kai1 wan2 xiao4",
+      "english": "to play a joke",
+      "pos": [
+        "v"
+      ],
+      "radical": "廾",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "看",
+      "traditional": "看",
+      "pinyin": "kān",
+      "rawPinyin": "kan1",
+      "english": "to look after",
+      "pos": [
+        "v",
+        "u"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "看病",
+      "traditional": "看病",
+      "pinyin": "kàn bìng",
+      "rawPinyin": "kan4 bing4",
+      "english": "to visit a doctor",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "看到",
+      "traditional": "看到",
+      "pinyin": "kàn dào",
+      "rawPinyin": "kan4 dao4",
+      "english": "to see",
+      "pos": [
+        "v"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "看见",
+      "traditional": "看見",
+      "pinyin": "kàn jiàn",
+      "rawPinyin": "kan4 jian4",
+      "english": "to see",
+      "pos": [
+        "v"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "考",
+      "traditional": "攷",
+      "pinyin": "kǎo",
+      "rawPinyin": "kao3",
+      "english": "to beat",
+      "pos": [
+        "v",
+        "g"
+      ],
+      "radical": "耂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "考试",
+      "traditional": "考試",
+      "pinyin": "kǎo shì",
+      "rawPinyin": "kao3 shi4",
+      "english": "to take an exam",
+      "pos": [
+        "vn",
+        "v"
+      ],
+      "radical": "耂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "渴",
+      "traditional": "渴",
+      "pinyin": "kě",
+      "rawPinyin": "ke3",
+      "english": "thirsty",
+      "pos": [
+        "a",
+        "v"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "课",
+      "traditional": "課",
+      "pinyin": "kè",
+      "rawPinyin": "ke4",
+      "english": "subject",
+      "pos": [
+        "n"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "课本",
+      "traditional": "課本",
+      "pinyin": "kè běn",
+      "rawPinyin": "ke4 ben3",
+      "english": "textbook",
+      "pos": [
+        "n"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "课文",
+      "traditional": "課文",
+      "pinyin": "kè wén",
+      "rawPinyin": "ke4 wen2",
+      "english": "text",
+      "pos": [
+        "n"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "口",
+      "traditional": "口",
+      "pinyin": "kǒu",
+      "rawPinyin": "kou3",
+      "english": "mouth",
+      "pos": [
+        "q",
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "块",
+      "traditional": "塊",
+      "pinyin": "kuài",
+      "rawPinyin": "kuai4",
+      "english": "lump; chunk; piece",
+      "pos": [
+        "q",
+        "g"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "快",
+      "traditional": "快",
+      "pinyin": "kuài",
+      "rawPinyin": "kuai4",
+      "english": "rapid",
+      "pos": [
+        "a",
+        "d",
+        "g"
+      ],
+      "radical": "忄",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "来",
+      "traditional": "來",
+      "pinyin": "lái",
+      "rawPinyin": "lai2",
+      "english": "to come",
+      "pos": [
+        "v",
+        "f",
+        "m",
+        "u",
+        "y"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "来到",
+      "traditional": "來到",
+      "pinyin": "lái dào",
+      "rawPinyin": "lai2 dao4",
+      "english": "to arrive; to come",
+      "pos": [
+        "v"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "老",
+      "traditional": "老",
+      "pinyin": "lǎo",
+      "rawPinyin": "lao3",
+      "english": "prefix used before the surname of a person or a numeral indicating the order of birth of the children in a family or to indicate affection or familiarity",
+      "pos": [
+        "a",
+        "d",
+        "g"
+      ],
+      "radical": "老",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "老人",
+      "traditional": "老人",
+      "pinyin": "lǎo rén",
+      "rawPinyin": "lao3 ren2",
+      "english": "old man or woman",
+      "pos": [
+        "n"
+      ],
+      "radical": "老",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "老师",
+      "traditional": "老師",
+      "pinyin": "lǎo shī",
+      "rawPinyin": "lao3 shi1",
+      "english": "teacher",
+      "pos": [
+        "n"
+      ],
+      "radical": "老",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "了",
+      "traditional": "了",
+      "pinyin": "le",
+      "rawPinyin": "le5",
+      "english": "(completed action marker)",
+      "pos": [
+        "y",
+        "u",
+        "v"
+      ],
+      "radical": "亅",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "累",
+      "traditional": "累",
+      "pinyin": "lěi",
+      "rawPinyin": "lei3",
+      "english": "to accumulate",
+      "pos": [
+        "a",
+        "v",
+        "an"
+      ],
+      "radical": "糸",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "冷",
+      "traditional": "冷",
+      "pinyin": "Lěng",
+      "rawPinyin": "Leng3",
+      "english": "surname Leng",
+      "pos": [
+        "a",
+        "ad",
+        "g"
+      ],
+      "radical": "冫",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "里",
+      "traditional": "裏",
+      "pinyin": "lǐ",
+      "rawPinyin": "li3",
+      "english": "variant of 里",
+      "pos": [
+        "f",
+        "q"
+      ],
+      "radical": "里",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "里边",
+      "traditional": "裡邊",
+      "pinyin": "lǐ bian",
+      "rawPinyin": "li3 bian5",
+      "english": "inside",
+      "pos": [
+        "f"
+      ],
+      "radical": "里",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "两",
+      "traditional": "兩",
+      "pinyin": "liǎng",
+      "rawPinyin": "liang3",
+      "english": "two",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "零",
+      "traditional": "零",
+      "pinyin": "líng",
+      "rawPinyin": "ling2",
+      "english": "zero",
+      "pos": [
+        "m",
+        "t",
+        "g"
+      ],
+      "radical": "雨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "六",
+      "traditional": "六",
+      "pinyin": "liù",
+      "rawPinyin": "liu4",
+      "english": "six",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "八",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "楼",
+      "traditional": "樓",
+      "pinyin": "Lóu",
+      "rawPinyin": "Lou2",
+      "english": "surname Lou",
+      "pos": [
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "楼上",
+      "traditional": "樓上",
+      "pinyin": "lóu shàng",
+      "rawPinyin": "lou2 shang4",
+      "english": "upstairs",
+      "pos": [
+        "s",
+        "f"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "楼下",
+      "traditional": "樓下",
+      "pinyin": "lóu xià",
+      "rawPinyin": "lou2 xia4",
+      "english": "downstairs",
+      "pos": [
+        "s"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "路",
+      "traditional": "路",
+      "pinyin": "Lù",
+      "rawPinyin": "Lu4",
+      "english": "surname Lu",
+      "pos": [
+        "n",
+        "qv"
+      ],
+      "radical": "足",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "路口",
+      "traditional": "路口",
+      "pinyin": "lù kǒu",
+      "rawPinyin": "lu4 kou3",
+      "english": "crossing",
+      "pos": [
+        "n"
+      ],
+      "radical": "足",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "路上",
+      "traditional": "路上",
+      "pinyin": "lù shang",
+      "rawPinyin": "lu4 shang5",
+      "english": "on the road",
+      "pos": [
+        "s"
+      ],
+      "radical": "足",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "妈",
+      "traditional": "媽",
+      "pinyin": "mā",
+      "rawPinyin": "ma1",
+      "english": "ma",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "妈妈",
+      "traditional": "媽媽",
+      "pinyin": "mā ma",
+      "rawPinyin": "ma1 ma5",
+      "english": "mama",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "马路",
+      "traditional": "馬路",
+      "pinyin": "mǎ lù",
+      "rawPinyin": "ma3 lu4",
+      "english": "street",
+      "pos": [
+        "n"
+      ],
+      "radical": "马",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "马上",
+      "traditional": "馬上",
+      "pinyin": "mǎ shàng",
+      "rawPinyin": "ma3 shang4",
+      "english": "at once",
+      "pos": [
+        "d",
+        "s"
+      ],
+      "radical": "马",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "吗",
+      "traditional": "嗎",
+      "pinyin": "má",
+      "rawPinyin": "ma2",
+      "english": "(coll.) what?",
+      "pos": [
+        "y"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "买",
+      "traditional": "買",
+      "pinyin": "mǎi",
+      "rawPinyin": "mai3",
+      "english": "to buy",
+      "pos": [
+        "v"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "慢",
+      "traditional": "慢",
+      "pinyin": "màn",
+      "rawPinyin": "man4",
+      "english": "slow",
+      "pos": [
+        "a",
+        "ad"
+      ],
+      "radical": "忄",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "忙",
+      "traditional": "忙",
+      "pinyin": "máng",
+      "rawPinyin": "mang2",
+      "english": "busy",
+      "pos": [
+        "v",
+        "a",
+        "ad",
+        "g",
+        "an"
+      ],
+      "radical": "忄",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "毛",
+      "traditional": "毛",
+      "pinyin": "Máo",
+      "rawPinyin": "Mao2",
+      "english": "surname Mao",
+      "pos": [
+        "nr",
+        "n",
+        "q"
+      ],
+      "radical": "毛",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "没",
+      "traditional": "沒",
+      "pinyin": "méi",
+      "rawPinyin": "mei2",
+      "english": "(negative prefix for verbs) have not; not",
+      "pos": [
+        "d",
+        "v"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "没关系",
+      "traditional": "沒關係",
+      "pinyin": "méi guān xi",
+      "rawPinyin": "mei2 guan1 xi5",
+      "english": "it doesn't matter",
+      "pos": [
+        "v"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "没什么",
+      "traditional": "沒什麼",
+      "pinyin": "méi shén me",
+      "rawPinyin": "mei2 shen2 me5",
+      "english": "nothing",
+      "pos": [
+        "v"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "没事儿",
+      "traditional": "沒事兒",
+      "pinyin": "méi shì r",
+      "rawPinyin": "mei2 shi4 r5",
+      "english": "to have spare time",
+      "pos": [
+        "v"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "没有",
+      "traditional": "沒有",
+      "pinyin": "méi yǒu",
+      "rawPinyin": "mei2 you3",
+      "english": "haven't",
+      "pos": [
+        "v",
+        "d"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "妹",
+      "traditional": "妹",
+      "pinyin": "mèi",
+      "rawPinyin": "mei4",
+      "english": "younger sister",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "妹妹",
+      "traditional": "妹妹",
+      "pinyin": "mèi mei",
+      "rawPinyin": "mei4 mei5",
+      "english": "younger sister",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "门",
+      "traditional": "門",
+      "pinyin": "Mén",
+      "rawPinyin": "Men2",
+      "english": "surname Men",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "门",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "门口",
+      "traditional": "門口",
+      "pinyin": "mén kǒu",
+      "rawPinyin": "men2 kou3",
+      "english": "doorway",
+      "pos": [
+        "s"
+      ],
+      "radical": "门",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "门票",
+      "traditional": "門票",
+      "pinyin": "mén piào",
+      "rawPinyin": "men2 piao4",
+      "english": "ticket (for theater, cinema etc)",
+      "pos": [
+        "n"
+      ],
+      "radical": "门",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "们",
+      "traditional": "們",
+      "pinyin": "men",
+      "rawPinyin": "men5",
+      "english": "plural marker for pronouns, and nouns referring to individuals",
+      "pos": [
+        "k"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "米饭",
+      "traditional": "米飯",
+      "pinyin": "mǐ fàn",
+      "rawPinyin": "mi3 fan4",
+      "english": "(cooked) rice",
+      "pos": [
+        "n"
+      ],
+      "radical": "米",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "面包",
+      "traditional": "麵包",
+      "pinyin": "miàn bāo",
+      "rawPinyin": "mian4 bao1",
+      "english": "bread",
+      "pos": [
+        "n"
+      ],
+      "radical": "面",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "面条儿",
+      "traditional": "麵條兒",
+      "pinyin": "miàn tiáo r",
+      "rawPinyin": "mian4 tiao2 r5",
+      "english": "erhua variant of 面条",
+      "pos": [],
+      "radical": "面",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "名字",
+      "traditional": "名字",
+      "pinyin": "míng zi",
+      "rawPinyin": "ming2 zi5",
+      "english": "name (of a person or thing)",
+      "pos": [
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "明白",
+      "traditional": "明白",
+      "pinyin": "míng bai",
+      "rawPinyin": "ming2 bai5",
+      "english": "clear",
+      "pos": [
+        "v",
+        "a",
+        "an"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "明年",
+      "traditional": "明年",
+      "pinyin": "míng nián",
+      "rawPinyin": "ming2 nian2",
+      "english": "next year",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "明天",
+      "traditional": "明天",
+      "pinyin": "míng tiān",
+      "rawPinyin": "ming2 tian1",
+      "english": "tomorrow",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "拿",
+      "traditional": "㧱",
+      "pinyin": "ná",
+      "rawPinyin": "na2",
+      "english": "old variant of 拿",
+      "pos": [
+        "v"
+      ],
+      "radical": "手",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "哪",
+      "traditional": "哪",
+      "pinyin": "nǎ",
+      "rawPinyin": "na3",
+      "english": "how",
+      "pos": [
+        "r",
+        "y"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "哪儿",
+      "traditional": "哪兒",
+      "pinyin": "nǎ r",
+      "rawPinyin": "na3 r5",
+      "english": "where?",
+      "pos": [
+        "r"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "哪里",
+      "traditional": "哪裏",
+      "pinyin": "nǎ lǐ",
+      "rawPinyin": "na3 li3",
+      "english": "where?",
+      "pos": [
+        "r"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "哪些",
+      "traditional": "哪些",
+      "pinyin": "nǎ xiē",
+      "rawPinyin": "na3 xie1",
+      "english": "which ones?",
+      "pos": [
+        "r"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "那",
+      "traditional": "那",
+      "pinyin": "Nā",
+      "rawPinyin": "Na1",
+      "english": "surname Na",
+      "pos": [
+        "r",
+        "c"
+      ],
+      "radical": "阝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "那边",
+      "traditional": "那邊",
+      "pinyin": "nà bian",
+      "rawPinyin": "na4 bian5",
+      "english": "over there",
+      "pos": [
+        "r"
+      ],
+      "radical": "阝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "那儿",
+      "traditional": "那兒",
+      "pinyin": "nà r",
+      "rawPinyin": "na4 r5",
+      "english": "there",
+      "pos": [
+        "r"
+      ],
+      "radical": "阝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "那里",
+      "traditional": "那裏",
+      "pinyin": "nà li",
+      "rawPinyin": "na4 li5",
+      "english": "there; that place",
+      "pos": [
+        "r"
+      ],
+      "radical": "阝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "那些",
+      "traditional": "那些",
+      "pinyin": "nà xiē",
+      "rawPinyin": "na4 xie1",
+      "english": "those",
+      "pos": [
+        "r"
+      ],
+      "radical": "阝",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "奶",
+      "traditional": "奶",
+      "pinyin": "nǎi",
+      "rawPinyin": "nai3",
+      "english": "breast",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "奶奶",
+      "traditional": "奶奶",
+      "pinyin": "nǎi nai",
+      "rawPinyin": "nai3 nai5",
+      "english": "(informal) grandma (paternal grandmother)",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "男",
+      "traditional": "男",
+      "pinyin": "nán",
+      "rawPinyin": "nan2",
+      "english": "male",
+      "pos": [
+        "b",
+        "g"
+      ],
+      "radical": "田",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "男孩儿",
+      "traditional": "男孩兒",
+      "pinyin": "nán hái r",
+      "rawPinyin": "nan2 hai2 r5",
+      "english": "erhua variant of 男孩",
+      "pos": [],
+      "radical": "田",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "男朋友",
+      "traditional": "男朋友",
+      "pinyin": "nán péng you",
+      "rawPinyin": "nan2 peng2 you5",
+      "english": "boyfriend",
+      "pos": [
+        "n"
+      ],
+      "radical": "田",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "男人",
+      "traditional": "男人",
+      "pinyin": "nán rén",
+      "rawPinyin": "nan2 ren2",
+      "english": "a man",
+      "pos": [
+        "n"
+      ],
+      "radical": "田",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "男生",
+      "traditional": "男生",
+      "pinyin": "nán shēng",
+      "rawPinyin": "nan2 sheng1",
+      "english": "schoolboy",
+      "pos": [
+        "n"
+      ],
+      "radical": "田",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "南",
+      "traditional": "南",
+      "pinyin": "Nán",
+      "rawPinyin": "Nan2",
+      "english": "surname Nan",
+      "pos": [
+        "b",
+        "f"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "南边",
+      "traditional": "南邊",
+      "pinyin": "nán bian",
+      "rawPinyin": "nan2 bian5",
+      "english": "south",
+      "pos": [
+        "f"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "难",
+      "traditional": "難",
+      "pinyin": "nán",
+      "rawPinyin": "nan2",
+      "english": "difficult (to...)",
+      "pos": [
+        "ad",
+        "a",
+        "v",
+        "g"
+      ],
+      "radical": "又",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "呢",
+      "traditional": "呢",
+      "pinyin": "ne",
+      "rawPinyin": "ne5",
+      "english": "particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")",
+      "pos": [
+        "y"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "能",
+      "traditional": "能",
+      "pinyin": "Néng",
+      "rawPinyin": "Neng2",
+      "english": "surname Neng",
+      "pos": [
+        "v",
+        "g"
+      ],
+      "radical": "⺼",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "你",
+      "traditional": "你",
+      "pinyin": "nǐ",
+      "rawPinyin": "ni3",
+      "english": "you (informal, as opposed to courteous 您)",
+      "pos": [
+        "r"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "你们",
+      "traditional": "你們",
+      "pinyin": "nǐ men",
+      "rawPinyin": "ni3 men5",
+      "english": "you (plural)",
+      "pos": [
+        "r"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "年",
+      "traditional": "年",
+      "pinyin": "Nián",
+      "rawPinyin": "Nian2",
+      "english": "surname Nian",
+      "pos": [
+        "qt",
+        "t",
+        "n"
+      ],
+      "radical": "干",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "您",
+      "traditional": "您",
+      "pinyin": "nín",
+      "rawPinyin": "nin2",
+      "english": "you (courteous, as opposed to informal 你)",
+      "pos": [
+        "r"
+      ],
+      "radical": "心",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "牛奶",
+      "traditional": "牛奶",
+      "pinyin": "niú nǎi",
+      "rawPinyin": "niu2 nai3",
+      "english": "cow's milk",
+      "pos": [
+        "n"
+      ],
+      "radical": "牛",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "女",
+      "traditional": "女",
+      "pinyin": "nǚ",
+      "rawPinyin": "nü3",
+      "english": "female",
+      "pos": [
+        "b",
+        "g"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "女儿",
+      "traditional": "女兒",
+      "pinyin": "nǚ ér",
+      "rawPinyin": "nü3 er2",
+      "english": "daughter",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "女孩儿",
+      "traditional": "女孩兒",
+      "pinyin": "nǚ hái r",
+      "rawPinyin": "nü3 hai2 r5",
+      "english": "erhua variant of 女孩",
+      "pos": [],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "女朋友",
+      "traditional": "女朋友",
+      "pinyin": "nǚ péng you",
+      "rawPinyin": "nü3 peng2 you5",
+      "english": "girlfriend",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "女人",
+      "traditional": "女人",
+      "pinyin": "nǚ rén",
+      "rawPinyin": "nü3 ren2",
+      "english": "woman",
+      "pos": [
+        "n"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "女生",
+      "traditional": "女生",
+      "pinyin": "nǚ shēng",
+      "rawPinyin": "nü3 sheng1",
+      "english": "schoolgirl",
+      "pos": [
+        "n",
+        "nr"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "旁边",
+      "traditional": "旁邊",
+      "pinyin": "páng biān",
+      "rawPinyin": "pang2 bian1",
+      "english": "side; adjacent place",
+      "pos": [
+        "f"
+      ],
+      "radical": "方",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "跑",
+      "traditional": "跑",
+      "pinyin": "páo",
+      "rawPinyin": "pao2",
+      "english": "(of an animal) to paw (the ground)",
+      "pos": [
+        "v"
+      ],
+      "radical": "足",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "朋友",
+      "traditional": "朋友",
+      "pinyin": "péng you",
+      "rawPinyin": "peng2 you5",
+      "english": "friend",
+      "pos": [
+        "n"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "票",
+      "traditional": "票",
+      "pinyin": "piào",
+      "rawPinyin": "piao4",
+      "english": "ticket",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "示",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "七",
+      "traditional": "七",
+      "pinyin": "qī",
+      "rawPinyin": "qi1",
+      "english": "seven",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "起",
+      "traditional": "起",
+      "pinyin": "qǐ",
+      "rawPinyin": "qi3",
+      "english": "to rise",
+      "pos": [
+        "v",
+        "q",
+        "f"
+      ],
+      "radical": "走",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "起床",
+      "traditional": "起床",
+      "pinyin": "qǐ chuáng",
+      "rawPinyin": "qi3 chuang2",
+      "english": "to get out of bed",
+      "pos": [
+        "v"
+      ],
+      "radical": "走",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "起来",
+      "traditional": "起來",
+      "pinyin": "qǐ lai",
+      "rawPinyin": "qi3 lai5",
+      "english": "to stand up",
+      "pos": [
+        "v"
+      ],
+      "radical": "走",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "汽车",
+      "traditional": "汽車",
+      "pinyin": "qì chē",
+      "rawPinyin": "qi4 che1",
+      "english": "car",
+      "pos": [
+        "n"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "前",
+      "traditional": "前",
+      "pinyin": "qián",
+      "rawPinyin": "qian2",
+      "english": "front",
+      "pos": [
+        "f",
+        "v"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "前边",
+      "traditional": "前邊",
+      "pinyin": "qián bian",
+      "rawPinyin": "qian2 bian5",
+      "english": "front",
+      "pos": [
+        "f"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "前天",
+      "traditional": "前天",
+      "pinyin": "qián tiān",
+      "rawPinyin": "qian2 tian1",
+      "english": "the day before yesterday",
+      "pos": [
+        "t",
+        "n"
+      ],
+      "radical": "刂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "钱",
+      "traditional": "錢",
+      "pinyin": "Qián",
+      "rawPinyin": "Qian2",
+      "english": "surname Qian",
+      "pos": [
+        "n",
+        "nr"
+      ],
+      "radical": "钅",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "钱包",
+      "traditional": "錢包",
+      "pinyin": "qián bāo",
+      "rawPinyin": "qian2 bao1",
+      "english": "purse",
+      "pos": [
+        "n"
+      ],
+      "radical": "钅",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "请",
+      "traditional": "請",
+      "pinyin": "qǐng",
+      "rawPinyin": "qing3",
+      "english": "to ask",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "请假",
+      "traditional": "請假",
+      "pinyin": "qǐng jià",
+      "rawPinyin": "qing3 jia4",
+      "english": "to request leave of absence",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "请进",
+      "traditional": "請進",
+      "pinyin": "qǐng jìn",
+      "rawPinyin": "qing3 jin4",
+      "english": "\"please come in\"",
+      "pos": [],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "请问",
+      "traditional": "請問",
+      "pinyin": "qǐng wèn",
+      "rawPinyin": "qing3 wen4",
+      "english": "Excuse me, may I ask...?",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "请坐",
+      "traditional": "請坐",
+      "pinyin": "qǐng zuò",
+      "rawPinyin": "qing3 zuo4",
+      "english": "please, have a seat",
+      "pos": [],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "球",
+      "traditional": "球",
+      "pinyin": "qiú",
+      "rawPinyin": "qiu2",
+      "english": "ball",
+      "pos": [
+        "n"
+      ],
+      "radical": "王",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "去",
+      "traditional": "去",
+      "pinyin": "qù",
+      "rawPinyin": "qu4",
+      "english": "to go",
+      "pos": [
+        "v"
+      ],
+      "radical": "厶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "去年",
+      "traditional": "去年",
+      "pinyin": "qù nián",
+      "rawPinyin": "qu4 nian2",
+      "english": "last year",
+      "pos": [
+        "t"
+      ],
+      "radical": "厶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "热",
+      "traditional": "熱",
+      "pinyin": "rè",
+      "rawPinyin": "re4",
+      "english": "to warm up",
+      "pos": [
+        "a",
+        "n",
+        "k",
+        "v",
+        "ad",
+        "an"
+      ],
+      "radical": "灬",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "人",
+      "traditional": "人",
+      "pinyin": "rén",
+      "rawPinyin": "ren2",
+      "english": "person; people",
+      "pos": [
+        "n"
+      ],
+      "radical": "人",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "认识",
+      "traditional": "認識",
+      "pinyin": "rèn shi",
+      "rawPinyin": "ren4 shi5",
+      "english": "to know",
+      "pos": [
+        "v",
+        "n",
+        "vn"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "认真",
+      "traditional": "認真",
+      "pinyin": "rèn zhēn",
+      "rawPinyin": "ren4 zhen1",
+      "english": "conscientious",
+      "pos": [
+        "a",
+        "ad"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "日",
+      "traditional": "日",
+      "pinyin": "Rì",
+      "rawPinyin": "Ri4",
+      "english": "abbr. for 本, Japan",
+      "pos": [
+        "t",
+        "g",
+        "b",
+        "qt"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "日期",
+      "traditional": "日期",
+      "pinyin": "rì qī",
+      "rawPinyin": "ri4 qi1",
+      "english": "date",
+      "pos": [
+        "n"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "肉",
+      "traditional": "肉",
+      "pinyin": "ròu",
+      "rawPinyin": "rou4",
+      "english": "meat",
+      "pos": [
+        "n"
+      ],
+      "radical": "肉",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "三",
+      "traditional": "三",
+      "pinyin": "Sān",
+      "rawPinyin": "San1",
+      "english": "surname San",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "山",
+      "traditional": "山",
+      "pinyin": "Shān",
+      "rawPinyin": "Shan1",
+      "english": "surname Shan",
+      "pos": [
+        "n"
+      ],
+      "radical": "山",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "商场",
+      "traditional": "商場",
+      "pinyin": "shāng chǎng",
+      "rawPinyin": "shang1 chang3",
+      "english": "shopping mall",
+      "pos": [
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "商店",
+      "traditional": "商店",
+      "pinyin": "shāng diàn",
+      "rawPinyin": "shang1 dian4",
+      "english": "store; shop",
+      "pos": [
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上",
+      "traditional": "上",
+      "pinyin": "shǎng",
+      "rawPinyin": "shang3",
+      "english": "used in 上声",
+      "pos": [
+        "f",
+        "v",
+        "g"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上班",
+      "traditional": "上班",
+      "pinyin": "shàng bān",
+      "rawPinyin": "shang4 ban1",
+      "english": "to go to work",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上边",
+      "traditional": "上邊",
+      "pinyin": "shàng bian",
+      "rawPinyin": "shang4 bian5",
+      "english": "the top",
+      "pos": [
+        "f",
+        "n"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上车",
+      "traditional": "上車",
+      "pinyin": "shàng chē",
+      "rawPinyin": "shang4 che1",
+      "english": "to get on or into (a bus, train, car etc)",
+      "pos": [
+        "v"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上次",
+      "traditional": "上次",
+      "pinyin": "shàng cì",
+      "rawPinyin": "shang4 ci4",
+      "english": "last time",
+      "pos": [
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上课",
+      "traditional": "上課",
+      "pinyin": "shàng kè",
+      "rawPinyin": "shang4 ke4",
+      "english": "to go to class",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上网",
+      "traditional": "上網",
+      "pinyin": "shàng wǎng",
+      "rawPinyin": "shang4 wang3",
+      "english": "to go online",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上午",
+      "traditional": "上午",
+      "pinyin": "shàng wǔ",
+      "rawPinyin": "shang4 wu3",
+      "english": "morning",
+      "pos": [
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "上学",
+      "traditional": "上學",
+      "pinyin": "shàng xué",
+      "rawPinyin": "shang4 xue2",
+      "english": "to go to school",
+      "pos": [
+        "v"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "少",
+      "traditional": "少",
+      "pinyin": "shǎo",
+      "rawPinyin": "shao3",
+      "english": "few",
+      "pos": [
+        "a",
+        "ad",
+        "v",
+        "d",
+        "g"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "身上",
+      "traditional": "身上",
+      "pinyin": "shēn shang",
+      "rawPinyin": "shen1 shang5",
+      "english": "on the body",
+      "pos": [
+        "s"
+      ],
+      "radical": "身",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "身体",
+      "traditional": "身體",
+      "pinyin": "shēn tǐ",
+      "rawPinyin": "shen1 ti3",
+      "english": "the body",
+      "pos": [
+        "n"
+      ],
+      "radical": "身",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "什么",
+      "traditional": "什麼",
+      "pinyin": "shén me",
+      "rawPinyin": "shen2 me5",
+      "english": "what?",
+      "pos": [
+        "r"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "生病",
+      "traditional": "生病",
+      "pinyin": "shēng bìng",
+      "rawPinyin": "sheng1 bing4",
+      "english": "to fall ill",
+      "pos": [
+        "v"
+      ],
+      "radical": "生",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "生气",
+      "traditional": "生氣",
+      "pinyin": "shēng qì",
+      "rawPinyin": "sheng1 qi4",
+      "english": "to get angry",
+      "pos": [
+        "a",
+        "n",
+        "v",
+        "an"
+      ],
+      "radical": "生",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "生日",
+      "traditional": "生日",
+      "pinyin": "shēng rì",
+      "rawPinyin": "sheng1 ri4",
+      "english": "birthday",
+      "pos": [
+        "n"
+      ],
+      "radical": "生",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "十",
+      "traditional": "十",
+      "pinyin": "shí",
+      "rawPinyin": "shi2",
+      "english": "ten",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "时候",
+      "traditional": "時候",
+      "pinyin": "shí hou",
+      "rawPinyin": "shi2 hou5",
+      "english": "time",
+      "pos": [
+        "n"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "时间",
+      "traditional": "時間",
+      "pinyin": "shí jiān",
+      "rawPinyin": "shi2 jian1",
+      "english": "time",
+      "pos": [
+        "n"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "事",
+      "traditional": "事",
+      "pinyin": "shì",
+      "rawPinyin": "shi4",
+      "english": "matter",
+      "pos": [
+        "n",
+        "g"
+      ],
+      "radical": "亅",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "试",
+      "traditional": "試",
+      "pinyin": "shì",
+      "rawPinyin": "shi4",
+      "english": "to test",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "是",
+      "traditional": "是",
+      "pinyin": "shì",
+      "rawPinyin": "shi4",
+      "english": "to be (followed by substantives only)",
+      "pos": [
+        "v"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "是不是",
+      "traditional": "是不是",
+      "pinyin": "shì bù shì",
+      "rawPinyin": "shi4 bu4 shi4",
+      "english": "is or isn't",
+      "pos": [
+        "v"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "手",
+      "traditional": "手",
+      "pinyin": "shǒu",
+      "rawPinyin": "shou3",
+      "english": "hand",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "手",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "手机",
+      "traditional": "手機",
+      "pinyin": "shǒu jī",
+      "rawPinyin": "shou3 ji1",
+      "english": "cell phone",
+      "pos": [
+        "n"
+      ],
+      "radical": "手",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "书",
+      "traditional": "書",
+      "pinyin": "Shū",
+      "rawPinyin": "Shu1",
+      "english": "abbr. for 书经",
+      "pos": [
+        "n",
+        "g"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "书包",
+      "traditional": "書包",
+      "pinyin": "shū bāo",
+      "rawPinyin": "shu1 bao1",
+      "english": "schoolbag",
+      "pos": [
+        "n"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "书店",
+      "traditional": "書店",
+      "pinyin": "shū diàn",
+      "rawPinyin": "shu1 dian4",
+      "english": "bookstore",
+      "pos": [
+        "n"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "树",
+      "traditional": "樹",
+      "pinyin": "shù",
+      "rawPinyin": "shu4",
+      "english": "tree",
+      "pos": [
+        "n",
+        "v"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "谁",
+      "traditional": "誰",
+      "pinyin": "shéi",
+      "rawPinyin": "shei2",
+      "english": "who",
+      "pos": [
+        "r"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "水",
+      "traditional": "水",
+      "pinyin": "Shuǐ",
+      "rawPinyin": "Shui3",
+      "english": "surname Shui",
+      "pos": [
+        "n"
+      ],
+      "radical": "水",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "水果",
+      "traditional": "水果",
+      "pinyin": "shuǐ guǒ",
+      "rawPinyin": "shui3 guo3",
+      "english": "fruit",
+      "pos": [
+        "n"
+      ],
+      "radical": "水",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "睡",
+      "traditional": "睡",
+      "pinyin": "shuì",
+      "rawPinyin": "shui4",
+      "english": "to sleep",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "睡觉",
+      "traditional": "睡覺",
+      "pinyin": "shuì jiào",
+      "rawPinyin": "shui4 jiao4",
+      "english": "to go to bed",
+      "pos": [
+        "v"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "说",
+      "traditional": "說",
+      "pinyin": "shuì",
+      "rawPinyin": "shui4",
+      "english": "to persuade",
+      "pos": [
+        "v",
+        "g"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "说话",
+      "traditional": "說話",
+      "pinyin": "shuō huà",
+      "rawPinyin": "shuo1 hua4",
+      "english": "to speak",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "四",
+      "traditional": "四",
+      "pinyin": "sì",
+      "rawPinyin": "si4",
+      "english": "four",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "送",
+      "traditional": "送",
+      "pinyin": "sòng",
+      "rawPinyin": "song4",
+      "english": "to send; to deliver; to transmit",
+      "pos": [
+        "v"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "岁",
+      "traditional": "嵗",
+      "pinyin": "suì",
+      "rawPinyin": "sui4",
+      "english": "variant of 岁, year",
+      "pos": [
+        "qt"
+      ],
+      "radical": "山",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "他",
+      "traditional": "他",
+      "pinyin": "tā",
+      "rawPinyin": "ta1",
+      "english": "he; him (used for either sex when the sex is unknown or unimportant)",
+      "pos": [
+        "r"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "他们",
+      "traditional": "他們",
+      "pinyin": "tā men",
+      "rawPinyin": "ta1 men5",
+      "english": "they",
+      "pos": [
+        "r"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "她",
+      "traditional": "她",
+      "pinyin": "tā",
+      "rawPinyin": "ta1",
+      "english": "she",
+      "pos": [
+        "r"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "她们",
+      "traditional": "她們",
+      "pinyin": "tā men",
+      "rawPinyin": "ta1 men5",
+      "english": "they",
+      "pos": [
+        "r"
+      ],
+      "radical": "女",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "太",
+      "traditional": "太",
+      "pinyin": "tài",
+      "rawPinyin": "tai4",
+      "english": "highest",
+      "pos": [
+        "d",
+        "b"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "天",
+      "traditional": "天",
+      "pinyin": "tiān",
+      "rawPinyin": "tian1",
+      "english": "day",
+      "pos": [
+        "qt",
+        "n"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "天气",
+      "traditional": "天氣",
+      "pinyin": "tiān qì",
+      "rawPinyin": "tian1 qi4",
+      "english": "weather",
+      "pos": [
+        "n"
+      ],
+      "radical": "大",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "听",
+      "traditional": "听",
+      "pinyin": "yǐn",
+      "rawPinyin": "yin3",
+      "english": "smile (archaic)",
+      "pos": [
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "听到",
+      "traditional": "聽到",
+      "pinyin": "tīng dào",
+      "rawPinyin": "ting1 dao4",
+      "english": "to hear",
+      "pos": [
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "听见",
+      "traditional": "聽見",
+      "pinyin": "tīng jiàn",
+      "rawPinyin": "ting1 jian4",
+      "english": "to hear",
+      "pos": [
+        "v"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "听写",
+      "traditional": "聽寫",
+      "pinyin": "tīng xiě",
+      "rawPinyin": "ting1 xie3",
+      "english": "(of a pupil) to write down (in a dictation exercise)",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "同学",
+      "traditional": "同學",
+      "pinyin": "tóng xué",
+      "rawPinyin": "tong2 xue2",
+      "english": "to study at the same school",
+      "pos": [
+        "n"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "图书馆",
+      "traditional": "圖書館",
+      "pinyin": "tú shū guǎn",
+      "rawPinyin": "tu2 shu1 guan3",
+      "english": "library",
+      "pos": [
+        "n"
+      ],
+      "radical": "囗",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "外",
+      "traditional": "外",
+      "pinyin": "wài",
+      "rawPinyin": "wai4",
+      "english": "outside",
+      "pos": [
+        "f"
+      ],
+      "radical": "夕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "外边",
+      "traditional": "外邊",
+      "pinyin": "wài bian",
+      "rawPinyin": "wai4 bian5",
+      "english": "outside",
+      "pos": [
+        "f"
+      ],
+      "radical": "夕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "外国",
+      "traditional": "外國",
+      "pinyin": "wài guó",
+      "rawPinyin": "wai4 guo2",
+      "english": "foreign (country)",
+      "pos": [
+        "n"
+      ],
+      "radical": "夕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "外语",
+      "traditional": "外語",
+      "pinyin": "wài yǔ",
+      "rawPinyin": "wai4 yu3",
+      "english": "foreign language",
+      "pos": [
+        "n"
+      ],
+      "radical": "夕",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "玩儿",
+      "traditional": "玩兒",
+      "pinyin": "wán r",
+      "rawPinyin": "wan2 r5",
+      "english": "to play",
+      "pos": [
+        "v"
+      ],
+      "radical": "王",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "晚",
+      "traditional": "晚",
+      "pinyin": "wǎn",
+      "rawPinyin": "wan3",
+      "english": "evening",
+      "pos": [
+        "tg",
+        "a",
+        "ad"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "晚饭",
+      "traditional": "晚飯",
+      "pinyin": "wǎn fàn",
+      "rawPinyin": "wan3 fan4",
+      "english": "evening meal",
+      "pos": [
+        "n"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "晚上",
+      "traditional": "晚上",
+      "pinyin": "wǎn shang",
+      "rawPinyin": "wan3 shang5",
+      "english": "evening",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "网上",
+      "traditional": "網上",
+      "pinyin": "wǎng shàng",
+      "rawPinyin": "wang3 shang4",
+      "english": "online",
+      "pos": [
+        "s"
+      ],
+      "radical": "网",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "网友",
+      "traditional": "網友",
+      "pinyin": "wǎng yǒu",
+      "rawPinyin": "wang3 you3",
+      "english": "online friend",
+      "pos": [
+        "n"
+      ],
+      "radical": "网",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "忘",
+      "traditional": "忘",
+      "pinyin": "wàng",
+      "rawPinyin": "wang4",
+      "english": "to forget",
+      "pos": [
+        "v"
+      ],
+      "radical": "心",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "忘记",
+      "traditional": "忘記",
+      "pinyin": "wàng jì",
+      "rawPinyin": "wang4 ji4",
+      "english": "to forget",
+      "pos": [
+        "v"
+      ],
+      "radical": "心",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "问",
+      "traditional": "問",
+      "pinyin": "wèn",
+      "rawPinyin": "wen4",
+      "english": "to ask; to inquire",
+      "pos": [
+        "v",
+        "g",
+        "vn"
+      ],
+      "radical": "门",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "我",
+      "traditional": "我",
+      "pinyin": "wǒ",
+      "rawPinyin": "wo3",
+      "english": "I; me; my",
+      "pos": [
+        "r"
+      ],
+      "radical": "戈",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "我们",
+      "traditional": "我們",
+      "pinyin": "wǒ men",
+      "rawPinyin": "wo3 men5",
+      "english": "we",
+      "pos": [
+        "r"
+      ],
+      "radical": "戈",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "五",
+      "traditional": "五",
+      "pinyin": "wǔ",
+      "rawPinyin": "wu3",
+      "english": "five",
+      "pos": [
+        "m",
+        "t"
+      ],
+      "radical": "二",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "午饭",
+      "traditional": "午飯",
+      "pinyin": "wǔ fàn",
+      "rawPinyin": "wu3 fan4",
+      "english": "lunch",
+      "pos": [
+        "n"
+      ],
+      "radical": "十",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "洗",
+      "traditional": "洗",
+      "pinyin": "xǐ",
+      "rawPinyin": "xi3",
+      "english": "to wash; to bathe",
+      "pos": [
+        "v"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "洗手间",
+      "traditional": "洗手間",
+      "pinyin": "xǐ shǒu jiān",
+      "rawPinyin": "xi3 shou3 jian1",
+      "english": "toilet",
+      "pos": [
+        "n"
+      ],
+      "radical": "氵",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "喜欢",
+      "traditional": "喜歡",
+      "pinyin": "xǐ huan",
+      "rawPinyin": "xi3 huan5",
+      "english": "to like; to be fond of",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "西",
+      "traditional": "西",
+      "pinyin": "Xī",
+      "rawPinyin": "Xi1",
+      "english": "the West",
+      "pos": [
+        "f",
+        "b"
+      ],
+      "radical": "西",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "西边",
+      "traditional": "西邊",
+      "pinyin": "xī biān",
+      "rawPinyin": "xi1 bian1",
+      "english": "west",
+      "pos": [
+        "f",
+        "nr"
+      ],
+      "radical": "西",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下",
+      "traditional": "下",
+      "pinyin": "xià",
+      "rawPinyin": "xia4",
+      "english": "down",
+      "pos": [
+        "v",
+        "f",
+        "qt",
+        "g"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下班",
+      "traditional": "下班",
+      "pinyin": "xià bān",
+      "rawPinyin": "xia4 ban1",
+      "english": "to finish work",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下边",
+      "traditional": "下邊",
+      "pinyin": "xià bian",
+      "rawPinyin": "xia4 bian5",
+      "english": "under",
+      "pos": [
+        "f"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下车",
+      "traditional": "下車",
+      "pinyin": "xià chē",
+      "rawPinyin": "xia4 che1",
+      "english": "to get off or out of (a bus, train, car etc)",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下次",
+      "traditional": "下次",
+      "pinyin": "xià cì",
+      "rawPinyin": "xia4 ci4",
+      "english": "next time",
+      "pos": [
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下课",
+      "traditional": "下課",
+      "pinyin": "xià kè",
+      "rawPinyin": "xia4 ke4",
+      "english": "to finish class",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下午",
+      "traditional": "下午",
+      "pinyin": "xià wǔ",
+      "rawPinyin": "xia4 wu3",
+      "english": "afternoon",
+      "pos": [
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "下雨",
+      "traditional": "下雨",
+      "pinyin": "xià yǔ",
+      "rawPinyin": "xia4 yu3",
+      "english": "to rain",
+      "pos": [
+        "v"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "先",
+      "traditional": "先",
+      "pinyin": "xiān",
+      "rawPinyin": "xian1",
+      "english": "early",
+      "pos": [
+        "d",
+        "g"
+      ],
+      "radical": "儿",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "先生",
+      "traditional": "先生",
+      "pinyin": "xiān sheng",
+      "rawPinyin": "xian1 sheng5",
+      "english": "teacher",
+      "pos": [
+        "n"
+      ],
+      "radical": "儿",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "现在",
+      "traditional": "現在",
+      "pinyin": "xiàn zài",
+      "rawPinyin": "xian4 zai4",
+      "english": "now",
+      "pos": [
+        "t"
+      ],
+      "radical": "王",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "想",
+      "traditional": "想",
+      "pinyin": "xiǎng",
+      "rawPinyin": "xiang3",
+      "english": "to think (about)",
+      "pos": [
+        "v"
+      ],
+      "radical": "心",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小",
+      "traditional": "小",
+      "pinyin": "xiǎo",
+      "rawPinyin": "xiao3",
+      "english": "small",
+      "pos": [
+        "a",
+        "ad"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小孩儿",
+      "traditional": "小孩兒",
+      "pinyin": "xiǎo hái r",
+      "rawPinyin": "xiao3 hai2 r5",
+      "english": "erhua variant of 小孩",
+      "pos": [],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小姐",
+      "traditional": "小姐",
+      "pinyin": "xiǎo jie",
+      "rawPinyin": "xiao3 jie5",
+      "english": "young lady",
+      "pos": [
+        "n"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小朋友",
+      "traditional": "小朋友",
+      "pinyin": "xiǎo péng yǒu",
+      "rawPinyin": "xiao3 peng2 you3",
+      "english": "child",
+      "pos": [
+        "n"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小时",
+      "traditional": "小時",
+      "pinyin": "xiǎo shí",
+      "rawPinyin": "xiao3 shi2",
+      "english": "hour",
+      "pos": [
+        "n",
+        "q"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小学",
+      "traditional": "小學",
+      "pinyin": "xiǎo xué",
+      "rawPinyin": "xiao3 xue2",
+      "english": "elementary school; primary school",
+      "pos": [
+        "n"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "小学生",
+      "traditional": "小學生",
+      "pinyin": "xiǎo xué shēng",
+      "rawPinyin": "xiao3 xue2 sheng1",
+      "english": "primary school student",
+      "pos": [
+        "n"
+      ],
+      "radical": "小",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "笑",
+      "traditional": "咲",
+      "pinyin": "xiào",
+      "rawPinyin": "xiao4",
+      "english": "old variant of 笑",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "⺮",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "写",
+      "traditional": "寫",
+      "pinyin": "xiě",
+      "rawPinyin": "xie3",
+      "english": "to write",
+      "pos": [
+        "v"
+      ],
+      "radical": "冖",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "谢谢",
+      "traditional": "謝謝",
+      "pinyin": "xiè xie",
+      "rawPinyin": "xie4 xie5",
+      "english": "to thank",
+      "pos": [
+        "v"
+      ],
+      "radical": "讠",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "新",
+      "traditional": "新",
+      "pinyin": "Xīn",
+      "rawPinyin": "Xin1",
+      "english": "abbr. for Xinjiang 疆 or Singapore 坡",
+      "pos": [
+        "a",
+        "d",
+        "b"
+      ],
+      "radical": "斤",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "新年",
+      "traditional": "新年",
+      "pinyin": "xīn nián",
+      "rawPinyin": "xin1 nian2",
+      "english": "New Year",
+      "pos": [
+        "t"
+      ],
+      "radical": "斤",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "星期",
+      "traditional": "星期",
+      "pinyin": "xīng qī",
+      "rawPinyin": "xing1 qi1",
+      "english": "week",
+      "pos": [
+        "n"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "星期日",
+      "traditional": "星期日",
+      "pinyin": "Xīng qī rì",
+      "rawPinyin": "Xing1 qi1 ri4",
+      "english": "Sunday",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "星期天",
+      "traditional": "星期天",
+      "pinyin": "Xīng qī tiān",
+      "rawPinyin": "Xing1 qi1 tian1",
+      "english": "Sunday",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "行",
+      "traditional": "行",
+      "pinyin": "háng",
+      "rawPinyin": "hang2",
+      "english": "row",
+      "pos": [
+        "v",
+        "g",
+        "q",
+        "a",
+        "n"
+      ],
+      "radical": "行",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "休息",
+      "traditional": "休息",
+      "pinyin": "xiū xi",
+      "rawPinyin": "xiu1 xi5",
+      "english": "rest",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "学",
+      "traditional": "學",
+      "pinyin": "xué",
+      "rawPinyin": "xue2",
+      "english": "to learn",
+      "pos": [
+        "v",
+        "g"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "学生",
+      "traditional": "學生",
+      "pinyin": "xué sheng",
+      "rawPinyin": "xue2 sheng5",
+      "english": "student",
+      "pos": [
+        "n"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "学习",
+      "traditional": "學習",
+      "pinyin": "xué xí",
+      "rawPinyin": "xue2 xi2",
+      "english": "to learn",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "学校",
+      "traditional": "學校",
+      "pinyin": "xué xiào",
+      "rawPinyin": "xue2 xiao4",
+      "english": "school",
+      "pos": [
+        "n"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "学院",
+      "traditional": "學院",
+      "pinyin": "xué yuàn",
+      "rawPinyin": "xue2 yuan4",
+      "english": "college",
+      "pos": [
+        "n"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "要",
+      "traditional": "要",
+      "pinyin": "yāo",
+      "rawPinyin": "yao1",
+      "english": "(bound form) to demand; to coerce",
+      "pos": [
+        "v"
+      ],
+      "radical": "覀",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "也",
+      "traditional": "也",
+      "pinyin": "Yě",
+      "rawPinyin": "Ye3",
+      "english": "surname Ye",
+      "pos": [
+        "d",
+        "y",
+        "u",
+        "b"
+      ],
+      "radical": "乚",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "页",
+      "traditional": "頁",
+      "pinyin": "xié",
+      "rawPinyin": "xie2",
+      "english": "head",
+      "pos": [
+        "q",
+        "g"
+      ],
+      "radical": "页",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "爷爷",
+      "traditional": "爺爺",
+      "pinyin": "yé ye",
+      "rawPinyin": "ye2 ye5",
+      "english": "(coll.) father's father",
+      "pos": [
+        "n"
+      ],
+      "radical": "父",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一",
+      "traditional": "一",
+      "pinyin": "yī",
+      "rawPinyin": "yi1",
+      "english": "one",
+      "pos": [
+        "m",
+        "d",
+        "t"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一半",
+      "traditional": "一半",
+      "pinyin": "yī bàn",
+      "rawPinyin": "yi1 ban4",
+      "english": "half",
+      "pos": [
+        "m"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一边",
+      "traditional": "一邊",
+      "pinyin": "yī biān",
+      "rawPinyin": "yi1 bian1",
+      "english": "one side",
+      "pos": [
+        "d",
+        "f"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一点儿",
+      "traditional": "一點兒",
+      "pinyin": "yī diǎn r",
+      "rawPinyin": "yi1 dian3 r5",
+      "english": "erhua variant of 一点",
+      "pos": [
+        "mq"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一会儿",
+      "traditional": "一會兒",
+      "pinyin": "yī huì r",
+      "rawPinyin": "yi1 hui4 r5",
+      "english": "a moment",
+      "pos": [
+        "mq"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一块儿",
+      "traditional": "一塊兒",
+      "pinyin": "yī kuài r",
+      "rawPinyin": "yi1 kuai4 r5",
+      "english": "erhua variant of 一块",
+      "pos": [
+        "d",
+        "s"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一起",
+      "traditional": "一起",
+      "pinyin": "yī qǐ",
+      "rawPinyin": "yi1 qi3",
+      "english": "in the same place",
+      "pos": [
+        "s",
+        "d",
+        "nr"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一下儿",
+      "traditional": "一下兒",
+      "pinyin": "yī xià r",
+      "rawPinyin": "yi1 xia4 r5",
+      "english": "erhua variant of 一下",
+      "pos": [],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一些",
+      "traditional": "一些",
+      "pinyin": "yī xiē",
+      "rawPinyin": "yi1 xie1",
+      "english": "some",
+      "pos": [
+        "mq"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "一样",
+      "traditional": "一樣",
+      "pinyin": "yī yàng",
+      "rawPinyin": "yi1 yang4",
+      "english": "same",
+      "pos": [
+        "u",
+        "a",
+        "ad"
+      ],
+      "radical": "一",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "衣服",
+      "traditional": "衣服",
+      "pinyin": "yī fu",
+      "rawPinyin": "yi1 fu5",
+      "english": "clothes",
+      "pos": [
+        "n"
+      ],
+      "radical": "衣",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "医生",
+      "traditional": "醫生",
+      "pinyin": "yī shēng",
+      "rawPinyin": "yi1 sheng1",
+      "english": "doctor",
+      "pos": [
+        "n"
+      ],
+      "radical": "匸",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "医院",
+      "traditional": "醫院",
+      "pinyin": "yī yuàn",
+      "rawPinyin": "yi1 yuan4",
+      "english": "hospital",
+      "pos": [
+        "n"
+      ],
+      "radical": "匸",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "用",
+      "traditional": "用",
+      "pinyin": "yòng",
+      "rawPinyin": "yong4",
+      "english": "to use",
+      "pos": [
+        "v",
+        "p",
+        "g"
+      ],
+      "radical": "用",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有",
+      "traditional": "有",
+      "pinyin": "yǒu",
+      "rawPinyin": "you3",
+      "english": "to have; there is",
+      "pos": [
+        "v"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有的",
+      "traditional": "有的",
+      "pinyin": "yǒu de",
+      "rawPinyin": "you3 de5",
+      "english": "(there are) some (who are...)",
+      "pos": [
+        "r"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有名",
+      "traditional": "有名",
+      "pinyin": "yǒu míng",
+      "rawPinyin": "you3 ming2",
+      "english": "famous",
+      "pos": [
+        "a"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有时",
+      "traditional": "有時",
+      "pinyin": "yǒu shí",
+      "rawPinyin": "you3 shi2",
+      "english": "sometimes",
+      "pos": [
+        "d"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有时候",
+      "traditional": "有時候",
+      "pinyin": "yǒu shí hou",
+      "rawPinyin": "you3 shi2 hou5",
+      "english": "sometimes",
+      "pos": [
+        "d"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有些",
+      "traditional": "有些",
+      "pinyin": "yǒu xiē",
+      "rawPinyin": "you3 xie1",
+      "english": "some",
+      "pos": [
+        "r"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有一些",
+      "traditional": "有一些",
+      "pinyin": "yǒu yī xiē",
+      "rawPinyin": "you3 yi1 xie1",
+      "english": "somewhat",
+      "pos": [],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "有用",
+      "traditional": "有用",
+      "pinyin": "yǒu yòng",
+      "rawPinyin": "you3 yong4",
+      "english": "useful",
+      "pos": [
+        "a",
+        "v"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "右",
+      "traditional": "右",
+      "pinyin": "yòu",
+      "rawPinyin": "you4",
+      "english": "(bound form) right; right-hand side",
+      "pos": [
+        "f",
+        "a"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "右边",
+      "traditional": "右邊",
+      "pinyin": "yòu bian",
+      "rawPinyin": "you4 bian5",
+      "english": "right side",
+      "pos": [
+        "f"
+      ],
+      "radical": "口",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "雨",
+      "traditional": "雨",
+      "pinyin": "yǔ",
+      "rawPinyin": "yu3",
+      "english": "rain",
+      "pos": [
+        "n",
+        "g"
+      ],
+      "radical": "雨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "元",
+      "traditional": "元",
+      "pinyin": "Yuán",
+      "rawPinyin": "Yuan2",
+      "english": "surname Yuan",
+      "pos": [
+        "q",
+        "tg"
+      ],
+      "radical": "儿",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "远",
+      "traditional": "遠",
+      "pinyin": "yuǎn",
+      "rawPinyin": "yuan3",
+      "english": "far",
+      "pos": [
+        "a",
+        "ad"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "月",
+      "traditional": "月",
+      "pinyin": "yuè",
+      "rawPinyin": "yue4",
+      "english": "moon",
+      "pos": [
+        "n",
+        "t"
+      ],
+      "radical": "月",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "再",
+      "traditional": "再",
+      "pinyin": "zài",
+      "rawPinyin": "zai4",
+      "english": "again; once more; re-",
+      "pos": [
+        "d",
+        "g"
+      ],
+      "radical": "冂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "再见",
+      "traditional": "再見",
+      "pinyin": "zài jiàn",
+      "rawPinyin": "zai4 jian4",
+      "english": "goodbye",
+      "pos": [
+        "v"
+      ],
+      "radical": "冂",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "在",
+      "traditional": "在",
+      "pinyin": "zài",
+      "rawPinyin": "zai4",
+      "english": "to exist; to be alive",
+      "pos": [
+        "p",
+        "v",
+        "d"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "在家",
+      "traditional": "在家",
+      "pinyin": "zài jiā",
+      "rawPinyin": "zai4 jia1",
+      "english": "to be at home",
+      "pos": [
+        "v"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "早",
+      "traditional": "早",
+      "pinyin": "zǎo",
+      "rawPinyin": "zao3",
+      "english": "early",
+      "pos": [
+        "ad",
+        "a",
+        "tg"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "早饭",
+      "traditional": "早飯",
+      "pinyin": "zǎo fàn",
+      "rawPinyin": "zao3 fan4",
+      "english": "breakfast",
+      "pos": [
+        "n"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "早上",
+      "traditional": "早上",
+      "pinyin": "zǎo shang",
+      "rawPinyin": "zao3 shang5",
+      "english": "early morning",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "怎么",
+      "traditional": "怎麼",
+      "pinyin": "zěn me",
+      "rawPinyin": "zen3 me5",
+      "english": "how?",
+      "pos": [
+        "r"
+      ],
+      "radical": "心",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "站",
+      "traditional": "站",
+      "pinyin": "zhàn",
+      "rawPinyin": "zhan4",
+      "english": "station",
+      "pos": [
+        "v",
+        "n",
+        "q"
+      ],
+      "radical": "立",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "找",
+      "traditional": "找",
+      "pinyin": "zhǎo",
+      "rawPinyin": "zhao3",
+      "english": "to try to find",
+      "pos": [
+        "v"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "找到",
+      "traditional": "找到",
+      "pinyin": "zhǎo dào",
+      "rawPinyin": "zhao3 dao4",
+      "english": "to find",
+      "pos": [
+        "v"
+      ],
+      "radical": "扌",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "这",
+      "traditional": "這",
+      "pinyin": "zhè",
+      "rawPinyin": "zhe4",
+      "english": "(pronoun) this; these",
+      "pos": [
+        "r"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "这边",
+      "traditional": "這邊",
+      "pinyin": "zhè biān",
+      "rawPinyin": "zhe4 bian1",
+      "english": "this side",
+      "pos": [
+        "r"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "这儿",
+      "traditional": "這兒",
+      "pinyin": "zhè r",
+      "rawPinyin": "zhe4 r5",
+      "english": "here",
+      "pos": [
+        "r"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "这里",
+      "traditional": "這裏",
+      "pinyin": "zhè lǐ",
+      "rawPinyin": "zhe4 li3",
+      "english": "variant of 这里",
+      "pos": [
+        "r"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "这些",
+      "traditional": "這些",
+      "pinyin": "zhè xiē",
+      "rawPinyin": "zhe4 xie1",
+      "english": "these",
+      "pos": [
+        "r"
+      ],
+      "radical": "辶",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "着",
+      "traditional": "著",
+      "pinyin": "zhāo",
+      "rawPinyin": "zhao1",
+      "english": "(chess) move",
+      "pos": [
+        "u",
+        "v",
+        "n",
+        "q"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "真",
+      "traditional": "真",
+      "pinyin": "zhēn",
+      "rawPinyin": "zhen1",
+      "english": "really",
+      "pos": [
+        "d",
+        "a",
+        "g"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "真的",
+      "traditional": "真的",
+      "pinyin": "zhēn de",
+      "rawPinyin": "zhen1 de",
+      "english": "really, truly, indeed",
+      "pos": [
+        "d",
+        "a"
+      ],
+      "radical": "目",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "正",
+      "traditional": "正",
+      "pinyin": "zhēng",
+      "rawPinyin": "zheng1",
+      "english": "first month of the lunar year",
+      "pos": [
+        "d",
+        "b",
+        "a",
+        "v"
+      ],
+      "radical": "止",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "正在",
+      "traditional": "正在",
+      "pinyin": "zhèng zài",
+      "rawPinyin": "zheng4 zai4",
+      "english": "just at (that time)",
+      "pos": [
+        "d"
+      ],
+      "radical": "止",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "知道",
+      "traditional": "知道",
+      "pinyin": "zhī dào",
+      "rawPinyin": "zhi1 dao4",
+      "english": "to know; to become aware of",
+      "pos": [
+        "v"
+      ],
+      "radical": "矢",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "知识",
+      "traditional": "知識",
+      "pinyin": "zhī shi",
+      "rawPinyin": "zhi1 shi5",
+      "english": "knowledge",
+      "pos": [
+        "n"
+      ],
+      "radical": "矢",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中",
+      "traditional": "中",
+      "pinyin": "Zhōng",
+      "rawPinyin": "Zhong1",
+      "english": "China",
+      "pos": [
+        "f",
+        "b",
+        "v"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中国",
+      "traditional": "中國",
+      "pinyin": "Zhōng guó",
+      "rawPinyin": "Zhong1 guo2",
+      "english": "China",
+      "pos": [
+        "ns"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中间",
+      "traditional": "中間",
+      "pinyin": "zhōng jiān",
+      "rawPinyin": "zhong1 jian1",
+      "english": "the middle; the inside",
+      "pos": [
+        "f"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中文",
+      "traditional": "中文",
+      "pinyin": "Zhōng wén",
+      "rawPinyin": "Zhong1 wen2",
+      "english": "Chinese language",
+      "pos": [
+        "nz"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中午",
+      "traditional": "中午",
+      "pinyin": "zhōng wǔ",
+      "rawPinyin": "zhong1 wu3",
+      "english": "noon",
+      "pos": [
+        "t"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中学",
+      "traditional": "中學",
+      "pinyin": "zhōng xué",
+      "rawPinyin": "zhong1 xue2",
+      "english": "middle school",
+      "pos": [
+        "n"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "中学生",
+      "traditional": "中學生",
+      "pinyin": "zhōng xué shēng",
+      "rawPinyin": "zhong1 xue2 sheng1",
+      "english": "middle-school student",
+      "pos": [
+        "n"
+      ],
+      "radical": "丨",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "重",
+      "traditional": "重",
+      "pinyin": "chóng",
+      "rawPinyin": "chong2",
+      "english": "to repeat",
+      "pos": [
+        "a",
+        "d",
+        "v",
+        "q",
+        "g"
+      ],
+      "radical": "里",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "重要",
+      "traditional": "重要",
+      "pinyin": "zhòng yào",
+      "rawPinyin": "zhong4 yao4",
+      "english": "important",
+      "pos": [
+        "a"
+      ],
+      "radical": "里",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "住",
+      "traditional": "住",
+      "pinyin": "zhù",
+      "rawPinyin": "zhu4",
+      "english": "to live",
+      "pos": [
+        "v"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "准备",
+      "traditional": "準備",
+      "pinyin": "zhǔn bèi",
+      "rawPinyin": "zhun3 bei4",
+      "english": "preparation",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "冫",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "桌子",
+      "traditional": "桌子",
+      "pinyin": "zhuō zi",
+      "rawPinyin": "zhuo1 zi5",
+      "english": "table",
+      "pos": [
+        "n"
+      ],
+      "radical": "木",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "字",
+      "traditional": "字",
+      "pinyin": "zì",
+      "rawPinyin": "zi4",
+      "english": "letter",
+      "pos": [
+        "n"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "子",
+      "traditional": "子",
+      "pinyin": "zǐ",
+      "rawPinyin": "zi3",
+      "english": "son",
+      "pos": [
+        "g",
+        "q"
+      ],
+      "radical": "子",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "走",
+      "traditional": "走",
+      "pinyin": "zǒu",
+      "rawPinyin": "zou3",
+      "english": "to walk",
+      "pos": [
+        "v"
+      ],
+      "radical": "走",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "走路",
+      "traditional": "走路",
+      "pinyin": "zǒu lù",
+      "rawPinyin": "zou3 lu4",
+      "english": "to walk",
+      "pos": [
+        "v",
+        "vn"
+      ],
+      "radical": "走",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "最",
+      "traditional": "㝡",
+      "pinyin": "zuì",
+      "rawPinyin": "zui4",
+      "english": "variant of 最",
+      "pos": [
+        "d",
+        "g"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "最好",
+      "traditional": "最好",
+      "pinyin": "zuì hǎo",
+      "rawPinyin": "zui4 hao3",
+      "english": "best",
+      "pos": [
+        "d"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "最后",
+      "traditional": "最後",
+      "pinyin": "zuì hòu",
+      "rawPinyin": "zui4 hou4",
+      "english": "final",
+      "pos": [
+        "f"
+      ],
+      "radical": "曰",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "昨天",
+      "traditional": "昨天",
+      "pinyin": "zuó tiān",
+      "rawPinyin": "zuo2 tian1",
+      "english": "yesterday",
+      "pos": [
+        "t"
+      ],
+      "radical": "日",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "左",
+      "traditional": "左",
+      "pinyin": "Zuǒ",
+      "rawPinyin": "Zuo3",
+      "english": "surname Zuo",
+      "pos": [
+        "f",
+        "a"
+      ],
+      "radical": "工",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "左边",
+      "traditional": "左邊",
+      "pinyin": "zuǒ bian",
+      "rawPinyin": "zuo3 bian5",
+      "english": "left",
+      "pos": [
+        "f"
+      ],
+      "radical": "工",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "坐",
+      "traditional": "坐",
+      "pinyin": "Zuò",
+      "rawPinyin": "Zuo4",
+      "english": "surname Zuo",
+      "pos": [
+        "v"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "坐下",
+      "traditional": "坐下",
+      "pinyin": "zuò xia",
+      "rawPinyin": "zuo4 xia5",
+      "english": "to sit down",
+      "pos": [
+        "v"
+      ],
+      "radical": "土",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    },
+    {
+      "hanzi": "做",
+      "traditional": "做",
+      "pinyin": "zuò",
+      "rawPinyin": "zuo4",
+      "english": "to make; to produce",
+      "pos": [
+        "v"
+      ],
+      "radical": "亻",
+      "hskLevel": 1,
+      "meaningViSource": "pending"
+    }
+  ]
+}

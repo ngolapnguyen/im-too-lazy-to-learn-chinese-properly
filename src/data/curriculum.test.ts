@@ -7,9 +7,12 @@ import {
   nodeRequiresConcepts,
 } from '../lib/curriculum'
 import { CHAPTER_NODE_ORDER } from './nodeConcepts'
+import { hsk1Chapters, hsk1NodeOrder } from './curriculum/generated/hsk1-bundle'
+
+const playableChapters = chapters.filter((ch) => !ch.comingSoon && ch.nodes.length > 0)
 
 describe('curriculum concept coverage', () => {
-  for (const ch of chapters) {
+  for (const ch of playableChapters) {
     const lesson = getLesson(ch.id)
     it(`${ch.id}: every node concept is taught in the lesson`, () => {
       expect(lesson, `missing lesson for ${ch.id}`).toBeTruthy()
@@ -40,11 +43,30 @@ describe('curriculum concept coverage', () => {
     })
 
     it(`${ch.id}: declared play order matches chapter nodes`, () => {
-      const order = CHAPTER_NODE_ORDER[ch.id]
+      const order = CHAPTER_NODE_ORDER[ch.id] ?? hsk1NodeOrder[ch.id]
       if (!order) return
       expect(ch.nodes.map((n) => n.id)).toEqual(order)
     })
   }
+
+  it('HSK 1 units follow intro on catalog', () => {
+    const ids = chapters.map((c) => c.id)
+    const ch2 = ids.indexOf('ch2-jqx-radicals')
+    const hsk1 = ids.indexOf(hsk1Chapters[0]!.id)
+    expect(ch2).toBeGreaterThanOrEqual(0)
+    expect(hsk1).toBeGreaterThan(ch2)
+  })
+
+  it('HSK 1 sample unit teaches vocab+grammar before nodes', () => {
+    const ch = hsk1Chapters[0]!
+    const lesson = getLesson(ch.id)!
+    const vocabSlide = lesson.slides.findIndex((s) => s.id.endsWith('-s-vocab'))
+    const grammarSlide = lesson.slides.findIndex((s) => s.id.endsWith('-s-grammar'))
+    expect(vocabSlide).toBeGreaterThanOrEqual(0)
+    expect(grammarSlide).toBeGreaterThan(vocabSlide)
+    const boss = ch.nodes.find((n: (typeof ch.nodes)[number]) => ch.bossNodeIds.includes(n.id))!
+    expect(minLessonSlideForNode(lesson, boss)).toBeGreaterThanOrEqual(grammarSlide)
+  })
 
   it('ch1 first nodes are tone/pinyin before zh/z', () => {
     const ch = chapters.find((c) => c.id === 'ch1-zh-z-tones')!

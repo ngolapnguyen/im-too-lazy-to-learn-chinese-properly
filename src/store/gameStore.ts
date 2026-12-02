@@ -4,6 +4,7 @@ import { chapterLessonComplete } from '../lib/freshStart'
 import { failMessageVi } from '../lib/gameLogic'
 import { defaultProgress, loadProgress, saveProgress } from '../lib/storage'
 import { chapters } from '../data/chapters'
+import { scheduleWordReview, seedFromHanzi } from '../db/reviewDb'
 import { useSettingsStore } from './settingsStore'
 import { computeStars, nodeSegment } from '../lib/chapterFlow'
 import { shouldReduceMotion } from '../lib/motion'
@@ -322,6 +323,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     const isBoss = boss
     const cur = get().currentNode()
     if (cur) {
+      const hz = cur.prompt.hanzi
+      if (hz) {
+        void seedFromHanzi(hz, cur.chapterId)
+        scheduleWordReview(hz, cur.chapterId, cur.id, true)
+      }
       set((s) => ({
         nodeAttempts: {
           ...s.nodeAttempts,
@@ -409,6 +415,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       }
       return next
     })
+    if (node.prompt.hanzi) scheduleWordReview(node.prompt.hanzi, node.chapterId, node.id, false)
     get().recordWrong(node, kind)
     get().triggerShake()
     globalThis.setTimeout?.(() => {

@@ -69,6 +69,11 @@ export interface Chapter {
   nodes: PuzzleNode[]
   warmupNodeIds: string[]
   bossNodeIds: string[]
+  /** intro = Nhập môn pinyin; hsk = syllabus track */
+  track?: 'intro' | 'hsk'
+  hskLevel?: number
+  /** Shown on map, no playable content until generated */
+  comingSoon?: boolean
 }
 
 export interface ReviewItem {

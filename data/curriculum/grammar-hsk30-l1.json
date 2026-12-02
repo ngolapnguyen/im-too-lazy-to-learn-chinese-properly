@@ -1,0 +1,72 @@
+[
+  {
+    "id": "g1-shi",
+    "titleVi": "Câu với 是 (thì là)",
+    "titleZh": "“是”字句",
+    "summaryVi": "A + 是 + B — giới thiệu / nhận diện.",
+    "example": { "hanzi": "我是学生", "pinyin": "wǒ shì xuésheng", "vi": "Tôi là học sinh." }
+  },
+  {
+    "id": "g1-ma",
+    "titleVi": "Câu hỏi với 吗",
+    "titleZh": "“吗”疑问句",
+    "summaryVi": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+    "example": { "hanzi": "你好吗", "pinyin": "nǐ hǎo ma", "vi": "Bạn khỏe không?" }
+  },
+  {
+    "id": "g1-bu",
+    "titleVi": "Phủ định 不",
+    "titleZh": "“不”否定",
+    "summaryVi": "不 + động từ / tính từ — không làm / không …",
+    "example": { "hanzi": "不是", "pinyin": "bú shì", "vi": "không phải" }
+  },
+  {
+    "id": "g1-hen",
+    "titleVi": "很 + tính từ",
+    "titleZh": "“很” + 形容词",
+    "summaryVi": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+    "example": { "hanzi": "很好", "pinyin": "hěn hǎo", "vi": "rất tốt / khá tốt" }
+  },
+  {
+    "id": "g1-numbers",
+    "titleVi": "Số + lượng từ 个",
+    "titleZh": "数词 + 量词",
+    "summaryVi": "Số + 个 + danh từ (người/vật thường gặp).",
+    "example": { "hanzi": "三个人", "pinyin": "sān ge rén", "vi": "ba người" }
+  },
+  {
+    "id": "g1-ne",
+    "titleVi": "Câu hỏi 呢",
+    "titleZh": "“呢”",
+    "summaryVi": "Hỏi lại / tiếp: …你呢？",
+    "example": { "hanzi": "我很好，你呢", "pinyin": "wǒ hěn hǎo, nǐ ne", "vi": "Tôi khỏe, còn bạn?" }
+  },
+  {
+    "id": "g1-zhe-na",
+    "titleVi": "这 / 那",
+    "titleZh": "指示代词",
+    "summaryVi": "这 cái này · 那 cái kia (+ danh từ).",
+    "example": { "hanzi": "这个", "pinyin": "zhè ge", "vi": "cái này" }
+  },
+  {
+    "id": "g1-youshi",
+    "titleVi": "有没有",
+    "titleZh": "有没有",
+    "summaryVi": "Có … không? — có/không có.",
+    "example": { "hanzi": "有没有水", "pinyin": "yǒu méi yǒu shuǐ", "vi": "Có nước không?" }
+  },
+  {
+    "id": "g1-zai",
+    "titleVi": "在 — ở / đang",
+    "titleZh": "“在”",
+    "summaryVi": "在 + nơi / 在 + V — đang làm.",
+    "example": { "hanzi": "在学校", "pinyin": "zài xuéxiào", "vi": "ở trường" }
+  },
+  {
+    "id": "g1-le",
+    "titleVi": "了 (hoàn thành)",
+    "titleZh": "“了”",
+    "summaryVi": "V + 了 — đã / vừa xong (khởi động).",
+    "example": { "hanzi": "吃了", "pinyin": "chī le", "vi": "đã ăn" }
+  }
+]
