@@ -18,7 +18,7 @@ test('fresh save lands on chapter 1 lesson, not quiz', async ({ page }) => {
   })
   await page.reload()
   await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
-  await expect(page.locator('header b').filter({ hasText: 'Bài học · Chương 1' })).toBeVisible({ timeout: 15000 })
+  await expect(page.locator('header b').filter({ hasText: 'Phát âm nền tảng' })).toBeVisible({ timeout: 15000 })
   await expect(page.getByText('Sư phụ Lý')).toBeVisible()
   await expect(page.locator('[data-testid="answer-area"]')).toHaveCount(0)
 })

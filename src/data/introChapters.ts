@@ -9,11 +9,11 @@ export const introChaptersRaw: Chapter[] = [
   {
     id: 'ch1-zh-z-tones',
     phase: 1,
-    title: 'Nhập môn 1 · Rừng trúc',
+    title: 'Phát âm nền tảng 1 · Rừng trúc',
     mapLabel: 'Rừng trúc',
     theme: 'bamboo',
     description:
-      'Bẫy tiếng Việt: zh/z, ch/c, sh/s, thanh 2 vs 3.',
+      'Ngoài từ vựng HSK 3.0 L1 — thanh, nét, bộ, âm đầu zh/z · ch/c · sh/s · b/p (tùy chọn).',
     warmupNodeIds: ['ch1-n09', 'ch1-n03'],
     bossNodeIds: ['ch1-boss-1', 'ch1-boss-2', 'ch1-boss-3'],
     nodes: [
@@ -24,10 +24,10 @@ export const introChaptersRaw: Chapter[] = [
         timeLimitMs: 3000,
         prompt: { hanzi: '知', pinyin: 'zhī', rawPinyin: 'zhi1', meaningVi: 'biết' },
         options: [
-          { keyBinding: '1', label: 'zhī', isCorrect: true },
-          { keyBinding: '2', label: 'zī', isCorrect: false },
-          { keyBinding: '3', label: 'jī', isCorrect: false },
-          { keyBinding: '4', label: 'chī', isCorrect: false },
+          { keyBinding: '1', label: 'zhī', hanzi: '知', rawPinyin: 'zhi1', meaningVi: 'biết', isCorrect: true },
+          { keyBinding: '2', label: 'zī', hanzi: '资', rawPinyin: 'zi1', meaningVi: 'tư bản', isCorrect: false },
+          { keyBinding: '3', label: 'jī', hanzi: '机', rawPinyin: 'ji1', meaningVi: 'máy', isCorrect: false },
+          { keyBinding: '4', label: 'chī', hanzi: '吃', rawPinyin: 'chi1', meaningVi: 'ăn', isCorrect: false },
         ],
         explanation: ch1Explain(
           'Âm zh- (retroflex) lưỡi cong lên vòm — khác z- dental nhẹ. Người Việt hay bỏ qua zh và gộp thành giống ch/tr.',
@@ -44,10 +44,10 @@ export const introChaptersRaw: Chapter[] = [
         timeLimitMs: 3000,
         prompt: { hanzi: '吃', pinyin: 'chī', rawPinyin: 'chi1', meaningVi: 'ăn' },
         options: [
-          { keyBinding: '1', label: 'chī', isCorrect: true },
-          { keyBinding: '2', label: 'cī', isCorrect: false },
-          { keyBinding: '3', label: 'qī', isCorrect: false },
-          { keyBinding: '4', label: 'shī', isCorrect: false },
+          { keyBinding: '1', label: 'chī', hanzi: '吃', rawPinyin: 'chi1', meaningVi: 'ăn', isCorrect: true },
+          { keyBinding: '2', label: 'cí', hanzi: '词', rawPinyin: 'ci2', meaningVi: 'từ (văn)', isCorrect: false },
+          { keyBinding: '3', label: 'qī', hanzi: '七', rawPinyin: 'qi1', meaningVi: 'bảy', isCorrect: false },
+          { keyBinding: '4', label: 'shī', hanzi: '师', rawPinyin: 'shi1', meaningVi: 'thầy', isCorrect: false },
         ],
         explanation: ch1Explain('ch- mạnh và cong; c- giống “c” tiếng Việt nhưng aspirated nhẹ hơn ch.', [
           { hanzi: '吃饭', pinyin: 'chīfàn', vi: 'ăn cơm' },
@@ -94,10 +94,10 @@ export const introChaptersRaw: Chapter[] = [
         timeLimitMs: 3000,
         prompt: { hanzi: '是', pinyin: 'shì', rawPinyin: 'shi4', meaningVi: 'là' },
         options: [
-          { keyBinding: '1', label: 'shì', isCorrect: true },
-          { keyBinding: '2', label: 'sì', isCorrect: false },
-          { keyBinding: '3', label: 'xì', isCorrect: false },
-          { keyBinding: '4', label: 'zhì', isCorrect: false },
+          { keyBinding: '1', label: 'shì', hanzi: '是', rawPinyin: 'shi4', meaningVi: 'là', isCorrect: true },
+          { keyBinding: '2', label: 'sì', hanzi: '四', rawPinyin: 'si4', meaningVi: 'bốn', isCorrect: false },
+          { keyBinding: '3', label: 'xì', hanzi: '细', rawPinyin: 'xi4', meaningVi: 'mảnh', isCorrect: false },
+          { keyBinding: '4', label: 'zhì', hanzi: '志', rawPinyin: 'zhi4', meaningVi: 'chí', isCorrect: false },
         ],
         explanation: ch1Explain('sh- khá giống s Việt nhưng lưỡi cong; s- răng.', [
           { hanzi: '是不是', pinyin: 'shìbushì', vi: 'có phải không' },
@@ -293,16 +293,16 @@ export const introChaptersRaw: Chapter[] = [
         chapterId: 'ch1-zh-z-tones',
         type: 'AUDIO_MINIMAL_PAIR',
         timeLimitMs: 3000,
-        prompt: { hanzi: '薄', pinyin: 'bó', rawPinyin: 'bo2', meaningVi: 'mỏng' },
+        prompt: { hanzi: '爸', pinyin: 'bà', rawPinyin: 'ba4', meaningVi: 'bố' },
         options: [
-          { keyBinding: '1', label: 'bó', isCorrect: true },
-          { keyBinding: '2', label: 'pó', isCorrect: false },
-          { keyBinding: '3', label: 'mó', isCorrect: false },
-          { keyBinding: '4', label: 'fó', isCorrect: false },
+          { keyBinding: '1', label: 'bà', hanzi: '爸', rawPinyin: 'ba4', meaningVi: 'bố', isCorrect: true },
+          { keyBinding: '2', label: 'pà', hanzi: '怕', rawPinyin: 'pa4', meaningVi: 'sợ', isCorrect: false },
+          { keyBinding: '3', label: 'mó', hanzi: '魔', rawPinyin: 'mo2', meaningVi: 'ma', isCorrect: false },
+          { keyBinding: '4', label: 'fó', hanzi: '佛', rawPinyin: 'fo2', meaningVi: 'Phật', isCorrect: false },
         ],
-        explanation: ch1Explain('b- không aspiration; p- có hơi mạnh (như phở).', [
-          { hanzi: '护照', pinyin: 'hùzhào', vi: 'hộ chiếu' },
-          { hanzi: '朋友', pinyin: 'péngyou', vi: 'bạn bè' },
+        explanation: ch1Explain('b- không aspiration; p- có hơi mạnh — như bố (爸) vs sợ (怕).', [
+          { hanzi: '爸爸', pinyin: 'bàba', vi: 'bố' },
+          { hanzi: '害怕', pinyin: 'hàipà', vi: 'sợ hãi' },
         ]),
       },
       {
@@ -351,10 +351,10 @@ export const introChaptersRaw: Chapter[] = [
   {
     id: 'ch2-jqx-radicals',
     phase: 1,
-    title: 'Nhập môn 2 · Thư viện cổ',
+    title: 'Phát âm nền tảng 2 · Thư viện cổ',
     mapLabel: 'Thư viện cổ',
     theme: 'library',
-    description: 'j/q/x, b/p, d/t và 20 bộ cơ bản.',
+    description: 'Tùy chọn — j/q/x, d/t, bộ thủ (không bắt buộc để mở HSK L1).',
     warmupNodeIds: ['ch2-n03', 'ch2-n01'],
     bossNodeIds: ['ch2-boss-1', 'ch2-boss-2', 'ch2-boss-3'],
     nodes: [

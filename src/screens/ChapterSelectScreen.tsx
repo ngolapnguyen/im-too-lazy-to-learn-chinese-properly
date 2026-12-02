@@ -24,6 +24,8 @@ export function ChapterSelectScreen() {
   const chapterStars = useGameStore((s) => s.chapterStars)
   const lessonsSeen = useSettingsStore((s) => s.lessonsSeen)
   const lessonSlideProgress = useSettingsStore((s) => s.lessonSlideProgress)
+  const introFoundationSkipped = useSettingsStore((s) => s.introFoundationSkipped)
+  const patchSettings = useSettingsStore((s) => s.patch)
   const practiceMode = useSettingsStore((s) => s.practiceMode)
   const reviewCount = useGameStore((s) => s.reviewQueue.length)
 
@@ -130,6 +132,25 @@ export function ChapterSelectScreen() {
       </header>
 
       <main className="wrap wide" style={{ paddingTop: '1.25rem', paddingBottom: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        {ch.track === 'intro' ? (
+          <div className="callout sky t-body row" style={{ flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+            <span>
+              <b>Phát âm nền tảng</b> — không nằm trong từ vựng HSK 3.0 L1. Có thể học từng phần hoặc bỏ qua để vào HSK sau khi
+              qua bài thanh tối thiểu.
+            </span>
+            {!introFoundationSkipped ? (
+              <DsButton
+                variant="secondary"
+                onClick={() => patchSettings({ introFoundationSkipped: true })}
+                data-testid="skip-intro-foundation"
+              >
+                Bỏ qua & mở HSK L1
+              </DsButton>
+            ) : (
+              <span className="chip jade">HSK L1 đã mở (bỏ qua nền tảng)</span>
+            )}
+          </div>
+        ) : null}
         <div className="row" style={{ gap: '0.6rem', flexWrap: 'wrap' }}>
           {chapters.map((c, i) => {
             const locked = !isChapterUnlocked(c, completed)

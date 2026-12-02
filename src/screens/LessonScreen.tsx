@@ -15,6 +15,8 @@ import { IconCheck } from '../ds/icons'
 import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGenderShortcut'
 import { HskLexiconRow } from '../ds/HskLexiconRow'
 import { StrokeOrder } from '../components/StrokeOrder'
+import { LessonMinimalPairSection } from '../components/LessonMinimalPairSection'
+import { hydrateLessonDrills } from '../lib/lessonDrills'
 import type { VoiceGender } from '../types/settings'
 
 export function LessonScreen() {
@@ -28,6 +30,7 @@ export function LessonScreen() {
   const voiceGender = useSettingsStore((s) => s.voiceGender)
   const patchSettings = useSettingsStore((s) => s.patch)
   const slide = lesson?.slides[idx]
+  const pairDrills = slide?.minimalPairDrills ? hydrateLessonDrills(slide.minimalPairDrills) : null
   const toneRowRefs = useRef<(HTMLTableRowElement | null)[]>([])
 
   useVoiceGenderShortcut(true)
@@ -218,6 +221,12 @@ export function LessonScreen() {
                   </p>
                 </section>
               </>
+            ) : null}
+
+            {pairDrills?.length ? (
+              <section className="panel">
+                <LessonMinimalPairSection drills={pairDrills} />
+              </section>
             ) : null}
 
             {slide.radicalCompose ? (

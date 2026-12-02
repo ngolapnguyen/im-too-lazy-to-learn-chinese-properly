@@ -1,5 +1,7 @@
 import type { Chapter, PuzzleNode, StageSegment } from '../types/game'
 import { hskLevel1ChapterIds } from './hskChapterOrder'
+import { hsk1IntroFoundationMet } from './introFoundation'
+import { loadSettings } from './settingsStorage'
 
 export function nodeSegment(ch: Chapter, node: PuzzleNode): StageSegment {
   if (ch.bossNodeIds.includes(node.id)) return 'boss'
@@ -20,8 +22,8 @@ export function isChapterUnlocked(ch: Chapter, completed: string[]): boolean {
     const order = hskLevel1ChapterIds()
     const idx = order.indexOf(ch.id)
     if (idx < 0) return false
-    const introDone = completed.includes('ch2-jqx-radicals')
-    if (!introDone) return false
+    const settings = loadSettings()
+    if (!hsk1IntroFoundationMet(settings)) return false
     if (idx === 0) return true
     return completed.includes(order[idx - 1]!)
   }

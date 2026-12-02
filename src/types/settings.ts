@@ -30,6 +30,8 @@ export interface GameSettings {
   nodeTypesPracticed: Record<string, boolean>
   /** Legacy alias for voiceVolume mute */
   soundMuted: boolean
+  /** Skip optional intro pronunciation maps; HSK L1 still needs minimum tone lesson. */
+  introFoundationSkipped?: boolean
 }
 
 export const DEFAULT_SETTINGS: GameSettings = {
@@ -54,4 +56,5 @@ export const DEFAULT_SETTINGS: GameSettings = {
   lessonSlideProgress: {},
   nodeTypesPracticed: {},
   soundMuted: false,
+  introFoundationSkipped: false,
 }

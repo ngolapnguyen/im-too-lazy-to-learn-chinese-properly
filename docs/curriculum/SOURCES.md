@@ -1,5 +1,14 @@
 # HSK 3.0 curriculum data sources
 
+## Syllabus honesty (what is HSK vs our own content)
+
+| Track | In app | Follows HSK 3.0 L1 word list? |
+|-------|--------|-------------------------------|
+| **HSK 3.0 L1 units** | Chapters after intro placeholders / lazy-loaded L1 bundle | **Yes** — vocabulary from `complete-hsk-vocabulary` exclusive L1 JSON; grammar from `grammar-hsk30-l1.json`. |
+| **Phát âm nền tảng** (`ch1-zh-z-tones`, `ch2-jqx-radicals`) | Labeled “Phát âm nền tảng (ngoài danh sách từ HSK)” on map & lessons | **No** — custom pronunciation foundation: tones, stroke order, radicals, minimal-pair traps (zh/z, ch/c, sh/s, b/p, j/q/x, d/t). Optional/skippable; HSK L1 unlock only requires minimum tone/pinyin lesson (slide `ch1-s2`) or explicit skip. |
+
+Trap minimal-pair nodes stay gated until the lesson slide `ch1-s-initial-pairs` (or later slides teaching the same concept id).
+
 ## Vocabulary spine (HSK 3.0, 2021)
 
 | Dataset | URL | License | Use |

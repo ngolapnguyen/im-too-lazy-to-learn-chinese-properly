@@ -83,7 +83,7 @@ describe('curriculum concept coverage', () => {
     expect(idx('ch1-s2')).toBeLessThan(idx('ch1-s-strokes'))
     expect(idx('ch1-s-strokes')).toBeLessThan(idx('ch1-s-structure'))
     expect(idx('ch1-s-structure')).toBeLessThan(idx('ch1-s-radicals'))
-    expect(idx('ch1-s-radicals')).toBeLessThan(idx('ch1-s-visual'))
+    expect(idx('ch1-s-initial-pairs')).toBeLessThan(idx('ch1-s-radicals'))
     const strokeNode = chapters
       .find((c) => c.id === 'ch1-zh-z-tones')!
       .nodes.find((n) => n.id === 'ch1-n04')!

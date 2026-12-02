@@ -27,6 +27,9 @@ export interface PuzzleNode {
   options?: {
     keyBinding: string
     label: string
+    hanzi?: string
+    rawPinyin?: string
+    meaningVi?: string
     audioUrl?: string
     isCorrect: boolean
   }[]
