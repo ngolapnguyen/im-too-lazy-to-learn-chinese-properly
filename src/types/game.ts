@@ -34,12 +34,18 @@ export interface PuzzleNode {
   }
 }
 
+export type StageSegment = 'warmup' | 'challenge' | 'boss'
+
 export interface Chapter {
   id: string
   phase: 1 | 2 | 3
   title: string
   description: string
+  /** Ải theme for background art */
+  theme: 'bamboo' | 'library' | 'mountain' | 'city'
+  mapLabel: string
   nodes: PuzzleNode[]
+  warmupNodeIds: string[]
   bossNodeIds: string[]
 }
 
@@ -60,6 +66,7 @@ export interface ProgressSnapshot {
   /** Reserved for Dexie/FSRS in later milestones */
   reviewQueue: ReviewItem[]
   completedChapters: string[]
+  chapterStars: Record<string, number>
   lastPlayedAt: number
 }
 
@@ -72,5 +79,6 @@ export type GameScreen =
   | 'playing'
   | 'boss'
   | 'chapter-clear'
+  | 'chapter-results'
 
 export type ShortcutMode = 'typing' | 'quick_pick' | 'radical' | 'grid' | 'menu'

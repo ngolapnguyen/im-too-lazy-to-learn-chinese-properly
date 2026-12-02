@@ -1,17 +1,11 @@
 import { useEffect } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
-import type { DifficultyPreset } from '../types/settings'
 import { sfxMenuMove } from '../lib/sfx'
-import { PRESET_HP } from '../lib/gameLogic'
+import { startBgm, stopBgm } from '../lib/bgm'
 import { AppChrome } from '../components/layout/AppChrome'
 import { PixelButton } from '../components/ui/PixelButton'
-
-const DIFF_LABEL: Record<DifficultyPreset, string> = {
-  easy: 'Dễ',
-  medium: 'Trung bình',
-  hard: 'Khó',
-}
+import { AcademyShell } from '../components/layout/AcademyShell'
 
 export function MenuScreen() {
   const menuIndex = useGameStore((s) => s.menuIndex)
@@ -19,23 +13,18 @@ export function MenuScreen() {
   const menuDown = useGameStore((s) => s.menuDown)
   const setMenuIndex = (i: number) => useGameStore.setState({ menuIndex: i })
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
-  const difficulty = useSettingsStore((s) => s.difficulty)
-  const setDifficulty = useSettingsStore((s) => s.setDifficulty)
-  const practiceMode = useSettingsStore((s) => s.practiceMode)
+  const patch = useSettingsStore((s) => s.patch)
 
-  const actions = [
-    () => setScreen('chapter-select'),
-    () => {
-      const order: DifficultyPreset[] = ['easy', 'medium', 'hard']
-      const i = order.indexOf(difficulty)
-      setDifficulty(order[(i + 1) % order.length]!)
-    },
-    () => setScreen('settings'),
-    () => setScreen('tutorial'),
+  const items = [
+    { label: 'Chơi', sub: 'Vào ải — có HP & thời gian', action: () => { patch({ practiceMode: false }); setScreen('chapter-select') } },
+    { label: 'Luyện tập', sub: 'Không trừ HP — ôn thả', action: () => { patch({ practiceMode: true }); setScreen('chapter-select') } },
+    { label: 'Cài đặt', sub: 'Độ khó, âm thanh, CRT', action: () => setScreen('settings') },
   ]
 
   useEffect(() => {
     setShortcutMode('menu')
+    startBgm()
+    return () => stopBgm()
   }, [setShortcutMode])
 
   useEffect(() => {
@@ -52,53 +41,51 @@ export function MenuScreen() {
       }
       if (e.key === 'Enter') {
         e.preventDefault()
-        actions[menuIndex]?.()
+        items[menuIndex]?.action()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [menuIndex, menuDown, difficulty, setDifficulty, setScreen])
-
-  const items = [
-    'Chọn chương (bản đồ)',
-    `Độ khó: ${DIFF_LABEL[difficulty]}`,
-    'Cài đặt',
-    'Xem lại hướng dẫn',
-  ]
-
-  const hp = PRESET_HP[difficulty].hp
+  }, [menuIndex, menuDown, setScreen, patch])
 
   return (
-    <div className="min-h-full flex flex-col game-bg">
+    <AcademyShell theme="menu">
       <AppChrome config={{ settings: true }} />
       <div className="flex flex-col items-center justify-center p-8 flex-1">
-        <h1 className="text-3xl text-[var(--pixel-gold)] mb-2 drop-shadow-[4px_4px_0_#000]">汉语 QUEST</h1>
-        <p className="text-[var(--pixel-muted)] mb-2 text-center max-w-lg text-sm">
-          Pixel puzzle · bàn phím + chuột
-          {practiceMode ? ' · CHẾ ĐỘ LUYỆN' : ''}
-        </p>
-        <p className="text-xs text-[var(--pixel-accent)] mb-8">
-          HP {hp} · Boss {PRESET_HP[difficulty].bossHp}
+        <MenuTitle />
+        <p className="font-body text-sm text-[var(--mist)] max-w-md text-center mb-8">
+          Võ lâm học viện — tân đệ đi ải học Hán ngữ. Phím + chuột đều dùng được.
         </p>
         <ul className="w-full max-w-md space-y-2">
-          {items.map((label, i) => (
-            <li key={label}>
+          {items.map((item, i) => (
+            <li key={item.label}>
               <PixelButton
-                className="w-full flex justify-between"
+                className="w-full flex flex-col items-start gap-1 h-auto py-3"
                 active={i === menuIndex}
                 onClick={() => {
                   setMenuIndex(i)
-                  actions[i]?.()
+                  item.action()
                 }}
               >
-                <span>{label}</span>
-                <span>{i === menuIndex ? '▶' : ''}</span>
+                <span className="text-lg">{item.label}</span>
+                <span className="text-xs text-[var(--mist)] font-body font-normal">{item.sub}</span>
               </PixelButton>
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-xs text-[var(--pixel-muted)]">[J/K] · [Enter] · bấm chuột</p>
+        <p className="mt-8 text-xs text-[var(--mist)]">[J/K] · [Enter] · click</p>
       </div>
+    </AcademyShell>
+  )
+}
+
+function MenuTitle() {
+  return (
+    <div className="mb-6 text-center">
+      <h1 className="text-4xl text-[var(--gold)] drop-shadow-[4px_4px_0_#000] animate-[boss-idle_3s_steps(2)_infinite] font-ui">
+        武 侠 学 院
+      </h1>
+      <p className="text-[var(--jade)] text-sm mt-2 tracking-[0.3em]">HỌC VIỆN VÕ LÂM</p>
     </div>
   )
 }

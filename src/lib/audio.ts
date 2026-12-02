@@ -1,3 +1,105 @@
+import pinyinMap from './pinyinSpeakHanzi.json'
+import manifest from '../data/audioManifest.json'
+import { makeAudioEntryId } from './audioId'
+import { useSettingsStore } from '../store/settingsStore'
+
+type Manifest = {
+  files: Record<string, string>
+  bySpeakText: Record<string, string>
+  byHanziRaw: Record<string, string>
+}
+
+const m = manifest as Manifest
+
+const cache = new Map<string, HTMLAudioElement>()
+let lastFallbackHintAt = 0
+
+export type AudioPlayResult = {
+  usedFallback: boolean
+}
+
+function labelToSpeak(label: string): string {
+  if (/[\u4e00-\u9fff]/.test(label)) return label
+  const key = label.toLowerCase().replace(/\s+/g, '')
+  const mapped = (pinyinMap as Record<string, string>)[key]
+  return mapped ?? label
+}
+
+export function resolveAudioUrl(opts: {
+  audioUrl?: string
+  hanzi?: string
+  pinyin?: string
+  rawPinyin?: string
+  label?: string
+}): string | undefined {
+  if (opts.audioUrl) return opts.audioUrl
+  const speak =
+    opts.hanzi ??
+    (opts.label ? labelToSpeak(opts.label) : labelToSpeak(opts.pinyin ?? opts.rawPinyin ?? ''))
+  if (!speak) return undefined
+  const id = makeAudioEntryId(speak, opts.rawPinyin ?? opts.pinyin)
+  return (
+    m.files[id] ??
+    (opts.hanzi && opts.rawPinyin ? m.byHanziRaw[`${opts.hanzi}|${opts.rawPinyin}`] : undefined) ??
+    (opts.hanzi ? m.byHanziRaw[opts.hanzi] : undefined) ??
+    m.bySpeakText[speak]
+  )
+}
+
+function volumeScale(): number {
+  const { soundMuted, soundVolume } = useSettingsStore.getState()
+  return soundMuted ? 0 : soundVolume
+}
+
+function getOrCreateAudio(url: string): HTMLAudioElement {
+  let el = cache.get(url)
+  if (!el) {
+    el = new Audio(url)
+    el.preload = 'auto'
+    cache.set(url, el)
+  }
+  return el
+}
+
+/** Preload clip; resolves when enough data to play without delay. */
+export async function preloadAudioUrl(url: string): Promise<void> {
+  if (typeof window === 'undefined') return
+  const audio = getOrCreateAudio(url)
+  audio.volume = volumeScale()
+  if (audio.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) return
+
+  return new Promise((resolve, reject) => {
+    const done = () => {
+      cleanup()
+      resolve()
+    }
+    const fail = () => {
+      cleanup()
+      reject(new Error(`preload failed: ${url}`))
+    }
+    const cleanup = () => {
+      audio.removeEventListener('canplaythrough', done)
+      audio.removeEventListener('error', fail)
+    }
+    audio.addEventListener('canplaythrough', done, { once: true })
+    audio.addEventListener('error', fail, { once: true })
+    audio.load()
+  })
+}
+
+export async function preloadNodePrompt(node: {
+  prompt: { audioUrl?: string; hanzi?: string; pinyin?: string; rawPinyin?: string }
+}): Promise<AudioPlayResult> {
+  const url = resolveAudioUrl(node.prompt)
+  if (!url) return { usedFallback: true }
+  try {
+    await preloadAudioUrl(url)
+    return { usedFallback: false }
+  } catch {
+    return { usedFallback: true }
+  }
+}
+
 let speechVoices: SpeechSynthesisVoice[] = []
 
 function refreshVoices(): void {
@@ -18,30 +120,20 @@ function pickZhVoice(): SpeechSynthesisVoice | undefined {
   )
 }
 
-export async function playNodeAudio(opts: {
-  audioUrl?: string
-  hanzi?: string
-  pinyin?: string
-}): Promise<void> {
-  if (opts.audioUrl) {
-    try {
-      const audio = new Audio(opts.audioUrl)
-      await audio.play()
-      return
-    } catch {
-      /* fall through */
-    }
-  }
+export function getAudioFallbackHint(): string | null {
+  if (Date.now() - lastFallbackHintAt > 8000) return null
+  return 'Đang dùng giọng máy (Web Speech) — file MP3 thiếu. Chạy npm run generate-audio.'
+}
 
-  const text = opts.hanzi ?? opts.pinyin ?? ''
-  if (!text || typeof window === 'undefined' || !window.speechSynthesis) return
-
+async function playSpeechFallback(text: string): Promise<void> {
+  lastFallbackHintAt = Date.now()
+  if (typeof window === 'undefined' || !window.speechSynthesis) return
   return new Promise((resolve) => {
     const utter = new SpeechSynthesisUtterance(text)
     utter.lang = 'zh-CN'
     const voice = pickZhVoice()
     if (voice) utter.voice = voice
-    utter.rate = 0.92
+    utter.rate = 0.85
     utter.onend = () => resolve()
     utter.onerror = () => resolve()
     window.speechSynthesis.cancel()
@@ -49,15 +141,40 @@ export async function playNodeAudio(opts: {
   })
 }
 
-export async function playOptionAudio(audioUrl: string | undefined, label: string): Promise<void> {
-  if (audioUrl) {
+export async function playNodeAudio(opts: {
+  audioUrl?: string
+  hanzi?: string
+  pinyin?: string
+  rawPinyin?: string
+  label?: string
+}): Promise<AudioPlayResult> {
+  const url = resolveAudioUrl(opts)
+  const vol = volumeScale()
+
+  if (url && typeof window !== 'undefined') {
     try {
-      const audio = new Audio(audioUrl)
+      const audio = getOrCreateAudio(url)
+      audio.volume = vol
+      audio.currentTime = 0
       await audio.play()
-      return
+      return { usedFallback: false }
     } catch {
       /* fall through */
     }
   }
-  return playNodeAudio({ pinyin: label })
+
+  const text = opts.hanzi ?? labelToSpeak(opts.pinyin ?? '')
+  if (text) await playSpeechFallback(text)
+  return { usedFallback: true }
+}
+
+export async function playOptionAudio(
+  audioUrl: string | undefined,
+  label: string,
+): Promise<AudioPlayResult> {
+  return playNodeAudio({ audioUrl, label, pinyin: label })
+}
+
+export function speakLabelVi(label: string): string {
+  return `Nghe: ${label}`
 }

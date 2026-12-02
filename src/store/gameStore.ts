@@ -4,6 +4,8 @@ import { failMessageVi } from '../lib/gameLogic'
 import { loadProgress, saveProgress } from '../lib/storage'
 import { chapters } from '../data/chapters'
 import { useSettingsStore } from './settingsStore'
+import { computeStars, nodeSegment } from '../lib/chapterFlow'
+import type { BossState } from '../art/sprites/BossArenaSprite'
 
 export interface GameState {
   screen: GameScreen
@@ -26,6 +28,12 @@ export interface GameState {
   timerStartedAt: number | null
   timerCarryMs: number
   paused: boolean
+  combatFx: { boss: BossState; player: 'idle' | 'hit' | 'celebrate' }
+  sessionAttempts: number
+  sessionSuccesses: number
+  sessionMissed: string[]
+  startSessionHp: number
+  chapterStars: Record<string, number>
   /** Reserved hook for FSRS */
   masterySeed: Record<string, number>
   selectChapter: (id: string) => void
@@ -80,6 +88,12 @@ export const useGameStore = create<GameState>((set, get) => ({
   paused: false,
   masterySeed: {},
   menuIndex: 0,
+  combatFx: { boss: 'idle', player: 'idle' },
+  sessionAttempts: 0,
+  sessionSuccesses: 0,
+  sessionMissed: [],
+  startSessionHp: 8,
+  chapterStars: {},
 
   hydrate: () => {
     const p = loadProgress()
@@ -87,6 +101,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       reviewQueue: p.reviewQueue,
       completedChapters: p.completedChapters,
+      chapterStars: p.chapterStars ?? {},
     })
   },
 
@@ -101,6 +116,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       bossRetries: s.bossRetries,
       reviewQueue: s.reviewQueue,
       completedChapters: s.completedChapters,
+      chapterStars: s.chapterStars,
       lastPlayedAt: Date.now(),
     })
   },
@@ -147,9 +163,14 @@ export const useGameStore = create<GameState>((set, get) => ({
       explanationUnlocked: false,
       nodeResolved: false,
       lastMessage: null,
-      timerStartedAt: Date.now(),
+      timerStartedAt: null,
       timerCarryMs: 0,
       paused: false,
+      sessionAttempts: 0,
+      sessionSuccesses: 0,
+      sessionMissed: [],
+      startSessionHp: settings.hp,
+      combatFx: { boss: 'idle', player: 'idle' },
     })
     void firstBossIdx
     get().persist()
@@ -205,13 +226,22 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   onNodeSuccess: () => {
     const boss = get().isBossPhase()
+  const isBoss = boss
     set((s) => ({
       combo: s.combo + 1,
       nodeResolved: true,
       explanationUnlocked: !boss,
       lastMessage: 'Chính xác! [Enter] tiếp',
       timerStartedAt: null,
+      sessionAttempts: s.sessionAttempts + 1,
+      sessionSuccesses: s.sessionSuccesses + 1,
+      combatFx: isBoss
+        ? { boss: 'hit' as BossState, player: 'celebrate' }
+        : { boss: 'idle', player: 'celebrate' },
     }))
+    globalThis.setTimeout?.(() => {
+      useGameStore.setState({ combatFx: { boss: 'idle', player: 'idle' } })
+    }, 500)
   },
 
   onNodeFail: (node, kind, message) => {
@@ -229,6 +259,18 @@ export const useGameStore = create<GameState>((set, get) => ({
         lastMessage: message ?? failMessageVi(kind),
         timerStartedAt: null,
       }
+      const ch0 = chapters.find((c) => c.id === get().selectedChapterId)
+      const cur = ch0?.nodes[s.nodeIndex]
+      const warmup = cur && ch0 ? nodeSegment(ch0, cur) === 'warmup' : false
+
+      next.combatFx = isBoss
+        ? { boss: 'attack', player: 'hit' }
+        : { boss: 'idle', player: 'hit' }
+      next.sessionAttempts = s.sessionAttempts + 1
+      if (cur?.prompt.pinyin) {
+        next.sessionMissed = [...s.sessionMissed, cur.prompt.pinyin]
+      }
+
       if (isBoss) {
         const newBossHp = practice ? s.bossHp : Math.max(0, s.bossHp - 1)
         next.bossHp = newBossHp
@@ -242,9 +284,9 @@ export const useGameStore = create<GameState>((set, get) => ({
           next.timerStartedAt = Date.now()
         }
       } else {
-        const newHp = practice ? s.hp : Math.max(0, s.hp - 1)
+        const newHp = practice || warmup ? s.hp : Math.max(0, s.hp - 1)
         next.hp = newHp
-        if (!practice && newHp === 0) {
+        if (!practice && !warmup && newHp === 0) {
           next.screen = 'chapter-select'
           next.hp = useSettingsStore.getState().hp
         }
@@ -253,6 +295,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     })
     get().recordWrong(node, kind)
     get().triggerShake()
+    globalThis.setTimeout?.(() => {
+      useGameStore.setState({
+        combatFx: { boss: 'idle', player: 'idle' },
+      })
+    }, 450)
   },
 
   advanceNode: () => {
@@ -267,10 +314,16 @@ export const useGameStore = create<GameState>((set, get) => ({
       const lastBossId = ch.bossNodeIds[ch.bossNodeIds.length - 1]
       const current = ch.nodes[s.nodeIndex]
       if (current && current.id === lastBossId) {
+        const acc =
+          s.sessionAttempts > 0 ? s.sessionSuccesses / s.sessionAttempts : 1
+        const stars = computeStars(s.hp, s.startSessionHp, acc)
+        const chapterStars = { ...s.chapterStars, [ch.id]: Math.max(stars, s.chapterStars[ch.id] ?? 0) }
         set({
-          screen: 'chapter-clear',
+          screen: 'chapter-results',
           completedChapters: [...new Set([...s.completedChapters, ch.id])],
+          chapterStars,
           nodeResolved: false,
+          combatFx: { boss: 'defeat', player: 'celebrate' },
         })
         get().persist()
         return true
@@ -278,7 +331,14 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     if (nextIdx >= ch.nodes.length) {
-      set({ screen: 'chapter-clear', nodeResolved: false })
+      const acc = s.sessionAttempts > 0 ? s.sessionSuccesses / s.sessionAttempts : 1
+      const stars = computeStars(s.hp, s.startSessionHp, acc)
+      set({
+        screen: 'chapter-results',
+        chapterStars: { ...s.chapterStars, [ch.id]: Math.max(stars, s.chapterStars[ch.id] ?? 0) },
+        completedChapters: [...new Set([...s.completedChapters, ch.id])],
+        nodeResolved: false,
+      })
       get().persist()
       return true
     }
@@ -291,7 +351,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         nodeResolved: false,
         explanationOpen: false,
         explanationUnlocked: false,
-        timerStartedAt: Date.now(),
+        timerStartedAt: null,
       })
       return true
     }
@@ -302,7 +362,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       explanationOpen: false,
       explanationUnlocked: false,
       lastMessage: null,
-      timerStartedAt: Date.now(),
+      timerStartedAt: null,
       timerCarryMs: 0,
       paused: false,
     })
@@ -315,7 +375,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       explanationOpen: false,
       explanationUnlocked: false,
       lastMessage: null,
-      timerStartedAt: Date.now(),
+      timerStartedAt: null,
       timerCarryMs: 0,
       paused: false,
       shortcutLock: false,
@@ -341,9 +401,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       screen === 'chapter-select'
         ? get().chapters.length - 1
         : screen === 'settings'
-          ? 7
+          ? 9
           : screen === 'menu'
-            ? 3
+            ? 2
             : 1
     set((s) => ({
       menuIndex: Math.max(0, Math.min(max, s.menuIndex + dir)),

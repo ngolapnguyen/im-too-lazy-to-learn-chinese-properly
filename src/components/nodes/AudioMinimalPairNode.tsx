@@ -4,7 +4,6 @@ import { playNodeAudio, playOptionAudio } from '../../lib/audio'
 import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
 import { sfxError, sfxSuccess } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
-import { useSettingsStore } from '../../store/settingsStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 
 export function AudioMinimalPairNode({
@@ -21,8 +20,6 @@ export function AudioMinimalPairNode({
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
   const onSuccess = useGameStore((s) => s.onNodeSuccess)
   const onFail = useGameStore((s) => s.onNodeFail)
-  const autoReplay = useSettingsStore((s) => s.autoReplayAudio)
-
   const replay = async () => {
     await playNodeAudio({
       audioUrl: node.prompt.audioUrl,
@@ -33,9 +30,8 @@ export function AudioMinimalPairNode({
 
   useEffect(() => {
     setShortcutMode('quick_pick')
-    if (autoReplay) void replay()
     return () => setShortcutMode('menu')
-  }, [node.id, setShortcutMode, autoReplay])
+  }, [node.id, setShortcutMode])
 
   const pick = async (binding: string) => {
     if (nodeResolved) return

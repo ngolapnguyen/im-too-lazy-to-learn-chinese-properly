@@ -4,7 +4,7 @@ import { useSettingsStore } from './store/settingsStore'
 import { MenuScreen } from './screens/MenuScreen'
 import { ChapterSelectScreen } from './screens/ChapterSelectScreen'
 import { GameScreen } from './screens/GameScreen'
-import { ChapterClearScreen } from './screens/ChapterClearScreen'
+import { ChapterResultsScreen } from './screens/ChapterResultsScreen'
 import { TutorialScreen } from './screens/TutorialScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
@@ -15,11 +15,17 @@ export default function App() {
   const hydrateSettings = useSettingsStore((s) => s.hydrate)
   const setScreen = useGameStore((s) => s.setScreen)
 
+  const crt = useSettingsStore((s) => s.crtScanlines)
+
   useEffect(() => {
     hydrate()
     hydrateSettings()
     if (!useSettingsStore.getState().tutorialComplete) setScreen('tutorial')
   }, [hydrate, hydrateSettings, setScreen])
+
+  useEffect(() => {
+    document.body.classList.toggle('crt-on', crt)
+  }, [crt])
 
   switch (screen) {
     case 'menu':
@@ -35,8 +41,8 @@ export default function App() {
     case 'playing':
     case 'boss':
       return <GameScreen />
-    case 'chapter-clear':
-      return <ChapterClearScreen />
+    case 'chapter-results':
+      return <ChapterResultsScreen />
     default:
       return <MenuScreen />
   }

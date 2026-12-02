@@ -1,0 +1,246 @@
+/* 16-bit · võ lâm học viện — ~16 color palette */
+:root {
+  --ink: #0c0f1f;
+  --indigo: #1a2340;
+  --indigo-mid: #243055;
+  --indigo-light: #2f3d6b;
+  --vermilion: #e03a2f;
+  --vermilion-dark: #8c1f1a;
+  --paper: #f2e4c8;
+  --paper-dim: #c4b48e;
+  --gold: #e8b84a;
+  --gold-bright: #ffe566;
+  --jade: #3ecf8e;
+  --jade-dim: #26805a;
+  --mist: #6a7a9a;
+  --lantern: #ff9a3c;
+  --shadow: #060810;
+
+  --pixel-bg: var(--ink);
+  --pixel-fg: var(--paper);
+  --pixel-muted: var(--mist);
+  --pixel-accent: var(--jade);
+  --pixel-gold: var(--gold);
+  --pixel-danger: var(--vermilion);
+  --pixel-success: var(--jade);
+  --pixel-border: var(--indigo-light);
+  --pixel-panel: var(--indigo);
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --accent: var(--jade);
+  --danger: var(--vermilion);
+  --success: var(--jade);
+  --muted: var(--mist);
+  --panel: var(--indigo);
+  --border: var(--indigo-light);
+
+  --font-ui: 'Pixelify Sans', system-ui, sans-serif;
+  --font-hanzi: 'Noto Sans SC', 'Pixelify Sans', serif;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
+}
+
+html {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+}
+
+body.crt-on::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12),
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 9998;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-hanzi {
+  font-family: var(--font-hanzi);
+}
+
+.academy-shell {
+  min-height: 100%;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.scene-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scene-content {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-talisman {
+  background: linear-gradient(180deg, #f8ecd4 0%, #e8d4a8 100%);
+  border: 4px solid var(--paper-dim);
+  box-shadow:
+    inset 0 0 0 4px #fff8,
+    8px 8px 0 var(--shadow),
+    0 0 32px rgba(232, 184, 74, 0.15);
+  color: #1a1020;
+  padding: 1.5rem 2rem;
+}
+
+.scroll-talisman .hanzi-hero {
+  font-size: clamp(3rem, 12vw, 5rem);
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 var(--paper-dim);
+}
+
+.rune-slot {
+  background: var(--indigo-mid);
+  border: 4px solid var(--indigo-light);
+  box-shadow: inset 0 4px 0 #0008;
+  font-family: var(--font-ui);
+  color: var(--paper);
+  border-radius: 0;
+}
+
+.rune-slot:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold), inset 0 4px 0 #0008;
+}
+
+.pixel-plaque {
+  background: var(--indigo);
+  border: 4px solid var(--indigo-light);
+  box-shadow:
+    inset -3px -3px 0 #0a0e18,
+    inset 3px 3px 0 var(--indigo-mid),
+    6px 6px 0 var(--shadow);
+}
+
+.pixel-plaque-active {
+  border-color: var(--gold);
+  background: var(--indigo-mid);
+}
+
+.pixel-plaque:hover {
+  border-color: var(--gold-bright);
+}
+
+.qi-bar-track {
+  height: 14px;
+  background: var(--indigo-mid);
+  border: 3px solid var(--indigo-light);
+}
+
+.qi-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--jade-dim), var(--jade), var(--gold-bright));
+  box-shadow: 0 0 8px var(--jade);
+  transition: width 0.2s steps(8);
+}
+
+.combo-pop {
+  animation: combo-pop 0.4s steps(6);
+  color: var(--gold-bright);
+  text-shadow: 2px 2px 0 var(--vermilion-dark);
+}
+
+@keyframes combo-pop {
+  0% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.flash-error {
+  animation: flash-vermillion 0.35s steps(3);
+}
+
+@keyframes flash-vermillion {
+  0%,
+  100% {
+    background: transparent;
+  }
+  50% {
+    background: rgba(224, 58, 47, 0.35);
+  }
+}
+
+.teacher-dialog {
+  background: var(--indigo-mid);
+  border: 4px solid var(--gold);
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.typewriter-cursor::after {
+  content: '▌';
+  animation: blink 0.8s step-end infinite;
+  color: var(--gold);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.map-node-locked {
+  filter: grayscale(0.8) brightness(0.5);
+  opacity: 0.65;
+}
+
+.star-on {
+  color: var(--gold-bright);
+}
+
+.star-off {
+  color: var(--indigo-light);
+}
+
+@keyframes leaf-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-40px, 120px);
+  }
+}
+
+@keyframes lantern-flicker {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes mist-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

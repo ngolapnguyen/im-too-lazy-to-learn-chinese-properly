@@ -40,6 +40,7 @@ describe('gameStore timeout / fail flow', () => {
   })
 
   it('onNodeFail resolves node, unlocks explanation, stops timer', () => {
+    useGameStore.setState({ nodeIndex: 1 })
     const node = useGameStore.getState().currentNode()
     expect(node).toBeTruthy()
     useGameStore.getState().onNodeFail(node!, 'timeout')
@@ -52,19 +53,29 @@ describe('gameStore timeout / fail flow', () => {
     expect(s.hp).toBe(4)
   })
 
+  it('warmup segment does not deduct HP on fail', () => {
+    const node = useGameStore.getState().currentNode()
+    expect(node?.id).toBe('ch1-n01')
+    useGameStore.getState().onNodeFail(node!, 'timeout')
+    expect(useGameStore.getState().hp).toBe(5)
+  })
+
   it('practice mode does not deduct HP on fail', () => {
     useSettingsStore.setState({ practiceMode: true })
+    useGameStore.setState({ nodeIndex: 1 })
     const node = useGameStore.getState().currentNode()
     useGameStore.getState().onNodeFail(node!, 'timeout')
     expect(useGameStore.getState().hp).toBe(5)
   })
 
   it('resetCurrentNode re-enables play', () => {
+    useGameStore.setState({ nodeIndex: 1 })
     const node = useGameStore.getState().currentNode()
     useGameStore.getState().onNodeFail(node!, 'timeout')
     useGameStore.getState().resetCurrentNode()
     const s = useGameStore.getState()
     expect(s.nodeResolved).toBe(false)
-    expect(s.timerStartedAt).not.toBeNull()
+    useGameStore.getState().startTimer()
+    expect(useGameStore.getState().timerStartedAt).not.toBeNull()
   })
 })

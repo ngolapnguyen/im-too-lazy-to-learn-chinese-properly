@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import type { PuzzleNode } from '../../types/game'
 import { playNodeAudio } from '../../lib/audio'
 import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
-import { useSettingsStore } from '../../store/settingsStore'
 import {
   comparePinyinInput,
   formatCompareMessageVi,
@@ -12,6 +11,7 @@ import { sfxError, sfxSuccess, sfxKeyClick } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 import { FocusInput } from '../FocusInput'
+import { ScrollTalisman } from '../../art/ScrollTalisman'
 
 export function StrictPinyinTypingNode({
   node,
@@ -29,8 +29,6 @@ export function StrictPinyinTypingNode({
   const onFail = useGameStore((s) => s.onNodeFail)
   const setMessage = useGameStore((s) => s.setMessage)
   const lastMessage = useGameStore((s) => s.lastMessage)
-  const autoReplay = useSettingsStore((s) => s.autoReplayAudio)
-
   const replay = async () => {
     await playNodeAudio({
       audioUrl: node.prompt.audioUrl,
@@ -43,9 +41,8 @@ export function StrictPinyinTypingNode({
     setShortcutMode('typing')
     setValue('')
     setMessage(null)
-    if (autoReplay) void replay()
     return () => setShortcutMode('menu')
-  }, [node.id, setShortcutMode, setMessage, autoReplay])
+  }, [node.id, setShortcutMode, setMessage])
 
   const submit = () => {
     if (nodeResolved) return
@@ -76,7 +73,10 @@ export function StrictPinyinTypingNode({
   const live = renderMarkedPinyin(value)
 
   return (
-    <div className="p-6 m-4 pixel-panel">
+    <div className="p-6 m-4 pixel-plaque">
+      {node.prompt.hanzi ? (
+        <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={nodeResolved ? node.prompt.pinyin : '???'} />
+      ) : null}
       <p className="text-[var(--muted)] mb-2">GÕ PINYIN · Không tự sửa</p>
       <p className="text-base mb-2">
         Gõ pinyin + số thanh, [Enter] xác nhận

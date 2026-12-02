@@ -5,13 +5,18 @@ const ch1Explain = (breakdown: string, examples: { hanzi: string; pinyin: string
   examples,
 })
 
-export const chapters: Chapter[] = [
+import { applyAudioUrls } from '../lib/applyAudioUrls'
+
+export const chaptersRaw: Chapter[] = [
   {
     id: 'ch1-zh-z-tones',
     phase: 1,
-    title: 'Chương 1 · Zh/Z & thanh điệu',
+    title: 'Chương 1 · Rừng trúc',
+    mapLabel: 'Rừng trúc',
+    theme: 'bamboo',
     description:
-      'Bẫy tiếng Việt: zh/z, ch/c, sh/s, thanh 2 vs 3. Chỉ bàn phím — không chuột.',
+      'Bẫy tiếng Việt: zh/z, ch/c, sh/s, thanh 2 vs 3.',
+    warmupNodeIds: ['ch1-n01', 'ch1-n03'],
     bossNodeIds: ['ch1-boss-1', 'ch1-boss-2', 'ch1-boss-3'],
     nodes: [
       {
@@ -273,8 +278,11 @@ export const chapters: Chapter[] = [
   {
     id: 'ch2-jqx-radicals',
     phase: 1,
-    title: 'Chương 2 · J/Q/X & bộ thủ',
+    title: 'Chương 2 · Thư viện cổ',
+    mapLabel: 'Thư viện cổ',
+    theme: 'library',
     description: 'j/q/x, b/p, d/t và 20 bộ cơ bản.',
+    warmupNodeIds: ['ch2-n01', 'ch2-n03'],
     bossNodeIds: ['ch2-boss-1', 'ch2-boss-2', 'ch2-boss-3'],
     nodes: [
       {
@@ -473,3 +481,5 @@ export const chapters: Chapter[] = [
     ],
   },
 ]
+
+export const chapters = applyAudioUrls(chaptersRaw)

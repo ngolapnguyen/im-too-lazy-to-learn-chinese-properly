@@ -20,8 +20,9 @@ export function getEffectiveTimeLimitMs(
   node: PuzzleNode,
   settings: Pick<GameSettings, 'timerEnabled' | 'timeMultiplier' | 'difficulty' | 'practiceMode'>,
   isBoss: boolean,
+  isWarmup = false,
 ): number | undefined {
-  if (!settings.timerEnabled || settings.practiceMode) return undefined
+  if (isWarmup || !settings.timerEnabled || settings.practiceMode) return undefined
   if (!node.timeLimitMs) return undefined
 
   const mult = settings.timeMultiplier || PRESET_MULTIPLIER[settings.difficulty]

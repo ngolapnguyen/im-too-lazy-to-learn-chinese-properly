@@ -11,7 +11,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "collect-audio": "tsx scripts/collect-audio-entries.ts",
+    "generate-audio": "node scripts/generate-audio.mjs"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
@@ -32,6 +34,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
+    "tsx": "^4.21.0",
     "vitest": "^5.1.2"
   }
 }

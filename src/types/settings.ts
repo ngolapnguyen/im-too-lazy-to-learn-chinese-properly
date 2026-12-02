@@ -14,6 +14,8 @@ export interface GameSettings {
   practiceMode: boolean
   tutorialComplete: boolean
   lessonsSeen: Record<string, boolean>
+  bgmEnabled: boolean
+  crtScanlines: boolean
 }
 
 export const DEFAULT_SETTINGS: GameSettings = {
@@ -29,4 +31,6 @@ export const DEFAULT_SETTINGS: GameSettings = {
   practiceMode: false,
   tutorialComplete: false,
   lessonsSeen: {},
+  bgmEnabled: true,
+  crtScanlines: false,
 }

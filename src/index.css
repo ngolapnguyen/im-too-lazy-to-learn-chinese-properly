@@ -1,187 +1,23 @@
 @import 'tailwindcss';
 
-:root {
-  --pixel-bg: #1a1425;
-  --pixel-bg2: #0f0a18;
-  --pixel-fg: #f4e8d8;
-  --pixel-muted: #9a8f9e;
-  --pixel-accent: #5eead4;
-  --pixel-gold: #ffd447;
-  --pixel-danger: #ff4466;
-  --pixel-success: #7dff8a;
-  --pixel-border: #4a3f5c;
-  --pixel-panel: #261e35;
-  /* legacy aliases */
-  --bg: var(--pixel-bg);
-  --fg: var(--pixel-fg);
-  --accent: var(--pixel-accent);
-  --danger: var(--pixel-danger);
-  --success: var(--pixel-success);
-  --muted: var(--pixel-muted);
-  --panel: var(--pixel-panel);
-  --border: var(--pixel-border);
-}
-
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-}
-
-body {
-  background: var(--pixel-bg);
-  color: var(--pixel-fg);
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
-  image-rendering: pixelated;
-}
-
-.font-hanzi {
-  font-family: 'Noto Sans SC', 'Pixelify Sans', sans-serif;
-}
-
-*:focus {
-  outline: 3px solid var(--pixel-gold);
+*:focus-visible {
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
-.game-bg {
-  background:
-    linear-gradient(180deg, #1f1730 0%, #120c1c 100%),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 4px,
-      rgba(0, 0, 0, 0.15) 4px,
-      rgba(0, 0, 0, 0.15) 8px
-    );
-}
-
-.pixel-panel {
-  background: var(--pixel-panel);
-  border: 4px solid var(--pixel-border);
-  box-shadow:
-    inset -4px -4px 0 #1a1224,
-    inset 4px 4px 0 #3d3250,
-    8px 8px 0 rgba(0, 0, 0, 0.35);
-}
-
 .pixel-hud {
-  background: #1e1630;
-  border-bottom: 4px solid var(--pixel-border);
+  background: var(--indigo);
 }
 
 .hud-label {
   font-size: 0.65rem;
-  color: var(--pixel-muted);
   margin-bottom: 0.25rem;
-  letter-spacing: 0.08em;
-}
-
-.pixel-heart {
-  font-size: 1.25rem;
-  line-height: 1;
-  filter: drop-shadow(2px 2px 0 #000);
-}
-
-.pixel-heart-on {
-  color: var(--pixel-success);
-}
-
-.pixel-heart-boss {
-  color: #e879f9;
-}
-
-.pixel-heart-off {
-  color: #3d2a45;
-}
-
-.combo-meter {
-  font-size: 1.75rem;
-  font-weight: 700;
-  text-shadow: 3px 3px 0 #000;
-}
-
-.timer-track {
-  height: 12px;
-  background: #120a1a;
-  border: 3px solid var(--pixel-border);
-}
-
-.timer-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--pixel-accent), var(--pixel-gold));
-}
-
-.pixel-banner {
-  background: #2a1f3d;
-  border: 3px solid var(--pixel-gold);
-  color: var(--pixel-fg);
-  padding: 0.5rem 0.75rem;
-}
-
-.pixel-btn {
-  border: 4px solid var(--pixel-border);
-  background: #352a48;
-  box-shadow: 4px 4px 0 #000;
-  padding: 0.75rem 1rem;
-}
-
-.pixel-btn-active {
-  border-color: var(--pixel-gold);
-  background: #45355f;
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #000;
-}
-
-input.game-input {
-  font-family: 'Pixelify Sans', monospace;
-  background: #120c1c;
-  border: 4px solid var(--pixel-border);
-  color: var(--pixel-fg);
-}
-
-input.game-input:focus {
-  outline: none;
-  border-color: var(--pixel-gold);
-  box-shadow: 0 0 0 2px var(--pixel-gold);
-}
-
-.map-stage {
-  width: 72px;
-  height: 72px;
-  border: 4px solid var(--pixel-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  background: #2a2038;
-}
-
-.map-stage-active {
-  border-color: var(--pixel-gold);
-  background: #3d2f55;
-  animation: stage-pulse 1.2s ease-in-out infinite;
-}
-
-@keyframes stage-pulse {
-  50% {
-    box-shadow: 0 0 12px var(--pixel-gold);
-  }
-}
-
-.boss-sprite {
-  animation: boss-bob 0.8s steps(2) infinite;
-}
-
-@keyframes boss-bob {
-  50% {
-    transform: translateY(-4px);
-  }
 }
 
 .chrome-btn {
   cursor: pointer;
+  padding: 0.65rem 1rem;
+  color: var(--paper);
   transition:
     transform 0.05s,
     border-color 0.1s,
@@ -189,13 +25,7 @@ input.game-input:focus {
 }
 
 .chrome-btn:hover {
-  border-color: var(--pixel-gold);
-  background: #43355f;
-}
-
-.chrome-btn:focus-visible {
-  border-color: var(--pixel-gold);
-  box-shadow: 0 0 0 2px var(--pixel-gold);
+  border-color: var(--gold);
 }
 
 .chrome-btn:active {
@@ -208,4 +38,45 @@ input.game-input:focus {
 
 .gameplay-root.gameplay-cursor-hidden *:not([data-ui-chrome]):not([data-ui-chrome] *) {
   cursor: none;
+}
+
+.map-stage {
+  width: 80px;
+  height: 80px;
+  border: 4px solid var(--indigo-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  background: var(--indigo-mid);
+  cursor: pointer;
+}
+
+.map-stage-active {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(232, 184, 74, 0.4);
+}
+
+.map-path-line {
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-dasharray: 8 8;
+}
+
+@keyframes boss-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.boss-idle {
+  animation: boss-idle 0.9s steps(2) infinite;
+}
+
+.boss-attack {
+  animation: boss-idle 0.2s steps(2) 2;
 }

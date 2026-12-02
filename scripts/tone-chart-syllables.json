@@ -1,0 +1,7 @@
+[
+  { "id": "tone-ma1", "speakText": "妈", "hanzi": "妈", "pinyin": "mā", "rawPinyin": "ma1", "meaningVi": "mẹ (thanh 1)" },
+  { "id": "tone-ma2", "speakText": "麻", "hanzi": "麻", "pinyin": "má", "rawPinyin": "ma2", "meaningVi": "thanh 2" },
+  { "id": "tone-ma3", "speakText": "马", "hanzi": "马", "pinyin": "mǎ", "rawPinyin": "ma3", "meaningVi": "thanh 3" },
+  { "id": "tone-ma4", "speakText": "骂", "hanzi": "骂", "pinyin": "mà", "rawPinyin": "ma4", "meaningVi": "thanh 4" },
+  { "id": "tone-ma5", "speakText": "吗", "hanzi": "吗", "pinyin": "ma", "rawPinyin": "ma5", "meaningVi": "thanh nhẹ" }
+]

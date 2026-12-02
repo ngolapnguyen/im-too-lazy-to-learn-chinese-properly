@@ -1,0 +1,120 @@
+/**
+ * Collects every speakable clip needed by game data + lessons + tone chart.
+ * Output: scripts/.audio-catalog.json
+ */
+import { writeFileSync } from 'node:fs'
+import { chaptersRaw as chapters } from '../src/data/chapters'
+import { makeAudioEntryId } from '../src/lib/audioId'
+import { chapterLessons } from '../src/data/lessons'
+import pinyinMap from './pinyin-speak-hanzi.json' with { type: 'json' }
+import toneChart from './tone-chart-syllables.json' with { type: 'json' }
+
+export type AudioCatalogEntry = {
+  id: string
+  speakText: string
+  hanzi?: string
+  pinyin?: string
+  rawPinyin?: string
+  voice: 'female' | 'male'
+  rate: string
+  source: string
+}
+
+const FEMALE = 'zh-CN-XiaoxiaoNeural'
+const MALE = 'zh-CN-YunxiNeural'
+
+function add(
+  map: Map<string, AudioCatalogEntry>,
+  speakText: string,
+  source: string,
+  opts?: { hanzi?: string; pinyin?: string; rawPinyin?: string; voice?: 'female' | 'male' },
+) {
+  const text = speakText.trim()
+  if (!text) return
+  const id = makeAudioEntryId(text, opts?.rawPinyin ?? opts?.pinyin)
+  if (map.has(id)) return
+  map.set(id, {
+    id,
+    speakText: text,
+    hanzi: opts?.hanzi,
+    pinyin: opts?.pinyin,
+    rawPinyin: opts?.rawPinyin,
+    voice: opts?.voice ?? 'female',
+    rate: '-15%',
+    source,
+  })
+}
+
+function labelToSpeak(label: string): string {
+  if (/[\u4e00-\u9fff]/.test(label)) return label
+  const key = label.toLowerCase().replace(/\s+/g, '')
+  const mapped = (pinyinMap as Record<string, string>)[key]
+  if (mapped) return mapped
+  const fromKey = Object.entries(pinyinMap as Record<string, string>).find(
+    ([k]) => k.replace(/[0-9]/g, '') === key.replace(/[0-9]/g, ''),
+  )?.[1]
+  return fromKey ?? label
+}
+
+const entries = new Map<string, AudioCatalogEntry>()
+
+for (const t of toneChart) {
+  add(entries, t.speakText, `tone:${t.id}`, {
+    hanzi: t.hanzi,
+    pinyin: t.pinyin,
+    rawPinyin: t.rawPinyin,
+  })
+}
+
+for (const lesson of chapterLessons) {
+  for (const slide of lesson.slides) {
+    if (slide.hanzi) {
+      add(entries, slide.hanzi, `lesson:${slide.id}`, {
+        hanzi: slide.hanzi,
+        pinyin: slide.pinyin,
+      })
+    }
+  }
+}
+
+for (const ch of chapters) {
+  for (const node of ch.nodes) {
+    const p = node.prompt
+    if (p.hanzi) {
+      add(entries, p.hanzi, `node:${node.id}:prompt`, {
+        hanzi: p.hanzi,
+        pinyin: p.pinyin,
+        rawPinyin: p.rawPinyin,
+      })
+    } else if (p.rawPinyin || p.pinyin) {
+      const speak = labelToSpeak(p.pinyin ?? p.rawPinyin ?? '')
+      add(entries, speak, `node:${node.id}:prompt`, {
+        pinyin: p.pinyin,
+        rawPinyin: p.rawPinyin,
+      })
+    }
+    for (const opt of node.options ?? []) {
+      const speak = labelToSpeak(opt.label)
+      add(entries, speak, `node:${node.id}:opt:${opt.keyBinding}`, {
+        hanzi: /[\u4e00-\u9fff]/.test(opt.label) ? opt.label : speak,
+        pinyin: /[\u4e00-\u9fff]/.test(opt.label) ? undefined : opt.label,
+      })
+    }
+    for (const ex of node.explanation.examples) {
+      add(entries, ex.hanzi, `node:${node.id}:ex:${ex.hanzi}`, {
+        hanzi: ex.hanzi,
+        pinyin: ex.pinyin,
+      })
+    }
+  }
+}
+
+const list = [...entries.values()].sort((a, b) => a.id.localeCompare(b.id))
+const out = {
+  generatedAt: new Date().toISOString(),
+  voices: { female: FEMALE, male: MALE },
+  count: list.length,
+  entries: list,
+}
+writeFileSync(new URL('./.audio-catalog.json', import.meta.url), JSON.stringify(out, null, 2))
+console.log(`Wrote ${list.length} audio entries to scripts/.audio-catalog.json`)

@@ -4,13 +4,9 @@ import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
 import type { DifficultyPreset } from '../types/settings'
 import { AppChrome } from '../components/layout/AppChrome'
+import { AcademyShell } from '../components/layout/AcademyShell'
 import { PixelButton } from '../components/ui/PixelButton'
 
-const DIFF_LABEL: Record<DifficultyPreset, string> = {
-  easy: 'Dễ',
-  medium: 'Trung bình',
-  hard: 'Khó',
-}
 
 const ROWS = [
   'difficulty',
@@ -20,8 +16,16 @@ const ROWS = [
   'autoReplayAudio',
   'showPinyinAfterMistake',
   'soundMuted',
+  'bgmEnabled',
+  'crtScanlines',
   'back',
 ] as const
+
+const DIFF_LABEL: Record<DifficultyPreset, string> = {
+  easy: 'Dễ',
+  medium: 'Vừa',
+  hard: 'Khó',
+}
 
 export function SettingsScreen() {
   const menuIndex = useGameStore((s) => s.menuIndex)
@@ -40,6 +44,8 @@ export function SettingsScreen() {
     else if (row === 'showPinyinAfterMistake')
       patch({ showPinyinAfterMistake: !settings.showPinyinAfterMistake })
     else if (row === 'soundMuted') patch({ soundMuted: !settings.soundMuted })
+    else if (row === 'bgmEnabled') patch({ bgmEnabled: !settings.bgmEnabled })
+    else if (row === 'crtScanlines') patch({ crtScanlines: !settings.crtScanlines })
     else if (row === 'difficulty') {
       const order: DifficultyPreset[] = ['easy', 'medium', 'hard']
       const i = order.indexOf(settings.difficulty)
@@ -85,11 +91,14 @@ export function SettingsScreen() {
       value: onOff(settings.showPinyinAfterMistake),
     },
     { row: 'soundMuted', label: 'Tắt tiếng', value: onOff(settings.soundMuted) },
+    { row: 'bgmEnabled', label: 'Nhạc 8-bit', value: onOff(settings.bgmEnabled) },
+    { row: 'crtScanlines', label: 'CRT scanlines', value: onOff(settings.crtScanlines) },
     { row: 'back', label: 'Quay lại menu', value: '' },
   ]
 
   return (
-    <div className="min-h-full flex flex-col game-bg">
+    <AcademyShell theme="menu">
+    <div className="min-h-full flex flex-col">
       <AppChrome config={{ back: { label: 'Menu', onClick: () => setScreen('menu') } }} />
       <div className="p-8 max-w-lg mx-auto w-full flex-1">
         <h2 className="text-xl text-[var(--pixel-gold)] mb-6">⚙ Cài đặt</h2>
@@ -113,6 +122,7 @@ export function SettingsScreen() {
         <p className="text-xs text-[var(--pixel-muted)] mt-6">[J/K] · [Enter] · click</p>
       </div>
     </div>
+    </AcademyShell>
   )
 }
 

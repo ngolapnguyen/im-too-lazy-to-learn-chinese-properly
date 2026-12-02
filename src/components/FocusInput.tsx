@@ -29,7 +29,7 @@ export const FocusInput = forwardRef<
     <input
       ref={innerRef}
       {...props}
-      className={`game-input w-full px-4 py-3 text-lg ${props.className ?? ''}`}
+      className={`rune-slot game-input w-full px-4 py-3 text-lg ${props.className ?? ''}`}
       autoComplete="off"
       autoCapitalize="off"
       spellCheck={false}

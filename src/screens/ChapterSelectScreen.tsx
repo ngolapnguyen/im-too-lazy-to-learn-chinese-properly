@@ -4,6 +4,8 @@ import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
 import { AppChrome } from '../components/layout/AppChrome'
 import { PixelButton } from '../components/ui/PixelButton'
+import { AcademyShell } from '../components/layout/AcademyShell'
+import { isChapterUnlocked } from '../lib/chapterFlow'
 
 export function ChapterSelectScreen() {
   const chapters = useGameStore((s) => s.chapters)
@@ -15,22 +17,27 @@ export function ChapterSelectScreen() {
   const startChapter = useGameStore((s) => s.startChapter)
   const setScreen = useGameStore((s) => s.setScreen)
   const completed = useGameStore((s) => s.completedChapters)
+  const chapterStars = useGameStore((s) => s.chapterStars)
   const lessonsSeen = useSettingsStore((s) => s.lessonsSeen)
+  const practiceMode = useSettingsStore((s) => s.practiceMode)
+
+  const pickChapter = (i: number) => {
+    const ch = chapters[i]
+    if (!ch || !isChapterUnlocked(ch, completed)) return
+    setMenuIndex(i)
+    selectChapter(ch.id)
+  }
 
   const goLesson = (i: number) => {
+    pickChapter(i)
     const ch = chapters[i]
-    if (ch) {
-      selectChapter(ch.id)
-      enterLesson(ch.id)
-    }
+    if (ch) enterLesson(ch.id)
   }
 
   const goPlay = (i: number) => {
+    pickChapter(i)
     const ch = chapters[i]
-    if (ch) {
-      selectChapter(ch.id)
-      startChapter()
-    }
+    if (ch) startChapter()
   }
 
   useEffect(() => {
@@ -58,7 +65,7 @@ export function ChapterSelectScreen() {
   }, [menuIndex, menuDown, chapters, setScreen])
 
   return (
-    <div className="min-h-full flex flex-col game-bg">
+    <AcademyShell theme="mountain">
       <AppChrome
         config={{
           back: { label: 'Menu', onClick: () => setScreen('menu') },
@@ -66,62 +73,63 @@ export function ChapterSelectScreen() {
         }}
       />
       <div className="p-8 flex flex-col items-center flex-1">
-        <h2 className="text-xl text-[var(--pixel-gold)] mb-8">🗺 Chọn màn</h2>
-        <StagePath />
-        <div className="flex gap-16 items-end mt-8 flex-wrap justify-center">
+        <h2 className="text-xl text-[var(--gold)] mb-2 font-ui">Bản đồ ải</h2>
+        <p className="text-xs text-[var(--mist)] font-body mb-6">
+          {practiceMode ? 'Chế độ luyện · không mất HP' : 'Chế độ chính'}
+        </p>
+        <svg width="360" height="120" className="mb-4" aria-hidden>
+          <path d="M 60 60 H 180 L 220 60 H 300" className="map-path-line" fill="none" />
           {chapters.map((ch, i) => (
-            <button
-              type="button"
+            <circle
               key={ch.id}
-              data-ui-chrome=""
-              className="flex flex-col items-center gap-2 bg-transparent border-0 p-0 cursor-pointer"
-              onClick={() => {
-                setMenuIndex(i)
-                goLesson(i)
-              }}
-              onDoubleClick={() => goPlay(i)}
-            >
-              <div className={`map-stage ${i === menuIndex ? 'map-stage-active' : ''}`}>
-                {i + 1}
-              </div>
-              <div className="text-xs max-w-28 text-center text-[var(--pixel-fg)]">
-                {ch.title}
-                {completed.includes(ch.id) ? (
-                  <span className="block text-[var(--pixel-success)]">✓</span>
-                ) : null}
-                {lessonsSeen[ch.id] ? (
-                  <span className="block text-[var(--pixel-muted)]">đã học</span>
-                ) : null}
-              </div>
-            </button>
+              cx={60 + i * 120}
+              cy={60}
+              r={8}
+              fill={isChapterUnlocked(ch, completed) ? 'var(--gold)' : 'var(--indigo-light)'}
+            />
           ))}
+        </svg>
+        <div className="flex gap-12 items-end flex-wrap justify-center">
+          {chapters.map((ch, i) => {
+            const locked = !isChapterUnlocked(ch, completed)
+            const stars = chapterStars[ch.id] ?? 0
+            return (
+              <button
+                type="button"
+                key={ch.id}
+                data-ui-chrome=""
+                disabled={locked}
+                className={`flex flex-col items-center gap-2 bg-transparent border-0 p-0 ${locked ? 'map-node-locked cursor-not-allowed' : 'cursor-pointer'}`}
+                onClick={() => !locked && goLesson(i)}
+                onDoubleClick={() => !locked && goPlay(i)}
+              >
+                <div className={`map-stage ${i === menuIndex ? 'map-stage-active' : ''}`}>
+                  {locked ? '🔒' : i + 1}
+                </div>
+                <div className="text-xs max-w-28 text-center font-body">
+                  <span className="block text-[var(--paper)]">{ch.mapLabel}</span>
+                  <span className="text-[10px] text-[var(--mist)]">{ch.title}</span>
+                  {stars > 0 ? (
+                    <span className="block text-[var(--gold)]">
+                      {'★'.repeat(stars)}
+                      {'☆'.repeat(3 - stars)}
+                    </span>
+                  ) : null}
+                  {lessonsSeen[ch.id] ? (
+                    <span className="block text-[var(--jade)]">đã học</span>
+                  ) : null}
+                </div>
+              </button>
+            )
+          })}
         </div>
-        <div className="flex flex-wrap gap-2 justify-center mt-8">
+        <div className="flex flex-wrap gap-2 justify-center mt-10">
           <PixelButton active onClick={() => goLesson(menuIndex)}>
             Bài học [Enter]
           </PixelButton>
-          <PixelButton onClick={() => goPlay(menuIndex)}>Chơi ngay [P]</PixelButton>
+          <PixelButton onClick={() => goPlay(menuIndex)}>Vào ải [P]</PixelButton>
         </div>
-        <p className="text-xs text-[var(--pixel-muted)] mt-6 max-w-md text-center">
-          Click màn hoặc [J/K] · double-click / [P] chơi bỏ qua bài
-        </p>
       </div>
-    </div>
-  )
-}
-
-function StagePath() {
-  return (
-    <svg width="320" height="40" className="text-[var(--pixel-border)]" aria-hidden>
-      <path
-        d="M 40 20 H 140 M 140 20 L 180 20 M 180 20 H 280"
-        stroke="currentColor"
-        strokeWidth="6"
-        fill="none"
-        strokeDasharray="8 8"
-      />
-      <rect x="36" y="16" width="8" height="8" fill="var(--pixel-gold)" />
-      <rect x="176" y="16" width="8" height="8" fill="var(--pixel-gold)" />
-    </svg>
+    </AcademyShell>
   )
 }

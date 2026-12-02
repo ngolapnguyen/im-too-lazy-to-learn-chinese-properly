@@ -24,7 +24,7 @@ export function PixelButton({
     <button
       type="button"
       data-ui-chrome=""
-      className={`pixel-btn chrome-btn ${active ? 'pixel-btn-active' : ''} ${variantClass} ${className}`}
+      className={`pixel-plaque chrome-btn ${active ? 'pixel-plaque-active' : ''} ${variantClass} ${className}`}
       onClick={(e) => {
         sfxMenuMove()
         onClick?.(e)

@@ -24,6 +24,7 @@ export function defaultProgress(): ProgressSnapshot {
     combo: 0,
     reviewQueue: [],
     completedChapters: [],
+    chapterStars: {},
     lastPlayedAt: Date.now(),
   }
 }
