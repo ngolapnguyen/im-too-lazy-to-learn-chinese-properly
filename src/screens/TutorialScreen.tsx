@@ -16,7 +16,7 @@ export function TutorialScreen() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L' || e.key === 'Enter') {
+      if (e.key === 'ArrowRight' || e.key === 'Enter') {
         e.preventDefault()
         if (idx < tutorialSlides.length - 1) {
           sfxMenuMove()
@@ -27,7 +27,7 @@ export function TutorialScreen() {
           useGameStore.getState().enterLesson(ch)
         }
       }
-      if (e.key === 'ArrowLeft' || e.key === 'h' || e.key === 'H') {
+      if (e.key === 'ArrowLeft') {
         e.preventDefault()
         sfxMenuMove()
         setIdx((i) => Math.max(0, i - 1))
@@ -79,7 +79,7 @@ export function TutorialScreen() {
             <kbd className="key inline">Enter</kbd>tiếp
           </span>
           <span>
-            <kbd className="key inline">H</kbd>lùi
+            <kbd className="key inline">←</kbd>lùi
           </span>
           <span>
             <kbd className="key inline">Esc</kbd>bỏ qua
@@ -89,7 +89,7 @@ export function TutorialScreen() {
 
       <footer className="dock">
         <div className="wrap dock-in">
-          <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} keyHint="H">
+          <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))}>
             Quay lại
           </DsButton>
           <div className="grow" />

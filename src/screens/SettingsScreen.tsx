@@ -100,6 +100,11 @@ export function SettingsScreen() {
             value={settings.autoPlay ? 'BẬT' : 'TẮT'}
             onClick={() => toggle('autoPlay')}
           />
+          <SettingToggle
+            label="Giọng đọc"
+            value={settings.voiceGender === 'male' ? 'Nam' : 'Nữ'}
+            onClick={() => patch({ voiceGender: settings.voiceGender === 'male' ? 'female' : 'male' })}
+          />
         </section>
 
         <section className="stack">

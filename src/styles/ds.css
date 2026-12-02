@@ -267,7 +267,19 @@ button,input{font:inherit;color:inherit}
 .progress-pips i.cur::after{content:""}
 
 /* tone toggle chart */
-.tonechart{width:100%;height:auto;display:block}
+.tonechart{width:100%;height:auto;display:block;border:var(--bw-thin) solid var(--line);display:block}
+.tone-chart-panel{min-width:0}
+.vocab-row{display:grid;grid-template-columns:minmax(2.75rem,auto) minmax(4.25rem,auto) minmax(0,1fr) auto;gap:.65rem 1rem;align-items:center;padding:.65rem .85rem;min-height:2.75rem;background:var(--bg-1);border:var(--bw-thin) solid var(--line)}
+.vocab-row + .vocab-row{margin-top:.5rem}
+table.tbl.lesson{border-collapse:separate;border-spacing:0 .35rem}
+.tbl.lesson tbody tr td{background:var(--bg-1)}
+.vocab-row-compact{padding:.45rem .65rem;min-height:2.5rem;gap:.5rem .75rem}
+.vocab-hanzi{line-height:1.1}
+.vocab-pinyin{line-height:1.1;white-space:nowrap}
+.vocab-meaning{line-height:1.35;min-width:0}
+.vocab-spk{display:flex;justify-content:flex-end}
+.vocab-stack{display:flex;flex-direction:column;gap:.5rem;width:100%}
+.panel .vocab-stack{margin-top:.25rem}
 
 /* ---------- radical / token tiles ---------- */
 .slot-big{width:7rem;height:7rem;display:flex;align-items:center;justify-content:center;background:var(--bg-0);border:var(--bw) dashed var(--edge);

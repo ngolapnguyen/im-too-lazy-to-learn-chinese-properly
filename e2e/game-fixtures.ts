@@ -1,16 +1,26 @@
 import type { NodeType } from '../src/types/game'
 
-/** ch1-zh-z-tones node indices (must match src/data/chapters.ts order) */
+/** ch1-zh-z-tones node indices (must match CHAPTER_NODE_ORDER in src/data/nodeConcepts.ts) */
 export const CH1_NODE_INDEX: Record<string, number> = {
-  'ch1-n01': 0,
-  'ch1-n03': 2,
-  'ch1-n07': 7,
-  'ch1-n08': 8,
-  'ch1-n06b': 6,
-  'ch1-n09b': 10,
-  'ch1-n10b': 12,
-  'ch1-n11b': 14,
+  'ch1-n09': 0,
+  'ch1-n03': 1,
+  'ch1-n09b': 2,
+  'ch1-n01': 3,
+  'ch1-n02': 4,
+  'ch1-n05': 5,
+  'ch1-n12': 6,
+  'ch1-n06': 7,
+  'ch1-n04': 8,
+  'ch1-n07': 9,
+  'ch1-n08': 10,
+  'ch1-n06b': 11,
+  'ch1-n10': 12,
+  'ch1-n10b': 13,
+  'ch1-n11': 14,
+  'ch1-n11b': 15,
   'ch1-boss-1': 16,
+  'ch1-boss-2': 17,
+  'ch1-boss-3': 18,
 }
 
 export function chapterNodeIndex(_chapterId: string, nodeId: string): number {

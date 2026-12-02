@@ -36,6 +36,8 @@ function migrateRaw(raw: LegacyV1): GameSettings {
     timerOn,
     toneColors: base.toneColors ?? true,
     voiceRate: base.voiceRate ?? 1,
+    voiceGender: base.voiceGender ?? 'female',
+    lessonSlideProgress: base.lessonSlideProgress ?? {},
     keyStyle: base.keyStyle ?? 'both',
     selectSubmits: base.selectSubmits ?? false,
   }

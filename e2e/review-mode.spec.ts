@@ -15,7 +15,7 @@ test('arrow review shows read-only panel', async ({ page }) => {
     ;(window as unknown as { __game: { setState: (p: unknown) => void } }).__game.setState({
       screen: 'playing',
       selectedChapterId: 'ch1-zh-z-tones',
-      nodeIndex: 2,
+      nodeIndex: 4,
       nodeResolved: false,
       paused: false,
       hp: 8,

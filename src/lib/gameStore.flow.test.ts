@@ -40,7 +40,7 @@ describe('gameStore timeout / fail flow', () => {
   })
 
   it('onNodeFail resolves node, unlocks explanation, stops timer', () => {
-    useGameStore.setState({ nodeIndex: 1 })
+    useGameStore.setState({ nodeIndex: 3 })
     const node = useGameStore.getState().currentNode()
     expect(node).toBeTruthy()
     useGameStore.getState().onNodeFail(node!, 'timeout')
@@ -55,7 +55,7 @@ describe('gameStore timeout / fail flow', () => {
 
   it('warmup segment does not deduct HP on fail', () => {
     const node = useGameStore.getState().currentNode()
-    expect(node?.id).toBe('ch1-n01')
+    expect(node?.id).toBe('ch1-n09')
     useGameStore.getState().onNodeFail(node!, 'timeout')
     expect(useGameStore.getState().hp).toBe(5)
   })

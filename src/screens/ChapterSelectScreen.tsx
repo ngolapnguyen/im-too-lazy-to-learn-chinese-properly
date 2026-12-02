@@ -23,6 +23,7 @@ export function ChapterSelectScreen() {
   const completed = useGameStore((s) => s.completedChapters)
   const chapterStars = useGameStore((s) => s.chapterStars)
   const lessonsSeen = useSettingsStore((s) => s.lessonsSeen)
+  const lessonSlideProgress = useSettingsStore((s) => s.lessonSlideProgress)
   const practiceMode = useSettingsStore((s) => s.practiceMode)
   const reviewCount = useGameStore((s) => s.reviewQueue.length)
 
@@ -42,11 +43,12 @@ export function ChapterSelectScreen() {
     if (!ch) return []
     return chapterMapNodes(ch, {
       lessonDone: !!lessonsSeen[ch.id],
+      lessonSlideProgress: lessonSlideProgress[ch.id] ?? -1,
       progressNodeIndex,
       focusIndex: mapFocus,
       chapterCompleted: completed.includes(ch.id),
     })
-  }, [ch, lessonsSeen, progressNodeIndex, mapFocus, completed])
+  }, [ch, lessonsSeen, lessonSlideProgress, progressNodeIndex, mapFocus, completed])
 
   const focusedNode = mapNodes[mapFocus]
 
@@ -76,21 +78,21 @@ export function ChapterSelectScreen() {
         setMapFocus(Number(e.key) - 1)
         return
       }
-      if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
+      if (e.key === 'ArrowDown') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(1)
       }
-      if (e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') {
+      if (e.key === 'ArrowUp') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(-1)
       }
-      if (e.key === 'ArrowLeft' || e.key === 'h' || e.key === 'H') {
+      if (e.key === 'ArrowLeft') {
         e.preventDefault()
         setMapFocus((f) => Math.max(0, f - 1))
       }
-      if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L') {
+      if (e.key === 'ArrowRight') {
         e.preventDefault()
         setMapFocus((f) => Math.min(mapNodes.length - 1, f + 1))
       }

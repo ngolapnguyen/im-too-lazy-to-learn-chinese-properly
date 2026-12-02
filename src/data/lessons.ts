@@ -6,10 +6,13 @@ export interface LessonWarmup {
   success: string
 }
 
+import type { ConceptId } from './concepts'
+
 export interface LessonSlide {
   id: string
   title: string
   body: string
+  teachesConcepts?: ConceptId[]
   hanzi?: string
   pinyin?: string
   showToneChart?: boolean
@@ -36,12 +39,14 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s1',
         title: 'Pinyin là gì?',
+        teachesConcepts: ['pinyin-basics'],
         body:
           'Pinyin = phiên âm Latin cho tiếng Trung. Bạn sẽ GÕ pinyin + số thanh, không chọn đáp án bằng chuột. Tiếng Việt cũng có thanh — nhưng quy tắc đặt dấu trên nguyên âm khác.',
       },
       {
         id: 'ch1-s2',
         title: 'Bốn thanh + thanh nhẹ',
+        teachesConcepts: ['tones-chart', 'tone-audio', 'pinyin-typing', 'tone-2-3'],
         body:
           'Tiếng Trung có 4 thanh chính cộng thanh nhẹ (số 5). Nghe từng mẫu bên dưới, quan sát đường cao độ, rồi thử gõ ma1–ma5.',
         showToneChart: true,
@@ -53,37 +58,75 @@ export const chapterLessons: ChapterLesson[] = [
         },
       },
       {
-        id: 'ch1-s3',
-        title: 'Bẫy zh / z',
+        id: 'ch1-s5',
+        title: 'Thanh 2 vs 3',
+        teachesConcepts: ['tone-2-3', 'tone-speaking'],
+        body: 'Ví dụ: má (2) vs mǎ (3). Nghe kỹ độ cao — đây là bẫy số một của người Việt.',
+        hanzi: '马',
+        pinyin: 'mǎ',
+      },
+      {
+        id: 'ch1-s-strokes',
+        title: 'Nét cơ bản & thứ tự viết',
+        teachesConcepts: ['stroke-basics'],
         body:
-          'zh- (知 zhī): đầu lưỡi cong về vòm — KHÁC z- (字 zì) nhẹ ở răng. Người Việt hay gộp thành “ch/tr”.',
+          'Chữ Hán viết bằng nét. Bắt đầu từ hướng CHUNG cho hầu hết chữ: trên xuống dưới · trái sang phải · nhập nét trước, nét che sau (ví dụ nét ngang trên phủ chữ 木 sau khi đã vẽ thân cây). Một số nét bạn sẽ gặp: 一 (ngang), 丨 (dọc), 丿 (phẩy), ㇏ (móc), 𠃍 (khuyên vuông). Chưa cần viết tay — chỉ cần BIẾT có thứ tự, để sau này tách bộ dễ hơn.',
+        hanzi: '木',
+        pinyin: 'mù',
+      },
+      {
+        id: 'ch1-s-structure',
+        title: 'Cấu trúc chữ & bộ thủ là gì',
+        teachesConcepts: ['char-structure', 'radicals-intro'],
+        body:
+          'Hầu hết chữ ghép từ ít nhất hai phần. Ba kiểu hay gặp: 左右 trái–phải (休：亻 + 木), 上下 trên–dưới (明：日 + 月), 包围 bọc ngoài (国：囗 + bên trong). Bộ thủ (radical) = phần gợi ý nghĩa hoặc âm — thường đứng trái hoặc trên. Ví dụ 氵 liên quan nước, 讠 liên quan lời. Ải sau sẽ bắt bạn nhận bộ và ghép bộ — học nét & cấu trúc trước để không “đoán mò”.',
+        hanzi: '明',
+        pinyin: 'míng',
+        radicalCompose: {
+          left: { hanzi: '日', label: 'nhật' },
+          right: { hanzi: '月', label: 'nguyệt' },
+          result: { hanzi: '明', pinyin: 'míng', label: 'sáng' },
+          caption: '上 日 + 下 月 = 明 (左右/上下 tùy font — luôn đọc trái→phải)',
+        },
+      },
+      {
+        id: 'ch1-s3',
+        title: 'Bẫy zh / z (retroflex vs răng)',
+        teachesConcepts: ['zh-z'],
+        body:
+          'zh- (知 zhī): đầu lưỡi cong về vòm miệng — KHÁC hẳn z- (字 zì) nhẹ ở răng. Mẹo cho người Việt: zh không phải “ch” hay “tr”; tưởng tượng lưỡi cuộn nhẹ như phát âm “r” Anh rồi bật “i”. Nghe cặp minimal bên dưới trước khi vào ải.',
         hanzi: '知道',
         pinyin: 'zhīdào',
       },
       {
         id: 'ch1-s4',
         title: 'ch / c và sh / s',
+        teachesConcepts: ['ch-c', 'sh-s'],
         body:
           'ch- cong mạnh (吃 chī) vs c- (词 cí). sh- (是 shì) vs s- (四 sì): sh lưỡi cong, s ở răng.',
-      },
-      {
-        id: 'ch1-s5',
-        title: 'Thanh 2 vs 3',
-        body: 'Ví dụ: má (2) vs mǎ (3). Nghe kỹ độ cao — đây là bẫy số một của người Việt.',
-        hanzi: '马',
-        pinyin: 'mǎ',
+        hanzi: '知道',
+        pinyin: 'zhīdào',
       },
       {
         id: 'ch1-s6',
         title: 'b / p',
+        teachesConcepts: ['b-p'],
         body:
           'b- không hơi ( báo) · p- có hơi mạnh (pó). Giống “b” vs “ph” trong tiếng Việt.',
       },
       {
-        id: 'ch1-s7',
-        title: 'Bộ thủ đầu tiên',
+        id: 'ch1-s-radicals',
+        title: '20 bộ thủ đầu (nhận diện)',
+        teachesConcepts: ['radicals-20', 'visual-glyphs'],
         body:
-          'Chữ Hán ghép từ bộ thủ. Ví dụ “nghỉ” ghép bộ người và bộ cây — bạn sẽ gõ phím bộ thủ theo thứ tự trong trò.',
+          'Chữ Hán ghép từ bộ thủ (hình gợi nghĩa). Học nhận mặt: 人 người · 木 cây · 日 nhật · 月 nguyệt · 水 thủy · 火 hỏa · 土 thổ · 女 nữ · 子 tử · 口 khẩu · 目 mục · 手 thủ · 心 tâm · 口 miệng · 竹 trúc · 糸 mịch · 言 ngôn · 金 kim · 足 túc · 马 mã · 车 xa. Trong ải bạn gõ phím bộ theo thứ tự trái→phải.',
+      },
+      {
+        id: 'ch1-s7',
+        title: 'Ghép bộ thủ',
+        teachesConcepts: ['radical-craft'],
+        body:
+          'Ví dụ “nghỉ” ghép bộ người và bộ cây — bạn sẽ gõ phím bộ thủ theo thứ tự trong trò.',
         hanzi: '休',
         pinyin: 'xiū',
         radicalCompose: {
@@ -96,6 +139,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-audio',
         title: 'Thử: nghe & chọn',
+        teachesConcepts: ['tone-audio'],
         body: 'Ải [Nghe phân biệt]: nghe mẫu, bấm 1–4 (hoặc H/J/K/L). Không cần chuột.',
         warmup: {
           id: 'w-audio',
@@ -107,6 +151,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-type',
         title: 'Thử: gõ pinyin',
+        teachesConcepts: ['pinyin-typing'],
         body: 'Ải [Gõ pinyin]: mỗi âm tiết kết bằng số thanh — 你好 → ni3hao3 (có thể gõ liền hoặc có dấu cách).',
         hanzi: '你好',
         pinyin: 'nǐ hǎo',
@@ -120,6 +165,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-visual',
         title: 'Thử: nhận mặt chữ',
+        teachesConcepts: ['visual-glyphs'],
         body: 'Ải [Nhận mặt chữ]: bốn ô hanzi giống nhau — bấm 1–4.',
         warmup: {
           id: 'w-visual',
@@ -131,6 +177,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-mic',
         title: 'Thử: nói thanh',
+        teachesConcepts: ['tone-speaking'],
         body: 'Ải [Luyện nói]: giữ Space, đọc theo đường cong. Không cần Azure — dùng micro trong trình duyệt.',
         warmup: {
           id: 'w-mic',
@@ -142,6 +189,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-cloze',
         title: 'Thử: điền từ',
+        teachesConcepts: ['cloze-typing', 'u-umlaut'],
         body: 'Ải [Điền pinyin]: gõ pinyin của từ thiếu (kèm số thanh).',
         warmup: {
           id: 'w-cloze',
@@ -153,6 +201,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-token',
         title: 'Thử: sắp xếp câu',
+        teachesConcepts: ['token-reorder'],
         body: 'Ải [Sắp từ]: bấm 1–4 để đặt từ vào ô trống, Enter nộp.',
         warmup: {
           id: 'w-token',
@@ -164,6 +213,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s-syntax',
         title: 'Thử: tìm lỗi ngữ pháp',
+        teachesConcepts: ['syntax-hunt'],
         body: 'Ải [Tìm từ sai]: bấm số trên ô chữ thừa/sai trong câu.',
         warmup: {
           id: 'w-syntax',
@@ -175,6 +225,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch1-s8',
         title: 'Ngữ pháp khởi động',
+        teachesConcepts: ['grammar-svo'],
         body:
           'Trật tự cơ bản: Chủ ngữ + Động từ + Tân ngữ (SVO) giống Việt. Không chia động từ theo thì. Danh từ thường cần lượng từ (measure word): 三个人 sān ge rén.',
       },
@@ -187,6 +238,7 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch2-s1',
         title: 'j / q / x',
+        teachesConcepts: ['j-q-x', 'pinyin-basics', 'tones-chart', 'pinyin-typing'],
         body:
           'j- đầu lưỡi (去 qù KHÔNG phải jù). q- môi tròn + hơi mạnh. x- như “s” môi té (西 xī).',
         hanzi: '东西',
@@ -195,11 +247,31 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch2-s2',
         title: 'd / t',
+        teachesConcepts: ['d-t'],
         body: 'd- (大 dà) không aspiration · t- (他 tā) có hơi — tương tự b/p.',
+      },
+      {
+        id: 'ch2-s-strokes',
+        title: 'Ôn nét & thứ tự viết',
+        teachesConcepts: ['stroke-basics'],
+        body: 'Nhắc lại: trên→dưới, trái→phải, khung trước nội dung sau. Giúp phân biệt 口 (khẩu) vs 日 (nhật) — 日 có nét ngang giữa.',
+      },
+      {
+        id: 'ch2-s-structure',
+        title: 'Ôn cấu trúc chữ',
+        teachesConcepts: ['char-structure', 'radicals-intro'],
+        body: '左+右, 上+下, bọc ngoài — mỗi chữ ít nhất một bộ. Trước khi ghép bộ trong ải, xác định bộ ở đâu (trái? trên? bọc?).',
+      },
+      {
+        id: 'ch2-s-tone',
+        title: 'Nói thanh 3',
+        teachesConcepts: ['tone-speaking', 'tones-chart'],
+        body: 'Ải [Luyện nói]: giữ Space, đọc theo đường cong cao độ.',
       },
       {
         id: 'ch2-s3',
         title: 'ü và phím v',
+        teachesConcepts: ['u-umlaut', 'pinyin-typing'],
         body:
           'Gõ v cho ü: nv3 → nǚ (女). Sau j, q, x, y dùng u thường: ju1, qu4, yu3, xue2.',
         hanzi: '女儿',
@@ -214,12 +286,14 @@ export const chapterLessons: ChapterLesson[] = [
       {
         id: 'ch2-s4',
         title: 'Bộ 人 木 日 月 水 火 土 女 子 口',
+        teachesConcepts: ['radicals-20', 'radicals-intro'],
         body:
           'Học nhận diện bộ: 人 người, 木 cây, 日 mặt trời, 月 trăng, 水 nước, 火 lửa, 土 đất, 女 nữ, 子 con, 口 miệng. Mỗi bộ có phím riêng trong trò.',
       },
       {
         id: 'ch2-s5',
         title: 'Ghép chữ',
+        teachesConcepts: ['radical-craft'],
         body: '好 = nữ + con · 明 = nhật + nguyệt · 林 = cây + cây. Thứ tự trái→phải, trên→dưới.',
         hanzi: '好',
         pinyin: 'hǎo',
@@ -228,6 +302,30 @@ export const chapterLessons: ChapterLesson[] = [
           right: { hanzi: '子', label: 'con' },
           result: { hanzi: '好', pinyin: 'hǎo', label: 'tốt' },
         },
+      },
+      {
+        id: 'ch2-s-visual',
+        title: 'Nhận mặt chữ (口 vs 日)',
+        teachesConcepts: ['visual-glyphs'],
+        body: 'Ải [Nhận mặt chữ]: bốn hanzi gần giống — dùng số 1–4. Soi nét vuông 口 và 日.',
+      },
+      {
+        id: 'ch2-s-cloze',
+        title: 'Điền pinyin trong câu',
+        teachesConcepts: ['cloze-typing'],
+        body: 'Ải [Điền]: gõ pinyin ô trống, kèm số thanh.',
+      },
+      {
+        id: 'ch2-s-token',
+        title: 'Sắp từ thành câu',
+        teachesConcepts: ['token-reorder', 'grammar-svo'],
+        body: 'Ải [Sắp từ]: bấm số để đặt từ vào chỗ trống.',
+      },
+      {
+        id: 'ch2-s-syntax',
+        title: 'Tìm từ sai',
+        teachesConcepts: ['syntax-hunt'],
+        body: 'Ải [Tìm lỗi]: chọn ô chữ không hợp ngữ pháp.',
       },
     ],
   },
@@ -244,7 +342,7 @@ export const tutorialSlides: LessonSlide[] = [
     id: 'tut-2',
     title: 'Phím cơ bản',
     body:
-      '[Enter] xác nhận · [P]/[Esc] tạm dừng · [Tab] giải thích (khi mở khóa) · [R] nghe · [J/K] menu.',
+      '[Enter] xác nhận · [P]/[Esc] tạm dừng · [Tab] giải thích (khi mở khóa) · [R] nghe · [↑↓] menu · [V] đổi giọng.',
   },
   {
     id: 'tut-3',

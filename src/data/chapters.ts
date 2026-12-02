@@ -6,6 +6,8 @@ const ch1Explain = (breakdown: string, examples: { hanzi: string; pinyin: string
 })
 
 import { applyAudioUrls } from '../lib/applyAudioUrls'
+import { CHAPTER_NODE_ORDER } from './nodeConcepts'
+import { reorderChapterNodes } from '../lib/curriculum'
 
 export const chaptersRaw: Chapter[] = [
   {
@@ -16,7 +18,7 @@ export const chaptersRaw: Chapter[] = [
     theme: 'bamboo',
     description:
       'Bẫy tiếng Việt: zh/z, ch/c, sh/s, thanh 2 vs 3.',
-    warmupNodeIds: ['ch1-n01', 'ch1-n03'],
+    warmupNodeIds: ['ch1-n09', 'ch1-n03'],
     bossNodeIds: ['ch1-boss-1', 'ch1-boss-2', 'ch1-boss-3'],
     nodes: [
       {
@@ -357,7 +359,7 @@ export const chaptersRaw: Chapter[] = [
     mapLabel: 'Thư viện cổ',
     theme: 'library',
     description: 'j/q/x, b/p, d/t và 20 bộ cơ bản.',
-    warmupNodeIds: ['ch2-n01', 'ch2-n03'],
+    warmupNodeIds: ['ch2-n03', 'ch2-n01'],
     bossNodeIds: ['ch2-boss-1', 'ch2-boss-2', 'ch2-boss-3'],
     nodes: [
       {
@@ -628,4 +630,9 @@ export const chaptersRaw: Chapter[] = [
   },
 ]
 
-export const chapters = applyAudioUrls(chaptersRaw)
+const orderedRaw = chaptersRaw.map((ch) => {
+  const order = CHAPTER_NODE_ORDER[ch.id]
+  return order ? reorderChapterNodes(ch, order) : ch
+})
+
+export const chapters = applyAudioUrls(orderedRaw)

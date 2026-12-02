@@ -3,13 +3,30 @@ import pinyinMap from './pinyinSpeakHanzi.json'
 import manifest from '../data/audioManifest.json'
 import { makeAudioEntryId } from './audioId'
 
+type VoiceMap = Record<string, string>
 type Manifest = {
   files: Record<string, string>
-  bySpeakText: Record<string, string>
-  byHanziRaw: Record<string, string>
+  bySpeakText: VoiceMap | { female: VoiceMap; male: VoiceMap }
+  byHanziRaw: VoiceMap | { female: VoiceMap; male: VoiceMap }
 }
 
 const m = manifest as Manifest
+
+function pickVoiceMap(field: Manifest['bySpeakText'] | Manifest['byHanziRaw']): VoiceMap {
+  if (
+    typeof field === 'object' &&
+    field !== null &&
+    'female' in field &&
+    'male' in field &&
+    typeof (field as { female: unknown }).female === 'object'
+  ) {
+    return (field as { female: VoiceMap }).female
+  }
+  return field as VoiceMap
+}
+
+const bySpeakText = pickVoiceMap(m.bySpeakText)
+const byHanziRaw = pickVoiceMap(m.byHanziRaw)
 
 function labelToSpeak(label: string): string {
   if (/[\u4e00-\u9fff]/.test(label)) return label
@@ -21,11 +38,11 @@ function labelToSpeak(label: string): string {
 function urlForSpeak(speakText: string, rawPinyin?: string, hanzi?: string): string | undefined {
   const id = makeAudioEntryId(speakText, rawPinyin)
   if (m.files[id]) return m.files[id]
-  if (hanzi && rawPinyin && m.byHanziRaw[`${hanzi}|${rawPinyin}`]) {
-    return m.byHanziRaw[`${hanzi}|${rawPinyin}`]
+  if (hanzi && rawPinyin && byHanziRaw[`${hanzi}|${rawPinyin}`]) {
+    return byHanziRaw[`${hanzi}|${rawPinyin}`]
   }
-  if (hanzi && m.byHanziRaw[hanzi]) return m.byHanziRaw[hanzi]
-  if (m.bySpeakText[speakText]) return m.bySpeakText[speakText]
+  if (hanzi && byHanziRaw[hanzi]) return byHanziRaw[hanzi]
+  if (bySpeakText[speakText]) return bySpeakText[speakText]
   return undefined
 }
 

@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getLesson } from '../data/lessons'
 import type { LessonWarmup } from '../data/lessons'
 import { toneChartExamples } from '../data/toneExamples'
 import { sfxMenuMove, sfxSuccess } from '../lib/sfx'
 import { useGameStore } from '../store/gameStore'
+import { useSettingsStore } from '../store/settingsStore'
 import { ToneChart } from '../art/diagrams/ToneChart'
 import { RadicalComposition } from '../art/diagrams/RadicalComposition'
 import { PixelArt } from '../art/pixel/PixelArt'
@@ -11,6 +12,8 @@ import { DsButton } from '../ds/Button'
 import { SpeakerButton } from '../ds/SpeakerButton'
 import { ToneGlyph } from '../ds/ToneGlyph'
 import { IconCheck } from '../ds/icons'
+import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGenderShortcut'
+import type { VoiceGender } from '../types/settings'
 
 export function LessonScreen() {
   const chapterId = useGameStore((s) => s.selectedChapterId)
@@ -19,12 +22,22 @@ export function LessonScreen() {
   const [warmupDone, setWarmupDone] = useState<Record<string, boolean>>({})
   const finishLessonAndStart = useGameStore((s) => s.finishLessonAndStart)
   const setScreen = useGameStore((s) => s.setScreen)
+  const markLessonSlideProgress = useSettingsStore((s) => s.markLessonSlideProgress)
+  const voiceGender = useSettingsStore((s) => s.voiceGender)
+  const patchSettings = useSettingsStore((s) => s.patch)
   const slide = lesson?.slides[idx]
+  const toneRowRefs = useRef<(HTMLTableRowElement | null)[]>([])
+
+  useVoiceGenderShortcut(true)
 
   useEffect(() => {
     setIdx(0)
     setWarmupDone({})
   }, [chapterId])
+
+  useEffect(() => {
+    if (chapterId) markLessonSlideProgress(chapterId, idx)
+  }, [chapterId, idx, markLessonSlideProgress])
 
   useEffect(() => {
     if (!slide) return
@@ -40,7 +53,7 @@ export function LessonScreen() {
         return
       }
       const canAdvance = !slide.warmup || warmupDone[slide.warmup.id]
-      if (e.key === 'Enter' || e.key === 'l' || e.key === 'L' || e.key === 'ArrowRight') {
+      if (e.key === 'Enter' || e.key === 'ArrowRight') {
         e.preventDefault()
         if (!lesson || !canAdvance) return
         if (idx < lesson.slides.length - 1) {
@@ -50,7 +63,7 @@ export function LessonScreen() {
           finishLessonAndStart()
         }
       }
-      if (e.key === 'h' || e.key === 'H' || e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowLeft') {
         e.preventDefault()
         sfxMenuMove()
         setIdx((i) => Math.max(0, i - 1))
@@ -76,6 +89,16 @@ export function LessonScreen() {
             <span>{chTitle}</span>
           </div>
           <div className="grow" />
+          <button
+            type="button"
+            className="chip sky"
+            title="Đổi giọng đọc (V)"
+            onClick={() =>
+              patchSettings({ voiceGender: (voiceGender === 'female' ? 'male' : 'female') as VoiceGender })
+            }
+          >
+            Giọng: {voiceGenderLabel(voiceGender)} <kbd className="key inline">V</kbd>
+          </button>
           <DsButton variant="ghost" onClick={() => setScreen('chapter-select')}>
             Bản đồ
           </DsButton>
@@ -112,45 +135,74 @@ export function LessonScreen() {
             </div>
 
             {slide.showToneChart ? (
-              <section className="panel">
-                <ToneChart focusIndex={idx === 1 ? 3 : undefined} />
-                <table className="tbl lesson" style={{ marginTop: '1rem' }}>
-                  <thead>
-                    <tr>
-                      <th>Thanh</th>
-                      <th>Pinyin</th>
-                      <th>Đường</th>
-                      <th>Hán</th>
-                      <th>Nghĩa</th>
-                      <th>Ghi chú</th>
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {toneChartExamples.map((row) => (
-                      <tr key={row.num}>
-                        <td>
-                          <span className={`tone-tag t${row.num}`}>{row.num}</span>
-                        </td>
-                        <td>
-                          <span className="t-pinyin">{row.pinyin}</span>
-                        </td>
-                        <td>
-                          <ToneGlyph tone={Number(row.num) as 1 | 2 | 3 | 4 | 5} />
-                        </td>
-                        <td className="hanzi" style={{ fontSize: '1.75rem' }}>
-                          {row.hanzi}
-                        </td>
-                        <td>{row.meaningVi}</td>
-                        <td className="muted t-small">{row.label}</td>
-                        <td style={{ textAlign: 'right' }}>
-                          <SpeakerButton label={row.pinyin} hanzi={row.hanzi} rawPinyin={row.rawPinyin} />
-                        </td>
+              <>
+                <section className="panel">
+                  <ToneChart
+                    focusIndex={idx === 1 ? 3 : undefined}
+                    onToneKey={(n) => {
+                      const row = toneRowRefs.current[n - 1]
+                      row?.querySelector<HTMLButtonElement>('.spk')?.click()
+                    }}
+                  />
+                </section>
+                <section className="panel">
+                  <div className="panel-title">
+                    <h2 className="t-h2" style={{ margin: 0 }}>
+                      Nghe thử cùng âm “ma”
+                    </h2>
+                  </div>
+                  <table className="tbl lesson" data-testid="tone-vocab-table">
+                    <thead>
+                      <tr>
+                        <th>Thanh</th>
+                        <th>Pinyin</th>
+                        <th>Đường</th>
+                        <th>Hán</th>
+                        <th>Nghĩa</th>
+                        <th>Ghi chú</th>
+                        <th />
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </section>
+                    </thead>
+                    <tbody>
+                      {toneChartExamples.map((row, i) => (
+                        <tr
+                          key={row.num}
+                          ref={(el) => {
+                            toneRowRefs.current[i] = el
+                          }}
+                        >
+                          <td>
+                            <span className={`tone-tag t${row.num}`}>{row.num}</span>
+                          </td>
+                          <td>
+                            <span className="t-pinyin">{row.pinyin}</span>
+                          </td>
+                          <td>
+                            <ToneGlyph tone={Number(row.num) as 1 | 2 | 3 | 4 | 5} />
+                          </td>
+                          <td className="hanzi" style={{ fontSize: '1.75rem' }}>
+                            {row.hanzi}
+                          </td>
+                          <td>{row.meaningVi}</td>
+                          <td className="muted t-small">{row.label}</td>
+                          <td style={{ textAlign: 'right' }}>
+                            <SpeakerButton
+                              size="sm"
+                              label={row.pinyin}
+                              hanzi={row.hanzi}
+                              rawPinyin={row.rawPinyin}
+                            />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="t-small faint" style={{ marginTop: '1rem' }}>
+                    Gõ số <span className="mono">1</span>–<span className="mono">5</span> để nghe mẫu
+                    tương ứng.
+                  </p>
+                </section>
+              </>
             ) : null}
 
             {slide.radicalCompose ? (
@@ -159,11 +211,22 @@ export function LessonScreen() {
               </section>
             ) : null}
 
-            {slide.hanzi ? (
-              <section className="panel inset row" style={{ gap: '1rem', flexWrap: 'wrap' }}>
-                <span className="t-hanzi-m hanzi">{slide.hanzi}</span>
-                <span className="t-pinyin">{slide.pinyin}</span>
-                <SpeakerButton label={slide.pinyin ?? slide.hanzi} hanzi={slide.hanzi} pinyin={slide.pinyin} />
+            {slide.hanzi && !slide.showToneChart ? (
+              <section className="panel inset vocab-stack">
+                <div className="vocab-row">
+                  <span className="vocab-hanzi hanzi t-hanzi-m" lang="zh-Hans">
+                    {slide.hanzi}
+                  </span>
+                  <span className="vocab-pinyin t-pinyin">{slide.pinyin}</span>
+                  <span className="vocab-meaning" />
+                  <div className="vocab-spk">
+                    <SpeakerButton
+                      label={slide.pinyin ?? slide.hanzi}
+                      hanzi={slide.hanzi}
+                      pinyin={slide.pinyin}
+                    />
+                  </div>
+                </div>
               </section>
             ) : null}
 
@@ -176,9 +239,6 @@ export function LessonScreen() {
         <div className="wrap wide dock-in">
           <div className="hints">
             <span>
-              <kbd className="key inline">H</kbd>lùi
-            </span>
-            <span>
               <kbd className="key inline">←</kbd>
               <kbd className="key inline">→</kbd>trang
             </span>
@@ -186,11 +246,14 @@ export function LessonScreen() {
               <kbd className="key inline">Enter</kbd>tiếp
             </span>
             <span>
+              <kbd className="key inline">V</kbd>giọng
+            </span>
+            <span>
               <kbd className="key inline">Esc</kbd>bản đồ
             </span>
           </div>
           <div style={{ flex: 1 }} />
-          <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} keyHint="H">
+          <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))}>
             Quay lại
           </DsButton>
           <DsButton
@@ -209,14 +272,6 @@ export function LessonScreen() {
       </footer>
     </div>
   )
-}
-
-/** Avoid shadowing HTML motion element */
-function motion(props: React.PropsWithChildren<{ className?: string; style?: React.CSSProperties }>) {
-  return <motion.div {...props}>{props.children}</motion.div>
-}
-motion.div = function Div(props: React.PropsWithChildren<{ className?: string; style?: React.CSSProperties }>) {
-  return <div className={props.className} style={props.style}>{props.children}</div>
 }
 
 function WarmupBlock({ warmup, done }: { warmup: LessonWarmup; done: boolean }) {

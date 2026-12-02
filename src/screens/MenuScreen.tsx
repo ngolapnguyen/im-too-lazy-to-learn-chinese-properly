@@ -99,12 +99,12 @@ export function MenuScreen() {
         e.preventDefault()
         setScreen('tutorial')
       }
-      if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
+      if (e.key === 'ArrowDown') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(1)
       }
-      if (e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') {
+      if (e.key === 'ArrowUp') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(-1)

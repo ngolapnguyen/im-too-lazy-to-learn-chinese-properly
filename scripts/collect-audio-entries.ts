@@ -139,6 +139,14 @@ for (const ch of chapters) {
   }
 }
 
+for (const base of [...entries.values()]) {
+  if (base.voice === 'male') continue
+  const maleId = `${base.id}__male`
+  if (!entries.has(maleId)) {
+    entries.set(maleId, { ...base, id: maleId, voice: 'male' })
+  }
+}
+
 const list = [...entries.values()].sort((a, b) => a.id.localeCompare(b.id))
 const out = {
   generatedAt: new Date().toISOString(),

@@ -3,13 +3,42 @@ import manifest from '../data/audioManifest.json'
 import { makeAudioEntryId } from './audioId'
 import { useSettingsStore } from '../store/settingsStore'
 
+type VoiceMap = Record<string, string>
 type Manifest = {
   files: Record<string, string>
-  bySpeakText: Record<string, string>
-  byHanziRaw: Record<string, string>
+  bySpeakText: VoiceMap | { female: VoiceMap; male: VoiceMap }
+  byHanziRaw: VoiceMap | { female: VoiceMap; male: VoiceMap }
 }
 
 const m = manifest as Manifest
+
+function activeVoice(): 'female' | 'male' {
+  return useSettingsStore.getState().voiceGender ?? 'female'
+}
+
+function isNestedVoiceMap(
+  field: Manifest['bySpeakText'] | Manifest['byHanziRaw'],
+): field is { female: VoiceMap; male: VoiceMap } {
+  return (
+    typeof field === 'object' &&
+    field !== null &&
+    'female' in field &&
+    'male' in field &&
+    typeof (field as { female: unknown }).female === 'object' &&
+    typeof (field as { male: unknown }).male === 'object'
+  )
+}
+
+function voiceMap(
+  field: Manifest['bySpeakText'] | Manifest['byHanziRaw'],
+): VoiceMap | undefined {
+  if (!field) return undefined
+  if (isNestedVoiceMap(field)) {
+    const g = activeVoice()
+    return field[g] ?? field.female
+  }
+  return field as VoiceMap
+}
 
 const cache = new Map<string, HTMLAudioElement>()
 let lastFallbackHintAt = 0
@@ -38,11 +67,16 @@ export function resolveAudioUrl(opts: {
     (opts.label ? labelToSpeak(opts.label) : labelToSpeak(opts.pinyin ?? opts.rawPinyin ?? ''))
   if (!speak) return undefined
   const id = makeAudioEntryId(speak, opts.rawPinyin ?? opts.pinyin)
+  const byHanzi = voiceMap(m.byHanziRaw)
+  const bySpeak = voiceMap(m.bySpeakText)
+  const maleId = `${id}__male`
+  const files = m.files
   return (
-    m.files[id] ??
-    (opts.hanzi && opts.rawPinyin ? m.byHanziRaw[`${opts.hanzi}|${opts.rawPinyin}`] : undefined) ??
-    (opts.hanzi ? m.byHanziRaw[opts.hanzi] : undefined) ??
-    m.bySpeakText[speak]
+    (activeVoice() === 'male' ? files[maleId] : undefined) ??
+    files[id] ??
+    (opts.hanzi && opts.rawPinyin ? byHanzi?.[`${opts.hanzi}|${opts.rawPinyin}`] : undefined) ??
+    (opts.hanzi ? byHanzi?.[opts.hanzi] : undefined) ??
+    bySpeak?.[speak]
   )
 }
 

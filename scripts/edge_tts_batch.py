@@ -85,15 +85,19 @@ async def run_batch(catalog_path: Path, audio_dir: Path, skip_existing: bool, co
         "generatedAt": data.get("generatedAt"),
         "voices": data.get("voices"),
         "files": {e["id"]: f"/audio/{e['id']}.mp3" for e in entries},
-        "bySpeakText": {},
-        "byHanziRaw": {},
+        "bySpeakText": {"female": {}, "male": {}},
+        "byHanziRaw": {"female": {}, "male": {}},
     }
     for e in entries:
-        manifest["bySpeakText"][e["speakText"]] = manifest["files"][e["id"]]
+        v = e.get("voice", "female")
+        if v not in manifest["bySpeakText"]:
+            v = "female"
+        url = manifest["files"][e["id"]]
+        manifest["bySpeakText"][v][e["speakText"]] = url
         if e.get("hanzi") and e.get("rawPinyin"):
-            manifest["byHanziRaw"][f"{e['hanzi']}|{e['rawPinyin']}"] = manifest["files"][e["id"]]
+            manifest["byHanziRaw"][v][f"{e['hanzi']}|{e['rawPinyin']}"] = url
         if e.get("hanzi"):
-            manifest["byHanziRaw"][e["hanzi"]] = manifest["files"][e["id"]]
+            manifest["byHanziRaw"][v][e["hanzi"]] = url
 
     manifest_path = audio_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -1,6 +1,7 @@
 export type DifficultyPreset = 'easy' | 'medium' | 'hard'
 export type FontSize = 's' | 'm' | 'l'
 export type KeyStyle = 'num' | 'hjkl' | 'both'
+export type VoiceGender = 'female' | 'male'
 
 export interface GameSettings {
   difficulty: DifficultyPreset
@@ -9,6 +10,8 @@ export interface GameSettings {
   toneColors: boolean
   voiceVolume: number
   voiceRate: number
+  /** Edge-TTS voice set */
+  voiceGender: VoiceGender
   autoPlay: boolean
   keyStyle: KeyStyle
   selectSubmits: boolean
@@ -21,6 +24,8 @@ export interface GameSettings {
   practiceMode: boolean
   tutorialComplete: boolean
   lessonsSeen: Record<string, boolean>
+  /** Highest lesson slide index reached (inclusive) per chapter — gates map nodes */
+  lessonSlideProgress: Record<string, number>
   /** `${chapterId}:${NodeType}` — completed thử trước in lesson */
   nodeTypesPracticed: Record<string, boolean>
   /** Legacy alias for voiceVolume mute */
@@ -34,6 +39,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   toneColors: true,
   voiceVolume: 0.85,
   voiceRate: 1,
+  voiceGender: 'female',
   autoPlay: true,
   keyStyle: 'both',
   selectSubmits: false,
@@ -45,6 +51,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   practiceMode: false,
   tutorialComplete: false,
   lessonsSeen: {},
+  lessonSlideProgress: {},
   nodeTypesPracticed: {},
   soundMuted: false,
 }

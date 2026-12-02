@@ -1,4 +1,6 @@
 import type { Chapter } from '../types/game'
+import { getLesson } from '../data/lessons'
+import { minLessonSlideForNode } from './curriculum'
 
 export type MapNodeState = 'done' | 'cur' | 'lock' | 'boss'
 
@@ -26,6 +28,7 @@ export function chapterMapNodes(
   ch: Chapter,
   opts: {
     lessonDone: boolean
+    lessonSlideProgress: number
     progressNodeIndex: number
     focusIndex: number
     chapterCompleted: boolean
@@ -67,12 +70,20 @@ export function chapterMapNodes(
       unlocked = true
     } else {
       const idx = d.nodeIndex ?? 0
+      const node = ch.nodes[idx]
+      const lesson = getLesson(ch.id)
+      const minSlide = node && lesson ? minLessonSlideForNode(lesson, node) : 0
+      const slideOk = opts.lessonDone || opts.lessonSlideProgress >= minSlide
       done = opts.chapterCompleted || opts.progressNodeIndex > idx
-      unlocked = opts.lessonDone && (i === 1 || opts.progressNodeIndex >= (defs[i - 1] as { nodeIndex?: number }).nodeIndex!)
+      unlocked =
+        slideOk &&
+        (i === 1 || opts.progressNodeIndex >= (defs[i - 1] as { nodeIndex?: number }).nodeIndex!)
       if (d.action === 'boss') {
-        unlocked = opts.lessonDone && (opts.chapterCompleted || opts.progressNodeIndex >= playIndices[2]!)
+        unlocked =
+          (opts.lessonDone || opts.lessonSlideProgress >= minSlide) &&
+          (opts.chapterCompleted || opts.progressNodeIndex >= playIndices[2]!)
       }
-      if (i === 1) unlocked = opts.lessonDone
+      if (i === 1) unlocked = slideOk
     }
 
     let state: MapNodeState = 'lock'

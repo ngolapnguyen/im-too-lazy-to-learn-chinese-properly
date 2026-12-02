@@ -17,7 +17,7 @@ test('multi-syllable 你好 slots at 1280x800', async ({ page }) => {
     ;(window as unknown as { __game: { setState: (p: unknown) => void } }).__game.setState({
       screen: 'playing',
       selectedChapterId: 'ch1-zh-z-tones',
-      nodeIndex: 2,
+      nodeIndex: 1,
       nodeResolved: false,
       paused: false,
       hp: 8,
@@ -29,6 +29,5 @@ test('multi-syllable 你好 slots at 1280x800', async ({ page }) => {
   await expect(page.locator('.syllable-card')).toHaveCount(2)
   await expect(page.getByText('nǐ hao')).toBeVisible()
   await page.screenshot({ path: '/opt/cursor/artifacts/hvq-screens/pinyin-nihao-mid-1280x800.png', fullPage: true })
-  const ni = chapterNodeIndex('ch1-zh-z-tones', 'ch1-n03')
-  expect(ni).toBe(2)
+  expect(chapterNodeIndex('ch1-zh-z-tones', 'ch1-n03')).toBe(1)
 })

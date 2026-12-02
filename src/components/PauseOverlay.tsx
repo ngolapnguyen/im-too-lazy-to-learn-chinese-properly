@@ -43,12 +43,12 @@ export function PauseOverlay() {
     }
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
+      if (e.key === 'ArrowDown') {
         e.preventDefault()
         sfxMenuMove()
         setMenuIndex((i) => Math.min(ITEMS.length - 1, i + 1))
       }
-      if (e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') {
+      if (e.key === 'ArrowUp') {
         e.preventDefault()
         sfxMenuMove()
         setMenuIndex((i) => Math.max(0, i - 1))
