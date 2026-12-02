@@ -351,7 +351,7 @@ export const introChaptersRaw: Chapter[] = [
   {
     id: 'ch2-jqx-radicals',
     phase: 1,
-    title: 'Chương 2 · Thư viện cổ',
+    title: 'Nhập môn 2 · Thư viện cổ',
     mapLabel: 'Thư viện cổ',
     theme: 'library',
     description: 'j/q/x, b/p, d/t và 20 bộ cơ bản.',
