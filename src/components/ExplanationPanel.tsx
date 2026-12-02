@@ -5,7 +5,8 @@ export function ExplanationPanel({ node, open }: { node: PuzzleNode; open: boole
   if (!open) return null
   return (
     <aside
-      className="border-t-4 border-[var(--indigo-light)] bg-[var(--indigo-mid)] p-4 max-h-52 overflow-auto"
+      className="panel flat max-h-52 overflow-auto"
+      style={{ borderTop: '4px solid var(--sky)', background: 'var(--bg-2)' }}
       aria-labelledby="explanation-heading"
       role="complementary"
     >

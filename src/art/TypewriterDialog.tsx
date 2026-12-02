@@ -49,6 +49,8 @@ export function TypewriterDialog({
 
 function MotionBody({ shown, reduce }: { shown: string; reduce: boolean }) {
   return (
-    <div className={`prose-lesson text-[var(--paper)] ${reduce ? '' : 'typewriter-cursor'}`}>{shown}</div>
+    <div className={`prose-lesson ${reduce ? '' : 'typewriter-cursor'}`} style={{ color: 'var(--t-1)' }}>
+      {shown}
+    </div>
   )
 }

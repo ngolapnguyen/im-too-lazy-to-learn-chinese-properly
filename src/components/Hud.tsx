@@ -24,7 +24,7 @@ export function Hud({ timePct, timeLimitMs }: { timePct: number; timeLimitMs?: n
       className="pixel-hud grid grid-cols-3 gap-3 px-4 py-3 border-b-4 border-[var(--indigo-light)] bg-[var(--indigo)]"
     >
       <div>
-        <div className="hud-label text-[10px] uppercase tracking-wider text-[var(--mist)]">
+        <div className="hud-label t-cap faint">
           {isBoss ? 'Ải cuối' : 'Sinh mệnh'}
           {practice ? ' · luyện' : ''}
         </div>
@@ -35,7 +35,7 @@ export function Hud({ timePct, timeLimitMs }: { timePct: number; timeLimitMs?: n
         </div>
       </div>
       <div>
-        <div className="hud-label text-[10px] uppercase tracking-wider text-[var(--mist)]">Khí · combo</div>
+        <div className="hud-label t-cap faint">Khí · combo</div>
         <div className="qi-bar-track mt-1">
           <motion.div
             key={combo}
@@ -53,7 +53,7 @@ export function Hud({ timePct, timeLimitMs }: { timePct: number; timeLimitMs?: n
         </motion.div>
       </div>
       <div>
-        <div className="hud-label text-[10px] uppercase tracking-wider text-[var(--mist)]">
+        <div className="hud-label t-cap faint">
           {timeLimitMs ? `còn ${Math.ceil((timePct / 100) * timeLimitMs / 1000)}s` : 'Vô hạn'}
         </div>
         <div className="timer-track mt-1 bg-[var(--indigo-mid)] border-2 border-[var(--indigo-light)]">
