@@ -30,10 +30,12 @@ test('answer row spans full content column width', async ({ page }) => {
   const column = page.locator('[data-testid="content-column"]')
   const area = page.locator('[data-testid="answer-area"]')
   const row = page.locator('[data-testid="answer-row"]').first()
-  const width = (el: Element) => el.getBoundingClientRect().width
-  const columnW = await column.evaluate(width)
-  const areaW = await area.evaluate(width)
-  const rowW = await row.evaluate(width)
+  const borderW = (el: Element) => el.getBoundingClientRect().width
+  const contentW = (el: Element) => el.clientWidth
+  const areaW = await area.evaluate(borderW)
+  const rowW = await row.evaluate(borderW)
+  const columnContentW = await column.evaluate(contentW)
+  const areaContentW = await area.evaluate(contentW)
   expect(Math.abs(rowW - areaW)).toBeLessThan(2)
-  expect(Math.abs(areaW - columnW)).toBeLessThan(2)
+  expect(Math.abs(areaContentW - columnContentW)).toBeLessThan(2)
 })
