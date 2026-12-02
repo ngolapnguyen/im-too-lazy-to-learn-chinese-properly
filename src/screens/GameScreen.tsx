@@ -158,7 +158,7 @@ export function GameScreen() {
 
       {isBoss ? (
         <div className="wrap" style={{ paddingTop: '0.75rem' }}>
-          <motionStage
+          <BossStage
             playerPose={combatFx.player}
             bossLabel={ch.mapLabel}
             hp={hp}
@@ -212,7 +212,7 @@ export function GameScreen() {
   )
 }
 
-function motionStage({
+function BossStage({
   playerPose,
   bossLabel,
   hp,
@@ -230,44 +230,34 @@ function motionStage({
   const filled = Math.round((bossHp / Math.max(1, maxBoss)) * 20)
   return (
     <div className="stage" style={{ height: '11rem' }}>
-      <motion style={{ position: 'absolute', inset: 0 }}>
+      <div style={{ position: 'absolute', inset: 0 }}>
         <SceneBackdrop width={240} height={90} moon={false} pagoda />
-      </motion>
-      <motion className="tag l">
-        <motion className="t-cap faint">Đệ tử (bạn)</motion>
+      </div>
+      <div className="tag l">
+        <div className="t-cap faint">Đệ tử (bạn)</div>
         <Hearts current={hp} max={maxHp} />
-      </motion>
-      <motion className="tag r" style={{ width: '46%' }}>
-        <motion className="row" style={{ marginBottom: '0.3rem' }}>
+      </div>
+      <div className="tag r" style={{ width: '46%' }}>
+        <div className="row" style={{ marginBottom: '0.3rem' }}>
           <b className="px">{bossLabel}</b>
-          <motion style={{ flex: 1 }} />
-          <motion className="mono t-small" style={{ color: 'var(--rose)', fontWeight: 700 }}>
+          <div style={{ flex: 1 }} />
+          <span className="mono t-small" style={{ color: 'var(--rose)', fontWeight: 700 }}>
             {bossHp}/{maxBoss} ♥
-          </motion>
-        </motion>
+          </span>
+        </div>
         <BossBar filled={filled} />
-      </motion>
-      <motion
-        className="actor"
-        style={{ left: '12%', width: '5.5rem', bottom: '1rem', position: 'absolute' }}
-      >
+      </div>
+      <div className="actor" style={{ left: '12%', width: '5.5rem' }}>
         <PixelArt name="player" />
-      </motion>
-      <motion
-        className="actor"
-        style={{ right: '14%', width: '7rem', bottom: '1rem', position: 'absolute' }}
-      >
+      </div>
+      <div className="actor" style={{ right: '14%', width: '7rem' }}>
         <PixelArt name="boss" />
-      </motion>
+      </div>
       {playerPose === 'hit' ? (
-        <motion className="dmg" style={{ right: '34%', top: '46%', position: 'absolute' }}>
+        <div className="dmg" style={{ right: '34%', top: '46%' }}>
           −1 ♥ ✦
-        </motion>
+        </div>
       ) : null}
-    </motion>
+    </div>
   )
-}
-
-function motion(props: React.PropsWithChildren<{ className?: string; style?: React.CSSProperties }>) {
-  return <div className={props.className} style={props.style}>{props.children}</div>
 }

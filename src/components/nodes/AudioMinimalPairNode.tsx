@@ -15,10 +15,12 @@ import { useQuickPickAnswers } from '../../hooks/useQuickPickAnswers'
 export function AudioMinimalPairNode({
   node,
   paused = false,
+  compact = false,
 }: {
   node: PuzzleNode
   timeLimitSec?: number
   paused?: boolean
+  compact?: boolean
 }) {
   const [lastPick, setLastPick] = useState<string | null>(null)
   const nodeResolved = useGameStore((s) => s.nodeResolved)
@@ -115,6 +117,7 @@ export function AudioMinimalPairNode({
               pressed={rowState(o.keyBinding, o.isCorrect) === 'selected'}
               disabled={nodeResolved || paused}
               onSelect={() => pick(o.keyBinding)}
+              compact={compact}
               speaker={{
                 label: o.label,
                 audioUrl: o.audioUrl,

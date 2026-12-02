@@ -11,10 +11,12 @@ import { AnswerRow } from '../../ds/AnswerRow'
 export function SyntaxBugHuntNode({
   node,
   paused = false,
+  compact = false,
 }: {
   node: PuzzleNode
   timeLimitSec?: number
   paused?: boolean
+  compact?: boolean
 }) {
   const syntax = node.syntax
   const [lastPick, setLastPick] = useState<string | null>(null)
@@ -86,6 +88,7 @@ export function SyntaxBugHuntNode({
             hanzi
             disabled={nodeResolved || paused}
             onSelect={() => pick(t.key)}
+            compact={compact}
           />
         ))}
       </AnswerGrid>

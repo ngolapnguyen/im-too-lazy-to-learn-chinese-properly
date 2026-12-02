@@ -50,7 +50,9 @@ export function SettingsScreen() {
               <button
                 key={d}
                 type="button"
-                className={`diff ${settings.difficulty === d ? 'is-on' : ''}`}
+                className={`diff ${settings.difficulty === d ? 'sel' : ''}`}
+                aria-checked={settings.difficulty === d}
+                role="radio"
                 onClick={() => setDifficulty(d)}
               >
                 <b>{DIFF_LABEL[d]}</b>

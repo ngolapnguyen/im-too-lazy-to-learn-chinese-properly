@@ -12,10 +12,12 @@ export function VisualDiscriminationNode({
   node,
   timeLimitSec: _timeLimitSec,
   paused = false,
+  compact = false,
 }: {
   node: PuzzleNode
   timeLimitSec?: number
   paused?: boolean
+  compact?: boolean
 }) {
   void _timeLimitSec
   const [lastPick, setLastPick] = useState<string | null>(null)
@@ -72,6 +74,7 @@ export function VisualDiscriminationNode({
             hanzi
             disabled={nodeResolved || paused}
             onSelect={() => pick(o.keyBinding)}
+            compact={compact}
           />
         ))}
       </AnswerGrid>
