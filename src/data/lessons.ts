@@ -20,6 +20,12 @@ export interface LessonSlide {
   mnemonic?: string
   strokeHint?: string
   showToneChart?: boolean
+  /** Animated stroke demo for a single character on this slide */
+  strokeOrderHanzi?: string
+  strokeGallery?: {
+    basics: { hanzi: string; labelVi: string }[]
+    examples: { hanzi: string; captionVi?: string }[]
+  }
   radicalCompose?: {
     left: { hanzi: string; label: string }
     right: { hanzi: string; label: string }
@@ -84,6 +90,23 @@ export const introLessons: ChapterLesson[] = [
           'Chữ Hán viết bằng nét. Bắt đầu từ hướng CHUNG cho hầu hết chữ: trên xuống dưới · trái sang phải · nhập nét trước, nét che sau (ví dụ nét ngang trên phủ chữ 木 sau khi đã vẽ thân cây). Một số nét bạn sẽ gặp: 一 (ngang), 丨 (dọc), 丿 (phẩy), ㇏ (móc), 𠃍 (khuyên vuông). Chưa cần viết tay — chỉ cần BIẾT có thứ tự, để sau này tách bộ dễ hơn.',
         hanzi: '木',
         pinyin: 'mù',
+        strokeOrderHanzi: '木',
+        strokeGallery: {
+          basics: [
+            { hanzi: '一', labelVi: 'ngang' },
+            { hanzi: '丨', labelVi: 'dọc' },
+            { hanzi: '丿', labelVi: 'phẩy' },
+            { hanzi: '丶', labelVi: 'móc' },
+            { hanzi: '乛', labelVi: 'khuyên vuông' },
+          ],
+          examples: [
+            { hanzi: '木', captionVi: 'trên–dưới, trái–phải' },
+            { hanzi: '十', captionVi: 'ngang trước, dọc sau' },
+            { hanzi: '人', captionVi: 'phẩy rồi mác' },
+            { hanzi: '水', captionVi: 'nét giữa trước, hai bên sau' },
+            { hanzi: '永', captionVi: 'tám nét — ôn tổng hợp' },
+          ],
+        },
       },
       {
         id: 'ch1-s-structure',
@@ -99,6 +122,7 @@ export const introLessons: ChapterLesson[] = [
           result: { hanzi: '明', pinyin: 'míng', label: 'sáng' },
           caption: '上 日 + 下 月 = 明 (左右/上下 tùy font — luôn đọc trái→phải)',
         },
+        strokeOrderHanzi: '明',
       },
       {
         id: 'ch1-s3',
@@ -146,6 +170,7 @@ export const introLessons: ChapterLesson[] = [
           result: { hanzi: '休', pinyin: 'xiū', label: 'nghỉ' },
           caption: '亻 (người) + 木 (cây) = 休 (nghỉ)',
         },
+        strokeOrderHanzi: '休',
       },
       {
         id: 'ch1-s-audio',

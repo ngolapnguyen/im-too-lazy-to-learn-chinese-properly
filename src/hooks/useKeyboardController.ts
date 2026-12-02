@@ -13,6 +13,7 @@ export interface KeyboardControllerHandlers {
   onSpaceUp?: () => void
 }
 
+/** H/J/K/L mirror 1–4 only while shortcutMode === 'quick_pick' (audio / 4-option nodes). */
 const QUICK_KEYS = new Set(['1', '2', '3', '4', 'h', 'j', 'k', 'l'])
 const GRID_KEYS = new Set(['q', 'w', 'e', 'a', 's', 'd', 'z', 'x', 'c'])
 const RADICAL_KEYS = new Set(['a', 's', 'd', 'f', 'j', 'k', 'g', 'h', 'l'])

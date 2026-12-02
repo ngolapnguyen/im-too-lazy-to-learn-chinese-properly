@@ -23,3 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 data/curriculum/cache/
+data/hanzi/cache/

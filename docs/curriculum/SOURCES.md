@@ -23,6 +23,12 @@ Pipeline: `npm run curriculum:import -- 1` → `npm run curriculum:enrich -- 1` 
 
 `data/curriculum/grammar-hsk30-l1.json` — L1 grammar aligned to HSK 3.0 outline.
 
+## Stroke order animation
+
+| Dataset | URL | License | Use |
+|---------|-----|---------|-----|
+| **Make Me a Hanzi** | https://github.com/skishore/makemeahanzi (`graphics.txt`) | **ARPHIC** (see repo) | Stroke paths + medians in `src/data/hanzi/strokes-bundle.json`. Regenerate: download `graphics.txt` to `data/hanzi/cache/` then `npm run hanzi:strokes`. |
+
 ## Audio
 
 - **TTS:** Microsoft Edge TTS (free), voices `zh-CN-XiaoxiaoNeural` / `zh-CN-YunxiNeural`, **mono ~48 kbps** via ffmpeg.

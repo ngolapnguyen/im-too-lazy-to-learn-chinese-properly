@@ -14,6 +14,7 @@ import { ToneGlyph } from '../ds/ToneGlyph'
 import { IconCheck } from '../ds/icons'
 import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGenderShortcut'
 import { HskLexiconRow } from '../ds/HskLexiconRow'
+import { StrokeOrder } from '../components/StrokeOrder'
 import type { VoiceGender } from '../types/settings'
 
 export function LessonScreen() {
@@ -225,8 +226,54 @@ export function LessonScreen() {
               </section>
             ) : null}
 
+            {slide.strokeGallery ? (
+              <section className="panel stack" style={{ gap: '1.25rem' }}>
+                <h3 className="t-h3" style={{ margin: 0 }}>
+                  Vẽ từng nét
+                </h3>
+                <p className="t-small faint">
+                  Điều khiển: <kbd className="key inline">R</kbd> phát lại · <kbd className="key inline">Space</kbd>{' '}
+                  tạm dừng · <kbd className="key inline">,</kbd>
+                  <kbd className="key inline">.</kbd> lùi/tiến nét (không dùng ←→ trang).
+                </p>
+                <div>
+                  <p className="t-cap faint" style={{ marginBottom: '0.5rem' }}>
+                    Nét cơ bản
+                  </p>
+                  <div className="stroke-order-gallery stroke-order-gallery--basics">
+                    {slide.strokeGallery.basics.map((b) => (
+                      <StrokeOrder key={b.hanzi} hanzi={b.hanzi} labelVi={b.labelVi} compact />
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="t-cap faint" style={{ marginBottom: '0.5rem' }}>
+                    Ví dụ quy tắc
+                  </p>
+                  <div className="stroke-order-gallery">
+                    {slide.strokeGallery.examples.map((ex) => (
+                      <StrokeOrder key={ex.hanzi} hanzi={ex.hanzi} labelVi={ex.captionVi} compact />
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : null}
+
+            {slide.strokeOrderHanzi && !slide.strokeGallery ? (
+              <section className="panel">
+                <StrokeOrder hanzi={slide.strokeOrderHanzi} />
+              </section>
+            ) : null}
+
             {slide.hanzi && !slide.showToneChart ? (
               <section className="panel inset vocab-stack">
+                {slide.strokeOrderHanzi && slide.strokeGallery ? (
+                  <StrokeOrder
+                    hanzi={slide.strokeOrderHanzi}
+                    labelVi={slide.pinyin ? `« ${slide.pinyin} »` : undefined}
+                    keyboardEnabled
+                  />
+                ) : null}
                 <div className="vocab-row">
                   <span className="vocab-hanzi hanzi t-hanzi-m" lang="zh-Hans">
                     {slide.hanzi}

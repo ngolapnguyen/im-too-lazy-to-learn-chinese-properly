@@ -1,4 +1,6 @@
 import { VocabRow } from './VocabRow'
+import { StrokeOrder } from '../components/StrokeOrder'
+import { hasHanziStrokes } from '../lib/hanziStrokesData'
 
 export function HskLexiconRow({
   hanzi,
@@ -18,6 +20,9 @@ export function HskLexiconRow({
   return (
     <div className="stack" style={{ gap: '0.65rem' }}>
       <VocabRow hanzi={hanzi} pinyin={pinyin ?? ''} rawPinyin={pinyin} meaningVi={meaningVi ?? ''} />
+      {[...hanzi].length === 1 && hasHanziStrokes(hanzi) ? (
+        <StrokeOrder hanzi={hanzi} compact className="stroke-order--lexicon" />
+      ) : null}
       {hanViet ? (
         <p className="t-small">
           <span className="muted">Hán-Việt:</span> <strong>{hanViet}</strong>

@@ -20,7 +20,8 @@
     "curriculum:import": "tsx scripts/import-hsk30-vocabulary.ts",
     "curriculum:enrich": "tsx scripts/enrich-hsk30-lexicon.ts",
     "curriculum:build": "tsx scripts/build-hsk30-level.ts",
-    "curriculum:audio-report": "tsx scripts/curriculum-audio-report.ts"
+    "curriculum:audio-report": "tsx scripts/curriculum-audio-report.ts",
+    "hanzi:strokes": "tsx scripts/build-hanzi-strokes-bundle.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",
