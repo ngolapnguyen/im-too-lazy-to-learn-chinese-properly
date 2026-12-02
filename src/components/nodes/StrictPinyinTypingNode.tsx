@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { PuzzleNode } from '../../types/game'
 import { playNodeAudio } from '../../lib/audio'
+import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
+import { useSettingsStore } from '../../store/settingsStore'
 import {
   comparePinyinInput,
   formatCompareMessageVi,
@@ -11,7 +13,15 @@ import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 import { FocusInput } from '../FocusInput'
 
-export function StrictPinyinTypingNode({ node }: { node: PuzzleNode }) {
+export function StrictPinyinTypingNode({
+  node,
+  timeLimitSec,
+  paused = false,
+}: {
+  node: PuzzleNode
+  timeLimitSec?: number
+  paused?: boolean
+}) {
   const [value, setValue] = useState('')
   const nodeResolved = useGameStore((s) => s.nodeResolved)
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
@@ -19,6 +29,7 @@ export function StrictPinyinTypingNode({ node }: { node: PuzzleNode }) {
   const onFail = useGameStore((s) => s.onNodeFail)
   const setMessage = useGameStore((s) => s.setMessage)
   const lastMessage = useGameStore((s) => s.lastMessage)
+  const autoReplay = useSettingsStore((s) => s.autoReplayAudio)
 
   const replay = async () => {
     await playNodeAudio({
@@ -32,9 +43,9 @@ export function StrictPinyinTypingNode({ node }: { node: PuzzleNode }) {
     setShortcutMode('typing')
     setValue('')
     setMessage(null)
-    void replay()
+    if (autoReplay) void replay()
     return () => setShortcutMode('menu')
-  }, [node.id, setShortcutMode, setMessage])
+  }, [node.id, setShortcutMode, setMessage, autoReplay])
 
   const submit = () => {
     if (nodeResolved) return
@@ -48,8 +59,8 @@ export function StrictPinyinTypingNode({ node }: { node: PuzzleNode }) {
       setMessage('Đúng! [Enter] tiếp')
     } else {
       sfxError()
-      onFail(node, result.kind)
-      setMessage(formatCompareMessageVi(result))
+      void playCorrectAnswerForNode(node)
+      onFail(node, result.kind, formatCompareMessageVi(result))
     }
   }
 
@@ -58,22 +69,19 @@ export function StrictPinyinTypingNode({ node }: { node: PuzzleNode }) {
     {
       onConfirm: submit,
       onReplay: () => void replay(),
-      onReset: () => {
-        setValue('')
-        setMessage(null)
-        useGameStore.getState().resetCurrentNode()
-        void replay()
-      },
     },
-    { typingActive: true, disabled: nodeResolved },
+    { typingActive: !nodeResolved && !paused, answerLocked: nodeResolved || paused },
   )
 
   const live = renderMarkedPinyin(value)
 
   return (
-    <div className="p-6">
+    <div className="p-6 m-4 pixel-panel">
       <p className="text-[var(--muted)] mb-2">GÕ PINYIN · Không tự sửa</p>
-      <p className="text-xl mb-2">Gõ pinyin + số thanh, [Enter] xác nhận</p>
+      <p className="text-base mb-2">
+        Gõ pinyin + số thanh, [Enter] xác nhận
+        {timeLimitSec ? ` · ${timeLimitSec}s` : ''}
+      </p>
       <p className="text-sm text-[var(--muted)] mb-4">Nghĩa: {node.prompt.meaningVi}</p>
       {lastMessage && (
         <div className="mb-4 border border-[var(--danger)] text-[var(--danger)] px-3 py-2 text-sm">
@@ -81,8 +89,9 @@ export function StrictPinyinTypingNode({ node }: { node: PuzzleNode }) {
         </div>
       )}
       <FocusInput
+        focusLock={!nodeResolved && !paused}
         value={value}
-        disabled={nodeResolved}
+        disabled={nodeResolved || paused}
         onChange={(e) => {
           sfxKeyClick()
           setValue(e.target.value.toLowerCase())

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import type { ShortcutMode } from '../types/game'
 import { useGameStore } from '../store/gameStore'
 import { sfxKeyClick } from '../lib/sfx'
+import { isKeyAllowedWhenAnswerLocked } from '../lib/gameLogic'
 
 export interface KeyboardControllerHandlers {
   onConfirm?: () => void
@@ -28,9 +29,9 @@ function shouldIgnoreGlobal(mode: ShortcutMode, key: string, typingActive: boole
 export function useKeyboardController(
   mode: ShortcutMode,
   handlers: KeyboardControllerHandlers,
-  options?: { typingActive?: boolean; disabled?: boolean },
+  options?: { typingActive?: boolean; answerLocked?: boolean },
 ): void {
-  const disabled = options?.disabled ?? false
+  const answerLocked = options?.answerLocked ?? false
   const typingActive = options?.typingActive ?? false
   const shortcutLock = useGameStore((s) => s.shortcutLock)
   const toggleExplanation = useGameStore((s) => s.toggleExplanation)
@@ -39,8 +40,25 @@ export function useKeyboardController(
 
   const onKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (disabled || shortcutLock) return
+      if (shortcutLock) return
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+      const rawKey = e.key
+
+      if (answerLocked) {
+        if (isKeyAllowedWhenAnswerLocked(rawKey, mode) || rawKey === 'Enter') {
+          if (rawKey === 'Tab') {
+            e.preventDefault()
+            if (explanationUnlocked) toggleExplanation()
+            return
+          }
+          if (rawKey === 'r' || rawKey === 'R') {
+            e.preventDefault()
+            handlers.onReplay?.()
+            return
+          }
+        }
+        return
+      }
 
       if (shouldIgnoreGlobal(mode, key, typingActive)) return
 
@@ -48,12 +66,6 @@ export function useKeyboardController(
         e.preventDefault()
         sfxKeyClick()
         handlers.onConfirm?.()
-        return
-      }
-
-      if (key === 'Escape') {
-        e.preventDefault()
-        handlers.onReset?.()
         return
       }
 
@@ -78,7 +90,7 @@ export function useKeyboardController(
         return
       }
 
-      if (mode === 'quick_pick' && QUICK_KEYS.has(key)) {
+      if (mode === 'quick_pick' && QUICK_KEYS.has(key) && !answerLocked) {
         e.preventDefault()
         sfxKeyClick()
         const mapped =
@@ -101,7 +113,7 @@ export function useKeyboardController(
       }
     },
     [
-      disabled,
+      answerLocked,
       shortcutLock,
       mode,
       typingActive,

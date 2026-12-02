@@ -1,30 +1,37 @@
 import { useEffect } from 'react'
 import { useGameStore } from './store/gameStore'
+import { useSettingsStore } from './store/settingsStore'
 import { MenuScreen } from './screens/MenuScreen'
 import { ChapterSelectScreen } from './screens/ChapterSelectScreen'
 import { GameScreen } from './screens/GameScreen'
 import { ChapterClearScreen } from './screens/ChapterClearScreen'
+import { TutorialScreen } from './screens/TutorialScreen'
+import { LessonScreen } from './screens/LessonScreen'
+import { SettingsScreen } from './screens/SettingsScreen'
 
 export default function App() {
   const screen = useGameStore((s) => s.screen)
   const hydrate = useGameStore((s) => s.hydrate)
+  const hydrateSettings = useSettingsStore((s) => s.hydrate)
+  const setScreen = useGameStore((s) => s.setScreen)
 
   useEffect(() => {
     hydrate()
-  }, [hydrate])
-
-  useEffect(() => {
-    document.body.style.cursor = 'none'
-    return () => {
-      document.body.style.cursor = ''
-    }
-  }, [])
+    hydrateSettings()
+    if (!useSettingsStore.getState().tutorialComplete) setScreen('tutorial')
+  }, [hydrate, hydrateSettings, setScreen])
 
   switch (screen) {
     case 'menu':
       return <MenuScreen />
     case 'chapter-select':
       return <ChapterSelectScreen />
+    case 'tutorial':
+      return <TutorialScreen />
+    case 'lesson':
+      return <LessonScreen />
+    case 'settings':
+      return <SettingsScreen />
     case 'playing':
     case 'boss':
       return <GameScreen />

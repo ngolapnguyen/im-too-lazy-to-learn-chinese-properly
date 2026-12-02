@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react'
 import type { PuzzleNode } from '../../types/game'
+import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
 import { sfxError, sfxSuccess, sfxKeyClick } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 
-export function RadicalCraftingNode({ node }: { node: PuzzleNode }) {
+export function RadicalCraftingNode({
+  node,
+  timeLimitSec: _timeLimitSec,
+  paused = false,
+}: {
+  node: PuzzleNode
+  timeLimitSec?: number
+  paused?: boolean
+}) {
+  void _timeLimitSec
   const [picked, setPicked] = useState<string[]>([])
   const nodeResolved = useGameStore((s) => s.nodeResolved)
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
@@ -31,8 +41,8 @@ export function RadicalCraftingNode({ node }: { node: PuzzleNode }) {
     const expected = seq[idx]
     if (radical !== expected) {
       sfxError()
-      onFail(node, 'radical_wrong')
-      setMessage(`Sai bộ thủ hoặc thứ tự. Cần: ${expected}`)
+      void playCorrectAnswerForNode(node)
+      onFail(node, 'radical_wrong', `Sai bộ thủ. Cần: ${expected} · [Enter] tiếp`)
       setPicked([])
       return
     }
@@ -51,19 +61,14 @@ export function RadicalCraftingNode({ node }: { node: PuzzleNode }) {
     'radical',
     {
       onQuickPick: onKey,
-      onReset: () => {
-        setPicked([])
-        setMessage(null)
-        useGameStore.getState().resetCurrentNode()
-      },
     },
-    { disabled: nodeResolved },
+    { answerLocked: nodeResolved || paused },
   )
 
   const bindings = Object.entries(keyMap)
 
   return (
-    <div className="p-6">
+    <div className="p-6 m-4 pixel-panel">
       <p className="text-[var(--muted)] mb-2">BỘ THỦ · Ghép theo thứ tự cấu trúc</p>
       <p className="text-xl mb-1">{node.prompt.meaningVi}</p>
       <p className="text-sm mb-4">Pinyin: {node.prompt.pinyin}</p>

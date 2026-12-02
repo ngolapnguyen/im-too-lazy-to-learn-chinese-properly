@@ -1,6 +1,6 @@
-# 汉语 Terminal (Phase 1)
+# 汉语 QUEST (Phase 1)
 
-Web puzzle học tiếng Trung cho người Việt — **100% bàn phím**, không chuột trong lúc chơi. Milestone hiện tại: core engine + Chương 1 & 2.
+Pixel puzzle học tiếng Trung cho người Việt. **Lúc chơi puzzle đang chạy timer** có thể chỉ dùng bàn phím (chuột tự ẩn sau vài giây); **menu, bài học, cài đặt, kết quả** dùng được cả chuột và phím.
 
 ## Chạy local
 
@@ -9,78 +9,56 @@ npm install
 npm run dev
 ```
 
-Mở URL Vite in ra (thường `http://localhost:5173`).
-
 ```bash
-npm test    # Vitest — pinyinParser
+npm test
 npm run build
 ```
 
-## Deploy to Netlify
+## Độ khó & cài đặt
 
-Repo đã có `netlify.toml` — import GitHub trên [Netlify](https://app.netlify.com) (**Add new site → Import an existing project**) và deploy, không cần chỉnh build/publish thủ công.
+- **Menu** → chọn **Dễ / Trung bình / Khó** (Enter hoặc click). Mặc định **Dễ**: thời gian ≥10s (trên base 3s), HP 8, Boss 5.
+- **Cài đặt**: chế độ luyện (không trừ HP), tắt đồng hồ, hệ số thời gian, auto-replay audio, hiện đáp án sau sai, tắt tiếng. Lưu `localStorage`.
 
-| Setting | Giá trị (tự động từ `netlify.toml`) |
-|---------|-------------------------------------|
-| Build command | `npm run build` |
-| Publish directory | `dist` |
-| Node | **20** (`.nvmrc` + `NODE_VERSION`) |
-| SPA | `/*` → `/index.html` (status 200) |
+## Bài học & hướng dẫn
 
-**Tài nguyên tĩnh:** Vite copy toàn bộ `public/` (gồm `public/audio/`) sang root site → URL MP3 dạng `/audio/ten-file.mp3` trong `chapters.ts`.
+- Lần đầu: **tutorial** (có thể mở lại từ menu).
+- Trước mỗi chương: **Bài học** (Enter / click trên bản đồ). [P] hoặc double-click = chơi bỏ qua bài.
+- [L] trên bản đồ = mở lại bài học.
 
-**HTTPS:** Netlify bật HTTPS mặc định — cần cho **Web Speech API** (TTS trong trình duyệt) và sau này **microphone** (push-to-talk / pitchy). Trên `http://localhost` vẫn chạy được TTS trong dev; mic yêu cầu secure context (HTTPS hoặc localhost).
-
-Branch deploy: bật continuous deploy cho `master` hoặc branch bạn merge PR.
-
-## Cách chơi (tóm tắt)
-
-1. Menu → **Enter** → chọn chương **J/K** hoặc **↑/↓** → **Enter**.
-2. Mỗi **nút puzzle** có đồng hồ; hết giờ = sai.
-3. **HP** 5 (thường) / **BOSS HP** 3 (không gợi ý). Sai → mất HP, **combo** về 0.
-4. Boss thua 3 lần → **làm lại** cụm boss.
-
-## Phím tắt (cheat sheet)
+## Phím tắt (gameplay)
 
 | Phím | Hành động |
 |------|-----------|
 | **Enter** | Xác nhận / chuyển nút (sau khi hoàn thành) |
-| **Esc** | Làm lại nút hiện tại |
-| **Tab** | Mở giải thích (chỉ khi đã trả lời xong hoặc sai) |
-| **R** | Nghe lại audio |
-| **Space** (giữ) | Push-to-talk (stub — pitchy milestone sau) |
-| **1–4** / **H J K L** | Đáp nhanh (AUDIO_MINIMAL_PAIR) |
-| **Q W E / A S D / Z X C** | Lưới 3×3 (VISUAL_DISCRIMINATION) |
-| **A S D F J K G H L** | Gõ bộ thủ (RADICAL_CRAFTING) |
-| Gõ + **Enter** | STRICT_PINYIN_TYPING (`ni3 hao3` → `nǐ hǎo`, `v` → ü) |
+| **P** / **Esc** | Tạm dừng (menu: Tiếp tục, Cài đặt, Bản đồ, Làm lại nút) |
+| **Shift+Esc** | Làm lại nút (khi đang chơi) |
+| **Tab** | Giải thích (khi mở khóa) |
+| **R** | Nghe lại |
+| **1–4** / **H J K L** | Đáp nhanh |
+| **Q W E / A S D / Z X C** | Lưới 3×3 |
+| Gõ + **Enter** | Pinyin chặt (`v` → ü) |
 
-### Gõ pinyin
+## Chuột
 
-- Số thanh **1–4** ngay sau âm tiết; **5** = thanh nhẹ.
-- `nv3` → `nǚ`; sau **j/q/x/y** dùng `u` thường (`ju1`, `yu3`).
-- **Không** tự sửa — sai thanh hiện diff tiếng Việt (vd. Thanh 1 vs Thanh 2).
+- Thanh trên: **Menu**, **Cài đặt**, **Quay lại**, **Tạm dừng** — hover/focus rõ, click được.
+- Không khóa con trỏ toàn app; chỉ vùng puzzle đang timer có thể ẩn con trỏ khi idle.
 
-## Audio
+## Font & pixel art
 
-Trên mỗi nút, nếu có `prompt.audioUrl` / `options[].audioUrl`, app phát file MP3 trong `public/` (vd. `public/audio/ch1-zhi1.mp3` → URL production `/audio/ch1-zhi1.mp3`).
+- **Pixelify Sans** (SIL OFL) — UI tiếng Việt / Latin.
+- **Noto Sans SC** (SIL OFL) — chữ Hán.
+- Boss sprite, HP hearts, bản đồ màn — CSS/SVG trong repo (không asset trả phí).
 
-Nếu không có file → **Web Speech API** (`zh-CN`). Có thể tạo MP3 bằng Edge-TTS (hoặc script sau) và đặt cùng đường dẫn JSON.
+## Deploy to Netlify
 
-Hiệu ứng UI (click, buzz, combo) dùng **Web Audio** oscillator — không cần file.
+`netlify.toml`: `npm run build` → `dist`, Node 20, SPA fallback. HTTPS cho Web Speech / mic sau này.
 
-## Kiến trúc (chuẩn bị milestone sau)
+## Kiến trúc
 
-- `src/lib/pinyinParser.ts` — engine pinyin + so sánh
-- `src/store/gameStore.ts` — `reviewQueue` trong localStorage (FSRS / Dexie sau)
-- `src/types/game.ts` — các `NodeType` phase sau đã khai báo sẵn
+- `pinyinParser.ts`, `gameLogic.ts` (thời gian, khóa phím sau sai)
+- `settingsStore` + `gameStore` (`reviewQueue` → FSRS)
+- `data/lessons.ts` — nội dung bài học
 
-## Roadmap tiếp theo
+## Roadmap
 
-- **Pitchy** — chấm thanh điệu khi nói (TONE_SPEAKING_CHECK)
-- **Dexie + FSRS** — ôn từ `reviewQueue`
-- **Script sinh nội dung** + MP3 hàng loạt
-- Node: CLOZE_CONTEXT_TYPING, TOKEN_REORDER
-
-## Công nghệ
-
-Vite, React 19, TypeScript (strict), Tailwind CSS 4, Framer Motion, Zustand, Vitest — không backend.
+Pitchy, Dexie/FSRS, MP3 Edge-TTS, thêm node types.

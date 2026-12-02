@@ -63,6 +63,14 @@ export interface ProgressSnapshot {
   lastPlayedAt: number
 }
 
-export type GameScreen = 'menu' | 'chapter-select' | 'playing' | 'boss' | 'chapter-clear'
+export type GameScreen =
+  | 'menu'
+  | 'chapter-select'
+  | 'lesson'
+  | 'tutorial'
+  | 'settings'
+  | 'playing'
+  | 'boss'
+  | 'chapter-clear'
 
 export type ShortcutMode = 'typing' | 'quick_pick' | 'radical' | 'grid' | 'menu'

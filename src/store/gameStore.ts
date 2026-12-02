@@ -1,7 +1,9 @@
 import { create } from 'zustand'
 import type { Chapter, GameScreen, PuzzleNode, ReviewItem, ShortcutMode } from '../types/game'
+import { failMessageVi } from '../lib/gameLogic'
 import { loadProgress, saveProgress } from '../lib/storage'
 import { chapters } from '../data/chapters'
+import { useSettingsStore } from './settingsStore'
 
 export interface GameState {
   screen: GameScreen
@@ -22,10 +24,14 @@ export interface GameState {
   lastMessage: string | null
   nodeResolved: boolean
   timerStartedAt: number | null
+  timerCarryMs: number
+  paused: boolean
   /** Reserved hook for FSRS */
   masterySeed: Record<string, number>
   selectChapter: (id: string) => void
   startChapter: () => void
+  enterLesson: (chapterId: string) => void
+  finishLessonAndStart: () => void
   setScreen: (s: GameScreen) => void
   setShortcutMode: (m: ShortcutMode) => void
   setShortcutLock: (v: boolean) => void
@@ -37,7 +43,7 @@ export interface GameState {
   clearTimer: () => void
   recordWrong: (node: PuzzleNode, kind: string) => void
   onNodeSuccess: () => void
-  onNodeFail: (node: PuzzleNode, kind: string) => void
+  onNodeFail: (node: PuzzleNode, kind: string, message?: string) => void
   advanceNode: () => boolean
   resetCurrentNode: () => void
   currentNode: () => PuzzleNode | null
@@ -46,18 +52,19 @@ export interface GameState {
   menuIndex: number
   hydrate: () => void
   persist: () => void
+  openPause: () => void
+  closePause: () => void
+  resumeFromPause: () => void
 }
-
-const MAX_HP = 5
 
 export const useGameStore = create<GameState>((set, get) => ({
   screen: 'menu',
   chapters,
   selectedChapterId: null,
   nodeIndex: 0,
-  hp: MAX_HP,
+  hp: 8,
   combo: 0,
-  bossHp: 3,
+  bossHp: 5,
   bossRetries: 0,
   reviewQueue: [],
   completedChapters: [],
@@ -69,6 +76,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   lastMessage: null,
   nodeResolved: false,
   timerStartedAt: null,
+  timerCarryMs: 0,
+  paused: false,
   masterySeed: {},
   menuIndex: 0,
 
@@ -106,28 +115,68 @@ export const useGameStore = create<GameState>((set, get) => ({
       lastMessage: null,
       nodeResolved: false,
       timerStartedAt: null,
+      timerCarryMs: 0,
+      paused: false,
+      shortcutLock: false,
     }),
+
+  enterLesson: (chapterId) => {
+    set({ selectedChapterId: chapterId, screen: 'lesson', menuIndex: 0 })
+  },
+
+  finishLessonAndStart: () => {
+    const id = get().selectedChapterId
+    if (id) useSettingsStore.getState().markLessonSeen(id)
+    get().startChapter()
+  },
 
   startChapter: () => {
     const id = get().selectedChapterId
     if (!id) return
+    const settings = useSettingsStore.getState()
     const ch = chapters.find((c) => c.id === id)
   const firstBossIdx = ch?.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id)) ?? -1
     set({
       screen: 'playing',
       nodeIndex: 0,
-      hp: MAX_HP,
+      hp: settings.hp,
       combo: 0,
-      bossHp: 3,
+      bossHp: settings.bossHp,
       bossRetries: 0,
       explanationOpen: false,
       explanationUnlocked: false,
       nodeResolved: false,
       lastMessage: null,
       timerStartedAt: Date.now(),
+      timerCarryMs: 0,
+      paused: false,
     })
     void firstBossIdx
     get().persist()
+  },
+
+  openPause: () => {
+    const s = get()
+    let carry = s.timerCarryMs
+    if (s.timerStartedAt != null) {
+      carry += Date.now() - s.timerStartedAt
+    }
+    set({
+      paused: true,
+      shortcutLock: true,
+      timerCarryMs: carry,
+      timerStartedAt: null,
+    })
+  },
+
+  closePause: () => set({ paused: false, shortcutLock: false }),
+
+  resumeFromPause: () => {
+    set({
+      paused: false,
+      shortcutLock: false,
+      timerStartedAt: Date.now(),
+    })
   },
 
   setShortcutMode: (shortcutMode) => set({ shortcutMode }),
@@ -160,28 +209,31 @@ export const useGameStore = create<GameState>((set, get) => ({
       combo: s.combo + 1,
       nodeResolved: true,
       explanationUnlocked: !boss,
-      lastMessage: null,
+      lastMessage: 'Chính xác! [Enter] tiếp',
+      timerStartedAt: null,
     }))
   },
 
-  onNodeFail: (node, kind) => {
+  onNodeFail: (node, kind, message) => {
     const isBoss = get().isBossPhase()
     const ch = chapters.find((c) => c.id === get().selectedChapterId)
     const bossStart = ch?.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id)) ?? -1
 
     set((s) => {
       const boss = get().isBossPhase()
+      const practice = useSettingsStore.getState().practiceMode
       const next: Partial<GameState> = {
         combo: 0,
         nodeResolved: true,
         explanationUnlocked: !boss,
-        lastMessage: null,
+        lastMessage: message ?? failMessageVi(kind),
+        timerStartedAt: null,
       }
       if (isBoss) {
-        const newBossHp = Math.max(0, s.bossHp - 1)
+        const newBossHp = practice ? s.bossHp : Math.max(0, s.bossHp - 1)
         next.bossHp = newBossHp
-        if (newBossHp === 0 && bossStart !== -1) {
-          next.bossHp = 3
+        if (!practice && newBossHp === 0 && bossStart !== -1) {
+          next.bossHp = useSettingsStore.getState().bossHp
           next.bossRetries = s.bossRetries + 1
           next.nodeIndex = bossStart
           next.nodeResolved = false
@@ -190,11 +242,11 @@ export const useGameStore = create<GameState>((set, get) => ({
           next.timerStartedAt = Date.now()
         }
       } else {
-        const newHp = Math.max(0, s.hp - 1)
+        const newHp = practice ? s.hp : Math.max(0, s.hp - 1)
         next.hp = newHp
-        if (newHp === 0) {
+        if (!practice && newHp === 0) {
           next.screen = 'chapter-select'
-          next.hp = MAX_HP
+          next.hp = useSettingsStore.getState().hp
         }
       }
       return next
@@ -235,7 +287,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       set({
         nodeIndex: nextIdx,
         screen: 'boss',
-        bossHp: 3,
+        bossHp: useSettingsStore.getState().bossHp,
         nodeResolved: false,
         explanationOpen: false,
         explanationUnlocked: false,
@@ -251,6 +303,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       explanationUnlocked: false,
       lastMessage: null,
       timerStartedAt: Date.now(),
+      timerCarryMs: 0,
+      paused: false,
     })
     return true
   },
@@ -262,6 +316,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       explanationUnlocked: false,
       lastMessage: null,
       timerStartedAt: Date.now(),
+      timerCarryMs: 0,
+      paused: false,
+      shortcutLock: false,
     }),
 
   currentNode: () => {
@@ -280,7 +337,14 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   menuDown: (dir) => {
     const screen = get().screen
-    const max = screen === 'chapter-select' ? get().chapters.length - 1 : 1
+    const max =
+      screen === 'chapter-select'
+        ? get().chapters.length - 1
+        : screen === 'settings'
+          ? 7
+          : screen === 'menu'
+            ? 3
+            : 1
     set((s) => ({
       menuIndex: Math.max(0, Math.min(max, s.menuIndex + dir)),
     }))
