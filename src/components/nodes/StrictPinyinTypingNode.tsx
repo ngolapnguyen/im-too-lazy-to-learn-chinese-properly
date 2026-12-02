@@ -125,7 +125,9 @@ export function StrictPinyinTypingNode({
         aria-label="Gõ pinyin"
       />
 
-      <PinyinSlots inputValue={value} />
+      <div data-testid="answer-area" style={{ width: '100%' }}>
+        <PinyinSlots inputValue={value} />
+      </div>
 
       <div className="preview">
         <div className="row" style={{ gap: '1rem' }}>

@@ -45,7 +45,13 @@ function patchNode(node: PuzzleNode): PuzzleNode {
     return { ...opt, audioUrl }
   })
 
-  return { ...node, prompt: p, options }
+  let cloze = node.cloze
+  if (cloze && p.hanzi && !cloze.contextAudio) {
+    const url = urlForSpeak(p.hanzi, p.rawPinyin, p.hanzi)
+    if (url) cloze = { ...cloze, contextAudio: url }
+  }
+
+  return { ...node, prompt: p, options, cloze }
 }
 
 export function applyAudioUrls(chapterList: Chapter[]): Chapter[] {

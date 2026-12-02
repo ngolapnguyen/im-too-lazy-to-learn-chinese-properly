@@ -106,6 +106,36 @@ for (const ch of chapters) {
         pinyin: ex.pinyin,
       })
     }
+    if (node.cloze?.parts.length) {
+      const full = node.prompt.hanzi
+      if (full) {
+        add(entries, full, `node:${node.id}:cloze:sentence`, {
+          hanzi: full,
+          pinyin: node.prompt.pinyin,
+          rawPinyin: node.prompt.rawPinyin,
+        })
+      }
+      const gap = node.cloze.parts[node.cloze.blankIndex]
+      if (gap?.hanzi) {
+        add(entries, gap.hanzi, `node:${node.id}:cloze:gap`, {
+          hanzi: gap.hanzi,
+          pinyin: gap.pinyin,
+          rawPinyin: node.cloze.answerRaw,
+        })
+      }
+    }
+    for (const tok of node.tokens?.bank ?? []) {
+      add(entries, tok.hanzi, `node:${node.id}:tok:${tok.id}`, {
+        hanzi: tok.hanzi,
+        pinyin: tok.pinyin,
+      })
+    }
+    for (const tile of node.syntax?.tiles ?? []) {
+      add(entries, tile.hanzi, `node:${node.id}:syntax:${tile.key}`, {
+        hanzi: tile.hanzi,
+        pinyin: tile.pinyin,
+      })
+    }
   }
 }
 

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02T11:24:12.867Z",
+  "generatedAt": "2026-12-02T13:46:29.561Z",
   "voices": {
     "female": "zh-CN-XiaoxiaoNeural",
     "male": "zh-CN-YunxiNeural"
   },
-  "count": 110,
+  "count": 129,
   "entries": [
     {
       "id": "bà__爸__8ec5f16f",
@@ -137,6 +137,15 @@
       "source": "lesson:ch2-s1"
     },
     {
+      "id": "è__饿__388471ce",
+      "speakText": "饿",
+      "hanzi": "饿",
+      "pinyin": "è",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n11b:syntax:4"
+    },
+    {
       "id": "fó__佛__efd21d6d",
       "speakText": "佛",
       "hanzi": "佛",
@@ -172,6 +181,24 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch2-n10:prompt"
+    },
+    {
+      "id": "hěn__很__318c8224",
+      "speakText": "很",
+      "hanzi": "很",
+      "pinyin": "hěn",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n11b:syntax:3"
+    },
+    {
+      "id": "hēshuǐ__喝水__ce782c99",
+      "speakText": "喝水",
+      "hanzi": "喝水",
+      "pinyin": "hēshuǐ",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n06b:ex:喝水"
     },
     {
       "id": "huo3__火__f648d58f",
@@ -381,6 +408,15 @@
       "source": "tone:tone-ma5"
     },
     {
+      "id": "mǎlù__马路__411f345a",
+      "speakText": "马路",
+      "hanzi": "马路",
+      "pinyin": "mǎlù",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n09b:ex:马路"
+    },
+    {
       "id": "māma__妈妈__b3feca7f",
       "speakText": "妈妈",
       "hanzi": "妈妈",
@@ -388,6 +424,15 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch1-n09:ex:妈妈"
+    },
+    {
+      "id": "méiyǒu__没有__8ae61eb4",
+      "speakText": "没有",
+      "hanzi": "没有",
+      "pinyin": "méiyǒu",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n11b:syntax:2"
     },
     {
       "id": "ming2__明__9a55d926",
@@ -426,6 +471,16 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch2-boss-2:prompt"
+    },
+    {
+      "id": "mu4__目__97441b5b",
+      "speakText": "目",
+      "hanzi": "目",
+      "pinyin": "mù",
+      "rawPinyin": "mu4",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n08:prompt"
     },
     {
       "id": "nǐ__你__fb933ef3",
@@ -499,7 +554,7 @@
       "pinyin": "péngyou",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch1-n12:ex:朋友"
+      "source": "node:ch1-n11b:syntax:3"
     },
     {
       "id": "pó__婆__e6f6a564",
@@ -676,7 +731,7 @@
       "rawPinyin": "shui3",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch2-n04:prompt"
+      "source": "node:ch1-n06b:cloze:gap"
     },
     {
       "id": "shuǐguǒ__水果__7be47d41",
@@ -715,13 +770,88 @@
       "source": "node:ch2-n08:opt:2"
     },
     {
-      "id": "tǔdì__土地__1cfc1454",
-      "speakText": "土地",
-      "hanzi": "土地",
-      "pinyin": "tǔdì",
+      "id": "tā-shì-xuésheng__他是学生__4c77e618",
+      "speakText": "他是学生",
+      "hanzi": "他是学生",
+      "pinyin": "tā shì xuésheng",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch1-n08:ex:土地"
+      "source": "node:ch2-n09b:ex:他是学生"
+    },
+    {
+      "id": "ta1__她__4083d69e",
+      "speakText": "她",
+      "hanzi": "她",
+      "pinyin": "tā",
+      "rawPinyin": "ta1",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n09b:cloze:gap"
+    },
+    {
+      "id": "ta1-shi4-lao3shi1__她是老师__701daa86",
+      "speakText": "她是老师",
+      "hanzi": "她是老师",
+      "pinyin": "tā shì lǎoshī",
+      "rawPinyin": "ta1 shi4 lao3shi1",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n09b:prompt"
+    },
+    {
+      "id": "wǒ__我__a2688f49",
+      "speakText": "我",
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n10b:tok:t1"
+    },
+    {
+      "id": "wǒ-chī-yú__我吃鱼__edce988b",
+      "speakText": "我吃鱼",
+      "hanzi": "我吃鱼",
+      "pinyin": "wǒ chī yú",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n10b:ex:我吃鱼"
+    },
+    {
+      "id": "wǒ-hěn-hǎo__我很好__dd180e3c",
+      "speakText": "我很好",
+      "hanzi": "我很好",
+      "pinyin": "wǒ hěn hǎo",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n11b:ex:我很好"
+    },
+    {
+      "id": "wǒ-méiyǒu-qián__我没有钱__918ed8a6",
+      "speakText": "我没有钱",
+      "hanzi": "我没有钱",
+      "pinyin": "wǒ méiyǒu qián",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n11b:ex:我没有钱"
+    },
+    {
+      "id": "wǒ-xǐhuan-Zhōngwén__我喜欢中文__ab77f105",
+      "speakText": "我喜欢中文",
+      "hanzi": "我喜欢中文",
+      "pinyin": "wǒ xǐhuan Zhōngwén",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n10b:ex:我喜欢中文"
+    },
+    {
+      "id": "wo3-xiang3-he1-shui3__我想喝水__abc383ba",
+      "speakText": "我想喝水",
+      "hanzi": "我想喝水",
+      "pinyin": "wǒ xiǎng hē shuǐ",
+      "rawPinyin": "wo3 xiang3 he1 shui3",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n06b:prompt"
     },
     {
       "id": "x__人__c663aa5d",
@@ -729,7 +859,7 @@
       "hanzi": "人",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch1-n04:opt:q"
+      "source": "node:ch1-n04:opt:1"
     },
     {
       "id": "x__入__074301b0",
@@ -737,7 +867,7 @@
       "hanzi": "入",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch1-n04:opt:e"
+      "source": "node:ch1-n04:opt:3"
     },
     {
       "id": "x__口__8d4567a2",
@@ -745,23 +875,7 @@
       "hanzi": "口",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch2-n12:opt:s"
-    },
-    {
-      "id": "x__土__6140695e",
-      "speakText": "土",
-      "hanzi": "土",
-      "voice": "female",
-      "rate": "-15%",
-      "source": "node:ch1-n08:opt:q"
-    },
-    {
-      "id": "x__士__954d533a",
-      "speakText": "士",
-      "hanzi": "士",
-      "voice": "female",
-      "rate": "-15%",
-      "source": "node:ch1-n08:opt:s"
+      "source": "node:ch2-n12:opt:3"
     },
     {
       "id": "x__日__87877c30",
@@ -769,7 +883,7 @@
       "hanzi": "日",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch2-n12:opt:q"
+      "source": "node:ch1-n08:opt:2"
     },
     {
       "id": "x__未__568be80d",
@@ -777,7 +891,7 @@
       "hanzi": "未",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch1-boss-3:opt:e"
+      "source": "node:ch1-boss-3:opt:3"
     },
     {
       "id": "x__末__558be67a",
@@ -785,7 +899,31 @@
       "hanzi": "末",
       "voice": "female",
       "rate": "-15%",
-      "source": "node:ch1-boss-3:opt:q"
+      "source": "node:ch1-boss-3:opt:1"
+    },
+    {
+      "id": "x__白__ff709c18",
+      "speakText": "白",
+      "hanzi": "白",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n08:opt:3"
+    },
+    {
+      "id": "x__目__926ff081",
+      "speakText": "目",
+      "hanzi": "目",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n08:opt:1"
+    },
+    {
+      "id": "x__自__952d3fcd",
+      "speakText": "自",
+      "hanzi": "自",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n04:opt:4"
     },
     {
       "id": "xì__细__fddbd10b",
@@ -814,6 +952,15 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch2-n02:prompt"
+    },
+    {
+      "id": "xǐhuan__喜欢__c7d98301",
+      "speakText": "喜欢",
+      "hanzi": "喜欢",
+      "pinyin": "xǐhuan",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n10b:tok:t2"
     },
     {
       "id": "xiū__休__f15cead0",
@@ -872,6 +1019,15 @@
       "source": "node:ch1-n10:ex:学生"
     },
     {
+      "id": "xuéxí__学习__00cf83ba",
+      "speakText": "学习",
+      "hanzi": "学习",
+      "pinyin": "xuéxí",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n10b:tok:t3"
+    },
+    {
       "id": "xùtǐ__续体__cc725d78",
       "speakText": "续体",
       "hanzi": "续体",
@@ -879,6 +1035,24 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch2-boss-1:opt:3"
+    },
+    {
+      "id": "yǎnjing__眼睛__066bedb5",
+      "speakText": "眼睛",
+      "hanzi": "眼睛",
+      "pinyin": "yǎnjing",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n08:ex:眼睛"
+    },
+    {
+      "id": "yú__鱼__be5ec824",
+      "speakText": "鱼",
+      "hanzi": "鱼",
+      "pinyin": "yú",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch2-n10b:tok:c4"
     },
     {
       "id": "yue4__月__97e78c20",
@@ -898,15 +1072,6 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch2-n07:ex:月亮"
-    },
-    {
-      "id": "zhànshì__战士__8160b029",
-      "speakText": "战士",
-      "hanzi": "战士",
-      "pinyin": "zhànshì",
-      "voice": "female",
-      "rate": "-15%",
-      "source": "node:ch1-n08:ex:战士"
     },
     {
       "id": "zhì__志__d00bf6f0",
@@ -1009,6 +1174,15 @@
       "voice": "female",
       "rate": "-15%",
       "source": "node:ch1-n01:opt:2"
+    },
+    {
+      "id": "zìjǐ__自己__a154dcea",
+      "speakText": "自己",
+      "hanzi": "自己",
+      "pinyin": "zìjǐ",
+      "voice": "female",
+      "rate": "-15%",
+      "source": "node:ch1-n08:ex:自己"
     },
     {
       "id": "zōubào__走报__6d81cdab",

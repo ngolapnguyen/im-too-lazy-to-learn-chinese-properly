@@ -153,7 +153,7 @@ export function TokenReorderNode({
 
       <div>
         <div className="t-cap">Kho từ — nhấn số để đặt vào ô trống kế tiếp</div>
-        <div className="bank" role="group">
+        <div className="bank" role="group" data-testid="answer-area">
           {data.bank.map((t) => {
             const used = usedIds.has(t.id)
             return (

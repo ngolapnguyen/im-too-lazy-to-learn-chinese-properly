@@ -28,7 +28,7 @@ export function VisualDiscriminationNode({
   const keyStyle = useSettingsStore((s) => s.keyStyle)
 
   useEffect(() => {
-    setShortcutMode('grid')
+    setShortcutMode('quick_pick')
     return () => setShortcutMode('menu')
   }, [node.id, setShortcutMode])
 
@@ -48,7 +48,7 @@ export function VisualDiscriminationNode({
   }
 
   useKeyboardController(
-    'grid',
+    'quick_pick',
     { onQuickPick: pick },
     { answerLocked: nodeResolved || paused },
   )

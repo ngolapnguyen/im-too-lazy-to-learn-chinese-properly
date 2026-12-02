@@ -146,7 +146,9 @@ export function ClozeContextNode({
           className="sr"
           aria-label="Gõ pinyin"
         />
-        <PinyinSlots inputValue={value} variant="single" />
+        <div data-testid="answer-area" style={{ width: '100%' }}>
+          <PinyinSlots inputValue={value} variant="single" />
+        </div>
       </div>
 
       <div className="preview">

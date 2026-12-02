@@ -16,7 +16,13 @@ import './index.css'
 import App from './App.tsx'
 import { useGameStore } from './store/gameStore'
 
-;(window as unknown as { __game?: typeof useGameStore }).__game = useGameStore
+if (
+  import.meta.env.DEV ||
+  import.meta.env.VITE_SCREENSHOT_MODE === '1' ||
+  import.meta.env.VITE_E2E === '1'
+) {
+  ;(window as unknown as { __game?: typeof useGameStore }).__game = useGameStore
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

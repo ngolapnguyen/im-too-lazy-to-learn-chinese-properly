@@ -180,7 +180,11 @@ export function ToneSpeakingNode({
         <MotionChart tone={targetTone as 1 | 2 | 3 | 4} user={userContour} />
       </section>
 
-      <section className="panel inset row" style={{ gap: '1.5rem', padding: '1rem 1.5rem', flexWrap: 'wrap' }}>
+      <section
+        className="panel inset row"
+        data-testid="answer-area"
+        style={{ gap: '1.5rem', padding: '1rem 1.5rem', flexWrap: 'wrap', width: '100%' }}
+      >
         <div className="mic">
           <button
             type="button"
