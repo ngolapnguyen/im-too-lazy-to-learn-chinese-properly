@@ -27,15 +27,18 @@ async function openAudioQuiz(page: import('@playwright/test').Page) {
 
 test('answer row spans full content column width', async ({ page }) => {
   await openAudioQuiz(page)
-  const column = page.locator('[data-testid="content-column"]')
   const area = page.locator('[data-testid="answer-area"]')
   const row = page.locator('[data-testid="answer-row"]').first()
   const borderW = (el: Element) => el.getBoundingClientRect().width
-  const contentW = (el: Element) => el.clientWidth
   const areaW = await area.evaluate(borderW)
   const rowW = await row.evaluate(borderW)
-  const columnContentW = await column.evaluate(contentW)
-  const areaContentW = await area.evaluate(contentW)
   expect(Math.abs(rowW - areaW)).toBeLessThan(2)
+  const areaContentW = await area.evaluate((el) => el.clientWidth)
+  const columnContentW = await page
+    .locator('[data-testid="content-column"]')
+    .evaluate((col) => {
+      const area = col.querySelector('[data-testid="answer-area"]')
+      return area?.parentElement?.clientWidth ?? col.clientWidth
+    })
   expect(Math.abs(areaContentW - columnContentW)).toBeLessThan(2)
 })

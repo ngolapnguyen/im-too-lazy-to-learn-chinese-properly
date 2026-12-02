@@ -13,6 +13,19 @@ body,
   flex-direction: column;
 }
 
+[data-testid='content-column'] {
+  width: 100%;
+  max-width: var(--w-content);
+  align-items: stretch;
+}
+
+[data-testid='content-column'] .stack,
+[data-testid='answer-area'] {
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+}
+
 .scrim-fixed {
   position: fixed;
   inset: 0;
