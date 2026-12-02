@@ -3,7 +3,8 @@ import type { Chapter, GameScreen, NodeAttemptRecord, PuzzleNode, ReviewItem, Sh
 import { chapterLessonComplete } from '../lib/freshStart'
 import { failMessageVi } from '../lib/gameLogic'
 import { defaultProgress, loadProgress, saveProgress } from '../lib/storage'
-import { loadPlayerSave, commitPlayerSave } from '../lib/playerSave'
+import { commitPlayerSave } from '../lib/playerSave'
+import { loadPlayerSave } from '../lib/saveRepair'
 import { chaptersBoot } from '../data/chapters'
 import {
   dueWordReviews,
@@ -21,6 +22,7 @@ import type { BossState } from '../art/sprites/BossArenaSprite'
 
 export interface GameState {
   screen: GameScreen
+  curriculumReady: boolean
   chapters: Chapter[]
   selectedChapterId: string | null
   nodeIndex: number
@@ -96,6 +98,7 @@ export interface GameState {
 
 export const useGameStore = create<GameState>((set, get) => ({
   screen: 'menu',
+  curriculumReady: false,
   chapters: chaptersBoot,
   selectedChapterId: null,
   nodeIndex: 0,

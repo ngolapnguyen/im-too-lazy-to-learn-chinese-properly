@@ -1,7 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { defaultFirstChapterId, isFreshLearner } from './lib/freshStart'
 import { loadProgress } from './lib/storage'
 import { requestDurableStorage } from './lib/playerSave'
+import {
+  isDeferredHskChapterId,
+  repairAndCommitPlayerSave,
+  repairLessonSlidesAfterCurriculumLoad,
+} from './lib/saveRepair'
+import { AppErrorBoundary } from './components/AppErrorBoundary'
 import { assembleFullCatalog, loadHsk1Curriculum } from './data/chapters'
 import { registerHsk1Lessons } from './data/lessons'
 import { useGameStore } from './store/gameStore'
@@ -25,9 +31,11 @@ export default function App() {
 
   useEffect(() => {
     void requestDurableStorage()
+    repairAndCommitPlayerSave()
     void loadHsk1Curriculum().then(({ chapters, lessons }) => {
       registerHsk1Lessons(lessons)
-      useGameStore.setState({ chapters: assembleFullCatalog(chapters) })
+      useGameStore.setState({ chapters: assembleFullCatalog(chapters), curriculumReady: true })
+      repairLessonSlidesAfterCurriculumLoad()
     })
     hydrateSettings()
     hydrate()
@@ -46,6 +54,15 @@ export default function App() {
     const slide = settings.lessonSlideProgress[intro] ?? 0
     if (!settings.lessonsSeen[intro] && slide > 0) {
       useGameStore.getState().enterLesson(intro)
+      return
+    }
+    const resumeChapter = progress?.chapterId
+    if (resumeChapter && !settings.lessonsSeen[resumeChapter]) {
+      if (resumeChapter === intro || isDeferredHskChapterId(resumeChapter)) {
+        useGameStore.getState().enterLesson(resumeChapter)
+      } else {
+        useGameStore.setState({ screen: 'chapter-select', selectedChapterId: resumeChapter })
+      }
     }
   }, [hydrate, hydrateSettings, setScreen])
 
@@ -65,24 +82,34 @@ export default function App() {
     return () => mq.removeEventListener('change', apply)
   }, [reducedMotion])
 
+  let content: ReactNode
   switch (screen) {
     case 'menu':
-      return <MenuScreen />
+      content = <MenuScreen />
+      break
     case 'chapter-select':
-      return <ChapterSelectScreen />
+      content = <ChapterSelectScreen />
+      break
     case 'tutorial':
-      return <TutorialScreen />
+      content = <TutorialScreen />
+      break
     case 'lesson':
-      return <LessonScreen />
+      content = <LessonScreen />
+      break
     case 'settings':
-      return <SettingsScreen />
+      content = <SettingsScreen />
+      break
     case 'playing':
     case 'boss':
     case 'review-boss':
-      return <GameScreen />
+      content = <GameScreen />
+      break
     case 'chapter-results':
-      return <ChapterResultsScreen />
+      content = <ChapterResultsScreen />
+      break
     default:
-      return <MenuScreen />
+      content = <MenuScreen />
   }
+
+  return <AppErrorBoundary>{content}</AppErrorBoundary>
 }

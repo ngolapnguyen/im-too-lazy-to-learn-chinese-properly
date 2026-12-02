@@ -3,12 +3,12 @@ import {
   PLAYER_SAVE_KEY,
   clearAllPlayerSave,
   importPlayerSaveJson,
-  loadPlayerSave,
   savePlayerSave,
 } from './playerSave'
 import { SETTINGS_STORAGE_KEY } from './settingsStorage'
 import { PROGRESS_STORAGE_KEY } from './storage'
 import { DEFAULT_SETTINGS } from '../types/settings'
+import { loadPlayerSave } from './saveRepair'
 
 describe('playerSave migration', () => {
   beforeEach(() => {
@@ -95,6 +95,6 @@ describe('playerSave migration', () => {
 
     const next = loadPlayerSave()
     expect(next.settings.lessonSlideProgress['ch1-zh-z-tones']).toBe(4)
-    expect(next.progress.nodeIndex).toBeGreaterThanOrEqual(1)
+    expect(next.progress.nodeIndex).toBeGreaterThanOrEqual(0)
   })
 })

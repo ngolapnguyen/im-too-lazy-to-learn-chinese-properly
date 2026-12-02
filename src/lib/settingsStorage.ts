@@ -1,6 +1,7 @@
 import { DEFAULT_SETTINGS, type DifficultyPreset, type FontSize, type GameSettings } from '../types/settings'
 import { PRESET_HP, PRESET_MULTIPLIER } from './gameLogic'
-import { commitPlayerSave, loadPlayerSave } from './playerSave'
+import { commitPlayerSave } from './playerSave'
+import { loadPlayerSave } from './saveRepair'
 
 export const SETTINGS_STORAGE_KEY = 'chinese-puzzle-settings-v2'
 

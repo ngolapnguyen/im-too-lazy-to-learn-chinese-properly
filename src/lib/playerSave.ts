@@ -55,19 +55,20 @@ function mergeBundles(base: PlayerSaveV3, patch: Partial<PlayerSaveV3>): PlayerS
 }
 
 /** Merge legacy v1 progress + v2 settings into v3 without dropping fields. */
-export function loadPlayerSave(): PlayerSaveV3 {
+export function loadPlayerSaveRaw(): PlayerSaveV3 {
   try {
     const rawV3 = localStorage.getItem(PLAYER_SAVE_KEY)
     if (rawV3) {
       const parsed = JSON.parse(rawV3) as Partial<PlayerSaveV3>
       if (parsed.schemaVersion === PLAYER_SAVE_SCHEMA) {
         const base = emptyBundle()
-        return mergeBundles(base, {
+        const merged = mergeBundles(base, {
           savedAt: parsed.savedAt ?? Date.now(),
           settings: migrateSettingsRaw((parsed.settings ?? {}) as GameSettings),
           progress: migrateProgressRaw((parsed.progress ?? {}) as ProgressSnapshot),
           nodeAttempts: parsed.nodeAttempts ?? {},
         })
+        return merged
       }
     }
   } catch {
@@ -118,7 +119,7 @@ export function loadPlayerSave(): PlayerSaveV3 {
 export function commitPlayerSave(
   patch: Partial<Pick<PlayerSaveV3, 'settings' | 'progress' | 'nodeAttempts'>>,
 ): PlayerSaveV3 {
-  const current = loadPlayerSave()
+  const current = loadPlayerSaveRaw()
   const next = mergeBundles(current, {
     ...patch,
     savedAt: Date.now(),
@@ -128,7 +129,8 @@ export function commitPlayerSave(
 }
 
 export function lastSavedAt(): number {
-  return loadPlayerSave().savedAt
+  // savedAt reads legacy mirror without full repair pass
+  return loadPlayerSaveRaw().savedAt
 }
 
 export function savePlayerSave(bundle: PlayerSaveV3): void {
@@ -146,7 +148,7 @@ export function savePlayerSave(bundle: PlayerSaveV3): void {
 }
 
 export function exportPlayerSaveJson(): string {
-  return JSON.stringify(loadPlayerSave(), null, 2)
+  return JSON.stringify(loadPlayerSaveRaw(), null, 2)
 }
 
 export function importPlayerSaveJson(raw: string, mode: 'merge' | 'replace' = 'merge'): PlayerSaveV3 {
@@ -166,7 +168,7 @@ export function importPlayerSaveJson(raw: string, mode: 'merge' | 'replace' = 'm
     return incoming
   }
 
-  const current = loadPlayerSave()
+  const current = loadPlayerSaveRaw()
   const mergedLessonSlides = {
     ...current.settings.lessonSlideProgress,
     ...incoming.settings.lessonSlideProgress,
@@ -218,6 +220,7 @@ export function clearAllPlayerSave(): void {
 
 export async function exportFullPlayerSaveJson(): Promise<string> {
   const reviewWords = await dumpReviewCards()
+  const { loadPlayerSave } = await import('./saveRepair')
   return JSON.stringify({ ...loadPlayerSave(), reviewWords }, null, 2)
 }
 

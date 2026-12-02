@@ -1,5 +1,6 @@
 import type { ProgressSnapshot } from '../types/game'
-import { commitPlayerSave, loadPlayerSave } from './playerSave'
+import { commitPlayerSave } from './playerSave'
+import { loadPlayerSave } from './saveRepair'
 
 export const PROGRESS_STORAGE_KEY = 'chinese-puzzle-progress-v1'
 

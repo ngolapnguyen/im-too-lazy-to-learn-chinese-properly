@@ -19,15 +19,22 @@ import { LessonMinimalPairSection } from '../components/LessonMinimalPairSection
 import { LessonRadicalDeck } from '../components/LessonRadicalDeck'
 import { hydrateLessonDrills } from '../lib/lessonDrills'
 import type { VoiceGender } from '../types/settings'
+import { LessonUnavailableFallback } from '../components/LessonUnavailableFallback'
+import { isDeferredHskChapterId } from '../lib/saveRepair'
 
 export function LessonScreen() {
   const chapterId = useGameStore((s) => s.selectedChapterId)
+  const curriculumReady = useGameStore((s) => s.curriculumReady)
   const lesson = chapterId ? getLesson(chapterId) : undefined
   const lessonSlideProgress = useSettingsStore((s) => s.lessonSlideProgress)
-  const resumeIdx =
+  const rawSaved =
     chapterId && lessonSlideProgress[chapterId] != null && lessonSlideProgress[chapterId] >= 0
       ? lessonSlideProgress[chapterId]!
       : 0
+  const resumeIdx =
+    lesson && lesson.slides.length > 0
+      ? Math.max(0, Math.min(rawSaved, lesson.slides.length - 1))
+      : rawSaved
   const [idx, setIdx] = useState(resumeIdx)
   const [warmupDone, setWarmupDone] = useState<Record<string, boolean>>({})
   const [radicalDeckDone, setRadicalDeckDone] = useState<Record<string, boolean>>({})
@@ -43,14 +50,25 @@ export function LessonScreen() {
   useVoiceGenderShortcut(true)
 
   useEffect(() => {
-    const saved =
+    const savedRaw =
       chapterId && lessonSlideProgress[chapterId] != null && lessonSlideProgress[chapterId] >= 0
         ? lessonSlideProgress[chapterId]!
         : 0
+    const saved =
+      lesson && lesson.slides.length > 0
+        ? Math.max(0, Math.min(savedRaw, lesson.slides.length - 1))
+        : savedRaw
     setIdx(saved)
     setWarmupDone({})
     setRadicalDeckDone({})
-  }, [chapterId, lessonSlideProgress])
+  }, [chapterId, lessonSlideProgress, lesson])
+
+  useEffect(() => {
+    if (!lesson?.slides.length) return
+    if (idx > lesson.slides.length - 1) {
+      setIdx(lesson.slides.length - 1)
+    }
+  }, [idx, lesson])
 
   useEffect(() => {
     if (chapterId) markLessonSlideProgress(chapterId, idx)
@@ -93,8 +111,21 @@ export function LessonScreen() {
     return () => window.removeEventListener('keydown', onKey)
   }, [slide, idx, lesson, finishLessonAndStart, setScreen, warmupDone])
 
-  if (!lesson || !slide) {
-    return <div className="wrap panel" style={{ margin: '2rem auto' }}>Không có bài học.</div>
+  if (!chapterId) {
+    return <LessonUnavailableFallback chapterId={null} reason="missing-lesson" />
+  }
+  if (!lesson) {
+    const loading = isDeferredHskChapterId(chapterId) && !curriculumReady
+    return (
+      <LessonUnavailableFallback
+        chapterId={chapterId}
+        reason={loading ? 'loading' : 'missing-lesson'}
+        loading={loading}
+      />
+    )
+  }
+  if (!slide) {
+    return <LessonUnavailableFallback chapterId={chapterId} reason="slide-range" />
   }
 
   const chTitle = lesson.title
