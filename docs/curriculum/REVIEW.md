@@ -1,0 +1,389 @@
+# L1 lexicon — cần Lap duyệt
+
+Tự động tạo bởi `npm run curriculum:enrich -- 1`.
+
+- **爱好** (ài hào): CVDICT low-confidence — `thích; đam mê; lấy làm thú vui; say mê`
+- **爸爸** (bà ba): CVDICT low-confidence — `cha; ba`
+- **白天** (bái tiān): CVDICT low-confidence — `ban ngày`
+- **半年** (bàn nián): CVDICT low-confidence — `nửa năm`
+- **半天** (bàn tiān): CVDICT low-confidence — `nửa ngày`
+- **帮**: English residue in VI — `giúp; nhóm, bang hội`
+- **帮忙** (bāng máng): CVDICT low-confidence — `giúp`
+- **杯子** (bēi zi): CVDICT low-confidence — `cốc`
+- **北边** (běi biān): CVDICT low-confidence — `phía bắc`
+- **北京** (Běi jīng): CVDICT low-confidence — `Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa`
+- **北京**: English residue in VI — `Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa`
+- **本子** (běn zi): CVDICT low-confidence — `sách`
+- **别**: English residue in VI — `khác; chia tách; chớ, đừng`
+- **别的** (bié de): CVDICT low-confidence — `khác`
+- **别人** (bié ren): CVDICT low-confidence — `người khác; những người khác`
+- **病人** (bìng rén): CVDICT low-confidence — `người bệnh`
+- **不大** (bù dà): CVDICT low-confidence — `không quá`
+- **不对** (bù duì): CVDICT low-confidence — `không chính xác`
+- **不客气** (bù kè qi): CVDICT low-confidence — `không có chi`
+- **不用** (bù yòng): CVDICT low-confidence — `không cần`
+- **常常** (cháng cháng): CVDICT low-confidence — `thường xuyên`
+- **唱歌** (chàng gē): CVDICT low-confidence — `hát một bài hát`
+- **车票** (chē piào): CVDICT low-confidence — `vé (xe buýt hoặc tàu hỏa)`
+- **车上** (chē shàng): agent-draft — `trên xe` ← EN: Car (on the vehicle; gloss mismatch in source list)
+- **车站** (chē zhàn): CVDICT low-confidence — `ga tàu`
+- **吃饭** (chī fàn): CVDICT low-confidence — `dùng bữa`
+- **出来** (chū lái): CVDICT low-confidence — `đi ra`
+- **出去** (chū qù): CVDICT low-confidence — `đi ra ngoài`
+- **从**: English residue in VI — `từ; theo, đi theo`
+- **打车** (dǎ chē): CVDICT low-confidence — `bắt taxi (trong thành phố)`
+- **打车**: English residue in VI — `bắt taxi (trong thành phố)`
+- **打电话** (dǎ diàn huà): CVDICT low-confidence — `gọi điện thoại`
+- **打开** (dǎ kāi): CVDICT low-confidence — `mở`
+- **打球** (dǎ qiú): CVDICT low-confidence — `chơi bóng`
+- **大**: English residue in VI — `to, lớn`
+- **大学** (Dà xué): CVDICT low-confidence — `Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo`
+- **大学**: English residue in VI — `Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo`
+- **大学生** (dà xué shēng): CVDICT low-confidence — `sinh viên đại học`
+- **大学生**: English residue in VI — `sinh viên đại học`
+- **地点** (dì diǎn): CVDICT low-confidence — `nơi`
+- **地方** (dì fāng): CVDICT low-confidence — `khu vực`
+- **地上** (dì shang): CVDICT low-confidence — `trên mặt đất`
+- **地图** (dì tú): CVDICT low-confidence — `bản đồ`
+- **得到** (dé dào): CVDICT low-confidence — `được; đạt được; nhận được`
+- **等**: English residue in VI — `đợi, chờ; hạng, bằng nhau`
+- **弟**: English residue in VI — `em trai, em`
+- **弟弟** (dì di): CVDICT low-confidence — `em trai`
+- **弟弟**: English residue in VI — `em trai`
+- **第二** (dì èr): CVDICT low-confidence — `thứ hai`
+- **电话** (diàn huà): CVDICT low-confidence — `điện thoại`
+- **电脑** (diàn nǎo): CVDICT low-confidence — `máy tính`
+- **电视** (diàn shì): CVDICT low-confidence — `truyền hình; TV`
+- **电视**: English residue in VI — `truyền hình; TV`
+- **电视机** (diàn shì jī): CVDICT low-confidence — `máy thu hình`
+- **电影** (diàn yǐng): CVDICT low-confidence — `phim; điện ảnh`
+- **电影**: English residue in VI — `phim; điện ảnh`
+- **电影院** (diàn yǐng yuàn): CVDICT low-confidence — `rạp chiếu phim; rạp phim`
+- **电影院**: English residue in VI — `rạp chiếu phim; rạp phim`
+- **东边** (dōng bian): CVDICT low-confidence — `hướng đông`
+- **东西** (dōng xī): CVDICT low-confidence — `đông và tây`
+- **动**: English residue in VI — `chuyển động, làm; cử động`
+- **动作** (dòng zuò): CVDICT low-confidence — `chuyển động; cử động; hành động (LT:個|个[ge4])`
+- **动作**: English residue in VI — `chuyển động; cử động; hành động (LT:個|个[ge4])`
+- **读书** (dú shū): CVDICT low-confidence — `đọc sách`
+- **对不起** (duì bu qǐ): CVDICT low-confidence — `Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ`
+- **多少** (duō shǎo): CVDICT low-confidence — `số lượng; mức độ`
+- **儿子** (ér zi): CVDICT low-confidence — `con trai`
+- **儿子**: English residue in VI — `con trai`
+- **饭店** (fàn diàn): CVDICT low-confidence — `nhà hàng`
+- **房间** (fáng jiān): CVDICT low-confidence — `phòng`
+- **房子** (fáng zi): CVDICT low-confidence — `nhà`
+- **放假** (fàng jià): CVDICT low-confidence — `nghỉ lễ hoặc kỳ nghỉ`
+- **放学** (fàng xué): CVDICT low-confidence — `tan học`
+- **飞机** (fēi jī): CVDICT low-confidence — `máy bay`
+- **非常** (fēi cháng): CVDICT low-confidence — `rất; thực sự`
+- **分**: English residue in VI — `phút; chia ra`
+- **干净** (gān jìng): CVDICT low-confidence — `sạch`
+- **干什么** (gàn shén me): CVDICT low-confidence — `bạn đang làm gì?`
+- **高兴** (gāo xìng): CVDICT low-confidence — `vui`
+- **告诉** (gào sù): CVDICT low-confidence — `khởi kiện; nộp đơn khiếu nại`
+- **哥**: English residue in VI — `anh trai`
+- **哥哥** (gē ge): CVDICT low-confidence — `anh trai`
+- **哥哥**: English residue in VI — `anh trai`
+- **跟**: English residue in VI — `gót chân; theo, cùng với`
+- **工人** (gōng rén): CVDICT low-confidence — `công nhân`
+- **工作** (gōng zuò): CVDICT low-confidence — `làm việc`
+- **关**: English residue in VI — `đóng (cửa); liên quan`
+- **关上** (guān shàng): CVDICT low-confidence — `đóng (cửa)`
+- **国家** (guó jiā): CVDICT low-confidence — `quốc gia; dân tộc; nhà nước`
+- **国外** (guó wài): CVDICT low-confidence — `ở nước ngoài`
+- **还是** (hái shi): CVDICT low-confidence — `vẫn (như trước)`
+- **还有** (hái yǒu): CVDICT low-confidence — `vẫn còn; còn có`
+- **孩子** (hái zi): CVDICT low-confidence — `trẻ em`
+- **汉语** (Hàn yǔ): CVDICT low-confidence — `Ngôn ngữ tiếng Trung`
+- **汉语**: English residue in VI — `Ngôn ngữ tiếng Trung`
+- **汉字** (hàn zì): CVDICT low-confidence — `chữ Hán`
+- **好吃** (hǎo chī): CVDICT low-confidence — `ngon; ngon miệng`
+- **好吃**: English residue in VI — `ngon; ngon miệng`
+- **好看** (hǎo kàn): CVDICT low-confidence — `ưa nhìn`
+- **好听** (hǎo tīng): CVDICT low-confidence — `nghe hay`
+- **好听**: English residue in VI — `nghe hay`
+- **好玩儿** (hǎo wán r): CVDICT low-confidence — `biến thể er hoá của 好玩[hao3 wan2]`
+- **后边** (hòu bian): CVDICT low-confidence — `phía sau; đằng sau; phần cuối`
+- **后天** (hòu tiān): CVDICT low-confidence — `ngày mốt`
+- **回**: English residue in VI — `quay lại, trở về`
+- **回答** (huí dá): CVDICT low-confidence — `trả lời; đáp`
+- **回到** (huí dào): CVDICT low-confidence — `trở về`
+- **回家** (huí jiā): CVDICT low-confidence — `trở về nhà`
+- **回来** (huí lai): CVDICT low-confidence — `trở về; quay lại`
+- **回来**: English residue in VI — `trở về; quay lại`
+- **回去** (huí qu): CVDICT low-confidence — `trở về`
+- **火车** (huǒ chē): CVDICT low-confidence — `tàu hỏa`
+- **机场** (jī chǎng): CVDICT low-confidence — `sân bay; phi trường`
+- **机票** (jī piào): CVDICT low-confidence — `vé máy bay`
+- **鸡蛋** (jī dàn): CVDICT low-confidence — `trứng (gà)`
+- **记得** (jì de): CVDICT low-confidence — `nhớ`
+- **记住** (jì zhu): CVDICT low-confidence — `nhớ`
+- **家里** (jiā lǐ): CVDICT low-confidence — `nhà`
+- **家人** (jiā rén): CVDICT low-confidence — `thành viên gia đình`
+- **间**: English residue in VI — `gian, phòng; khoảng giữa`
+- **见面** (jiàn miàn): CVDICT low-confidence — `gặp mặt; gặp nhau`
+- **见面**: English residue in VI — `gặp mặt; gặp nhau`
+- **教学楼** (jiào xué lóu): CVDICT low-confidence — `tòa nhà trường học; tòa nhà học thuật`
+- **介绍** (jiè shào): CVDICT low-confidence — `giới thiệu (ai với ai)`
+- **姐姐** (jiě jie): CVDICT low-confidence — `chị gái`
+- **今年** (jīn nián): CVDICT low-confidence — `năm nay`
+- **今天** (jīn tiān): CVDICT low-confidence — `hôm nay`
+- **进来** (jìn lái): CVDICT low-confidence — `đến`
+- **进去** (jìn qù): CVDICT low-confidence — `đi vào`
+- **就**: English residue in VI — `liền, ngay, thì; thành tựu`
+- **觉得** (jué de): CVDICT low-confidence — `nghĩ rằng ...; cảm thấy rằng ...`
+- **开**: English residue in VI — `mở, khai mở; lái xe`
+- **开车** (kāi chē): CVDICT low-confidence — `lái xe`
+- **开会** (kāi huì): CVDICT low-confidence — `tổ chức cuộc họp`
+- **开玩笑** (kāi wán xiào): CVDICT low-confidence — `đùa giỡn; chế nhạo; nói đùa`
+- **看病** (kàn bìng): CVDICT low-confidence — `đi khám bệnh`
+- **看到** (kàn dào): CVDICT low-confidence — `nhìn thấy`
+- **看见** (kàn jiàn): CVDICT low-confidence — `nhìn thấy`
+- **考试** (kǎo shì): CVDICT low-confidence — `dự thi`
+- **渴**: English residue in VI — `khát nước; khao khát`
+- **课本** (kè běn): CVDICT low-confidence — `sách giáo khoa`
+- **课本**: English residue in VI — `sách giáo khoa`
+- **课文** (kè wén): CVDICT low-confidence — `bài đọc`
+- **快**: English residue in VI — `nhanh; vui sướng`
+- **来到** (lái dào): CVDICT low-confidence — `đến; tới`
+- **老人** (lǎo rén): CVDICT low-confidence — `ông già hoặc bà già`
+- **老师** (lǎo shī): CVDICT low-confidence — `giáo viên`
+- **了**: English residue in VI — `thông suốt, xong; (trợ từ: le)`
+- **里**: English residue in VI — `bên trong; làng, dặm`
+- **里边** (lǐ bian): CVDICT low-confidence — `bên trong`
+- **里边**: English residue in VI — `bên trong`
+- **楼**: English residue in VI — `toà nhà, lầu, tầng`
+- **楼上** (lóu shàng): CVDICT low-confidence — `tầng trên`
+- **楼下** (lóu xià): CVDICT low-confidence — `tầng dưới`
+- **路口** (lù kǒu): CVDICT low-confidence — `giao lộ`
+- **路口**: English residue in VI — `giao lộ`
+- **路上** (lù shang): CVDICT low-confidence — `trên đường`
+- **妈妈** (mā ma): CVDICT low-confidence — `mẹ`
+- **马路** (mǎ lù): CVDICT low-confidence — `đường phố`
+- **马上** (mǎ shàng): CVDICT low-confidence — `ngay lập tức`
+- **马上**: English residue in VI — `ngay lập tức`
+- **吗**: English residue in VI — `trợ từ nghi vấn`
+- **没关系** (méi guān xi): CVDICT low-confidence — `không sao đâu`
+- **没什么** (méi shén me): CVDICT low-confidence — `không sao; không có gì; đừng bận tâm`
+- **没事儿** (méi shì r): CVDICT low-confidence — `có thời gian rảnh`
+- **没事儿**: English residue in VI — `có thời gian rảnh`
+- **没有** (méi yǒu): CVDICT low-confidence — `không có`
+- **妹妹** (mèi mei): CVDICT low-confidence — `em gái`
+- **门口** (mén kǒu): CVDICT low-confidence — `cửa ra vào`
+- **门票** (mén piào): CVDICT low-confidence — `vé (xem kịch, rạp chiếu phim, v.v.)`
+- **门票**: English residue in VI — `vé (xem kịch, rạp chiếu phim, v.v.)`
+- **米饭** (mǐ fàn): CVDICT low-confidence — `đã nấu`
+- **面包** (miàn bāo): CVDICT low-confidence — `bánh mì`
+- **面条儿** (miàn tiáo r): CVDICT low-confidence — `biến thể er hoá của 麵條|面条[mian4 tiao2]`
+- **面条儿**: English residue in VI — `biến thể er hoá của 麵條|面条[mian4 tiao2]`
+- **名字** (míng zi): CVDICT low-confidence — `tên (của người hoặc vật)`
+- **明白** (míng bai): CVDICT low-confidence — `rõ ràng`
+- **明年** (míng nián): CVDICT low-confidence — `năm sau`
+- **明天** (míng tiān): CVDICT low-confidence — `ngày mai`
+- **拿**: English residue in VI — `cầm, lấy, mang`
+- **哪**: English residue in VI — `nào, đâu (nghi vấn)`
+- **哪儿** (nǎ r): CVDICT low-confidence — `ở đâu?`
+- **哪里** (nǎ lǐ): CVDICT low-confidence — `ở đâu?`
+- **哪些** (nǎ xiē): CVDICT low-confidence — `những cái nào?`
+- **那边** (nà bian): CVDICT low-confidence — `đằng kia`
+- **那儿** (nà r): CVDICT low-confidence — `ở đó`
+- **那里** (nà li): CVDICT low-confidence — `ở đó; nơi đó`
+- **那些** (nà xiē): CVDICT low-confidence — `những cái đó`
+- **奶奶** (nǎi nai): CVDICT low-confidence — `bà (bà nội)`
+- **男**: English residue in VI — `nam giới, con trai`
+- **男孩儿** (nán hái r): CVDICT low-confidence — `biến thể er hoá của 男孩[nan2 hai2]`
+- **男朋友** (nán péng you): CVDICT low-confidence — `bạn trai`
+- **男朋友**: English residue in VI — `bạn trai`
+- **男人** (nán rén): CVDICT low-confidence — `một người đàn ông`
+- **男生** (nán shēng): CVDICT low-confidence — `nam sinh`
+- **男生**: English residue in VI — `nam sinh`
+- **南边** (nán bian): CVDICT low-confidence — `phía nam`
+- **难**: English residue in VI — `khó, gian nan`
+- **你们** (nǐ men): CVDICT low-confidence — `các bạn (số nhiều)`
+- **牛奶** (niú nǎi): CVDICT low-confidence — `sữa bò`
+- **女儿** (nǚ ér): CVDICT low-confidence — `con gái`
+- **女孩儿** (nǚ hái r): CVDICT low-confidence — `biến thể er hoá của 女孩[nu:3 hai2]`
+- **女朋友** (nǚ péng you): CVDICT low-confidence — `bạn gái`
+- **女人** (nǚ rén): CVDICT low-confidence — `phụ nữ`
+- **女生** (nǚ shēng): CVDICT low-confidence — `nữ sinh`
+- **女生**: English residue in VI — `nữ sinh`
+- **旁边** (páng biān): CVDICT low-confidence — `bên; nơi liền kề`
+- **朋友** (péng you): CVDICT low-confidence — `bạn`
+- **起床** (qǐ chuáng): CVDICT low-confidence — `thức dậy; ngủ dậy`
+- **起来** (qǐ lai): CVDICT low-confidence — `đứng lên; thức dậy`
+- **汽车** (qì chē): CVDICT low-confidence — `xe hơi`
+- **前边** (qián bian): CVDICT low-confidence — `phía trước`
+- **前天** (qián tiān): CVDICT low-confidence — `ngày hôm kia`
+- **钱包** (qián bāo): CVDICT low-confidence — `ví`
+- **请假** (qǐng jià): CVDICT low-confidence — `xin nghỉ phép`
+- **请进** (qǐng jìn): CVDICT low-confidence — `"mời vào"`
+- **请问** (qǐng wèn): CVDICT low-confidence — `xin lỗi, cho tôi hỏi...?`
+- **请坐** (qǐng zuò): CVDICT low-confidence — `xin mời ngồi`
+- **去年** (qù nián): CVDICT low-confidence — `năm ngoái`
+- **认识** (rèn shi): CVDICT low-confidence — `biết`
+- **认真** (rèn zhēn): CVDICT low-confidence — `tận tâm`
+- **日期** (rì qī): CVDICT low-confidence — `ngày tháng`
+- **商场** (shāng chǎng): CVDICT low-confidence — `trung tâm mua sắm`
+- **商场**: English residue in VI — `trung tâm mua sắm`
+- **商店** (shāng diàn): CVDICT low-confidence — `cửa hàng; tiệm`
+- **上班** (shàng bān): CVDICT low-confidence — `đi làm`
+- **上边** (shàng bian): CVDICT low-confidence — `phía trên`
+- **上车** (shàng chē): CVDICT low-confidence — `lên (xe buýt, tàu, ô tô, v.v.)`
+- **上次** (shàng cì): CVDICT low-confidence — `lần trước`
+- **上课** (shàng kè): CVDICT low-confidence — `đi học`
+- **上网** (shàng wǎng): CVDICT low-confidence — `lên mạng`
+- **上午** (shàng wǔ): CVDICT low-confidence — `buổi sáng`
+- **上学** (shàng xué): CVDICT low-confidence — `đi học`
+- **身上** (shēn shang): CVDICT low-confidence — `trên cơ thể`
+- **身体** (shēn tǐ): CVDICT low-confidence — `cơ thể`
+- **什么** (shén me): CVDICT low-confidence — `gì?`
+- **生病** (shēng bìng): CVDICT low-confidence — `bị ốm`
+- **生气** (shēng qì): CVDICT low-confidence — `nổi giận; tức giận`
+- **生日** (shēng rì): CVDICT low-confidence — `sinh nhật`
+- **生日**: English residue in VI — `sinh nhật`
+- **时候** (shí hou): CVDICT low-confidence — `thời gian`
+- **时候**: English residue in VI — `thời gian`
+- **时间** (shí jiān): CVDICT low-confidence — `thời gian`
+- **时间**: English residue in VI — `thời gian`
+- **是不是** (shì bù shì): CVDICT low-confidence — `có phải hay không`
+- **手机** (shǒu jī): CVDICT low-confidence — `điện thoại di động`
+- **书包** (shū bāo): CVDICT low-confidence — `cặp sách`
+- **书店** (shū diàn): CVDICT low-confidence — `nhà sách`
+- **谁**: English residue in VI — `ai (nghi vấn)`
+- **水果** (shuǐ guǒ): CVDICT low-confidence — `trái cây`
+- **睡觉** (shuì jiào): CVDICT low-confidence — `đi ngủ`
+- **说**: English residue in VI — `nói, nói chuyện`
+- **说话** (shuō huà): CVDICT low-confidence — `nói`
+- **送**: English residue in VI — `giao, tặng, tiễn`
+- **他们** (tā men): CVDICT low-confidence — `họ; bọn họ`
+- **她们** (tā men): CVDICT low-confidence — `họ; các cô ấy (nữ)`
+- **太**: English residue in VI — `quá, rất; to lớn`
+- **天气** (tiān qì): CVDICT low-confidence — `thời tiết`
+- **听**: English residue in VI — `nghe`
+- **听到** (tīng dào): CVDICT low-confidence — `nghe thấy`
+- **听到**: English residue in VI — `nghe thấy`
+- **听见** (tīng jiàn): CVDICT low-confidence — `nghe thấy`
+- **听见**: English residue in VI — `nghe thấy`
+- **听写** (tīng xiě): CVDICT low-confidence — `viết chính tả; bài chính tả`
+- **同学** (tóng xué): CVDICT low-confidence — `học cùng trường`
+- **图书馆** (tú shū guǎn): CVDICT low-confidence — `thư viện`
+- **外边** (wài bian): CVDICT low-confidence — `bên ngoài`
+- **外国** (wài guó): CVDICT low-confidence — `nước ngoài`
+- **外语** (wài yǔ): CVDICT low-confidence — `ngôn ngữ nước ngoài`
+- **玩儿** (wán r): CVDICT low-confidence — `chơi`
+- **晚饭** (wǎn fàn): CVDICT low-confidence — `bữa tối`
+- **晚上** (wǎn shang): CVDICT low-confidence — `buổi tối`
+- **网上** (wǎng shàng): CVDICT low-confidence — `trực tuyến`
+- **网友** (wǎng yǒu): CVDICT low-confidence — `bạn online`
+- **网友**: English residue in VI — `bạn online`
+- **忘记** (wàng jì): CVDICT low-confidence — `quên`
+- **我们** (wǒ men): CVDICT low-confidence — `chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi`
+- **午饭** (wǔ fàn): CVDICT low-confidence — `bữa trưa`
+- **洗手间** (xǐ shǒu jiān): CVDICT low-confidence — `nhà vệ sinh`
+- **洗手间**: English residue in VI — `nhà vệ sinh`
+- **喜欢** (xǐ huan): CVDICT low-confidence — `thích; ưa thích`
+- **西边** (xī biān): CVDICT low-confidence — `phía tây`
+- **下班** (xià bān): CVDICT low-confidence — `tan làm`
+- **下边** (xià bian): CVDICT low-confidence — `ở dưới`
+- **下车** (xià chē): CVDICT low-confidence — `xuống (xe buýt, tàu, ô tô,...)`
+- **下次** (xià cì): CVDICT low-confidence — `lần tới`
+- **下课** (xià kè): CVDICT low-confidence — `tan học`
+- **下午** (xià wǔ): CVDICT low-confidence — `buổi chiều`
+- **下雨** (xià yǔ): CVDICT low-confidence — `trời mưa`
+- **先生** (xiān sheng): CVDICT low-confidence — `giáo viên`
+- **现在** (xiàn zài): CVDICT low-confidence — `bây giờ`
+- **小孩儿** (xiǎo hái r): CVDICT low-confidence — `biến thể er hoá của 小孩[xiao3 hai2]`
+- **小孩儿**: English residue in VI — `biến thể er hoá của 小孩[xiao3 hai2]`
+- **小姐** (xiǎo jie): CVDICT low-confidence — `cô gái`
+- **小朋友** (xiǎo péng yǒu): CVDICT low-confidence — `trẻ em`
+- **小时** (xiǎo shí): CVDICT low-confidence — `giờ`
+- **小学** (xiǎo xué): CVDICT low-confidence — `trường tiểu học; trường cấp một`
+- **小学生** (xiǎo xué shēng): CVDICT low-confidence — `học sinh tiểu học`
+- **小学生**: English residue in VI — `học sinh tiểu học`
+- **谢谢** (xiè xie): CVDICT low-confidence — `cảm ơn`
+- **新年** (xīn nián): CVDICT low-confidence — `Năm mới`
+- **星期** (xīng qī): CVDICT low-confidence — `tuần`
+- **星期日** (Xīng qī rì): CVDICT low-confidence — `chủ nhật`
+- **星期天** (Xīng qī tiān): CVDICT low-confidence — `Chủ Nhật`
+- **休息** (xiū xi): CVDICT low-confidence — `nghỉ`
+- **学生** (xué sheng): CVDICT low-confidence — `học sinh`
+- **学生**: English residue in VI — `học sinh`
+- **学习** (xué xí): CVDICT low-confidence — `học`
+- **学校** (xué xiào): CVDICT low-confidence — `trường học`
+- **学院** (xué yuàn): CVDICT low-confidence — `trường cao đẳng`
+- **要**: English residue in VI — `cần, muốn; quan trọng`
+- **页** (xié): CVDICT low-confidence — `đầu`
+- **爷爷** (yé ye): CVDICT low-confidence — `ông nội`
+- **一半** (yī bàn): CVDICT low-confidence — `một nửa`
+- **一边** (yī biān): CVDICT low-confidence — `một bên`
+- **一点儿** (yī diǎn r): CVDICT low-confidence — `biến thể er hoá của 一點|一点[yi1 dian3]`
+- **一点儿**: English residue in VI — `biến thể er hoá của 一點|一点[yi1 dian3]`
+- **一会儿** (yī huì r): CVDICT low-confidence — `một lúc`
+- **一块儿** (yī kuài r): CVDICT low-confidence — `biến thể er hoá của 一塊|一块[yi1 kuai4]`
+- **一块儿**: English residue in VI — `biến thể er hoá của 一塊|一块[yi1 kuai4]`
+- **一起** (yī qǐ): CVDICT low-confidence — `ở cùng một nơi`
+- **一下儿** (yī xià r): CVDICT low-confidence — `biến thể er hoá của 一下[yi1 xia4]`
+- **一些** (yī xiē): CVDICT low-confidence — `một số`
+- **一样** (yī yàng): CVDICT low-confidence — `giống`
+- **衣服** (yī fu): CVDICT low-confidence — `quần áo`
+- **医生** (yī shēng): CVDICT low-confidence — `bác sĩ`
+- **医院** (yī yuàn): CVDICT low-confidence — `bệnh viện`
+- **有的** (yǒu de): CVDICT low-confidence — `một số (người...)`
+- **有名** (yǒu míng): CVDICT low-confidence — `nổi tiếng`
+- **有时** (yǒu shí): CVDICT low-confidence — `đôi khi`
+- **有时候** (yǒu shí hou): CVDICT low-confidence — `đôi khi`
+- **有些** (yǒu xiē): CVDICT low-confidence — `một số`
+- **有一些** (yǒu yī xiē): CVDICT low-confidence — `một chút`
+- **有用** (yǒu yòng): CVDICT low-confidence — `hữu ích`
+- **右边** (yòu bian): CVDICT low-confidence — `bên phải`
+- **再见** (zài jiàn): CVDICT low-confidence — `tạm biệt`
+- **在家** (zài jiā): CVDICT low-confidence — `ở nhà`
+- **早饭** (zǎo fàn): CVDICT low-confidence — `bữa sáng`
+- **早上** (zǎo shang): CVDICT low-confidence — `buổi sáng sớm`
+- **怎么** (zěn me): CVDICT low-confidence — `như thế nào?`
+- **找到** (zhǎo dào): CVDICT low-confidence — `tìm thấy`
+- **这边** (zhè biān): CVDICT low-confidence — `bên này`
+- **这儿** (zhè r): CVDICT low-confidence — `ở đây`
+- **这里** (zhè lǐ): CVDICT low-confidence — `biến thể của 這裡|这里[zhe4 li3]`
+- **这些** (zhè xiē): CVDICT low-confidence — `những... này`
+- **真的** (zhēn de): CVDICT low-confidence — `thực sự; thật sự; quả thật`
+- **正**: English residue in VI — `ngay thẳng, chính, đúng`
+- **正在** (zhèng zài): CVDICT low-confidence — `đang ở (thời điểm đó)`
+- **知道** (zhī dào): CVDICT low-confidence — `biết; nhận thức được`
+- **知识** (zhī shi): CVDICT low-confidence — `kiến thức`
+- **中**: English residue in VI — `giữa, trung tâm; trung học`
+- **中国** (Zhōng guó): CVDICT low-confidence — `Trung Quốc`
+- **中国**: English residue in VI — `Trung Quốc`
+- **中间** (zhōng jiān): CVDICT low-confidence — `ở giữa; bên trong`
+- **中间**: English residue in VI — `ở giữa; bên trong`
+- **中文** (Zhōng wén): CVDICT low-confidence — `ngôn ngữ Trung Quốc`
+- **中文**: English residue in VI — `ngôn ngữ Trung Quốc`
+- **中午** (zhōng wǔ): CVDICT low-confidence — `buổi trưa`
+- **中学** (zhōng xué): CVDICT low-confidence — `trường trung học`
+- **中学**: English residue in VI — `trường trung học`
+- **中学生** (zhōng xué shēng): CVDICT low-confidence — `học sinh trung học`
+- **中学生**: English residue in VI — `học sinh trung học`
+- **重要** (zhòng yào): CVDICT low-confidence — `quan trọng; đáng kể; chính yếu`
+- **重要**: English residue in VI — `quan trọng; đáng kể; chính yếu`
+- **准备** (zhǔn bèi): CVDICT low-confidence — `sự chuẩn bị`
+- **桌子** (zhuō zi): CVDICT low-confidence — `bàn`
+- **子**: English residue in VI — `(hậu tố danh từ)`
+- **走路** (zǒu lù): CVDICT low-confidence — `đi bộ`
+- **最好** (zuì hǎo): CVDICT low-confidence — `tốt nhất`
+- **最后** (zuì hòu): CVDICT low-confidence — `cuối cùng`
+- **昨天** (zuó tiān): CVDICT low-confidence — `hôm qua`
+- **左边** (zuǒ bian): CVDICT low-confidence — `bên trái`
+- **坐下** (zuò xia): CVDICT low-confidence — `ngồi xuống`
+
+## Thống kê
+
+```json
+{
+  "hanzi-sv": 210,
+  "cvdict": 295,
+  "agent-draft": 1,
+  "hanVietShown": 495,
+  "lowConfidence": 293
+}
+```

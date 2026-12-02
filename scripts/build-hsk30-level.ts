@@ -53,9 +53,19 @@ function unitSlug(words: HskWordRecord[], i: number): string {
 }
 
 function vnGloss(w: HskWordRecord): string {
-  if (w.meaningVi) return w.meaningVi
-  const en = w.english.split(/[;,(]/)[0]?.trim() ?? w.english
-  return `[xem EN] ${titleCase(en)}`
+  if (!w.meaningVi?.trim()) throw new Error(`Missing meaningVi for ${w.hanzi}`)
+  return w.meaningVi.trim()
+}
+
+function wordLine(w: HskWordRecord): string {
+  const parts = [
+    `· ${w.hanzi}`,
+    w.pinyin,
+    w.showHanViet && w.hanViet ? `(${w.hanViet})` : null,
+    '—',
+    vnGloss(w),
+  ].filter(Boolean)
+  return parts.join(' ')
 }
 
 function buildUnits(words: HskWordRecord[]): { slug: string; titleVi: string; words: HskWordRecord[] }[] {
@@ -86,9 +96,18 @@ function makeTypingNode(chapterId: string, idx: number, w: HskWordRecord) {
       pinyin: w.pinyin,
       rawPinyin: raw,
       meaningVi: vnGloss(w),
+      hanViet: w.showHanViet ? w.hanViet : undefined,
+      mnemonic: w.mnemonic,
+      strokeHint: w.strokeHint,
     },
     explanation: {
-      breakdown: `HSK ${LEVEL}: ${w.english}`,
+      breakdown: [
+        w.showHanViet && w.hanViet ? `Hán-Việt: ${w.hanViet}` : null,
+        w.mnemonic ? `Ghi nhớ: ${w.mnemonic}` : null,
+        `HSK ${LEVEL}: ${w.english}`,
+      ]
+        .filter(Boolean)
+        .join(' · '),
       examples: [{ hanzi: w.hanzi, pinyin: w.pinyin, vi: vnGloss(w) }],
     },
     _meta: { sourceHanzi: w.hanzi, sourceRawPinyin: w.rawPinyin, llmFields: w.meaningViSource === 'pending' ? ['meaningVi'] : [] },
@@ -106,7 +125,14 @@ function makeClozeNode(chapterId: string, idx: number, w: HskWordRecord) {
     chapterId,
     type: 'CLOZE_CONTEXT_TYPING' as const,
     timeLimitMs: 14000,
-    prompt: { hanzi: w.hanzi, pinyin: w.pinyin, rawPinyin: w.rawPinyin.replace(/\s+/g, ''), meaningVi: vnGloss(w) },
+    prompt: {
+      hanzi: w.hanzi,
+      pinyin: w.pinyin,
+      rawPinyin: w.rawPinyin.replace(/\s+/g, ''),
+      meaningVi: vnGloss(w),
+      hanViet: w.showHanViet ? w.hanViet : undefined,
+      mnemonic: w.mnemonic,
+    },
     cloze: {
       parts: parts.length > 1 ? parts : [{ hanzi: w.hanzi, pinyin: w.pinyin }],
       blankIndex: 0,
@@ -126,7 +152,14 @@ function makeBoss(chapterId: string, w: HskWordRecord, all: HskWordRecord[]) {
     chapterId,
     type: 'STRICT_PINYIN_TYPING' as const,
     timeLimitMs: 15000,
-    prompt: { hanzi: w.hanzi, pinyin: w.pinyin, rawPinyin: w.rawPinyin.replace(/\s+/g, ''), meaningVi: vnGloss(w) },
+    prompt: {
+      hanzi: w.hanzi,
+      pinyin: w.pinyin,
+      rawPinyin: w.rawPinyin.replace(/\s+/g, ''),
+      meaningVi: vnGloss(w),
+      hanViet: w.showHanViet ? w.hanViet : undefined,
+      mnemonic: w.mnemonic,
+    },
     explanation: {
       breakdown: `Mini-boss · ôn ${all.length} từ trong đơn.`,
       examples: all.slice(0, 3).map((x) => ({ hanzi: x.hanzi, pinyin: x.pinyin, vi: vnGloss(x) })),
@@ -244,10 +277,22 @@ async function main() {
     const wordSlides = pick.map((w) => ({
       id: `${chapterId}-w-${w.hanzi}`,
       title: w.hanzi,
-      body: `${w.pinyin} · ${vnGloss(w)}\n${w.meaningViSource === 'pending' ? '⚠ Nghĩa Việt cần Lap duyệt.' : ''}`,
+      body: [
+        w.showHanViet && w.hanViet ? `Hán-Việt: ${w.hanViet}` : null,
+        vnGloss(w),
+        w.mnemonic ? `💡 ${w.mnemonic}` : null,
+        w.strokeHint ? `Nét: ${w.strokeHint}` : null,
+        w.meaningViSource === 'agent-draft' ? '⚠ Lap duyệt (agent-draft).' : null,
+      ]
+        .filter(Boolean)
+        .join('\n'),
       teachesConcepts: ui === 0 && pick.indexOf(w) === 0 ? [vocabConcept, 'hsk-pinyin-ready'] : undefined,
       hanzi: w.hanzi,
       pinyin: w.pinyin,
+      hanViet: w.showHanViet ? w.hanViet : undefined,
+      mnemonic: w.mnemonic,
+      strokeHint: w.strokeHint,
+      meaningVi: vnGloss(w),
     }))
     // First vocabulary slide attaches vocab concept; grammar slide adds grammar
     if (wordSlides[0]) wordSlides[0].teachesConcepts = [vocabConcept, 'hsk-pinyin-ready']
@@ -260,7 +305,7 @@ async function main() {
           id: `${chapterId}-s-vocab`,
           title: `Từ mới (${pick.length})`,
           teachesConcepts: [vocabConcept],
-          body: pick.map((w) => `· ${w.hanzi} ${w.pinyin} — ${vnGloss(w)}`).join('\n'),
+          body: pick.map(wordLine).join('\n'),
         },
         {
           id: `${chapterId}-s-grammar`,

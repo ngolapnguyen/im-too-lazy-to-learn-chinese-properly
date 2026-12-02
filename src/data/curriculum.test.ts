@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chapters } from './chapters'
+import { chapters } from './chaptersFull'
 import { getLesson } from './lessons'
 import {
   cumulativeLessonConcepts,
@@ -7,7 +7,10 @@ import {
   nodeRequiresConcepts,
 } from '../lib/curriculum'
 import { CHAPTER_NODE_ORDER } from './nodeConcepts'
-import { hsk1Chapters, hsk1NodeOrder } from './curriculum/generated/hsk1-bundle'
+import { hsk1Chapters, hsk1Lessons, hsk1NodeOrder } from './curriculum/generated/hsk1-bundle'
+import { registerHsk1Lessons } from './lessons'
+
+registerHsk1Lessons(hsk1Lessons)
 
 const playableChapters = chapters.filter((ch) => !ch.comingSoon && ch.nodes.length > 0)
 

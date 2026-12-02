@@ -3,7 +3,7 @@ import type { Chapter, GameScreen, NodeAttemptRecord, PuzzleNode, ReviewItem, Sh
 import { chapterLessonComplete } from '../lib/freshStart'
 import { failMessageVi } from '../lib/gameLogic'
 import { defaultProgress, loadProgress, saveProgress } from '../lib/storage'
-import { chapters } from '../data/chapters'
+import { chaptersBoot } from '../data/chapters'
 import { scheduleWordReview, seedFromHanzi } from '../db/reviewDb'
 import { useSettingsStore } from './settingsStore'
 import { computeStars, nodeSegment } from '../lib/chapterFlow'
@@ -82,7 +82,7 @@ export interface GameState {
 
 export const useGameStore = create<GameState>((set, get) => ({
   screen: 'menu',
-  chapters,
+  chapters: chaptersBoot,
   selectedChapterId: null,
   nodeIndex: 0,
   hp: 8,
@@ -162,7 +162,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const id = get().selectedChapterId
     if (id) {
       useSettingsStore.getState().markLessonSeen(id)
-      const ch = chapters.find((c) => c.id === id)
+      const ch = get().chapters.find((c) => c.id === id)
       if (ch) useSettingsStore.getState().markChapterNodeTypesPracticed(id, ch.nodes)
     }
     get().startChapter()
@@ -177,7 +177,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       get().enterLesson(id)
       return
     }
-    const ch = chapters.find((c) => c.id === id)
+    const ch = get().chapters.find((c) => c.id === id)
     if (!ch) return
     const idx = Math.max(0, Math.min(nodeIndex, ch.nodes.length - 1))
     const bossStart = ch.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id))
@@ -214,7 +214,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   resumeFromSave: () => {
     const p = loadProgress()
     if (!p?.chapterId) return false
-    const ch = chapters.find((c) => c.id === p.chapterId)
+    const ch = get().chapters.find((c) => c.id === p.chapterId)
     if (!ch || p.nodeIndex < 0 || p.nodeIndex >= ch.nodes.length) return false
     const settings = useSettingsStore.getState()
     if (!chapterLessonComplete(settings, p.chapterId)) {
@@ -249,7 +249,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   restartChapterFromScratch: (chapterId) => {
-    const id = chapterId ?? get().selectedChapterId ?? chapters[0]?.id
+    const id = chapterId ?? get().selectedChapterId ?? get().chapters[0]?.id
     if (!id) return
     const lessonsSeen = { ...useSettingsStore.getState().lessonsSeen }
     delete lessonsSeen[id]
@@ -368,7 +368,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       },
     }))
     const isBoss = get().isBossPhase()
-    const ch = chapters.find((c) => c.id === get().selectedChapterId)
+    const ch = get().chapters.find((c) => c.id === get().selectedChapterId)
     const bossStart = ch?.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id)) ?? -1
 
     set((s) => {
@@ -378,10 +378,14 @@ export const useGameStore = create<GameState>((set, get) => ({
         combo: 0,
         nodeResolved: true,
         explanationUnlocked: !boss,
-        lastMessage: message ?? failMessageVi(kind),
+        lastMessage: (() => {
+          const base = message ?? failMessageVi(kind)
+          const bits = [node.prompt.hanViet, node.prompt.meaningVi, node.prompt.mnemonic].filter(Boolean)
+          return bits.length ? `${base} — ${bits.join(' · ')}` : base
+        })(),
         timerStartedAt: null,
       }
-      const ch0 = chapters.find((c) => c.id === get().selectedChapterId)
+      const ch0 = get().chapters.find((c) => c.id === get().selectedChapterId)
       const cur = ch0?.nodes[s.nodeIndex]
       const warmup = cur && ch0 ? nodeSegment(ch0, cur) === 'warmup' : false
 
@@ -427,7 +431,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   advanceNode: () => {
     const s = get()
-    const ch = chapters.find((c) => c.id === s.selectedChapterId)
+    const ch = get().chapters.find((c) => c.id === s.selectedChapterId)
     if (!ch) return false
     const nextIdx = s.nodeIndex + 1
     const bossStart = ch.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id))
@@ -519,7 +523,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   currentNode: () => {
     const { selectedChapterId, nodeIndex } = get()
-    const ch = chapters.find((c) => c.id === selectedChapterId)
+    const ch = get().chapters.find((c) => c.id === selectedChapterId)
     return ch?.nodes[nodeIndex] ?? null
   },
 
@@ -565,7 +569,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   isBossPhase: () => {
     const s = get()
     if (s.screen === 'boss') return true
-    const ch = chapters.find((c) => c.id === s.selectedChapterId)
+    const ch = get().chapters.find((c) => c.id === s.selectedChapterId)
     const node = ch?.nodes[s.nodeIndex]
     return node ? ch!.bossNodeIds.includes(node.id) : false
   },

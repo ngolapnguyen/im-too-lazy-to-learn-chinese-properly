@@ -3,9 +3,11 @@
  * Output: scripts/.audio-catalog.json
  */
 import { writeFileSync } from 'node:fs'
-import { chaptersRaw as chapters } from '../src/data/chapters'
+import { chapters } from '../src/data/chaptersFull'
+import wordsDoc from '../data/curriculum/hsk30-l1-words.json' with { type: 'json' }
 import { makeAudioEntryId } from '../src/lib/audioId'
-import { chapterLessons } from '../src/data/lessons'
+import { introLessons } from '../src/data/lessons'
+import { hsk1Lessons } from '../src/data/curriculum/generated/hsk1-bundle'
 import pinyinMap from './pinyin-speak-hanzi.json' with { type: 'json' }
 import toneChart from './tone-chart-syllables.json' with { type: 'json' }
 
@@ -18,6 +20,8 @@ export type AudioCatalogEntry = {
   voice: 'female' | 'male'
   rate: string
   source: string
+  /** Relative under public/audio, e.g. hsk/l1 */
+  subdir?: string
 }
 
 const FEMALE = 'zh-CN-XiaoxiaoNeural'
@@ -27,7 +31,13 @@ function add(
   map: Map<string, AudioCatalogEntry>,
   speakText: string,
   source: string,
-  opts?: { hanzi?: string; pinyin?: string; rawPinyin?: string; voice?: 'female' | 'male' },
+  opts?: {
+    hanzi?: string
+    pinyin?: string
+    rawPinyin?: string
+    voice?: 'female' | 'male'
+    subdir?: string
+  },
 ) {
   const text = speakText.trim()
   if (!text) return
@@ -42,6 +52,7 @@ function add(
     voice: opts?.voice ?? 'female',
     rate: '-15%',
     source,
+    subdir: opts?.subdir,
   })
 }
 
@@ -66,7 +77,8 @@ for (const t of toneChart) {
   })
 }
 
-for (const lesson of chapterLessons) {
+const allLessons = [...introLessons, ...hsk1Lessons]
+for (const lesson of allLessons) {
   for (const slide of lesson.slides) {
     if (slide.hanzi) {
       add(entries, slide.hanzi, `lesson:${slide.id}`, {
@@ -77,7 +89,18 @@ for (const lesson of chapterLessons) {
   }
 }
 
+const hskWords = (wordsDoc as { words: { hanzi: string; pinyin: string; rawPinyin: string; exampleHanzi?: string }[] }).words
+for (const w of hskWords) {
+  add(entries, w.hanzi, `hsk:l1:word:${w.hanzi}`, {
+    hanzi: w.hanzi,
+    pinyin: w.pinyin,
+    rawPinyin: w.rawPinyin,
+    subdir: 'hsk/l1',
+  })
+}
+
 for (const ch of chapters) {
+  const hskSub = ch.track === 'hsk' ? 'hsk/l1' : undefined
   for (const node of ch.nodes) {
     const p = node.prompt
     if (p.hanzi) {
@@ -85,6 +108,7 @@ for (const ch of chapters) {
         hanzi: p.hanzi,
         pinyin: p.pinyin,
         rawPinyin: p.rawPinyin,
+        subdir: hskSub,
       })
     } else if (p.rawPinyin || p.pinyin) {
       const speak = labelToSpeak(p.pinyin ?? p.rawPinyin ?? '')

@@ -18,6 +18,7 @@
     "generate-audio": "node scripts/generate-audio.mjs",
     "generate-chapter": "tsx scripts/generate-chapter.ts",
     "curriculum:import": "tsx scripts/import-hsk30-vocabulary.ts",
+    "curriculum:enrich": "tsx scripts/enrich-hsk30-lexicon.ts",
     "curriculum:build": "tsx scripts/build-hsk30-level.ts",
     "curriculum:audio-report": "tsx scripts/curriculum-audio-report.ts"
   },
@@ -43,6 +44,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^31.0.1",
+    "opencc-js": "^1.4.2",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.21.0",

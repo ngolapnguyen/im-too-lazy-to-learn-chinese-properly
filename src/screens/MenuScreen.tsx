@@ -7,9 +7,8 @@ import { SceneBackdrop } from '../art/SceneBackdrop'
 import { PixelArt } from '../art/pixel/PixelArt'
 import { MenuIcon } from '../ds/MenuIcons'
 import { loadProgress } from '../lib/storage'
-import { chapters } from '../data/chapters'
-
 export function MenuScreen() {
+  const chapters = useGameStore((s) => s.chapters)
   const menuIndex = useGameStore((s) => s.menuIndex)
   const setScreen = useGameStore((s) => s.setScreen)
   const menuDown = useGameStore((s) => s.menuDown)

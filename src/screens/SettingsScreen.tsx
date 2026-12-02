@@ -125,6 +125,18 @@ export function SettingsScreen() {
             onClick={() => toggle('timerOn')}
           />
         </section>
+
+        <section className="stack panel flat" style={{ marginTop: '1rem' }}>
+          <h3 className="t-h3">Nguồn dữ liệu (Credits)</h3>
+          <ul className="t-small faint stack" style={{ gap: '0.35rem', listStyle: 'disc', paddingLeft: '1.25rem' }}>
+            <li>HSK 3.0 từ vựng: drkameleon/complete-hsk-vocabulary (MIT)</li>
+            <li>Hán-Việt &amp; mnemonics: binhbuithithanh/hanzi-sino-vietnamese (CC BY 4.0)</li>
+            <li>Nghĩa Việt: ph0ngp/CVDICT (CC BY-SA 4.0)</li>
+            <li>Hán-Việt âm: ph0ngp/hanviet-pinyin-wordlist (MIT)</li>
+            <li>Giọng đọc: Microsoft Edge TTS (dịch vụ công cộng)</li>
+          </ul>
+          <p className="t-small faint">Chi tiết: docs/curriculum/SOURCES.md · CVDICT ShareAlike nếu phát hành app.</p>
+        </section>
       </main>
 
       <footer className="dock">

@@ -19,6 +19,9 @@ export interface PuzzleNode {
     pinyin?: string
     rawPinyin?: string
     meaningVi?: string
+    hanViet?: string
+    mnemonic?: string
+    strokeHint?: string
     contextSentence?: string
   }
   options?: {

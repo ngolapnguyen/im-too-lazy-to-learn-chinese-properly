@@ -15,6 +15,10 @@ export interface LessonSlide {
   teachesConcepts?: (ConceptId | string)[]
   hanzi?: string
   pinyin?: string
+  meaningVi?: string
+  hanViet?: string
+  mnemonic?: string
+  strokeHint?: string
   showToneChart?: boolean
   radicalCompose?: {
     left: { hanzi: string; label: string }
@@ -31,7 +35,12 @@ export interface ChapterLesson {
   slides: LessonSlide[]
 }
 
-import { hsk1Lessons } from './curriculum/generated/hsk1-bundle'
+let hsk1LessonsCache: ChapterLesson[] = []
+
+/** Merged catalog after lazy HSK load (intro-only until then). */
+export function registerHsk1Lessons(lessons: ChapterLesson[]) {
+  hsk1LessonsCache = lessons
+}
 
 export const introLessons: ChapterLesson[] = [
   {
@@ -334,7 +343,9 @@ export const introLessons: ChapterLesson[] = [
   },
 ]
 
-export const chapterLessons: ChapterLesson[] = [...introLessons, ...hsk1Lessons]
+export function chapterLessons(): ChapterLesson[] {
+  return [...introLessons, ...hsk1LessonsCache]
+}
 
 export const tutorialSlides: LessonSlide[] = [
   {
@@ -364,5 +375,5 @@ export const tutorialSlides: LessonSlide[] = [
 ]
 
 export function getLesson(chapterId: string): ChapterLesson | undefined {
-  return chapterLessons.find((l) => l.chapterId === chapterId)
+  return chapterLessons().find((l) => l.chapterId === chapterId)
 }

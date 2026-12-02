@@ -36,7 +36,17 @@ export type HskWordRecord = {
   frequency?: number
   hskLevel: number
   meaningVi?: string
-  meaningViSource?: 'cedict' | 'llm' | 'pending' | 'manual'
+  meaningViSource?: 'cedict' | 'llm' | 'pending' | 'manual' | 'hanzi-sv' | 'cvdict' | 'agent-draft'
+  hanViet?: string
+  hanVietSource?: 'hanzi-sv' | 'hanviet-compose' | 'none'
+  showHanViet?: boolean
+  mnemonic?: string
+  strokeHint?: string
+  radicals?: string[]
+  matchConfidence?: 'high' | 'low'
+  exampleHanzi?: string
+  examplePinyin?: string
+  exampleVi?: string
 }
 
 async function main() {

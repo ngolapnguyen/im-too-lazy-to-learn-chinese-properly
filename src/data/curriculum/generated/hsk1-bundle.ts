@@ -4,7 +4,7 @@ import type { ChapterLesson } from '../../lessons'
 
 export const hsk1Meta = {
   "level": 1,
-  "generatedAt": "2026-12-02T14:39:56.929Z",
+  "generatedAt": "2026-12-02T15:05:07.515Z",
   "stats": {
     "words": 506,
     "units": 29,
@@ -12,7 +12,7 @@ export const hsk1Meta = {
     "clipsEstimate": 506
   },
   "llmUsed": false,
-  "pendingViReview": 506
+  "pendingViReview": 0
 } as const
 
 export const hsk1Chapters: Chapter[] = [
@@ -41,15 +41,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爱",
           "pinyin": "ài",
           "rawPinyin": "ai4",
-          "meaningVi": "[xem EN] To love"
+          "meaningVi": "yêu, yêu thương; thích",
+          "hanViet": "Ái",
+          "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.",
+          "strokeHint": "Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: to love; to be fond of; to like",
+          "breakdown": "Hán-Việt: Ái · Ghi nhớ: Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱. · HSK 1: to love; to be fond of; to like",
           "examples": [
             {
               "hanzi": "爱",
               "pinyin": "ài",
-              "vi": "[xem EN] To love"
+              "vi": "yêu, yêu thương; thích"
             }
           ]
         }
@@ -63,15 +66,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爱好",
           "pinyin": "ài hào",
           "rawPinyin": "ai4hao4",
-          "meaningVi": "[xem EN] To like"
+          "meaningVi": "thích; đam mê; lấy làm thú vui; say mê",
+          "hanViet": "Ái Hảo"
         },
         "explanation": {
-          "breakdown": "HSK 1: to like; to be fond of; to take pleasure in; to be keen on",
+          "breakdown": "Hán-Việt: Ái Hảo · HSK 1: to like; to be fond of; to take pleasure in; to be keen on",
           "examples": [
             {
               "hanzi": "爱好",
               "pinyin": "ài hào",
-              "vi": "[xem EN] To like"
+              "vi": "thích; đam mê; lấy làm thú vui; say mê"
             }
           ]
         }
@@ -85,15 +89,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "八",
           "pinyin": "bā",
           "rawPinyin": "ba1",
-          "meaningVi": "[xem EN] Eight"
+          "meaningVi": "tám, số 8",
+          "hanViet": "Bát",
+          "mnemonic": "Một phẩy một mác tách rời hai phía → con số 'tám' = 八.",
+          "strokeHint": "Viết phẩy (nghiêng trái) → mác (nghiêng phải). Đúng 2 nét, không chạm nhau. Mẹo: hai nét xoè ra như cánh."
         },
         "explanation": {
-          "breakdown": "HSK 1: eight; 8",
+          "breakdown": "Hán-Việt: Bát · Ghi nhớ: Một phẩy một mác tách rời hai phía → con số 'tám' = 八. · HSK 1: eight; 8",
           "examples": [
             {
               "hanzi": "八",
               "pinyin": "bā",
-              "vi": "[xem EN] Eight"
+              "vi": "tám, số 8"
             }
           ]
         }
@@ -107,15 +114,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爸",
           "pinyin": "bà",
           "rawPinyin": "ba4",
-          "meaningVi": "[xem EN] Father"
+          "meaningVi": "bố, ba",
+          "hanViet": "Ba",
+          "mnemonic": "Người cha (父) được con gọi thân mật bằng âm 'ba (巴)' → 'bố' = 爸.",
+          "strokeHint": "Viết 父 trên (chấm → phẩy → phẩy → mác), rồi 巴 dưới (gập → ngang → sổ-gập → sổ-cong-móc). Mẹo: cha ở trên, âm 'ba' ở dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: father",
+          "breakdown": "Hán-Việt: Ba · Ghi nhớ: Người cha (父) được con gọi thân mật bằng âm 'ba (巴)' → 'bố' = 爸. · HSK 1: father",
           "examples": [
             {
               "hanzi": "爸",
               "pinyin": "bà",
-              "vi": "[xem EN] Father"
+              "vi": "bố, ba"
             }
           ]
         }
@@ -129,7 +139,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爸爸",
           "pinyin": "bà ba",
           "rawPinyin": "ba4ba5",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "cha; ba"
         },
         "explanation": {
           "breakdown": "HSK 1: (coll.) father; dad",
@@ -137,7 +147,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "爸爸",
               "pinyin": "bà ba",
-              "vi": "[xem EN] "
+              "vi": "cha; ba"
             }
           ]
         }
@@ -151,15 +161,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "吧",
           "pinyin": "bā",
           "rawPinyin": "ba1",
-          "meaningVi": "[xem EN] Bar"
+          "meaningVi": "trợ từ ngữ khí (nhé, đi)",
+          "hanViet": "Ba",
+          "mnemonic": "Miệng (口) nói nhỏ thêm chữ 巴 phía sau → buông câu rủ rê nhẹ 'nhé' = 吧.",
+          "strokeHint": "Viết 口 bên trái (3 nét), rồi 巴 bên phải (sổ → gập → ngang → sổ-cong-móc). Mẹo: miệng nhỏ, đuôi 巴 móc nhẹ."
         },
         "explanation": {
-          "breakdown": "HSK 1: bar (loanword) (serving drinks, or providing Internet access etc)",
+          "breakdown": "Hán-Việt: Ba · Ghi nhớ: Miệng (口) nói nhỏ thêm chữ 巴 phía sau → buông câu rủ rê nhẹ 'nhé' = 吧. · HSK 1: bar (loanword) (serving drinks, or providing Internet access etc)",
           "examples": [
             {
               "hanzi": "吧",
               "pinyin": "bā",
-              "vi": "[xem EN] Bar"
+              "vi": "trợ từ ngữ khí (nhé, đi)"
             }
           ]
         }
@@ -173,7 +186,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "白",
           "pinyin": "Bái",
           "rawPinyin": "Bai2",
-          "meaningVi": "[xem EN] Surname Bai"
+          "meaningVi": "trắng; rõ ràng",
+          "hanViet": "Bạch",
+          "mnemonic": "Một tia nắng (丿) rọi lên mặt trời (日) → sáng loá đến 'trắng' tinh = 白."
         },
         "cloze": {
           "parts": [
@@ -185,7 +200,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Bái",
           "answerRaw": "Bai2",
-          "translationVi": "[xem EN] Surname Bai"
+          "translationVi": "trắng; rõ ràng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Bai",
@@ -201,7 +216,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "白天",
           "pinyin": "bái tiān",
           "rawPinyin": "bai2tian1",
-          "meaningVi": "[xem EN] Daytime"
+          "meaningVi": "ban ngày",
+          "hanViet": "Bạch Thiên"
         },
         "cloze": {
           "parts": [
@@ -217,7 +233,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "bái",
           "answerRaw": "bai2",
-          "translationVi": "[xem EN] Daytime"
+          "translationVi": "ban ngày"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: daytime",
@@ -233,7 +249,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "百",
           "pinyin": "Bǎi",
           "rawPinyin": "Bai3",
-          "meaningVi": "[xem EN] Surname Bai"
+          "meaningVi": "trăm",
+          "hanViet": "Bách",
+          "mnemonic": "Một (一) gộp với trắng (白) → đếm rõ tới con số 'trăm' = 百."
         },
         "cloze": {
           "parts": [
@@ -245,7 +263,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Bǎi",
           "answerRaw": "Bai3",
-          "translationVi": "[xem EN] Surname Bai"
+          "translationVi": "trăm"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Bai",
@@ -261,7 +279,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爱",
           "pinyin": "ài",
           "rawPinyin": "ai4",
-          "meaningVi": "[xem EN] To love"
+          "meaningVi": "yêu, yêu thương; thích",
+          "hanViet": "Ái",
+          "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -269,17 +289,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "爱",
               "pinyin": "ài",
-              "vi": "[xem EN] To love"
+              "vi": "yêu, yêu thương; thích"
             },
             {
               "hanzi": "爱好",
               "pinyin": "ài hào",
-              "vi": "[xem EN] To like"
+              "vi": "thích; đam mê; lấy làm thú vui; say mê"
             },
             {
               "hanzi": "八",
               "pinyin": "bā",
-              "vi": "[xem EN] Eight"
+              "vi": "tám, số 8"
             }
           ]
         }
@@ -311,15 +331,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "杯子",
           "pinyin": "bēi zi",
           "rawPinyin": "bei1zi5",
-          "meaningVi": "[xem EN] Cup"
+          "meaningVi": "cốc",
+          "hanViet": "Bôi Tử"
         },
         "explanation": {
-          "breakdown": "HSK 1: cup",
+          "breakdown": "Hán-Việt: Bôi Tử · HSK 1: cup",
           "examples": [
             {
               "hanzi": "杯子",
               "pinyin": "bēi zi",
-              "vi": "[xem EN] Cup"
+              "vi": "cốc"
             }
           ]
         }
@@ -333,15 +354,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "北",
           "pinyin": "běi",
           "rawPinyin": "bei3",
-          "meaningVi": "[xem EN] North"
+          "meaningVi": "hướng Bắc",
+          "hanViet": "Bắc",
+          "mnemonic": "Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北.",
+          "strokeHint": "Viết bên trái trước (ngang → sổ → hất), rồi bên phải (phẩy → sổ-cong-móc). Mẹo: hai người tựa lưng nhau."
         },
         "explanation": {
-          "breakdown": "HSK 1: north",
+          "breakdown": "Hán-Việt: Bắc · Ghi nhớ: Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北. · HSK 1: north",
           "examples": [
             {
               "hanzi": "北",
               "pinyin": "běi",
-              "vi": "[xem EN] North"
+              "vi": "hướng Bắc"
             }
           ]
         }
@@ -355,15 +379,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "北边",
           "pinyin": "běi biān",
           "rawPinyin": "bei3bian1",
-          "meaningVi": "[xem EN] North"
+          "meaningVi": "phía bắc",
+          "hanViet": "Bắc Biên"
         },
         "explanation": {
-          "breakdown": "HSK 1: north",
+          "breakdown": "Hán-Việt: Bắc Biên · HSK 1: north",
           "examples": [
             {
               "hanzi": "北边",
               "pinyin": "běi biān",
-              "vi": "[xem EN] North"
+              "vi": "phía bắc"
             }
           ]
         }
@@ -377,15 +402,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "北京",
           "pinyin": "Běi jīng",
           "rawPinyin": "Bei3jing1",
-          "meaningVi": "[xem EN] Beijing"
+          "meaningVi": "Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa",
+          "hanViet": "Bắc kinh"
         },
         "explanation": {
-          "breakdown": "HSK 1: Beijing, capital of the People's Republic of China",
+          "breakdown": "Hán-Việt: Bắc kinh · HSK 1: Beijing, capital of the People's Republic of China",
           "examples": [
             {
               "hanzi": "北京",
               "pinyin": "Běi jīng",
-              "vi": "[xem EN] Beijing"
+              "vi": "Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa"
             }
           ]
         }
@@ -399,15 +425,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "本",
           "pinyin": "běn",
           "rawPinyin": "ben3",
-          "meaningVi": "[xem EN] Root"
+          "meaningVi": "gốc; quyển (sách)",
+          "hanViet": "Bản",
+          "mnemonic": "Thêm một vạch (一) ngay phần rễ cây (木) để chỉ 'gốc' → cũng là lượng từ 'quyển' = 本.",
+          "strokeHint": "Viết 木 trước (ngang → sổ → phẩy → mác), rồi vạch ngang ngắn ở gốc cuối cùng. Mẹo: vẽ cây rồi gạch dấu ở rễ."
         },
         "explanation": {
-          "breakdown": "HSK 1: root",
+          "breakdown": "Hán-Việt: Bản · Ghi nhớ: Thêm một vạch (一) ngay phần rễ cây (木) để chỉ 'gốc' → cũng là lượng từ 'quyển' = 本. · HSK 1: root",
           "examples": [
             {
               "hanzi": "本",
               "pinyin": "běn",
-              "vi": "[xem EN] Root"
+              "vi": "gốc; quyển (sách)"
             }
           ]
         }
@@ -421,15 +450,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "本子",
           "pinyin": "běn zi",
           "rawPinyin": "ben3zi5",
-          "meaningVi": "[xem EN] Book"
+          "meaningVi": "sách",
+          "hanViet": "Bản Tử"
         },
         "explanation": {
-          "breakdown": "HSK 1: book",
+          "breakdown": "Hán-Việt: Bản Tử · HSK 1: book",
           "examples": [
             {
               "hanzi": "本子",
               "pinyin": "běn zi",
-              "vi": "[xem EN] Book"
+              "vi": "sách"
             }
           ]
         }
@@ -443,7 +473,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "比",
           "pinyin": "Bǐ",
           "rawPinyin": "Bi3",
-          "meaningVi": "[xem EN] Belgium"
+          "meaningVi": "so sánh, so với",
+          "hanViet": "Tỉ",
+          "mnemonic": "Hai người (匕匕) đứng sát cạnh nhau cùng chiều → đặt cạnh để 'so sánh' = 比."
         },
         "cloze": {
           "parts": [
@@ -455,7 +487,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Bǐ",
           "answerRaw": "Bi3",
-          "translationVi": "[xem EN] Belgium"
+          "translationVi": "so sánh, so với"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: Belgium",
@@ -471,7 +503,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "别",
           "pinyin": "Bié",
           "rawPinyin": "Bie2",
-          "meaningVi": "[xem EN] Surname Bie"
+          "meaningVi": "khác; chia tách; chớ, đừng",
+          "hanViet": "Biệt",
+          "mnemonic": "Lấy dao (刂) cắt tách riêng (另) ra → 'khác, chia tách' = 别."
         },
         "cloze": {
           "parts": [
@@ -483,7 +517,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Bié",
           "answerRaw": "Bie2",
-          "translationVi": "[xem EN] Surname Bie"
+          "translationVi": "khác; chia tách; chớ, đừng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Bie",
@@ -499,7 +533,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "别的",
           "pinyin": "bié de",
           "rawPinyin": "bie2de5",
-          "meaningVi": "[xem EN] Else"
+          "meaningVi": "khác",
+          "hanViet": "Biệt Đích"
         },
         "cloze": {
           "parts": [
@@ -515,7 +550,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "bié",
           "answerRaw": "bie2",
-          "translationVi": "[xem EN] Else"
+          "translationVi": "khác"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: else",
@@ -531,7 +566,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "杯子",
           "pinyin": "bēi zi",
           "rawPinyin": "bei1zi5",
-          "meaningVi": "[xem EN] Cup"
+          "meaningVi": "cốc",
+          "hanViet": "Bôi Tử"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -539,17 +575,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "杯子",
               "pinyin": "bēi zi",
-              "vi": "[xem EN] Cup"
+              "vi": "cốc"
             },
             {
               "hanzi": "北",
               "pinyin": "běi",
-              "vi": "[xem EN] North"
+              "vi": "hướng Bắc"
             },
             {
               "hanzi": "北边",
               "pinyin": "běi biān",
-              "vi": "[xem EN] North"
+              "vi": "phía bắc"
             }
           ]
         }
@@ -581,15 +617,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "茶",
           "pinyin": "chá",
           "rawPinyin": "cha2",
-          "meaningVi": "[xem EN] Tea"
+          "meaningVi": "trà, chè",
+          "hanViet": "Trà",
+          "mnemonic": "Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶.",
+          "strokeHint": "Viết 艹 trên cùng, rồi 人 (phẩy → mác) che, rồi 木 đáy. Mẹo: lá trên, người giữa, gốc cây dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: tea",
+          "breakdown": "Hán-Việt: Trà · Ghi nhớ: Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶. · HSK 1: tea",
           "examples": [
             {
               "hanzi": "茶",
               "pinyin": "chá",
-              "vi": "[xem EN] Tea"
+              "vi": "trà, chè"
             }
           ]
         }
@@ -603,15 +642,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "差",
           "pinyin": "chā",
           "rawPinyin": "cha1",
-          "meaningVi": "[xem EN] Difference"
+          "meaningVi": "kém, thiếu; sai lệch",
+          "hanViet": "Sai",
+          "mnemonic": "Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.",
+          "strokeHint": "Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: difference; discrepancy",
+          "breakdown": "Hán-Việt: Sai · Ghi nhớ: Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差. · HSK 1: difference; discrepancy",
           "examples": [
             {
               "hanzi": "差",
               "pinyin": "chā",
-              "vi": "[xem EN] Difference"
+              "vi": "kém, thiếu; sai lệch"
             }
           ]
         }
@@ -625,15 +667,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "常",
           "pinyin": "Cháng",
           "rawPinyin": "Chang2",
-          "meaningVi": "[xem EN] Surname Chang"
+          "meaningVi": "thường, hay; bình thường",
+          "hanViet": "Thường",
+          "mnemonic": "Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.",
+          "strokeHint": "Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Chang",
+          "breakdown": "Hán-Việt: Thường · Ghi nhớ: Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常. · HSK 1: surname Chang",
           "examples": [
             {
               "hanzi": "常",
               "pinyin": "Cháng",
-              "vi": "[xem EN] Surname Chang"
+              "vi": "thường, hay; bình thường"
             }
           ]
         }
@@ -647,7 +692,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "常常",
           "pinyin": "cháng cháng",
           "rawPinyin": "chang2chang2",
-          "meaningVi": "[xem EN] Frequently"
+          "meaningVi": "thường xuyên"
         },
         "explanation": {
           "breakdown": "HSK 1: frequently",
@@ -655,7 +700,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "常常",
               "pinyin": "cháng cháng",
-              "vi": "[xem EN] Frequently"
+              "vi": "thường xuyên"
             }
           ]
         }
@@ -669,15 +714,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "唱",
           "pinyin": "chàng",
           "rawPinyin": "chang4",
-          "meaningVi": "[xem EN] To sing"
+          "meaningVi": "hát, xướng lên",
+          "hanViet": "Xướng",
+          "mnemonic": "Miệng (口) cất tiếng vang rạng rỡ (昌) như hai vầng nhật → 'hát' = 唱.",
+          "strokeHint": "Viết 口 bên trái (3 nét), rồi 昌 bên phải (日 trên + 日 dưới). Mẹo: miệng há, hai mặt trời reo vui."
         },
         "explanation": {
-          "breakdown": "HSK 1: to sing",
+          "breakdown": "Hán-Việt: Xướng · Ghi nhớ: Miệng (口) cất tiếng vang rạng rỡ (昌) như hai vầng nhật → 'hát' = 唱. · HSK 1: to sing",
           "examples": [
             {
               "hanzi": "唱",
               "pinyin": "chàng",
-              "vi": "[xem EN] To sing"
+              "vi": "hát, xướng lên"
             }
           ]
         }
@@ -691,15 +739,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "唱歌",
           "pinyin": "chàng gē",
           "rawPinyin": "chang4ge1",
-          "meaningVi": "[xem EN] To sing a song"
+          "meaningVi": "hát một bài hát",
+          "hanViet": "Xướng Ca"
         },
         "explanation": {
-          "breakdown": "HSK 1: to sing a song",
+          "breakdown": "Hán-Việt: Xướng Ca · HSK 1: to sing a song",
           "examples": [
             {
               "hanzi": "唱歌",
               "pinyin": "chàng gē",
-              "vi": "[xem EN] To sing a song"
+              "vi": "hát một bài hát"
             }
           ]
         }
@@ -713,7 +762,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "车",
           "pinyin": "Chē",
           "rawPinyin": "Che1",
-          "meaningVi": "[xem EN] Surname Che"
+          "meaningVi": "xe, xe cộ",
+          "hanViet": "Xa",
+          "mnemonic": "Một sổ xuyên qua thân xe, thêm nét hất cuối như trục bánh → chiếc 'xe' = 车."
         },
         "cloze": {
           "parts": [
@@ -725,7 +776,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Chē",
           "answerRaw": "Che1",
-          "translationVi": "[xem EN] Surname Che"
+          "translationVi": "xe, xe cộ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Che",
@@ -741,7 +792,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "车票",
           "pinyin": "chē piào",
           "rawPinyin": "che1piao4",
-          "meaningVi": "[xem EN] Ticket"
+          "meaningVi": "vé (xe buýt hoặc tàu hỏa)",
+          "hanViet": "Xa Phiếu"
         },
         "cloze": {
           "parts": [
@@ -757,7 +809,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "chē",
           "answerRaw": "che1",
-          "translationVi": "[xem EN] Ticket"
+          "translationVi": "vé (xe buýt hoặc tàu hỏa)"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: ticket (for a bus or train)",
@@ -773,7 +825,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "车上",
           "pinyin": "chē shàng",
           "rawPinyin": "che1shang4",
-          "meaningVi": "[xem EN] Car"
+          "meaningVi": "trên xe",
+          "hanViet": "Xa Thượng"
         },
         "cloze": {
           "parts": [
@@ -789,7 +842,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "chē",
           "answerRaw": "che1",
-          "translationVi": "[xem EN] Car"
+          "translationVi": "trên xe"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: Car",
@@ -805,7 +858,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "茶",
           "pinyin": "chá",
           "rawPinyin": "cha2",
-          "meaningVi": "[xem EN] Tea"
+          "meaningVi": "trà, chè",
+          "hanViet": "Trà",
+          "mnemonic": "Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -813,17 +868,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "茶",
               "pinyin": "chá",
-              "vi": "[xem EN] Tea"
+              "vi": "trà, chè"
             },
             {
               "hanzi": "差",
               "pinyin": "chā",
-              "vi": "[xem EN] Difference"
+              "vi": "kém, thiếu; sai lệch"
             },
             {
               "hanzi": "常",
               "pinyin": "Cháng",
-              "vi": "[xem EN] Surname Chang"
+              "vi": "thường, hay; bình thường"
             }
           ]
         }
@@ -855,15 +910,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "从",
           "pinyin": "cóng",
           "rawPinyin": "cong2",
-          "meaningVi": "[xem EN] Variant of 从"
+          "meaningVi": "từ; theo, đi theo",
+          "hanViet": "Tòng",
+          "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.",
+          "strokeHint": "Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: variant of 从",
+          "breakdown": "Hán-Việt: Tòng · Ghi nhớ: Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从. · HSK 1: variant of 从",
           "examples": [
             {
               "hanzi": "从",
               "pinyin": "cóng",
-              "vi": "[xem EN] Variant of 从"
+              "vi": "từ; theo, đi theo"
             }
           ]
         }
@@ -877,15 +935,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "错",
           "pinyin": "Cuò",
           "rawPinyin": "Cuo4",
-          "meaningVi": "[xem EN] Surname Cuo"
+          "meaningVi": "sai, nhầm lẫn",
+          "hanViet": "Thác",
+          "mnemonic": "Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错.",
+          "strokeHint": "Viết 钅 bên trái trước (5 nét), rồi 昔 bên phải (廿 trên: ngang → sổ → sổ → ngang, rồi 日 dưới). Mẹo: kim loại bên trái, ngày xưa bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Cuo",
+          "breakdown": "Hán-Việt: Thác · Ghi nhớ: Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错. · HSK 1: surname Cuo",
           "examples": [
             {
               "hanzi": "错",
               "pinyin": "Cuò",
-              "vi": "[xem EN] Surname Cuo"
+              "vi": "sai, nhầm lẫn"
             }
           ]
         }
@@ -899,15 +960,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "打",
           "pinyin": "dá",
           "rawPinyin": "da2",
-          "meaningVi": "[xem EN] Dozen"
+          "meaningVi": "đánh, làm, gọi (điện)",
+          "hanViet": "Đả",
+          "mnemonic": "Tay (扌) cầm búa nện cái đinh (丁) → 'đánh, ra tay làm' = 打.",
+          "strokeHint": "Viết 扌 bên trái (ngang → sổ-móc → hất), rồi 丁 bên phải (ngang → sổ-móc). Mẹo: tay trái, đinh phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: dozen (loanword)",
+          "breakdown": "Hán-Việt: Đả · Ghi nhớ: Tay (扌) cầm búa nện cái đinh (丁) → 'đánh, ra tay làm' = 打. · HSK 1: dozen (loanword)",
           "examples": [
             {
               "hanzi": "打",
               "pinyin": "dá",
-              "vi": "[xem EN] Dozen"
+              "vi": "đánh, làm, gọi (điện)"
             }
           ]
         }
@@ -921,15 +985,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "打车",
           "pinyin": "dǎ chē",
           "rawPinyin": "da3che1",
-          "meaningVi": "[xem EN] To take a taxi"
+          "meaningVi": "bắt taxi (trong thành phố)",
+          "hanViet": "Đả Xa"
         },
         "explanation": {
-          "breakdown": "HSK 1: to take a taxi (in town)",
+          "breakdown": "Hán-Việt: Đả Xa · HSK 1: to take a taxi (in town)",
           "examples": [
             {
               "hanzi": "打车",
               "pinyin": "dǎ chē",
-              "vi": "[xem EN] To take a taxi"
+              "vi": "bắt taxi (trong thành phố)"
             }
           ]
         }
@@ -943,15 +1008,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "打电话",
           "pinyin": "dǎ diàn huà",
           "rawPinyin": "da3dian4hua4",
-          "meaningVi": "[xem EN] To make a telephone call"
+          "meaningVi": "gọi điện thoại",
+          "hanViet": "Đả Điện Thoại"
         },
         "explanation": {
-          "breakdown": "HSK 1: to make a telephone call",
+          "breakdown": "Hán-Việt: Đả Điện Thoại · HSK 1: to make a telephone call",
           "examples": [
             {
               "hanzi": "打电话",
               "pinyin": "dǎ diàn huà",
-              "vi": "[xem EN] To make a telephone call"
+              "vi": "gọi điện thoại"
             }
           ]
         }
@@ -965,15 +1031,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "打开",
           "pinyin": "dǎ kāi",
           "rawPinyin": "da3kai1",
-          "meaningVi": "[xem EN] To open"
+          "meaningVi": "mở",
+          "hanViet": "Đả Khai"
         },
         "explanation": {
-          "breakdown": "HSK 1: to open",
+          "breakdown": "Hán-Việt: Đả Khai · HSK 1: to open",
           "examples": [
             {
               "hanzi": "打开",
               "pinyin": "dǎ kāi",
-              "vi": "[xem EN] To open"
+              "vi": "mở"
             }
           ]
         }
@@ -987,7 +1054,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "打球",
           "pinyin": "dǎ qiú",
           "rawPinyin": "da3qiu2",
-          "meaningVi": "[xem EN] To play ball"
+          "meaningVi": "chơi bóng",
+          "hanViet": "Đả Cầu"
         },
         "cloze": {
           "parts": [
@@ -1003,7 +1071,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "dǎ",
           "answerRaw": "da3",
-          "translationVi": "[xem EN] To play ball"
+          "translationVi": "chơi bóng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to play ball",
@@ -1019,7 +1087,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "大",
           "pinyin": "dà",
           "rawPinyin": "da4",
-          "meaningVi": "[xem EN] Big"
+          "meaningVi": "to, lớn",
+          "hanViet": "Đại",
+          "mnemonic": "Người dang tay (一) chân (人) hết cỡ → to lớn = 大."
         },
         "cloze": {
           "parts": [
@@ -1031,7 +1101,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "dà",
           "answerRaw": "da4",
-          "translationVi": "[xem EN] Big"
+          "translationVi": "to, lớn"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: big; large; great",
@@ -1047,7 +1117,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "大学",
           "pinyin": "Dà xué",
           "rawPinyin": "Da4xue2",
-          "meaningVi": "[xem EN] The Great Learning"
+          "meaningVi": "Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo",
+          "hanViet": "Đại Học"
         },
         "cloze": {
           "parts": [
@@ -1063,7 +1134,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Dà",
           "answerRaw": "Da4",
-          "translationVi": "[xem EN] The Great Learning"
+          "translationVi": "Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: the Great Learning, one of the Four Books 四书 in Confucianism",
@@ -1079,7 +1150,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "从",
           "pinyin": "cóng",
           "rawPinyin": "cong2",
-          "meaningVi": "[xem EN] Variant of 从"
+          "meaningVi": "từ; theo, đi theo",
+          "hanViet": "Tòng",
+          "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -1087,17 +1160,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "从",
               "pinyin": "cóng",
-              "vi": "[xem EN] Variant of 从"
+              "vi": "từ; theo, đi theo"
             },
             {
               "hanzi": "错",
               "pinyin": "Cuò",
-              "vi": "[xem EN] Surname Cuo"
+              "vi": "sai, nhầm lẫn"
             },
             {
               "hanzi": "打",
               "pinyin": "dá",
-              "vi": "[xem EN] Dozen"
+              "vi": "đánh, làm, gọi (điện)"
             }
           ]
         }
@@ -1129,15 +1202,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "等",
           "pinyin": "děng",
           "rawPinyin": "deng3",
-          "meaningVi": "[xem EN] Class"
+          "meaningVi": "đợi, chờ; hạng, bằng nhau",
+          "hanViet": "Đẳng",
+          "mnemonic": "Cầm thẻ tre (竹) ngồi ở công đường (寺) xếp hàng 'đợi, chờ' đến lượt → 等.",
+          "strokeHint": "Viết bộ trúc 竹 trên (hai cụm phẩy-ngang-chấm), rồi 寺 dưới (土 trên → 寸 dưới). Mẹo: thẻ tre trên, ngồi chùa chờ dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: class",
+          "breakdown": "Hán-Việt: Đẳng · Ghi nhớ: Cầm thẻ tre (竹) ngồi ở công đường (寺) xếp hàng 'đợi, chờ' đến lượt → 等. · HSK 1: class",
           "examples": [
             {
               "hanzi": "等",
               "pinyin": "děng",
-              "vi": "[xem EN] Class"
+              "vi": "đợi, chờ; hạng, bằng nhau"
             }
           ]
         }
@@ -1151,15 +1227,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "弟",
           "pinyin": "dì",
           "rawPinyin": "di4",
-          "meaningVi": "[xem EN] Younger brother"
+          "meaningVi": "em trai, em",
+          "hanViet": "Đệ",
+          "mnemonic": "Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟.",
+          "strokeHint": "Viết hai chấm rẽ trên (chấm trái → chấm phải), rồi thân giữa, phần 弓 và nét sổ-móc xuyên cuối. Mẹo: dây cuốn cung từ trên xuống."
         },
         "explanation": {
-          "breakdown": "HSK 1: younger brother",
+          "breakdown": "Hán-Việt: Đệ · Ghi nhớ: Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟. · HSK 1: younger brother",
           "examples": [
             {
               "hanzi": "弟",
               "pinyin": "dì",
-              "vi": "[xem EN] Younger brother"
+              "vi": "em trai, em"
             }
           ]
         }
@@ -1173,7 +1252,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "弟弟",
           "pinyin": "dì di",
           "rawPinyin": "di4di5",
-          "meaningVi": "[xem EN] Younger brother"
+          "meaningVi": "em trai"
         },
         "explanation": {
           "breakdown": "HSK 1: younger brother",
@@ -1181,7 +1260,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "弟弟",
               "pinyin": "dì di",
-              "vi": "[xem EN] Younger brother"
+              "vi": "em trai"
             }
           ]
         }
@@ -1195,15 +1274,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "第",
           "pinyin": "dì",
           "rawPinyin": "di4",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "thứ (đánh số thứ tự)",
+          "hanViet": "Đệ",
+          "mnemonic": "Thẻ tre (⺮) khắc theo thứ bậc em út (弟) để xếp 'thứ tự' → 第.",
+          "strokeHint": "Viết ⺮ trên trước (hai cụm lá tre), rồi 弟 dưới. Mẹo: thẻ tre trên đầu, đánh số thứ tự bên dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: (prefix indicating ordinal number, as in 六 \"sixth\")",
+          "breakdown": "Hán-Việt: Đệ · Ghi nhớ: Thẻ tre (⺮) khắc theo thứ bậc em út (弟) để xếp 'thứ tự' → 第. · HSK 1: (prefix indicating ordinal number, as in 六 \"sixth\")",
           "examples": [
             {
               "hanzi": "第",
               "pinyin": "dì",
-              "vi": "[xem EN] "
+              "vi": "thứ (đánh số thứ tự)"
             }
           ]
         }
@@ -1217,15 +1299,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "第二",
           "pinyin": "dì èr",
           "rawPinyin": "di4er4",
-          "meaningVi": "[xem EN] Second"
+          "meaningVi": "thứ hai",
+          "hanViet": "Đệ Nhị"
         },
         "explanation": {
-          "breakdown": "HSK 1: second",
+          "breakdown": "Hán-Việt: Đệ Nhị · HSK 1: second",
           "examples": [
             {
               "hanzi": "第二",
               "pinyin": "dì èr",
-              "vi": "[xem EN] Second"
+              "vi": "thứ hai"
             }
           ]
         }
@@ -1239,15 +1322,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "点",
           "pinyin": "diǎn",
           "rawPinyin": "dian3",
-          "meaningVi": "[xem EN] Point"
+          "meaningVi": "giờ; chấm điểm",
+          "hanViet": "Điểm",
+          "mnemonic": "Thầy bói (占) hơ trên lửa (灬), tàn lửa rơi thành từng 'chấm' → điểm giờ = 点.",
+          "strokeHint": "Viết 占 trên (卜: sổ → chấm; rồi 口), sau cùng 4 chấm lửa 灬 dưới đáy. Mẹo: quẻ bói trên, tàn lửa lấm tấm dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: point",
+          "breakdown": "Hán-Việt: Điểm · Ghi nhớ: Thầy bói (占) hơ trên lửa (灬), tàn lửa rơi thành từng 'chấm' → điểm giờ = 点. · HSK 1: point",
           "examples": [
             {
               "hanzi": "点",
               "pinyin": "diǎn",
-              "vi": "[xem EN] Point"
+              "vi": "giờ; chấm điểm"
             }
           ]
         }
@@ -1261,7 +1347,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "电",
           "pinyin": "diàn",
           "rawPinyin": "dian4",
-          "meaningVi": "[xem EN] Lightning"
+          "meaningVi": "điện; điện lực",
+          "hanViet": "Điện",
+          "mnemonic": "Từ đám mây sáng (日) phóng xuống một tia chớp ngoằn ngoèo (乚) → 'điện' = 电."
         },
         "cloze": {
           "parts": [
@@ -1273,7 +1361,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "diàn",
           "answerRaw": "dian4",
-          "translationVi": "[xem EN] Lightning"
+          "translationVi": "điện; điện lực"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: lightning",
@@ -1289,7 +1377,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "电话",
           "pinyin": "diàn huà",
           "rawPinyin": "dian4hua4",
-          "meaningVi": "[xem EN] Telephone"
+          "meaningVi": "điện thoại",
+          "hanViet": "Điện Thoại"
         },
         "cloze": {
           "parts": [
@@ -1305,7 +1394,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "diàn",
           "answerRaw": "dian4",
-          "translationVi": "[xem EN] Telephone"
+          "translationVi": "điện thoại"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: telephone",
@@ -1321,7 +1410,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "电脑",
           "pinyin": "diàn nǎo",
           "rawPinyin": "dian4nao3",
-          "meaningVi": "[xem EN] Computer"
+          "meaningVi": "máy tính",
+          "hanViet": "Điện Não"
         },
         "cloze": {
           "parts": [
@@ -1337,7 +1427,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "diàn",
           "answerRaw": "dian4",
-          "translationVi": "[xem EN] Computer"
+          "translationVi": "máy tính"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: computer",
@@ -1353,7 +1443,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "等",
           "pinyin": "děng",
           "rawPinyin": "deng3",
-          "meaningVi": "[xem EN] Class"
+          "meaningVi": "đợi, chờ; hạng, bằng nhau",
+          "hanViet": "Đẳng",
+          "mnemonic": "Cầm thẻ tre (竹) ngồi ở công đường (寺) xếp hàng 'đợi, chờ' đến lượt → 等."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -1361,17 +1453,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "等",
               "pinyin": "děng",
-              "vi": "[xem EN] Class"
+              "vi": "đợi, chờ; hạng, bằng nhau"
             },
             {
               "hanzi": "弟",
               "pinyin": "dì",
-              "vi": "[xem EN] Younger brother"
+              "vi": "em trai, em"
             },
             {
               "hanzi": "弟弟",
               "pinyin": "dì di",
-              "vi": "[xem EN] Younger brother"
+              "vi": "em trai"
             }
           ]
         }
@@ -1403,15 +1495,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "都",
           "pinyin": "Dū",
           "rawPinyin": "Du1",
-          "meaningVi": "[xem EN] Surname Du"
+          "meaningVi": "đều, tất cả; thủ đô",
+          "hanViet": "Đô",
+          "mnemonic": "Mọi kẻ (者) đều dồn về thành ấp (阝) đông đúc → gom lại 'tất cả, đều' → 都.",
+          "strokeHint": "Viết 者 bên trái (土 → 丿 → 日), rồi 阝 bên phải (gập-cong → sổ). Mẹo: người ấy bên trái, thành ấp bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Du",
+          "breakdown": "Hán-Việt: Đô · Ghi nhớ: Mọi kẻ (者) đều dồn về thành ấp (阝) đông đúc → gom lại 'tất cả, đều' → 都. · HSK 1: surname Du",
           "examples": [
             {
               "hanzi": "都",
               "pinyin": "Dū",
-              "vi": "[xem EN] Surname Du"
+              "vi": "đều, tất cả; thủ đô"
             }
           ]
         }
@@ -1425,15 +1520,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "读",
           "pinyin": "dòu",
           "rawPinyin": "dou4",
-          "meaningVi": "[xem EN] Comma"
+          "meaningVi": "đọc",
+          "hanViet": "Độc",
+          "mnemonic": "Cất lời (讠) rao theo chữ như người rao bán (卖) hàng → đọc thành tiếng = 读.",
+          "strokeHint": "Viết 讠 bên trái (chấm → ngang-gập-hất), rồi 卖 bên phải (十 → 头 dạng dưới). Mẹo: lời bên trái, chữ rao bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: comma",
+          "breakdown": "Hán-Việt: Độc · Ghi nhớ: Cất lời (讠) rao theo chữ như người rao bán (卖) hàng → đọc thành tiếng = 读. · HSK 1: comma",
           "examples": [
             {
               "hanzi": "读",
               "pinyin": "dòu",
-              "vi": "[xem EN] Comma"
+              "vi": "đọc"
             }
           ]
         }
@@ -1447,15 +1545,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "读书",
           "pinyin": "dú shū",
           "rawPinyin": "du2shu1",
-          "meaningVi": "[xem EN] To read a book"
+          "meaningVi": "đọc sách",
+          "hanViet": "Độc Thư"
         },
         "explanation": {
-          "breakdown": "HSK 1: to read a book",
+          "breakdown": "Hán-Việt: Độc Thư · HSK 1: to read a book",
           "examples": [
             {
               "hanzi": "读书",
               "pinyin": "dú shū",
-              "vi": "[xem EN] To read a book"
+              "vi": "đọc sách"
             }
           ]
         }
@@ -1469,15 +1568,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "对",
           "pinyin": "duì",
           "rawPinyin": "dui4",
-          "meaningVi": "[xem EN] Right"
+          "meaningVi": "đúng; đối với, đối diện",
+          "hanViet": "Đối",
+          "mnemonic": "Hai tay (又 + 寸) chụm lại khớp nhau → 'đối, đúng' = 对.",
+          "strokeHint": "Viết 又 bên trái, rồi 寸 bên phải. Mẹo: hai tay đối khớp."
         },
         "explanation": {
-          "breakdown": "HSK 1: right; correct",
+          "breakdown": "Hán-Việt: Đối · Ghi nhớ: Hai tay (又 + 寸) chụm lại khớp nhau → 'đối, đúng' = 对. · HSK 1: right; correct",
           "examples": [
             {
               "hanzi": "对",
               "pinyin": "duì",
-              "vi": "[xem EN] Right"
+              "vi": "đúng; đối với, đối diện"
             }
           ]
         }
@@ -1491,15 +1593,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "对不起",
           "pinyin": "duì bu qǐ",
           "rawPinyin": "dui4bu5qi3",
-          "meaningVi": "[xem EN] I'm sorry"
+          "meaningVi": "Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ",
+          "hanViet": "Đối Bất Khởi"
         },
         "explanation": {
-          "breakdown": "HSK 1: I'm sorry; excuse me; I beg your pardon",
+          "breakdown": "Hán-Việt: Đối Bất Khởi · HSK 1: I'm sorry; excuse me; I beg your pardon",
           "examples": [
             {
               "hanzi": "对不起",
               "pinyin": "duì bu qǐ",
-              "vi": "[xem EN] I'm sorry"
+              "vi": "Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ"
             }
           ]
         }
@@ -1513,15 +1616,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "多",
           "pinyin": "duō",
           "rawPinyin": "duo1",
-          "meaningVi": "[xem EN] Many"
+          "meaningVi": "nhiều",
+          "hanViet": "Đa",
+          "mnemonic": "Một chiều (夕) lại thêm một chiều (夕) chồng lên → ngày tháng 'nhiều' = 多.",
+          "strokeHint": "Viết 夕 trên (phẩy → ngang-gập-móc → chấm), rồi 夕 dưới y hệt. Mẹo: hai buổi chiều xếp chồng, trên trước dưới sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: many; much",
+          "breakdown": "Hán-Việt: Đa · Ghi nhớ: Một chiều (夕) lại thêm một chiều (夕) chồng lên → ngày tháng 'nhiều' = 多. · HSK 1: many; much",
           "examples": [
             {
               "hanzi": "多",
               "pinyin": "duō",
-              "vi": "[xem EN] Many"
+              "vi": "nhiều"
             }
           ]
         }
@@ -1535,7 +1641,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "多少",
           "pinyin": "duō shǎo",
           "rawPinyin": "duo1shao3",
-          "meaningVi": "[xem EN] Number"
+          "meaningVi": "số lượng; mức độ",
+          "hanViet": "Đa Thiểu"
         },
         "cloze": {
           "parts": [
@@ -1551,7 +1658,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "duō",
           "answerRaw": "duo1",
-          "translationVi": "[xem EN] Number"
+          "translationVi": "số lượng; mức độ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: number",
@@ -1567,7 +1674,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "饿",
           "pinyin": "è",
           "rawPinyin": "e4",
-          "meaningVi": "[xem EN] To be hungry"
+          "meaningVi": "đói, đói bụng",
+          "hanViet": "Ngạ",
+          "mnemonic": "Tôi (我) nhìn thức ăn (饣) mà không được ăn - bụng réo lên vì 'đói' → 饿."
         },
         "cloze": {
           "parts": [
@@ -1579,7 +1688,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "è",
           "answerRaw": "e4",
-          "translationVi": "[xem EN] To be hungry"
+          "translationVi": "đói, đói bụng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to be hungry",
@@ -1595,7 +1704,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "儿子",
           "pinyin": "ér zi",
           "rawPinyin": "er2zi5",
-          "meaningVi": "[xem EN] Son"
+          "meaningVi": "con trai",
+          "hanViet": "Nhi Tử"
         },
         "cloze": {
           "parts": [
@@ -1611,7 +1721,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "ér",
           "answerRaw": "er2",
-          "translationVi": "[xem EN] Son"
+          "translationVi": "con trai"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: son",
@@ -1627,7 +1737,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "都",
           "pinyin": "Dū",
           "rawPinyin": "Du1",
-          "meaningVi": "[xem EN] Surname Du"
+          "meaningVi": "đều, tất cả; thủ đô",
+          "hanViet": "Đô",
+          "mnemonic": "Mọi kẻ (者) đều dồn về thành ấp (阝) đông đúc → gom lại 'tất cả, đều' → 都."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -1635,17 +1747,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "都",
               "pinyin": "Dū",
-              "vi": "[xem EN] Surname Du"
+              "vi": "đều, tất cả; thủ đô"
             },
             {
               "hanzi": "读",
               "pinyin": "dòu",
-              "vi": "[xem EN] Comma"
+              "vi": "đọc"
             },
             {
               "hanzi": "读书",
               "pinyin": "dú shū",
-              "vi": "[xem EN] To read a book"
+              "vi": "đọc sách"
             }
           ]
         }
@@ -1677,15 +1789,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "飞机",
           "pinyin": "fēi jī",
           "rawPinyin": "fei1ji1",
-          "meaningVi": "[xem EN] Airplane"
+          "meaningVi": "máy bay",
+          "hanViet": "Phi Cơ"
         },
         "explanation": {
-          "breakdown": "HSK 1: airplane",
+          "breakdown": "Hán-Việt: Phi Cơ · HSK 1: airplane",
           "examples": [
             {
               "hanzi": "飞机",
               "pinyin": "fēi jī",
-              "vi": "[xem EN] Airplane"
+              "vi": "máy bay"
             }
           ]
         }
@@ -1699,15 +1812,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "非常",
           "pinyin": "fēi cháng",
           "rawPinyin": "fei1chang2",
-          "meaningVi": "[xem EN] Very"
+          "meaningVi": "rất; thực sự",
+          "hanViet": "Phi Thường"
         },
         "explanation": {
-          "breakdown": "HSK 1: very; really",
+          "breakdown": "Hán-Việt: Phi Thường · HSK 1: very; really",
           "examples": [
             {
               "hanzi": "非常",
               "pinyin": "fēi cháng",
-              "vi": "[xem EN] Very"
+              "vi": "rất; thực sự"
             }
           ]
         }
@@ -1721,15 +1835,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "分",
           "pinyin": "fēn",
           "rawPinyin": "fen1",
-          "meaningVi": "[xem EN] To divide"
+          "meaningVi": "phút; chia ra",
+          "hanViet": "Phân",
+          "mnemonic": "Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.",
+          "strokeHint": "Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: to divide; to separate",
+          "breakdown": "Hán-Việt: Phân · Ghi nhớ: Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分. · HSK 1: to divide; to separate",
           "examples": [
             {
               "hanzi": "分",
               "pinyin": "fēn",
-              "vi": "[xem EN] To divide"
+              "vi": "phút; chia ra"
             }
           ]
         }
@@ -1743,15 +1860,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "风",
           "pinyin": "fēng",
           "rawPinyin": "feng1",
-          "meaningVi": "[xem EN] Wind"
+          "meaningVi": "gió",
+          "hanViet": "Phong",
+          "mnemonic": "Trong khung (几) có luồng xoáy chéo (乂) cuộn lên → cơn 'gió' = 风.",
+          "strokeHint": "Viết phẩy → sổ-cong-móc (khung ngoài), rồi nét chéo 乂 bên trong. 4 nét. Mẹo: khung gió bọc cơn lốc xoáy."
         },
         "explanation": {
-          "breakdown": "HSK 1: wind",
+          "breakdown": "Hán-Việt: Phong · Ghi nhớ: Trong khung (几) có luồng xoáy chéo (乂) cuộn lên → cơn 'gió' = 风. · HSK 1: wind",
           "examples": [
             {
               "hanzi": "风",
               "pinyin": "fēng",
-              "vi": "[xem EN] Wind"
+              "vi": "gió"
             }
           ]
         }
@@ -1765,15 +1885,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "干",
           "pinyin": "gān",
           "rawPinyin": "gan1",
-          "meaningVi": "[xem EN] Old variant of 干"
+          "meaningVi": "làm; (gān) khô",
+          "hanViet": "Cán",
+          "mnemonic": "Hai vạch ngang xuyên một sổ thẳng như cái cán công cụ → cầm lên mà 'làm' = 干.",
+          "strokeHint": "Viết ngang trên (ngắn), ngang dưới (dài), rồi nét sổ thẳng giữa. Mẹo: cây sào hai mấu, cầm vào làm việc."
         },
         "explanation": {
-          "breakdown": "HSK 1: old variant of 干",
+          "breakdown": "Hán-Việt: Cán · Ghi nhớ: Hai vạch ngang xuyên một sổ thẳng như cái cán công cụ → cầm lên mà 'làm' = 干. · HSK 1: old variant of 干",
           "examples": [
             {
               "hanzi": "干",
               "pinyin": "gān",
-              "vi": "[xem EN] Old variant of 干"
+              "vi": "làm; (gān) khô"
             }
           ]
         }
@@ -1787,15 +1910,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "干净",
           "pinyin": "gān jìng",
           "rawPinyin": "gan1jing4",
-          "meaningVi": "[xem EN] Clean"
+          "meaningVi": "sạch",
+          "hanViet": "Cán Tịnh"
         },
         "explanation": {
-          "breakdown": "HSK 1: clean",
+          "breakdown": "Hán-Việt: Cán Tịnh · HSK 1: clean",
           "examples": [
             {
               "hanzi": "干净",
               "pinyin": "gān jìng",
-              "vi": "[xem EN] Clean"
+              "vi": "sạch"
             }
           ]
         }
@@ -1809,7 +1933,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "干什么",
           "pinyin": "gàn shén me",
           "rawPinyin": "gan4shen2me5",
-          "meaningVi": "[xem EN] What are you doing?"
+          "meaningVi": "bạn đang làm gì?",
+          "hanViet": "Cán Thập Ma"
         },
         "cloze": {
           "parts": [
@@ -1829,7 +1954,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "gàn",
           "answerRaw": "gan4",
-          "translationVi": "[xem EN] What are you doing?"
+          "translationVi": "bạn đang làm gì?"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: what are you doing?",
@@ -1845,7 +1970,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "高",
           "pinyin": "Gāo",
           "rawPinyin": "Gao1",
-          "meaningVi": "[xem EN] Surname Gao"
+          "meaningVi": "cao",
+          "hanViet": "Cao",
+          "mnemonic": "Nóc (亠) trên đỉnh, tầng cửa (口) chồng lên gian dưới (冋) → toà nhà 'cao' = 高."
         },
         "cloze": {
           "parts": [
@@ -1857,7 +1984,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Gāo",
           "answerRaw": "Gao1",
-          "translationVi": "[xem EN] Surname Gao"
+          "translationVi": "cao"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Gao",
@@ -1873,7 +2000,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "高兴",
           "pinyin": "gāo xìng",
           "rawPinyin": "gao1xing4",
-          "meaningVi": "[xem EN] Happy"
+          "meaningVi": "vui",
+          "hanViet": "Cao Hứng"
         },
         "cloze": {
           "parts": [
@@ -1889,7 +2017,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "gāo",
           "answerRaw": "gao1",
-          "translationVi": "[xem EN] Happy"
+          "translationVi": "vui"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: happy",
@@ -1905,7 +2033,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "飞机",
           "pinyin": "fēi jī",
           "rawPinyin": "fei1ji1",
-          "meaningVi": "[xem EN] Airplane"
+          "meaningVi": "máy bay",
+          "hanViet": "Phi Cơ"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -1913,17 +2042,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "飞机",
               "pinyin": "fēi jī",
-              "vi": "[xem EN] Airplane"
+              "vi": "máy bay"
             },
             {
               "hanzi": "非常",
               "pinyin": "fēi cháng",
-              "vi": "[xem EN] Very"
+              "vi": "rất; thực sự"
             },
             {
               "hanzi": "分",
               "pinyin": "fēn",
-              "vi": "[xem EN] To divide"
+              "vi": "phút; chia ra"
             }
           ]
         }
@@ -1955,15 +2084,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "关",
           "pinyin": "Guān",
           "rawPinyin": "Guan1",
-          "meaningVi": "[xem EN] Surname Guan"
+          "meaningVi": "đóng (cửa); liên quan",
+          "hanViet": "Quan",
+          "mnemonic": "Hai cánh (丷) khép lại che cả khoảng trời (天) → 'đóng lại, liên quan' = 关.",
+          "strokeHint": "Viết 丷 trên (chấm trái → chấm phải), rồi 天 (ngang → ngang → phẩy → mác). Mẹo: khép hai cánh, che khoảng trời."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Guan",
+          "breakdown": "Hán-Việt: Quan · Ghi nhớ: Hai cánh (丷) khép lại che cả khoảng trời (天) → 'đóng lại, liên quan' = 关. · HSK 1: surname Guan",
           "examples": [
             {
               "hanzi": "关",
               "pinyin": "Guān",
-              "vi": "[xem EN] Surname Guan"
+              "vi": "đóng (cửa); liên quan"
             }
           ]
         }
@@ -1977,15 +2109,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "关上",
           "pinyin": "guān shàng",
           "rawPinyin": "guan1shang4",
-          "meaningVi": "[xem EN] To close"
+          "meaningVi": "đóng (cửa)",
+          "hanViet": "Quan Thượng"
         },
         "explanation": {
-          "breakdown": "HSK 1: to close (a door)",
+          "breakdown": "Hán-Việt: Quan Thượng · HSK 1: to close (a door)",
           "examples": [
             {
               "hanzi": "关上",
               "pinyin": "guān shàng",
-              "vi": "[xem EN] To close"
+              "vi": "đóng (cửa)"
             }
           ]
         }
@@ -1999,15 +2132,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "贵",
           "pinyin": "guì",
           "rawPinyin": "gui4",
-          "meaningVi": "[xem EN] Expensive"
+          "meaningVi": "đắt, mắc; quý giá",
+          "hanViet": "Quý",
+          "mnemonic": "Thứ cất kỹ trên cao (phần trên) lại gắn nhiều tiền của (贝) → giá 'đắt, quý' = 贵.",
+          "strokeHint": "Viết phần trên (sổ → ngang-gập → ngang → sổ → ngang), rồi 贝 dưới (sổ → gập → hai ngang → phẩy → chấm). Mẹo: đồ quý trên, đống tiền dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: expensive",
+          "breakdown": "Hán-Việt: Quý · Ghi nhớ: Thứ cất kỹ trên cao (phần trên) lại gắn nhiều tiền của (贝) → giá 'đắt, quý' = 贵. · HSK 1: expensive",
           "examples": [
             {
               "hanzi": "贵",
               "pinyin": "guì",
-              "vi": "[xem EN] Expensive"
+              "vi": "đắt, mắc; quý giá"
             }
           ]
         }
@@ -2021,15 +2157,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "国",
           "pinyin": "Guó",
           "rawPinyin": "Guo2",
-          "meaningVi": "[xem EN] Surname Guo"
+          "meaningVi": "nước, quốc gia",
+          "hanViet": "Quốc",
+          "mnemonic": "Trong vòng biên giới (囗) cất giữ viên ngọc quý (玉) → 'đất nước' = 国.",
+          "strokeHint": "Viết khung 囗 chừa đáy (sổ → ngang-gập), rồi 玉 bên trong, đóng đáy bằng nét ngang cuối. Mẹo: xây tường, cất ngọc, khoá cổng."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Guo",
+          "breakdown": "Hán-Việt: Quốc · Ghi nhớ: Trong vòng biên giới (囗) cất giữ viên ngọc quý (玉) → 'đất nước' = 国. · HSK 1: surname Guo",
           "examples": [
             {
               "hanzi": "国",
               "pinyin": "Guó",
-              "vi": "[xem EN] Surname Guo"
+              "vi": "nước, quốc gia"
             }
           ]
         }
@@ -2043,15 +2182,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "国家",
           "pinyin": "guó jiā",
           "rawPinyin": "guo2jia1",
-          "meaningVi": "[xem EN] Country"
+          "meaningVi": "quốc gia; dân tộc; nhà nước",
+          "hanViet": "Quốc Gia"
         },
         "explanation": {
-          "breakdown": "HSK 1: country; nation; state",
+          "breakdown": "Hán-Việt: Quốc Gia · HSK 1: country; nation; state",
           "examples": [
             {
               "hanzi": "国家",
               "pinyin": "guó jiā",
-              "vi": "[xem EN] Country"
+              "vi": "quốc gia; dân tộc; nhà nước"
             }
           ]
         }
@@ -2065,15 +2205,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "国外",
           "pinyin": "guó wài",
           "rawPinyin": "guo2wai4",
-          "meaningVi": "[xem EN] Abroad"
+          "meaningVi": "ở nước ngoài",
+          "hanViet": "Quốc Ngoại"
         },
         "explanation": {
-          "breakdown": "HSK 1: abroad",
+          "breakdown": "Hán-Việt: Quốc Ngoại · HSK 1: abroad",
           "examples": [
             {
               "hanzi": "国外",
               "pinyin": "guó wài",
-              "vi": "[xem EN] Abroad"
+              "vi": "ở nước ngoài"
             }
           ]
         }
@@ -2087,7 +2228,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "过",
           "pinyin": "Guō",
           "rawPinyin": "Guo1",
-          "meaningVi": "[xem EN] Surname Guo"
+          "meaningVi": "qua, vượt qua, trải qua",
+          "hanViet": "Quá",
+          "mnemonic": "Cứ bước đi (辶) vượt khỏi cái mốc một tấc (寸) phía trước → đã 'đi qua' = 过."
         },
         "cloze": {
           "parts": [
@@ -2099,7 +2242,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Guō",
           "answerRaw": "Guo1",
-          "translationVi": "[xem EN] Surname Guo"
+          "translationVi": "qua, vượt qua, trải qua"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Guo",
@@ -2115,7 +2258,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "还",
           "pinyin": "Huán",
           "rawPinyin": "Huan2",
-          "meaningVi": "[xem EN] Surname Huan"
+          "meaningVi": "vẫn, còn; tạm được",
+          "hanViet": "Hoàn",
+          "mnemonic": "Trên đường đi (辶), việc 'chưa' (不) xong nên 'vẫn còn' phải tiếp → 还."
         },
         "cloze": {
           "parts": [
@@ -2127,7 +2272,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Huán",
           "answerRaw": "Huan2",
-          "translationVi": "[xem EN] Surname Huan"
+          "translationVi": "vẫn, còn; tạm được"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Huan",
@@ -2143,7 +2288,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "还是",
           "pinyin": "hái shi",
           "rawPinyin": "hai2shi5",
-          "meaningVi": "[xem EN] Still"
+          "meaningVi": "vẫn (như trước)",
+          "hanViet": "Hoàn Thị"
         },
         "cloze": {
           "parts": [
@@ -2159,7 +2305,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "hái",
           "answerRaw": "hai2",
-          "translationVi": "[xem EN] Still"
+          "translationVi": "vẫn (như trước)"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: still (as before)",
@@ -2175,7 +2321,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "关",
           "pinyin": "Guān",
           "rawPinyin": "Guan1",
-          "meaningVi": "[xem EN] Surname Guan"
+          "meaningVi": "đóng (cửa); liên quan",
+          "hanViet": "Quan",
+          "mnemonic": "Hai cánh (丷) khép lại che cả khoảng trời (天) → 'đóng lại, liên quan' = 关."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -2183,17 +2331,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "关",
               "pinyin": "Guān",
-              "vi": "[xem EN] Surname Guan"
+              "vi": "đóng (cửa); liên quan"
             },
             {
               "hanzi": "关上",
               "pinyin": "guān shàng",
-              "vi": "[xem EN] To close"
+              "vi": "đóng (cửa)"
             },
             {
               "hanzi": "贵",
               "pinyin": "guì",
-              "vi": "[xem EN] Expensive"
+              "vi": "đắt, mắc; quý giá"
             }
           ]
         }
@@ -2225,15 +2373,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "号",
           "pinyin": "háo",
           "rawPinyin": "hao2",
-          "meaningVi": "[xem EN] Roar"
+          "meaningVi": "số hiệu; hô gọi; ngày",
+          "hanViet": "Hiệu",
+          "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.",
+          "strokeHint": "Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: roar",
+          "breakdown": "Hán-Việt: Hiệu · Ghi nhớ: Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号. · HSK 1: roar",
           "examples": [
             {
               "hanzi": "号",
               "pinyin": "háo",
-              "vi": "[xem EN] Roar"
+              "vi": "số hiệu; hô gọi; ngày"
             }
           ]
         }
@@ -2247,15 +2398,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "喝",
           "pinyin": "hē",
           "rawPinyin": "he1",
-          "meaningVi": "[xem EN] To drink"
+          "meaningVi": "uống",
+          "hanViet": "Hát",
+          "mnemonic": "Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝.",
+          "strokeHint": "Viết 口 bên trái trước (3 nét), rồi 曷 bên phải (日 trên + phần dưới). Mẹo: miệng nhỏ bên trái, ngụm to bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: to drink",
+          "breakdown": "Hán-Việt: Hát · Ghi nhớ: Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝. · HSK 1: to drink",
           "examples": [
             {
               "hanzi": "喝",
               "pinyin": "hē",
-              "vi": "[xem EN] To drink"
+              "vi": "uống"
             }
           ]
         }
@@ -2269,15 +2423,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "和",
           "pinyin": "hé",
           "rawPinyin": "he2",
-          "meaningVi": "[xem EN] Old variant of 和"
+          "meaningVi": "và, với; hoà thuận",
+          "hanViet": "Hoà",
+          "mnemonic": "Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.",
+          "strokeHint": "Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: old variant of 和",
+          "breakdown": "Hán-Việt: Hoà · Ghi nhớ: Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和. · HSK 1: old variant of 和",
           "examples": [
             {
               "hanzi": "和",
               "pinyin": "hé",
-              "vi": "[xem EN] Old variant of 和"
+              "vi": "và, với; hoà thuận"
             }
           ]
         }
@@ -2291,15 +2448,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "很",
           "pinyin": "hěn",
           "rawPinyin": "hen3",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "rất",
+          "hanViet": "Ngận",
+          "mnemonic": "Bước đi (彳) mà cứ ương bướng dừng lại (艮) mãi → mức độ đậm 'rất' = 很.",
+          "strokeHint": "Viết 彳 bên trái (phẩy → phẩy → sổ), rồi 艮 bên phải (日 → các nét trượt phẩy-mác). Mẹo: chân bước bên trái, đứng ì bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: (adverb of degree)",
+          "breakdown": "Hán-Việt: Ngận · Ghi nhớ: Bước đi (彳) mà cứ ương bướng dừng lại (艮) mãi → mức độ đậm 'rất' = 很. · HSK 1: (adverb of degree)",
           "examples": [
             {
               "hanzi": "很",
               "pinyin": "hěn",
-              "vi": "[xem EN] "
+              "vi": "rất"
             }
           ]
         }
@@ -2313,15 +2473,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "后",
           "pinyin": "Hòu",
           "rawPinyin": "Hou4",
-          "meaningVi": "[xem EN] Surname Hou"
+          "meaningVi": "sau, phía sau",
+          "hanViet": "Hậu",
+          "mnemonic": "Đứng sau vách núi (厂) cất miệng (口) gọi với theo → người ở 'phía sau' = 后.",
+          "strokeHint": "Viết phẩy → ngang (phần trên), rồi 口 (sổ → ngang-gập → ngang). Mẹo: mái đá che, miệng nói vọng sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Hou",
+          "breakdown": "Hán-Việt: Hậu · Ghi nhớ: Đứng sau vách núi (厂) cất miệng (口) gọi với theo → người ở 'phía sau' = 后. · HSK 1: surname Hou",
           "examples": [
             {
               "hanzi": "后",
               "pinyin": "Hòu",
-              "vi": "[xem EN] Surname Hou"
+              "vi": "sau, phía sau"
             }
           ]
         }
@@ -2335,15 +2498,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "后边",
           "pinyin": "hòu bian",
           "rawPinyin": "hou4bian5",
-          "meaningVi": "[xem EN] The back"
+          "meaningVi": "phía sau; đằng sau; phần cuối",
+          "hanViet": "Hậu Biên"
         },
         "explanation": {
-          "breakdown": "HSK 1: the back; the rear; the last bit",
+          "breakdown": "Hán-Việt: Hậu Biên · HSK 1: the back; the rear; the last bit",
           "examples": [
             {
               "hanzi": "后边",
               "pinyin": "hòu bian",
-              "vi": "[xem EN] The back"
+              "vi": "phía sau; đằng sau; phần cuối"
             }
           ]
         }
@@ -2357,7 +2521,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "后天",
           "pinyin": "hòu tiān",
           "rawPinyin": "hou4tian1",
-          "meaningVi": "[xem EN] The day after tomorrow"
+          "meaningVi": "ngày mốt",
+          "hanViet": "Hậu Thiên"
         },
         "cloze": {
           "parts": [
@@ -2373,7 +2538,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "hòu",
           "answerRaw": "hou4",
-          "translationVi": "[xem EN] The day after tomorrow"
+          "translationVi": "ngày mốt"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: the day after tomorrow",
@@ -2389,7 +2554,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "花",
           "pinyin": "Huā",
           "rawPinyin": "Hua1",
-          "meaningVi": "[xem EN] Surname Hua"
+          "meaningVi": "hoa; tiêu xài; hoa mắt",
+          "hanViet": "Hoa",
+          "mnemonic": "Cây cỏ (艹) trải qua biến hoá (化) bung nở → đoá 'hoa' = 花."
         },
         "cloze": {
           "parts": [
@@ -2401,7 +2568,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Huā",
           "answerRaw": "Hua1",
-          "translationVi": "[xem EN] Surname Hua"
+          "translationVi": "hoa; tiêu xài; hoa mắt"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Hua",
@@ -2417,7 +2584,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "话",
           "pinyin": "huà",
           "rawPinyin": "hua4",
-          "meaningVi": "[xem EN] Dialect"
+          "meaningVi": "lời nói, câu nói",
+          "hanViet": "Thoại",
+          "mnemonic": "Lời (讠) bật ra nhờ cái lưỡi (舌) uốn éo → 'lời nói' = 话."
         },
         "cloze": {
           "parts": [
@@ -2429,7 +2598,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "huà",
           "answerRaw": "hua4",
-          "translationVi": "[xem EN] Dialect"
+          "translationVi": "lời nói, câu nói"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: dialect",
@@ -2445,7 +2614,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "号",
           "pinyin": "háo",
           "rawPinyin": "hao2",
-          "meaningVi": "[xem EN] Roar"
+          "meaningVi": "số hiệu; hô gọi; ngày",
+          "hanViet": "Hiệu",
+          "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -2453,17 +2624,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "号",
               "pinyin": "háo",
-              "vi": "[xem EN] Roar"
+              "vi": "số hiệu; hô gọi; ngày"
             },
             {
               "hanzi": "喝",
               "pinyin": "hē",
-              "vi": "[xem EN] To drink"
+              "vi": "uống"
             },
             {
               "hanzi": "和",
               "pinyin": "hé",
-              "vi": "[xem EN] Old variant of 和"
+              "vi": "và, với; hoà thuận"
             }
           ]
         }
@@ -2495,15 +2666,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "机场",
           "pinyin": "jī chǎng",
           "rawPinyin": "ji1chang3",
-          "meaningVi": "[xem EN] Airport"
+          "meaningVi": "sân bay; phi trường",
+          "hanViet": "Cơ Trường"
         },
         "explanation": {
-          "breakdown": "HSK 1: airport; airfield",
+          "breakdown": "Hán-Việt: Cơ Trường · HSK 1: airport; airfield",
           "examples": [
             {
               "hanzi": "机场",
               "pinyin": "jī chǎng",
-              "vi": "[xem EN] Airport"
+              "vi": "sân bay; phi trường"
             }
           ]
         }
@@ -2517,15 +2689,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "机票",
           "pinyin": "jī piào",
           "rawPinyin": "ji1piao4",
-          "meaningVi": "[xem EN] Air ticket"
+          "meaningVi": "vé máy bay",
+          "hanViet": "Cơ Phiếu"
         },
         "explanation": {
-          "breakdown": "HSK 1: air ticket",
+          "breakdown": "Hán-Việt: Cơ Phiếu · HSK 1: air ticket",
           "examples": [
             {
               "hanzi": "机票",
               "pinyin": "jī piào",
-              "vi": "[xem EN] Air ticket"
+              "vi": "vé máy bay"
             }
           ]
         }
@@ -2539,15 +2712,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "鸡蛋",
           "pinyin": "jī dàn",
           "rawPinyin": "ji1dan4",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "trứng (gà)",
+          "hanViet": "Kê Đản"
         },
         "explanation": {
-          "breakdown": "HSK 1: (chicken) egg",
+          "breakdown": "Hán-Việt: Kê Đản · HSK 1: (chicken) egg",
           "examples": [
             {
               "hanzi": "鸡蛋",
               "pinyin": "jī dàn",
-              "vi": "[xem EN] "
+              "vi": "trứng (gà)"
             }
           ]
         }
@@ -2561,15 +2735,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "几",
           "pinyin": "jī",
           "rawPinyin": "ji1",
-          "meaningVi": "[xem EN] Small table"
+          "meaningVi": "mấy, bao nhiêu",
+          "hanViet": "Kỷ",
+          "mnemonic": "Hai nét như cái ghế con - hỏi 'mấy' cái → 几.",
+          "strokeHint": "Viết phẩy trước, rồi gập-móc cong (横折弯钩). Đúng 2 nét. Mẹo: lưng ghế rồi chân ghế."
         },
         "explanation": {
-          "breakdown": "HSK 1: small table",
+          "breakdown": "Hán-Việt: Kỷ · Ghi nhớ: Hai nét như cái ghế con - hỏi 'mấy' cái → 几. · HSK 1: small table",
           "examples": [
             {
               "hanzi": "几",
               "pinyin": "jī",
-              "vi": "[xem EN] Small table"
+              "vi": "mấy, bao nhiêu"
             }
           ]
         }
@@ -2583,15 +2760,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "记",
           "pinyin": "jì",
           "rawPinyin": "ji4",
-          "meaningVi": "[xem EN] To record"
+          "meaningVi": "ghi, nhớ, ghi chép",
+          "hanViet": "Ký",
+          "mnemonic": "Đem lời (讠) khắc vào của riêng mình (己) → 'ghi nhớ' = 记.",
+          "strokeHint": "Viết 讠 bên trái (chấm → gập-ngang → ngang), rồi 己 bên phải (gập → ngang → nét gập-móc). Mẹo: lời trái, mình phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: to record",
+          "breakdown": "Hán-Việt: Ký · Ghi nhớ: Đem lời (讠) khắc vào của riêng mình (己) → 'ghi nhớ' = 记. · HSK 1: to record",
           "examples": [
             {
               "hanzi": "记",
               "pinyin": "jì",
-              "vi": "[xem EN] To record"
+              "vi": "ghi, nhớ, ghi chép"
             }
           ]
         }
@@ -2605,15 +2785,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "记得",
           "pinyin": "jì de",
           "rawPinyin": "ji4de5",
-          "meaningVi": "[xem EN] To remember"
+          "meaningVi": "nhớ",
+          "hanViet": "Ký Đắc"
         },
         "explanation": {
-          "breakdown": "HSK 1: to remember",
+          "breakdown": "Hán-Việt: Ký Đắc · HSK 1: to remember",
           "examples": [
             {
               "hanzi": "记得",
               "pinyin": "jì de",
-              "vi": "[xem EN] To remember"
+              "vi": "nhớ"
             }
           ]
         }
@@ -2627,7 +2808,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "记住",
           "pinyin": "jì zhu",
           "rawPinyin": "ji4zhu5",
-          "meaningVi": "[xem EN] To remember"
+          "meaningVi": "nhớ",
+          "hanViet": "Ký Trú"
         },
         "cloze": {
           "parts": [
@@ -2643,7 +2825,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jì",
           "answerRaw": "ji4",
-          "translationVi": "[xem EN] To remember"
+          "translationVi": "nhớ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to remember",
@@ -2659,7 +2841,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "家",
           "pinyin": "jiā",
           "rawPinyin": "jia1",
-          "meaningVi": "[xem EN] Used in 家伙 and 家俱"
+          "meaningVi": "nhà, gia đình",
+          "hanViet": "Gia",
+          "mnemonic": "Dưới mái nhà (宀) nuôi con lợn (豕) → nhà nông xưa có heo mới gọi là 'nhà' = 家."
         },
         "cloze": {
           "parts": [
@@ -2671,7 +2855,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jiā",
           "answerRaw": "jia1",
-          "translationVi": "[xem EN] Used in 家伙 and 家俱"
+          "translationVi": "nhà, gia đình"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: used in 家伙 and 家俱",
@@ -2687,7 +2871,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "家里",
           "pinyin": "jiā lǐ",
           "rawPinyin": "jia1li3",
-          "meaningVi": "[xem EN] Home"
+          "meaningVi": "nhà",
+          "hanViet": "Gia Lý"
         },
         "cloze": {
           "parts": [
@@ -2703,7 +2888,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jiā",
           "answerRaw": "jia1",
-          "translationVi": "[xem EN] Home"
+          "translationVi": "nhà"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: home",
@@ -2719,7 +2904,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "机场",
           "pinyin": "jī chǎng",
           "rawPinyin": "ji1chang3",
-          "meaningVi": "[xem EN] Airport"
+          "meaningVi": "sân bay; phi trường",
+          "hanViet": "Cơ Trường"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -2727,17 +2913,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "机场",
               "pinyin": "jī chǎng",
-              "vi": "[xem EN] Airport"
+              "vi": "sân bay; phi trường"
             },
             {
               "hanzi": "机票",
               "pinyin": "jī piào",
-              "vi": "[xem EN] Air ticket"
+              "vi": "vé máy bay"
             },
             {
               "hanzi": "鸡蛋",
               "pinyin": "jī dàn",
-              "vi": "[xem EN] "
+              "vi": "trứng (gà)"
             }
           ]
         }
@@ -2769,7 +2955,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "姐姐",
           "pinyin": "jiě jie",
           "rawPinyin": "jie3jie5",
-          "meaningVi": "[xem EN] Older sister"
+          "meaningVi": "chị gái"
         },
         "explanation": {
           "breakdown": "HSK 1: older sister",
@@ -2777,7 +2963,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "姐姐",
               "pinyin": "jiě jie",
-              "vi": "[xem EN] Older sister"
+              "vi": "chị gái"
             }
           ]
         }
@@ -2791,15 +2977,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "今年",
           "pinyin": "jīn nián",
           "rawPinyin": "jin1nian2",
-          "meaningVi": "[xem EN] This year"
+          "meaningVi": "năm nay",
+          "hanViet": "Kim Niên"
         },
         "explanation": {
-          "breakdown": "HSK 1: this year",
+          "breakdown": "Hán-Việt: Kim Niên · HSK 1: this year",
           "examples": [
             {
               "hanzi": "今年",
               "pinyin": "jīn nián",
-              "vi": "[xem EN] This year"
+              "vi": "năm nay"
             }
           ]
         }
@@ -2813,15 +3000,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "今天",
           "pinyin": "jīn tiān",
           "rawPinyin": "jin1tian1",
-          "meaningVi": "[xem EN] Today"
+          "meaningVi": "hôm nay",
+          "hanViet": "Kim Thiên"
         },
         "explanation": {
-          "breakdown": "HSK 1: today",
+          "breakdown": "Hán-Việt: Kim Thiên · HSK 1: today",
           "examples": [
             {
               "hanzi": "今天",
               "pinyin": "jīn tiān",
-              "vi": "[xem EN] Today"
+              "vi": "hôm nay"
             }
           ]
         }
@@ -2835,15 +3023,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "进",
           "pinyin": "jìn",
           "rawPinyin": "jin4",
-          "meaningVi": "[xem EN] To go forward"
+          "meaningVi": "vào, tiến vào",
+          "hanViet": "Tiến",
+          "mnemonic": "Cất bước (辶) đi tới khung cổng (井) rồi 'tiến vào' trong → 进.",
+          "strokeHint": "Viết 井 bên trong trước (ngang → ngang → sổ → sổ), RỒI mới viết 辶 bao bên trái-dưới (chấm → nhún → mác kéo dài). Mẹo: đích trước, bước chân bao sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: to go forward",
+          "breakdown": "Hán-Việt: Tiến · Ghi nhớ: Cất bước (辶) đi tới khung cổng (井) rồi 'tiến vào' trong → 进. · HSK 1: to go forward",
           "examples": [
             {
               "hanzi": "进",
               "pinyin": "jìn",
-              "vi": "[xem EN] To go forward"
+              "vi": "vào, tiến vào"
             }
           ]
         }
@@ -2857,15 +3048,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "进来",
           "pinyin": "jìn lái",
           "rawPinyin": "jin4lai2",
-          "meaningVi": "[xem EN] To come in"
+          "meaningVi": "đến",
+          "hanViet": "Tiến Lai"
         },
         "explanation": {
-          "breakdown": "HSK 1: to come in",
+          "breakdown": "Hán-Việt: Tiến Lai · HSK 1: to come in",
           "examples": [
             {
               "hanzi": "进来",
               "pinyin": "jìn lái",
-              "vi": "[xem EN] To come in"
+              "vi": "đến"
             }
           ]
         }
@@ -2879,15 +3071,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "进去",
           "pinyin": "jìn qù",
           "rawPinyin": "jin4qu4",
-          "meaningVi": "[xem EN] To go in"
+          "meaningVi": "đi vào",
+          "hanViet": "Tiến Khứ"
         },
         "explanation": {
-          "breakdown": "HSK 1: to go in",
+          "breakdown": "Hán-Việt: Tiến Khứ · HSK 1: to go in",
           "examples": [
             {
               "hanzi": "进去",
               "pinyin": "jìn qù",
-              "vi": "[xem EN] To go in"
+              "vi": "đi vào"
             }
           ]
         }
@@ -2901,7 +3094,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "九",
           "pinyin": "jiǔ",
           "rawPinyin": "jiu3",
-          "meaningVi": "[xem EN] Nine"
+          "meaningVi": "chín, số 9",
+          "hanViet": "Cửu",
+          "mnemonic": "Một phẩy ngắn móc với một nét cong hất lên → con số 'chín' = 九."
         },
         "cloze": {
           "parts": [
@@ -2913,7 +3108,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jiǔ",
           "answerRaw": "jiu3",
-          "translationVi": "[xem EN] Nine"
+          "translationVi": "chín, số 9"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: nine",
@@ -2929,7 +3124,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "就",
           "pinyin": "jiù",
           "rawPinyin": "jiu4",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "liền, ngay, thì; thành tựu",
+          "hanViet": "Tựu",
+          "mnemonic": "Dời tới kinh thành (京) cao thì lập tức (尤) nên việc → 'liền, ngay' = 就."
         },
         "cloze": {
           "parts": [
@@ -2941,7 +3138,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jiù",
           "answerRaw": "jiu4",
-          "translationVi": "[xem EN] "
+          "translationVi": "liền, ngay, thì; thành tựu"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: (after a suppositional clause) in that case; then",
@@ -2957,7 +3154,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "觉得",
           "pinyin": "jué de",
           "rawPinyin": "jue2de5",
-          "meaningVi": "[xem EN] To think that ..."
+          "meaningVi": "nghĩ rằng ...; cảm thấy rằng ...",
+          "hanViet": "Giác Đắc"
         },
         "cloze": {
           "parts": [
@@ -2973,7 +3171,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jué",
           "answerRaw": "jue2",
-          "translationVi": "[xem EN] To think that ..."
+          "translationVi": "nghĩ rằng ...; cảm thấy rằng ..."
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to think that ...; to feel that ...",
@@ -2989,7 +3187,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "姐姐",
           "pinyin": "jiě jie",
           "rawPinyin": "jie3jie5",
-          "meaningVi": "[xem EN] Older sister"
+          "meaningVi": "chị gái"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -2997,17 +3195,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "姐姐",
               "pinyin": "jiě jie",
-              "vi": "[xem EN] Older sister"
+              "vi": "chị gái"
             },
             {
               "hanzi": "今年",
               "pinyin": "jīn nián",
-              "vi": "[xem EN] This year"
+              "vi": "năm nay"
             },
             {
               "hanzi": "今天",
               "pinyin": "jīn tiān",
-              "vi": "[xem EN] Today"
+              "vi": "hôm nay"
             }
           ]
         }
@@ -3039,15 +3237,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "考试",
           "pinyin": "kǎo shì",
           "rawPinyin": "kao3shi4",
-          "meaningVi": "[xem EN] To take an exam"
+          "meaningVi": "dự thi",
+          "hanViet": "Khảo Thí"
         },
         "explanation": {
-          "breakdown": "HSK 1: to take an exam",
+          "breakdown": "Hán-Việt: Khảo Thí · HSK 1: to take an exam",
           "examples": [
             {
               "hanzi": "考试",
               "pinyin": "kǎo shì",
-              "vi": "[xem EN] To take an exam"
+              "vi": "dự thi"
             }
           ]
         }
@@ -3061,15 +3260,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "渴",
           "pinyin": "kě",
           "rawPinyin": "ke3",
-          "meaningVi": "[xem EN] Thirsty"
+          "meaningVi": "khát nước; khao khát",
+          "hanViet": "Khát",
+          "mnemonic": "Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.",
+          "strokeHint": "Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: thirsty",
+          "breakdown": "Hán-Việt: Khát · Ghi nhớ: Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴. · HSK 1: thirsty",
           "examples": [
             {
               "hanzi": "渴",
               "pinyin": "kě",
-              "vi": "[xem EN] Thirsty"
+              "vi": "khát nước; khao khát"
             }
           ]
         }
@@ -3083,15 +3285,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "课",
           "pinyin": "kè",
           "rawPinyin": "ke4",
-          "meaningVi": "[xem EN] Subject"
+          "meaningVi": "bài học, tiết học",
+          "hanViet": "Khoá",
+          "mnemonic": "Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课.",
+          "strokeHint": "Viết 讠 bên trái (chấm → gập → ngang), rồi 果 bên phải (sổ → ngang-gập → ngang → ngang → sổ → phẩy → mác). Mẹo: lời nói trước, trái quả tri thức sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: subject",
+          "breakdown": "Hán-Việt: Khoá · Ghi nhớ: Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课. · HSK 1: subject",
           "examples": [
             {
               "hanzi": "课",
               "pinyin": "kè",
-              "vi": "[xem EN] Subject"
+              "vi": "bài học, tiết học"
             }
           ]
         }
@@ -3105,15 +3310,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "课本",
           "pinyin": "kè běn",
           "rawPinyin": "ke4ben3",
-          "meaningVi": "[xem EN] Textbook"
+          "meaningVi": "sách giáo khoa",
+          "hanViet": "Khoá Bản"
         },
         "explanation": {
-          "breakdown": "HSK 1: textbook",
+          "breakdown": "Hán-Việt: Khoá Bản · HSK 1: textbook",
           "examples": [
             {
               "hanzi": "课本",
               "pinyin": "kè běn",
-              "vi": "[xem EN] Textbook"
+              "vi": "sách giáo khoa"
             }
           ]
         }
@@ -3127,15 +3333,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "课文",
           "pinyin": "kè wén",
           "rawPinyin": "ke4wen2",
-          "meaningVi": "[xem EN] Text"
+          "meaningVi": "bài đọc",
+          "hanViet": "Khoá Văn"
         },
         "explanation": {
-          "breakdown": "HSK 1: text",
+          "breakdown": "Hán-Việt: Khoá Văn · HSK 1: text",
           "examples": [
             {
               "hanzi": "课文",
               "pinyin": "kè wén",
-              "vi": "[xem EN] Text"
+              "vi": "bài đọc"
             }
           ]
         }
@@ -3149,15 +3356,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "口",
           "pinyin": "kǒu",
           "rawPinyin": "kou3",
-          "meaningVi": "[xem EN] Mouth"
+          "meaningVi": "miệng; cửa, lối ra vào",
+          "hanViet": "Khẩu",
+          "mnemonic": "Một ô vuông há ra - vừa là cái 'miệng', vừa là 'cửa, lối ra vào' = 口.",
+          "strokeHint": "Sổ bên trái → ngang-gập (trên + phải) → ngang đáy đóng lại. Đúng 3 nét. Mẹo: dựng khung rồi đóng đáy."
         },
         "explanation": {
-          "breakdown": "HSK 1: mouth",
+          "breakdown": "Hán-Việt: Khẩu · Ghi nhớ: Một ô vuông há ra - vừa là cái 'miệng', vừa là 'cửa, lối ra vào' = 口. · HSK 1: mouth",
           "examples": [
             {
               "hanzi": "口",
               "pinyin": "kǒu",
-              "vi": "[xem EN] Mouth"
+              "vi": "miệng; cửa, lối ra vào"
             }
           ]
         }
@@ -3171,7 +3381,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "块",
           "pinyin": "kuài",
           "rawPinyin": "kuai4",
-          "meaningVi": "[xem EN] Lump"
+          "meaningVi": "cục, miếng, đồng",
+          "hanViet": "Khối",
+          "mnemonic": "Nắm đất (土) bị tay bẻ tách (夬) ra → từng 'cục, miếng' = 块."
         },
         "cloze": {
           "parts": [
@@ -3183,7 +3395,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "kuài",
           "answerRaw": "kuai4",
-          "translationVi": "[xem EN] Lump"
+          "translationVi": "cục, miếng, đồng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: lump; chunk; piece",
@@ -3199,7 +3411,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "快",
           "pinyin": "kuài",
           "rawPinyin": "kuai4",
-          "meaningVi": "[xem EN] Rapid"
+          "meaningVi": "nhanh; vui sướng",
+          "hanViet": "Khoái",
+          "mnemonic": "Tim (忄) đập dứt khoát (夬) → lòng phấn chấn, mọi việc trôi 'nhanh' = 快."
         },
         "cloze": {
           "parts": [
@@ -3211,7 +3425,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "kuài",
           "answerRaw": "kuai4",
-          "translationVi": "[xem EN] Rapid"
+          "translationVi": "nhanh; vui sướng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: rapid",
@@ -3227,7 +3441,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "来",
           "pinyin": "lái",
           "rawPinyin": "lai2",
-          "meaningVi": "[xem EN] To come"
+          "meaningVi": "đến, tới",
+          "hanViet": "Lai",
+          "mnemonic": "Cây lúa (木) trổ hai bông (丷) mời ta lại gặt → 'đến' = 来."
         },
         "cloze": {
           "parts": [
@@ -3239,7 +3455,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "lái",
           "answerRaw": "lai2",
-          "translationVi": "[xem EN] To come"
+          "translationVi": "đến, tới"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to come",
@@ -3255,7 +3471,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "考试",
           "pinyin": "kǎo shì",
           "rawPinyin": "kao3shi4",
-          "meaningVi": "[xem EN] To take an exam"
+          "meaningVi": "dự thi",
+          "hanViet": "Khảo Thí"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -3263,17 +3480,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "考试",
               "pinyin": "kǎo shì",
-              "vi": "[xem EN] To take an exam"
+              "vi": "dự thi"
             },
             {
               "hanzi": "渴",
               "pinyin": "kě",
-              "vi": "[xem EN] Thirsty"
+              "vi": "khát nước; khao khát"
             },
             {
               "hanzi": "课",
               "pinyin": "kè",
-              "vi": "[xem EN] Subject"
+              "vi": "bài học, tiết học"
             }
           ]
         }
@@ -3305,15 +3522,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "两",
           "pinyin": "liǎng",
           "rawPinyin": "liang3",
-          "meaningVi": "[xem EN] Two"
+          "meaningVi": "hai",
+          "hanViet": "Lưỡng",
+          "mnemonic": "Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百).",
+          "strokeHint": "Ngang trên, sổ trái, ngang-gập-móc, rồi hai chữ 人 nhỏ bên trong."
         },
         "explanation": {
-          "breakdown": "HSK 1: two",
+          "breakdown": "Hán-Việt: Lưỡng · Ghi nhớ: Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百). · HSK 1: two",
           "examples": [
             {
               "hanzi": "两",
               "pinyin": "liǎng",
-              "vi": "[xem EN] Two"
+              "vi": "hai"
             }
           ]
         }
@@ -3327,15 +3547,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "零",
           "pinyin": "líng",
           "rawPinyin": "ling2",
-          "meaningVi": "[xem EN] Zero"
+          "meaningVi": "số không; lẻ, vụn",
+          "hanViet": "Linh",
+          "mnemonic": "Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.",
+          "strokeHint": "Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: zero",
+          "breakdown": "Hán-Việt: Linh · Ghi nhớ: Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'. · HSK 1: zero",
           "examples": [
             {
               "hanzi": "零",
               "pinyin": "líng",
-              "vi": "[xem EN] Zero"
+              "vi": "số không; lẻ, vụn"
             }
           ]
         }
@@ -3349,15 +3572,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "六",
           "pinyin": "liù",
           "rawPinyin": "liu4",
-          "meaningVi": "[xem EN] Six"
+          "meaningVi": "sáu, số 6",
+          "hanViet": "Lục",
+          "mnemonic": "Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六.",
+          "strokeHint": "Viết chấm trên → ngang, rồi phẩy (trái) → chấm (phải). Đúng 4 nét. Mẹo: chấm nóc, ngang mái, hai chân dạng ra."
         },
         "explanation": {
-          "breakdown": "HSK 1: six",
+          "breakdown": "Hán-Việt: Lục · Ghi nhớ: Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六. · HSK 1: six",
           "examples": [
             {
               "hanzi": "六",
               "pinyin": "liù",
-              "vi": "[xem EN] Six"
+              "vi": "sáu, số 6"
             }
           ]
         }
@@ -3371,15 +3597,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "楼",
           "pinyin": "Lóu",
           "rawPinyin": "Lou2",
-          "meaningVi": "[xem EN] Surname Lou"
+          "meaningVi": "toà nhà, lầu, tầng",
+          "hanViet": "Lâu",
+          "mnemonic": "Khung gỗ (木) dựng chồng tầng như bó lúa (娄) xếp lên → 'lầu cao' = 楼.",
+          "strokeHint": "Viết 木 bên trái, rồi 娄 bên phải (米 trên → 女 dưới). Mẹo: cột gỗ đỡ, các tầng chồng lên."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Lou",
+          "breakdown": "Hán-Việt: Lâu · Ghi nhớ: Khung gỗ (木) dựng chồng tầng như bó lúa (娄) xếp lên → 'lầu cao' = 楼. · HSK 1: surname Lou",
           "examples": [
             {
               "hanzi": "楼",
               "pinyin": "Lóu",
-              "vi": "[xem EN] Surname Lou"
+              "vi": "toà nhà, lầu, tầng"
             }
           ]
         }
@@ -3393,15 +3622,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "楼上",
           "pinyin": "lóu shàng",
           "rawPinyin": "lou2shang4",
-          "meaningVi": "[xem EN] Upstairs"
+          "meaningVi": "tầng trên",
+          "hanViet": "Lâu Thượng"
         },
         "explanation": {
-          "breakdown": "HSK 1: upstairs",
+          "breakdown": "Hán-Việt: Lâu Thượng · HSK 1: upstairs",
           "examples": [
             {
               "hanzi": "楼上",
               "pinyin": "lóu shàng",
-              "vi": "[xem EN] Upstairs"
+              "vi": "tầng trên"
             }
           ]
         }
@@ -3415,15 +3645,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "楼下",
           "pinyin": "lóu xià",
           "rawPinyin": "lou2xia4",
-          "meaningVi": "[xem EN] Downstairs"
+          "meaningVi": "tầng dưới",
+          "hanViet": "Lâu Hạ"
         },
         "explanation": {
-          "breakdown": "HSK 1: downstairs",
+          "breakdown": "Hán-Việt: Lâu Hạ · HSK 1: downstairs",
           "examples": [
             {
               "hanzi": "楼下",
               "pinyin": "lóu xià",
-              "vi": "[xem EN] Downstairs"
+              "vi": "tầng dưới"
             }
           ]
         }
@@ -3437,7 +3668,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "路",
           "pinyin": "Lù",
           "rawPinyin": "Lu4",
-          "meaningVi": "[xem EN] Surname Lu"
+          "meaningVi": "đường, con đường, lối đi",
+          "hanViet": "Lộ",
+          "mnemonic": "Bàn chân (足) đi theo lối riêng của mỗi người (各) → đạp mòn thành 'con đường' = 路."
         },
         "cloze": {
           "parts": [
@@ -3449,7 +3682,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Lù",
           "answerRaw": "Lu4",
-          "translationVi": "[xem EN] Surname Lu"
+          "translationVi": "đường, con đường, lối đi"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Lu",
@@ -3465,7 +3698,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "路口",
           "pinyin": "lù kǒu",
           "rawPinyin": "lu4kou3",
-          "meaningVi": "[xem EN] Crossing"
+          "meaningVi": "giao lộ",
+          "hanViet": "Lộ Khẩu"
         },
         "cloze": {
           "parts": [
@@ -3481,7 +3715,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "lù",
           "answerRaw": "lu4",
-          "translationVi": "[xem EN] Crossing"
+          "translationVi": "giao lộ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: crossing",
@@ -3497,7 +3731,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "路上",
           "pinyin": "lù shang",
           "rawPinyin": "lu4shang5",
-          "meaningVi": "[xem EN] On the road"
+          "meaningVi": "trên đường",
+          "hanViet": "Lộ Thượng"
         },
         "cloze": {
           "parts": [
@@ -3513,7 +3748,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "lù",
           "answerRaw": "lu4",
-          "translationVi": "[xem EN] On the road"
+          "translationVi": "trên đường"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: on the road",
@@ -3529,7 +3764,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "两",
           "pinyin": "liǎng",
           "rawPinyin": "liang3",
-          "meaningVi": "[xem EN] Two"
+          "meaningVi": "hai",
+          "hanViet": "Lưỡng",
+          "mnemonic": "Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百)."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -3537,17 +3774,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "两",
               "pinyin": "liǎng",
-              "vi": "[xem EN] Two"
+              "vi": "hai"
             },
             {
               "hanzi": "零",
               "pinyin": "líng",
-              "vi": "[xem EN] Zero"
+              "vi": "số không; lẻ, vụn"
             },
             {
               "hanzi": "六",
               "pinyin": "liù",
-              "vi": "[xem EN] Six"
+              "vi": "sáu, số 6"
             }
           ]
         }
@@ -3579,15 +3816,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没",
           "pinyin": "méi",
           "rawPinyin": "mei2",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "không có; chìm mất",
+          "hanViet": "Một",
+          "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.",
+          "strokeHint": "Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất."
         },
         "explanation": {
-          "breakdown": "HSK 1: (negative prefix for verbs) have not; not",
+          "breakdown": "Hán-Việt: Một · Ghi nhớ: Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没. · HSK 1: (negative prefix for verbs) have not; not",
           "examples": [
             {
               "hanzi": "没",
               "pinyin": "méi",
-              "vi": "[xem EN] "
+              "vi": "không có; chìm mất"
             }
           ]
         }
@@ -3601,15 +3841,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没关系",
           "pinyin": "méi guān xi",
           "rawPinyin": "mei2guan1xi5",
-          "meaningVi": "[xem EN] It doesn't matter"
+          "meaningVi": "không sao đâu",
+          "hanViet": "Một Quan Hệ"
         },
         "explanation": {
-          "breakdown": "HSK 1: it doesn't matter",
+          "breakdown": "Hán-Việt: Một Quan Hệ · HSK 1: it doesn't matter",
           "examples": [
             {
               "hanzi": "没关系",
               "pinyin": "méi guān xi",
-              "vi": "[xem EN] It doesn't matter"
+              "vi": "không sao đâu"
             }
           ]
         }
@@ -3623,15 +3864,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没什么",
           "pinyin": "méi shén me",
           "rawPinyin": "mei2shen2me5",
-          "meaningVi": "[xem EN] Nothing"
+          "meaningVi": "không sao; không có gì; đừng bận tâm",
+          "hanViet": "Một Thập Ma"
         },
         "explanation": {
-          "breakdown": "HSK 1: nothing",
+          "breakdown": "Hán-Việt: Một Thập Ma · HSK 1: nothing",
           "examples": [
             {
               "hanzi": "没什么",
               "pinyin": "méi shén me",
-              "vi": "[xem EN] Nothing"
+              "vi": "không sao; không có gì; đừng bận tâm"
             }
           ]
         }
@@ -3645,15 +3887,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没事儿",
           "pinyin": "méi shì r",
           "rawPinyin": "mei2shi4r5",
-          "meaningVi": "[xem EN] To have spare time"
+          "meaningVi": "có thời gian rảnh",
+          "hanViet": "Một Sự Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: to have spare time",
+          "breakdown": "Hán-Việt: Một Sự Nhi · HSK 1: to have spare time",
           "examples": [
             {
               "hanzi": "没事儿",
               "pinyin": "méi shì r",
-              "vi": "[xem EN] To have spare time"
+              "vi": "có thời gian rảnh"
             }
           ]
         }
@@ -3667,15 +3910,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没有",
           "pinyin": "méi yǒu",
           "rawPinyin": "mei2you3",
-          "meaningVi": "[xem EN] Haven't"
+          "meaningVi": "không có",
+          "hanViet": "Một Hữu"
         },
         "explanation": {
-          "breakdown": "HSK 1: haven't",
+          "breakdown": "Hán-Việt: Một Hữu · HSK 1: haven't",
           "examples": [
             {
               "hanzi": "没有",
               "pinyin": "méi yǒu",
-              "vi": "[xem EN] Haven't"
+              "vi": "không có"
             }
           ]
         }
@@ -3689,15 +3933,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "妹",
           "pinyin": "mèi",
           "rawPinyin": "mei4",
-          "meaningVi": "[xem EN] Younger sister"
+          "meaningVi": "em gái",
+          "hanViet": "Muội",
+          "mnemonic": "Người con gái (女) tuổi còn 'chưa' lớn (未) → 'em gái' nhỏ trong nhà = 妹.",
+          "strokeHint": "Viết 女 bên trái (phẩy-gập → phẩy → ngang), rồi 未 bên phải (ngang ngắn → ngang dài → sổ → phẩy → mác). Mẹo: con gái bên trái, chữ 'chưa' bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: younger sister",
+          "breakdown": "Hán-Việt: Muội · Ghi nhớ: Người con gái (女) tuổi còn 'chưa' lớn (未) → 'em gái' nhỏ trong nhà = 妹. · HSK 1: younger sister",
           "examples": [
             {
               "hanzi": "妹",
               "pinyin": "mèi",
-              "vi": "[xem EN] Younger sister"
+              "vi": "em gái"
             }
           ]
         }
@@ -3711,7 +3958,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "妹妹",
           "pinyin": "mèi mei",
           "rawPinyin": "mei4mei5",
-          "meaningVi": "[xem EN] Younger sister"
+          "meaningVi": "em gái"
         },
         "cloze": {
           "parts": [
@@ -3727,7 +3974,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "mèi",
           "answerRaw": "mei4",
-          "translationVi": "[xem EN] Younger sister"
+          "translationVi": "em gái"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: younger sister",
@@ -3743,7 +3990,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "门",
           "pinyin": "Mén",
           "rawPinyin": "Men2",
-          "meaningVi": "[xem EN] Surname Men"
+          "meaningVi": "cửa, cổng",
+          "hanViet": "Môn",
+          "mnemonic": "Một chấm-then trên, hai nét dựng làm hai cánh → khung 'cửa' = 门."
         },
         "cloze": {
           "parts": [
@@ -3755,7 +4004,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Mén",
           "answerRaw": "Men2",
-          "translationVi": "[xem EN] Surname Men"
+          "translationVi": "cửa, cổng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Men",
@@ -3771,7 +4020,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "门口",
           "pinyin": "mén kǒu",
           "rawPinyin": "men2kou3",
-          "meaningVi": "[xem EN] Doorway"
+          "meaningVi": "cửa ra vào",
+          "hanViet": "Môn Khẩu"
         },
         "cloze": {
           "parts": [
@@ -3787,7 +4037,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "mén",
           "answerRaw": "men2",
-          "translationVi": "[xem EN] Doorway"
+          "translationVi": "cửa ra vào"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: doorway",
@@ -3803,7 +4053,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没",
           "pinyin": "méi",
           "rawPinyin": "mei2",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "không có; chìm mất",
+          "hanViet": "Một",
+          "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -3811,17 +4063,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "没",
               "pinyin": "méi",
-              "vi": "[xem EN] "
+              "vi": "không có; chìm mất"
             },
             {
               "hanzi": "没关系",
               "pinyin": "méi guān xi",
-              "vi": "[xem EN] It doesn't matter"
+              "vi": "không sao đâu"
             },
             {
               "hanzi": "没什么",
               "pinyin": "méi shén me",
-              "vi": "[xem EN] Nothing"
+              "vi": "không sao; không có gì; đừng bận tâm"
             }
           ]
         }
@@ -3853,15 +4105,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "拿",
           "pinyin": "ná",
           "rawPinyin": "na2",
-          "meaningVi": "[xem EN] Old variant of 拿"
+          "meaningVi": "cầm, lấy, mang",
+          "hanViet": "Nã",
+          "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.",
+          "strokeHint": "Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: old variant of 拿",
+          "breakdown": "Hán-Việt: Nã · Ghi nhớ: Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿. · HSK 1: old variant of 拿",
           "examples": [
             {
               "hanzi": "拿",
               "pinyin": "ná",
-              "vi": "[xem EN] Old variant of 拿"
+              "vi": "cầm, lấy, mang"
             }
           ]
         }
@@ -3875,15 +4130,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "哪",
           "pinyin": "nǎ",
           "rawPinyin": "na3",
-          "meaningVi": "[xem EN] How"
+          "meaningVi": "nào, đâu (nghi vấn)",
+          "hanViet": "Na",
+          "mnemonic": "Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪.",
+          "strokeHint": "Viết 口 bên trái trước (3 nét), rồi 那 bên phải (phần 冄 → tai phải 阝). Mẹo: miệng hỏi về cái 'kia'."
         },
         "explanation": {
-          "breakdown": "HSK 1: how",
+          "breakdown": "Hán-Việt: Na · Ghi nhớ: Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪. · HSK 1: how",
           "examples": [
             {
               "hanzi": "哪",
               "pinyin": "nǎ",
-              "vi": "[xem EN] How"
+              "vi": "nào, đâu (nghi vấn)"
             }
           ]
         }
@@ -3897,15 +4155,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "哪儿",
           "pinyin": "nǎ r",
           "rawPinyin": "na3r5",
-          "meaningVi": "[xem EN] Where?"
+          "meaningVi": "ở đâu?",
+          "hanViet": "Na Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: where?",
+          "breakdown": "Hán-Việt: Na Nhi · HSK 1: where?",
           "examples": [
             {
               "hanzi": "哪儿",
               "pinyin": "nǎ r",
-              "vi": "[xem EN] Where?"
+              "vi": "ở đâu?"
             }
           ]
         }
@@ -3919,15 +4178,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "哪里",
           "pinyin": "nǎ lǐ",
           "rawPinyin": "na3li3",
-          "meaningVi": "[xem EN] Where?"
+          "meaningVi": "ở đâu?",
+          "hanViet": "Na Lý"
         },
         "explanation": {
-          "breakdown": "HSK 1: where?",
+          "breakdown": "Hán-Việt: Na Lý · HSK 1: where?",
           "examples": [
             {
               "hanzi": "哪里",
               "pinyin": "nǎ lǐ",
-              "vi": "[xem EN] Where?"
+              "vi": "ở đâu?"
             }
           ]
         }
@@ -3941,15 +4201,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "哪些",
           "pinyin": "nǎ xiē",
           "rawPinyin": "na3xie1",
-          "meaningVi": "[xem EN] Which ones?"
+          "meaningVi": "những cái nào?",
+          "hanViet": "Na Ta"
         },
         "explanation": {
-          "breakdown": "HSK 1: which ones?",
+          "breakdown": "Hán-Việt: Na Ta · HSK 1: which ones?",
           "examples": [
             {
               "hanzi": "哪些",
               "pinyin": "nǎ xiē",
-              "vi": "[xem EN] Which ones?"
+              "vi": "những cái nào?"
             }
           ]
         }
@@ -3963,15 +4224,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "那",
           "pinyin": "Nā",
           "rawPinyin": "Na1",
-          "meaningVi": "[xem EN] Surname Na"
+          "meaningVi": "kia, đó",
+          "hanViet": "Na",
+          "mnemonic": "Chỉ về vùng đất xa (冄) bên kia ấp (阝) → 'cái kia, ở đó' = 那.",
+          "strokeHint": "Viết phần trái 冄 trước (ngang-gập → sổ → hai ngang), rồi 阝 bên phải (gập-cong → sổ thẳng xuống). Mẹo: vùng xa bên trái, tai ấp bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Na",
+          "breakdown": "Hán-Việt: Na · Ghi nhớ: Chỉ về vùng đất xa (冄) bên kia ấp (阝) → 'cái kia, ở đó' = 那. · HSK 1: surname Na",
           "examples": [
             {
               "hanzi": "那",
               "pinyin": "Nā",
-              "vi": "[xem EN] Surname Na"
+              "vi": "kia, đó"
             }
           ]
         }
@@ -3985,7 +4249,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "那边",
           "pinyin": "nà bian",
           "rawPinyin": "na4bian5",
-          "meaningVi": "[xem EN] Over there"
+          "meaningVi": "đằng kia",
+          "hanViet": "Na Biên"
         },
         "cloze": {
           "parts": [
@@ -4001,7 +4266,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "nà",
           "answerRaw": "na4",
-          "translationVi": "[xem EN] Over there"
+          "translationVi": "đằng kia"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: over there",
@@ -4017,7 +4282,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "那儿",
           "pinyin": "nà r",
           "rawPinyin": "na4r5",
-          "meaningVi": "[xem EN] There"
+          "meaningVi": "ở đó",
+          "hanViet": "Na Nhi"
         },
         "cloze": {
           "parts": [
@@ -4033,7 +4299,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "nà",
           "answerRaw": "na4",
-          "translationVi": "[xem EN] There"
+          "translationVi": "ở đó"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: there",
@@ -4049,7 +4315,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "那里",
           "pinyin": "nà li",
           "rawPinyin": "na4li5",
-          "meaningVi": "[xem EN] There"
+          "meaningVi": "ở đó; nơi đó",
+          "hanViet": "Na Lý"
         },
         "cloze": {
           "parts": [
@@ -4065,7 +4332,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "nà",
           "answerRaw": "na4",
-          "translationVi": "[xem EN] There"
+          "translationVi": "ở đó; nơi đó"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: there; that place",
@@ -4081,7 +4348,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "拿",
           "pinyin": "ná",
           "rawPinyin": "na2",
-          "meaningVi": "[xem EN] Old variant of 拿"
+          "meaningVi": "cầm, lấy, mang",
+          "hanViet": "Nã",
+          "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -4089,17 +4358,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "拿",
               "pinyin": "ná",
-              "vi": "[xem EN] Old variant of 拿"
+              "vi": "cầm, lấy, mang"
             },
             {
               "hanzi": "哪",
               "pinyin": "nǎ",
-              "vi": "[xem EN] How"
+              "vi": "nào, đâu (nghi vấn)"
             },
             {
               "hanzi": "哪儿",
               "pinyin": "nǎ r",
-              "vi": "[xem EN] Where?"
+              "vi": "ở đâu?"
             }
           ]
         }
@@ -4131,15 +4400,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "南边",
           "pinyin": "nán bian",
           "rawPinyin": "nan2bian5",
-          "meaningVi": "[xem EN] South"
+          "meaningVi": "phía nam",
+          "hanViet": "Nam Biên"
         },
         "explanation": {
-          "breakdown": "HSK 1: south",
+          "breakdown": "Hán-Việt: Nam Biên · HSK 1: south",
           "examples": [
             {
               "hanzi": "南边",
               "pinyin": "nán bian",
-              "vi": "[xem EN] South"
+              "vi": "phía nam"
             }
           ]
         }
@@ -4153,15 +4423,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "难",
           "pinyin": "nán",
           "rawPinyin": "nan2",
-          "meaningVi": "[xem EN] Difficult"
+          "meaningVi": "khó, gian nan",
+          "hanViet": "Nan",
+          "mnemonic": "Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难.",
+          "strokeHint": "Viết 又 bên trái (phẩy-gập → mác), rồi 隹 bên phải (phẩy → sổ → bốn ngang chen sổ). Mẹo: tay bên trái chộp con chim bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: difficult (to...)",
+          "breakdown": "Hán-Việt: Nan · Ghi nhớ: Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难. · HSK 1: difficult (to...)",
           "examples": [
             {
               "hanzi": "难",
               "pinyin": "nán",
-              "vi": "[xem EN] Difficult"
+              "vi": "khó, gian nan"
             }
           ]
         }
@@ -4175,15 +4448,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "呢",
           "pinyin": "ne",
           "rawPinyin": "ne5",
-          "meaningVi": "[xem EN] Particle indicating that a previously asked question is to be applied to the preceding word"
+          "meaningVi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)",
+          "hanViet": "Ni",
+          "mnemonic": "Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢.",
+          "strokeHint": "Viết 口 bên trái trước (3 nét), rồi 尼 bên phải (尸: phẩy → sổ → ngang-gập-móc; rồi 匕: phẩy → sổ-cong-móc). Mẹo: miệng nói nhẹ, ni cô ngồi bên."
         },
         "explanation": {
-          "breakdown": "HSK 1: particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")",
+          "breakdown": "Hán-Việt: Ni · Ghi nhớ: Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢. · HSK 1: particle indicating that a previously asked question is to be applied to the preceding word (\"What about ...?\", \"And ...?\")",
           "examples": [
             {
               "hanzi": "呢",
               "pinyin": "ne",
-              "vi": "[xem EN] Particle indicating that a previously asked question is to be applied to the preceding word"
+              "vi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)"
             }
           ]
         }
@@ -4197,15 +4473,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "能",
           "pinyin": "Néng",
           "rawPinyin": "Neng2",
-          "meaningVi": "[xem EN] Surname Neng"
+          "meaningVi": "có thể, được; năng lực",
+          "hanViet": "Năng",
+          "mnemonic": "Con gấu khoẻ: đầu (厶), thân thịt (月), hai chân vồ (匕匕) → đầy sức nên 'có thể làm được' = 能.",
+          "strokeHint": "Viết 厶 trên-trái, 月 dưới-trái, rồi hai 匕 xếp bên phải (匕 trên, 匕 dưới). Mẹo: đầu trên, mình dưới, hai chân vồ bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Neng",
+          "breakdown": "Hán-Việt: Năng · Ghi nhớ: Con gấu khoẻ: đầu (厶), thân thịt (月), hai chân vồ (匕匕) → đầy sức nên 'có thể làm được' = 能. · HSK 1: surname Neng",
           "examples": [
             {
               "hanzi": "能",
               "pinyin": "Néng",
-              "vi": "[xem EN] Surname Neng"
+              "vi": "có thể, được; năng lực"
             }
           ]
         }
@@ -4219,15 +4498,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "你",
           "pinyin": "nǐ",
           "rawPinyin": "ni3",
-          "meaningVi": "[xem EN] You"
+          "meaningVi": "bạn, ngươi",
+          "hanViet": "Nễ",
+          "mnemonic": "Người (亻) đứng đối diện được gọi là 'ngươi' (尔) → 'bạn' = 你.",
+          "strokeHint": "Viết 亻 bên trái (phẩy → sổ), rồi 尔 bên phải. Mẹo: người đứng bên trái, chỉ vào 'ngươi'."
         },
         "explanation": {
-          "breakdown": "HSK 1: you (informal, as opposed to courteous 您)",
+          "breakdown": "Hán-Việt: Nễ · Ghi nhớ: Người (亻) đứng đối diện được gọi là 'ngươi' (尔) → 'bạn' = 你. · HSK 1: you (informal, as opposed to courteous 您)",
           "examples": [
             {
               "hanzi": "你",
               "pinyin": "nǐ",
-              "vi": "[xem EN] You"
+              "vi": "bạn, ngươi"
             }
           ]
         }
@@ -4241,15 +4523,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "你们",
           "pinyin": "nǐ men",
           "rawPinyin": "ni3men5",
-          "meaningVi": "[xem EN] You"
+          "meaningVi": "các bạn (số nhiều)",
+          "hanViet": "Nễ Môn"
         },
         "explanation": {
-          "breakdown": "HSK 1: you (plural)",
+          "breakdown": "Hán-Việt: Nễ Môn · HSK 1: you (plural)",
           "examples": [
             {
               "hanzi": "你们",
               "pinyin": "nǐ men",
-              "vi": "[xem EN] You"
+              "vi": "các bạn (số nhiều)"
             }
           ]
         }
@@ -4263,7 +4546,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "年",
           "pinyin": "Nián",
           "rawPinyin": "Nian2",
-          "meaningVi": "[xem EN] Surname Nian"
+          "meaningVi": "năm",
+          "hanViet": "Niên",
+          "mnemonic": "Người gánh bó lúa (𠂉) trên cái đòn (干) đem về sau mỗi mùa gặt - một mùa là một 'năm' = 年."
         },
         "cloze": {
           "parts": [
@@ -4275,7 +4560,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Nián",
           "answerRaw": "Nian2",
-          "translationVi": "[xem EN] Surname Nian"
+          "translationVi": "năm"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Nian",
@@ -4291,7 +4576,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "您",
           "pinyin": "nín",
           "rawPinyin": "nin2",
-          "meaningVi": "[xem EN] You"
+          "meaningVi": "ngài (bạn - kính ngữ)",
+          "hanViet": "Nâm",
+          "mnemonic": "Đặt chữ 'bạn' (你) lên trên một trái tim (心) → gọi nhau bằng cả tấm lòng = 'ngài' = 您."
         },
         "cloze": {
           "parts": [
@@ -4303,7 +4590,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "nín",
           "answerRaw": "nin2",
-          "translationVi": "[xem EN] You"
+          "translationVi": "ngài (bạn - kính ngữ)"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: you (courteous, as opposed to informal 你)",
@@ -4319,7 +4606,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "牛奶",
           "pinyin": "niú nǎi",
           "rawPinyin": "niu2nai3",
-          "meaningVi": "[xem EN] Cow's milk"
+          "meaningVi": "sữa bò",
+          "hanViet": "Ngưu Nãi"
         },
         "cloze": {
           "parts": [
@@ -4335,7 +4623,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "niú",
           "answerRaw": "niu2",
-          "translationVi": "[xem EN] Cow's milk"
+          "translationVi": "sữa bò"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: cow's milk",
@@ -4351,7 +4639,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "南边",
           "pinyin": "nán bian",
           "rawPinyin": "nan2bian5",
-          "meaningVi": "[xem EN] South"
+          "meaningVi": "phía nam",
+          "hanViet": "Nam Biên"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -4359,17 +4648,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "南边",
               "pinyin": "nán bian",
-              "vi": "[xem EN] South"
+              "vi": "phía nam"
             },
             {
               "hanzi": "难",
               "pinyin": "nán",
-              "vi": "[xem EN] Difficult"
+              "vi": "khó, gian nan"
             },
             {
               "hanzi": "呢",
               "pinyin": "ne",
-              "vi": "[xem EN] Particle indicating that a previously asked question is to be applied to the preceding word"
+              "vi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)"
             }
           ]
         }
@@ -4401,15 +4690,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "票",
           "pinyin": "piào",
           "rawPinyin": "piao4",
-          "meaningVi": "[xem EN] Ticket"
+          "meaningVi": "vé, phiếu",
+          "hanViet": "Phiếu",
+          "mnemonic": "Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票.",
+          "strokeHint": "Viết phần trên 覀 (ngang → sổ → sổ → ngang...) trước, rồi 示 dưới (ngang → ngang → sổ-móc → chấm trái → chấm phải). Mẹo: bìa trên, bàn bày dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: ticket",
+          "breakdown": "Hán-Việt: Phiếu · Ghi nhớ: Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票. · HSK 1: ticket",
           "examples": [
             {
               "hanzi": "票",
               "pinyin": "piào",
-              "vi": "[xem EN] Ticket"
+              "vi": "vé, phiếu"
             }
           ]
         }
@@ -4423,15 +4715,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "七",
           "pinyin": "qī",
           "rawPinyin": "qi1",
-          "meaningVi": "[xem EN] Seven"
+          "meaningVi": "bảy, số 7",
+          "hanViet": "Thất",
+          "mnemonic": "Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七.",
+          "strokeHint": "Viết ngang → sổ-gập-móc (cắt chéo qua ngang rồi hất lên). Đúng 2 nét. Mẹo: gạch ngang, móc câu xiên qua."
         },
         "explanation": {
-          "breakdown": "HSK 1: seven",
+          "breakdown": "Hán-Việt: Thất · Ghi nhớ: Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七. · HSK 1: seven",
           "examples": [
             {
               "hanzi": "七",
               "pinyin": "qī",
-              "vi": "[xem EN] Seven"
+              "vi": "bảy, số 7"
             }
           ]
         }
@@ -4445,15 +4740,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "起",
           "pinyin": "qǐ",
           "rawPinyin": "qi3",
-          "meaningVi": "[xem EN] To rise"
+          "meaningVi": "đứng dậy, nổi lên, khởi đầu",
+          "hanViet": "Khởi",
+          "mnemonic": "Tự mình (己) cất bước chạy (走) lên → 'đứng dậy, khởi' = 起.",
+          "strokeHint": "Viết 走 bao bên trái-dưới trước (土 → phẩy → ngang-mác), rồi 己 bên phải (gập → ngang → sổ-cong-móc). Mẹo: chạy mang theo chính mình → bật dậy."
         },
         "explanation": {
-          "breakdown": "HSK 1: to rise",
+          "breakdown": "Hán-Việt: Khởi · Ghi nhớ: Tự mình (己) cất bước chạy (走) lên → 'đứng dậy, khởi' = 起. · HSK 1: to rise",
           "examples": [
             {
               "hanzi": "起",
               "pinyin": "qǐ",
-              "vi": "[xem EN] To rise"
+              "vi": "đứng dậy, nổi lên, khởi đầu"
             }
           ]
         }
@@ -4467,15 +4765,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "起床",
           "pinyin": "qǐ chuáng",
           "rawPinyin": "qi3chuang2",
-          "meaningVi": "[xem EN] To get out of bed"
+          "meaningVi": "thức dậy; ngủ dậy",
+          "hanViet": "Khởi Sàng"
         },
         "explanation": {
-          "breakdown": "HSK 1: to get out of bed",
+          "breakdown": "Hán-Việt: Khởi Sàng · HSK 1: to get out of bed",
           "examples": [
             {
               "hanzi": "起床",
               "pinyin": "qǐ chuáng",
-              "vi": "[xem EN] To get out of bed"
+              "vi": "thức dậy; ngủ dậy"
             }
           ]
         }
@@ -4489,15 +4788,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "起来",
           "pinyin": "qǐ lai",
           "rawPinyin": "qi3lai5",
-          "meaningVi": "[xem EN] To stand up"
+          "meaningVi": "đứng lên; thức dậy",
+          "hanViet": "Khởi Lai"
         },
         "explanation": {
-          "breakdown": "HSK 1: to stand up",
+          "breakdown": "Hán-Việt: Khởi Lai · HSK 1: to stand up",
           "examples": [
             {
               "hanzi": "起来",
               "pinyin": "qǐ lai",
-              "vi": "[xem EN] To stand up"
+              "vi": "đứng lên; thức dậy"
             }
           ]
         }
@@ -4511,15 +4811,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "汽车",
           "pinyin": "qì chē",
           "rawPinyin": "qi4che1",
-          "meaningVi": "[xem EN] Car"
+          "meaningVi": "xe hơi",
+          "hanViet": "Khí Xa"
         },
         "explanation": {
-          "breakdown": "HSK 1: car",
+          "breakdown": "Hán-Việt: Khí Xa · HSK 1: car",
           "examples": [
             {
               "hanzi": "汽车",
               "pinyin": "qì chē",
-              "vi": "[xem EN] Car"
+              "vi": "xe hơi"
             }
           ]
         }
@@ -4533,7 +4834,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "前",
           "pinyin": "qián",
           "rawPinyin": "qian2",
-          "meaningVi": "[xem EN] Front"
+          "meaningVi": "phía trước; trước đây",
+          "hanViet": "Tiền",
+          "mnemonic": "Mũi thuyền (丷) trên thân thuyền (月) rẽ nước bằng mái chèo (刂) → lướt về phía 'trước' = 前."
         },
         "cloze": {
           "parts": [
@@ -4545,7 +4848,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "qián",
           "answerRaw": "qian2",
-          "translationVi": "[xem EN] Front"
+          "translationVi": "phía trước; trước đây"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: front",
@@ -4561,7 +4864,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "前边",
           "pinyin": "qián bian",
           "rawPinyin": "qian2bian5",
-          "meaningVi": "[xem EN] Front"
+          "meaningVi": "phía trước",
+          "hanViet": "Tiền Biên"
         },
         "cloze": {
           "parts": [
@@ -4577,7 +4881,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "qián",
           "answerRaw": "qian2",
-          "translationVi": "[xem EN] Front"
+          "translationVi": "phía trước"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: front",
@@ -4593,7 +4897,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "前天",
           "pinyin": "qián tiān",
           "rawPinyin": "qian2tian1",
-          "meaningVi": "[xem EN] The day before yesterday"
+          "meaningVi": "ngày hôm kia",
+          "hanViet": "Tiền Thiên"
         },
         "cloze": {
           "parts": [
@@ -4609,7 +4914,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "qián",
           "answerRaw": "qian2",
-          "translationVi": "[xem EN] The day before yesterday"
+          "translationVi": "ngày hôm kia"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: the day before yesterday",
@@ -4625,7 +4930,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "票",
           "pinyin": "piào",
           "rawPinyin": "piao4",
-          "meaningVi": "[xem EN] Ticket"
+          "meaningVi": "vé, phiếu",
+          "hanViet": "Phiếu",
+          "mnemonic": "Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -4633,17 +4940,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "票",
               "pinyin": "piào",
-              "vi": "[xem EN] Ticket"
+              "vi": "vé, phiếu"
             },
             {
               "hanzi": "七",
               "pinyin": "qī",
-              "vi": "[xem EN] Seven"
+              "vi": "bảy, số 7"
             },
             {
               "hanzi": "起",
               "pinyin": "qǐ",
-              "vi": "[xem EN] To rise"
+              "vi": "đứng dậy, nổi lên, khởi đầu"
             }
           ]
         }
@@ -4675,15 +4982,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "去年",
           "pinyin": "qù nián",
           "rawPinyin": "qu4nian2",
-          "meaningVi": "[xem EN] Last year"
+          "meaningVi": "năm ngoái",
+          "hanViet": "Khứ Niên"
         },
         "explanation": {
-          "breakdown": "HSK 1: last year",
+          "breakdown": "Hán-Việt: Khứ Niên · HSK 1: last year",
           "examples": [
             {
               "hanzi": "去年",
               "pinyin": "qù nián",
-              "vi": "[xem EN] Last year"
+              "vi": "năm ngoái"
             }
           ]
         }
@@ -4697,15 +5005,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "热",
           "pinyin": "rè",
           "rawPinyin": "re4",
-          "meaningVi": "[xem EN] To warm up"
+          "meaningVi": "nóng, nhiệt",
+          "hanViet": "Nhiệt",
+          "mnemonic": "Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热.",
+          "strokeHint": "Phần trên viết 执 (cầm nắm), rồi bốn chấm lửa (灬) bên dưới, viết từ trái sang phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: to warm up",
+          "breakdown": "Hán-Việt: Nhiệt · Ghi nhớ: Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热. · HSK 1: to warm up",
           "examples": [
             {
               "hanzi": "热",
               "pinyin": "rè",
-              "vi": "[xem EN] To warm up"
+              "vi": "nóng, nhiệt"
             }
           ]
         }
@@ -4719,15 +5030,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "人",
           "pinyin": "rén",
           "rawPinyin": "ren2",
-          "meaningVi": "[xem EN] Person"
+          "meaningVi": "người",
+          "hanViet": "Nhân",
+          "mnemonic": "Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人.",
+          "strokeHint": "Viết phẩy (nghiêng trái) trước, rồi mác (nghiêng phải) sau. Đúng 2 nét. Mẹo: chân trái trước, chân phải sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: person; people",
+          "breakdown": "Hán-Việt: Nhân · Ghi nhớ: Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人. · HSK 1: person; people",
           "examples": [
             {
               "hanzi": "人",
               "pinyin": "rén",
-              "vi": "[xem EN] Person"
+              "vi": "người"
             }
           ]
         }
@@ -4741,15 +5055,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "认识",
           "pinyin": "rèn shi",
           "rawPinyin": "ren4shi5",
-          "meaningVi": "[xem EN] To know"
+          "meaningVi": "biết",
+          "hanViet": "Nhận Thức"
         },
         "explanation": {
-          "breakdown": "HSK 1: to know",
+          "breakdown": "Hán-Việt: Nhận Thức · HSK 1: to know",
           "examples": [
             {
               "hanzi": "认识",
               "pinyin": "rèn shi",
-              "vi": "[xem EN] To know"
+              "vi": "biết"
             }
           ]
         }
@@ -4763,15 +5078,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "认真",
           "pinyin": "rèn zhēn",
           "rawPinyin": "ren4zhen1",
-          "meaningVi": "[xem EN] Conscientious"
+          "meaningVi": "tận tâm",
+          "hanViet": "Nhận Chân"
         },
         "explanation": {
-          "breakdown": "HSK 1: conscientious",
+          "breakdown": "Hán-Việt: Nhận Chân · HSK 1: conscientious",
           "examples": [
             {
               "hanzi": "认真",
               "pinyin": "rèn zhēn",
-              "vi": "[xem EN] Conscientious"
+              "vi": "tận tâm"
             }
           ]
         }
@@ -4785,15 +5101,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "日",
           "pinyin": "Rì",
           "rawPinyin": "Ri4",
-          "meaningVi": "[xem EN] Abbr. for 本"
+          "meaningVi": "ngày; mặt trời",
+          "hanViet": "Nhật",
+          "mnemonic": "Vòng tròn mặt trời vẽ vuông lại, thêm vạch giữa làm tâm → 'ngày' = 日.",
+          "strokeHint": "Viết sổ trái → ngang-gập (trên+phải) → ngang giữa → ngang đáy. Đúng 4 nét. Mẹo: khung trước, vạch giữa, đóng đáy."
         },
         "explanation": {
-          "breakdown": "HSK 1: abbr. for 本, Japan",
+          "breakdown": "Hán-Việt: Nhật · Ghi nhớ: Vòng tròn mặt trời vẽ vuông lại, thêm vạch giữa làm tâm → 'ngày' = 日. · HSK 1: abbr. for 本, Japan",
           "examples": [
             {
               "hanzi": "日",
               "pinyin": "Rì",
-              "vi": "[xem EN] Abbr. for 本"
+              "vi": "ngày; mặt trời"
             }
           ]
         }
@@ -4807,7 +5126,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "日期",
           "pinyin": "rì qī",
           "rawPinyin": "ri4qi1",
-          "meaningVi": "[xem EN] Date"
+          "meaningVi": "ngày tháng",
+          "hanViet": "Nhật Kỳ"
         },
         "cloze": {
           "parts": [
@@ -4823,7 +5143,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "rì",
           "answerRaw": "ri4",
-          "translationVi": "[xem EN] Date"
+          "translationVi": "ngày tháng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: date",
@@ -4839,7 +5159,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "肉",
           "pinyin": "ròu",
           "rawPinyin": "rou4",
-          "meaningVi": "[xem EN] Meat"
+          "meaningVi": "thịt",
+          "hanViet": "Nhục",
+          "mnemonic": "Trong khung (冂) treo hai thớ thịt (giống 人 chồng nhau) → miếng 'thịt' = 肉."
         },
         "cloze": {
           "parts": [
@@ -4851,7 +5173,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "ròu",
           "answerRaw": "rou4",
-          "translationVi": "[xem EN] Meat"
+          "translationVi": "thịt"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: meat",
@@ -4867,7 +5189,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "三",
           "pinyin": "Sān",
           "rawPinyin": "San1",
-          "meaningVi": "[xem EN] Surname San"
+          "meaningVi": "ba (số 3)",
+          "hanViet": "Tam",
+          "mnemonic": "Ba vạch ngang song song, đếm vạch là ra số → 'ba' = 三. Cùng một lối với 一 (một vạch) và 二 (hai vạch): số nét chính là con số."
         },
         "cloze": {
           "parts": [
@@ -4879,7 +5203,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Sān",
           "answerRaw": "San1",
-          "translationVi": "[xem EN] Surname San"
+          "translationVi": "ba (số 3)"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname San",
@@ -4895,7 +5219,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "去年",
           "pinyin": "qù nián",
           "rawPinyin": "qu4nian2",
-          "meaningVi": "[xem EN] Last year"
+          "meaningVi": "năm ngoái",
+          "hanViet": "Khứ Niên"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -4903,17 +5228,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "去年",
               "pinyin": "qù nián",
-              "vi": "[xem EN] Last year"
+              "vi": "năm ngoái"
             },
             {
               "hanzi": "热",
               "pinyin": "rè",
-              "vi": "[xem EN] To warm up"
+              "vi": "nóng, nhiệt"
             },
             {
               "hanzi": "人",
               "pinyin": "rén",
-              "vi": "[xem EN] Person"
+              "vi": "người"
             }
           ]
         }
@@ -4945,15 +5270,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "上网",
           "pinyin": "shàng wǎng",
           "rawPinyin": "shang4wang3",
-          "meaningVi": "[xem EN] To go online"
+          "meaningVi": "lên mạng",
+          "hanViet": "Thượng Võng"
         },
         "explanation": {
-          "breakdown": "HSK 1: to go online",
+          "breakdown": "Hán-Việt: Thượng Võng · HSK 1: to go online",
           "examples": [
             {
               "hanzi": "上网",
               "pinyin": "shàng wǎng",
-              "vi": "[xem EN] To go online"
+              "vi": "lên mạng"
             }
           ]
         }
@@ -4967,15 +5293,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "上午",
           "pinyin": "shàng wǔ",
           "rawPinyin": "shang4wu3",
-          "meaningVi": "[xem EN] Morning"
+          "meaningVi": "buổi sáng",
+          "hanViet": "Thượng Ngọ"
         },
         "explanation": {
-          "breakdown": "HSK 1: morning",
+          "breakdown": "Hán-Việt: Thượng Ngọ · HSK 1: morning",
           "examples": [
             {
               "hanzi": "上午",
               "pinyin": "shàng wǔ",
-              "vi": "[xem EN] Morning"
+              "vi": "buổi sáng"
             }
           ]
         }
@@ -4989,15 +5316,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "上学",
           "pinyin": "shàng xué",
           "rawPinyin": "shang4xue2",
-          "meaningVi": "[xem EN] To go to school"
+          "meaningVi": "đi học",
+          "hanViet": "Thượng Học"
         },
         "explanation": {
-          "breakdown": "HSK 1: to go to school",
+          "breakdown": "Hán-Việt: Thượng Học · HSK 1: to go to school",
           "examples": [
             {
               "hanzi": "上学",
               "pinyin": "shàng xué",
-              "vi": "[xem EN] To go to school"
+              "vi": "đi học"
             }
           ]
         }
@@ -5011,15 +5339,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "少",
           "pinyin": "shǎo",
           "rawPinyin": "shao3",
-          "meaningVi": "[xem EN] Few"
+          "meaningVi": "ít",
+          "hanViet": "Thiểu",
+          "mnemonic": "Lấy cái nhỏ (小) gạt bớt thêm một nét (丿) → còn lại 'ít' = 少.",
+          "strokeHint": "Viết sổ ở giữa → chấm trái → chấm phải (như 小), rồi phẩy dài kéo xuống. Đúng 4 nét. Mẹo: nhỏ rồi gạt bớt cho ít."
         },
         "explanation": {
-          "breakdown": "HSK 1: few",
+          "breakdown": "Hán-Việt: Thiểu · Ghi nhớ: Lấy cái nhỏ (小) gạt bớt thêm một nét (丿) → còn lại 'ít' = 少. · HSK 1: few",
           "examples": [
             {
               "hanzi": "少",
               "pinyin": "shǎo",
-              "vi": "[xem EN] Few"
+              "vi": "ít"
             }
           ]
         }
@@ -5033,15 +5364,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "身上",
           "pinyin": "shēn shang",
           "rawPinyin": "shen1shang5",
-          "meaningVi": "[xem EN] On the body"
+          "meaningVi": "trên cơ thể",
+          "hanViet": "Thân Thượng"
         },
         "explanation": {
-          "breakdown": "HSK 1: on the body",
+          "breakdown": "Hán-Việt: Thân Thượng · HSK 1: on the body",
           "examples": [
             {
               "hanzi": "身上",
               "pinyin": "shēn shang",
-              "vi": "[xem EN] On the body"
+              "vi": "trên cơ thể"
             }
           ]
         }
@@ -5055,15 +5387,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "身体",
           "pinyin": "shēn tǐ",
           "rawPinyin": "shen1ti3",
-          "meaningVi": "[xem EN] The body"
+          "meaningVi": "cơ thể",
+          "hanViet": "Thân Thể"
         },
         "explanation": {
-          "breakdown": "HSK 1: the body",
+          "breakdown": "Hán-Việt: Thân Thể · HSK 1: the body",
           "examples": [
             {
               "hanzi": "身体",
               "pinyin": "shēn tǐ",
-              "vi": "[xem EN] The body"
+              "vi": "cơ thể"
             }
           ]
         }
@@ -5077,7 +5410,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "什么",
           "pinyin": "shén me",
           "rawPinyin": "shen2me5",
-          "meaningVi": "[xem EN] What?"
+          "meaningVi": "gì?",
+          "hanViet": "Thập Ma"
         },
         "cloze": {
           "parts": [
@@ -5093,7 +5427,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "shén",
           "answerRaw": "shen2",
-          "translationVi": "[xem EN] What?"
+          "translationVi": "gì?"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: what?",
@@ -5109,7 +5443,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "生病",
           "pinyin": "shēng bìng",
           "rawPinyin": "sheng1bing4",
-          "meaningVi": "[xem EN] To fall ill"
+          "meaningVi": "bị ốm",
+          "hanViet": "Sinh Bệnh"
         },
         "cloze": {
           "parts": [
@@ -5125,7 +5460,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "shēng",
           "answerRaw": "sheng1",
-          "translationVi": "[xem EN] To fall ill"
+          "translationVi": "bị ốm"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to fall ill",
@@ -5141,7 +5476,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "生气",
           "pinyin": "shēng qì",
           "rawPinyin": "sheng1qi4",
-          "meaningVi": "[xem EN] To get angry"
+          "meaningVi": "nổi giận; tức giận",
+          "hanViet": "Sinh Khí"
         },
         "cloze": {
           "parts": [
@@ -5157,7 +5493,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "shēng",
           "answerRaw": "sheng1",
-          "translationVi": "[xem EN] To get angry"
+          "translationVi": "nổi giận; tức giận"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to get angry",
@@ -5173,7 +5509,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "上网",
           "pinyin": "shàng wǎng",
           "rawPinyin": "shang4wang3",
-          "meaningVi": "[xem EN] To go online"
+          "meaningVi": "lên mạng",
+          "hanViet": "Thượng Võng"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -5181,17 +5518,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "上网",
               "pinyin": "shàng wǎng",
-              "vi": "[xem EN] To go online"
+              "vi": "lên mạng"
             },
             {
               "hanzi": "上午",
               "pinyin": "shàng wǔ",
-              "vi": "[xem EN] Morning"
+              "vi": "buổi sáng"
             },
             {
               "hanzi": "上学",
               "pinyin": "shàng xué",
-              "vi": "[xem EN] To go to school"
+              "vi": "đi học"
             }
           ]
         }
@@ -5223,15 +5560,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "手机",
           "pinyin": "shǒu jī",
           "rawPinyin": "shou3ji1",
-          "meaningVi": "[xem EN] Cell phone"
+          "meaningVi": "điện thoại di động",
+          "hanViet": "Thủ Cơ"
         },
         "explanation": {
-          "breakdown": "HSK 1: cell phone",
+          "breakdown": "Hán-Việt: Thủ Cơ · HSK 1: cell phone",
           "examples": [
             {
               "hanzi": "手机",
               "pinyin": "shǒu jī",
-              "vi": "[xem EN] Cell phone"
+              "vi": "điện thoại di động"
             }
           ]
         }
@@ -5245,15 +5583,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "书",
           "pinyin": "Shū",
           "rawPinyin": "Shu1",
-          "meaningVi": "[xem EN] Abbr. for 书经"
+          "meaningVi": "sách, viết",
+          "hanViet": "Thư",
+          "mnemonic": "Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书.",
+          "strokeHint": "Viết ngang-gập-móc, rồi nét sổ xuyên, nét ngang, cuối là chấm. Đúng 4 nét. Mẹo: bút lia, một chấm."
         },
         "explanation": {
-          "breakdown": "HSK 1: abbr. for 书经",
+          "breakdown": "Hán-Việt: Thư · Ghi nhớ: Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书. · HSK 1: abbr. for 书经",
           "examples": [
             {
               "hanzi": "书",
               "pinyin": "Shū",
-              "vi": "[xem EN] Abbr. for 书经"
+              "vi": "sách, viết"
             }
           ]
         }
@@ -5267,15 +5608,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "书包",
           "pinyin": "shū bāo",
           "rawPinyin": "shu1bao1",
-          "meaningVi": "[xem EN] Schoolbag"
+          "meaningVi": "cặp sách",
+          "hanViet": "Thư Bao"
         },
         "explanation": {
-          "breakdown": "HSK 1: schoolbag",
+          "breakdown": "Hán-Việt: Thư Bao · HSK 1: schoolbag",
           "examples": [
             {
               "hanzi": "书包",
               "pinyin": "shū bāo",
-              "vi": "[xem EN] Schoolbag"
+              "vi": "cặp sách"
             }
           ]
         }
@@ -5289,15 +5631,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "书店",
           "pinyin": "shū diàn",
           "rawPinyin": "shu1dian4",
-          "meaningVi": "[xem EN] Bookstore"
+          "meaningVi": "nhà sách",
+          "hanViet": "Thư Điếm"
         },
         "explanation": {
-          "breakdown": "HSK 1: bookstore",
+          "breakdown": "Hán-Việt: Thư Điếm · HSK 1: bookstore",
           "examples": [
             {
               "hanzi": "书店",
               "pinyin": "shū diàn",
-              "vi": "[xem EN] Bookstore"
+              "vi": "nhà sách"
             }
           ]
         }
@@ -5311,15 +5654,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "树",
           "pinyin": "shù",
           "rawPinyin": "shu4",
-          "meaningVi": "[xem EN] Tree"
+          "meaningVi": "cây, cây cối; trồng",
+          "hanViet": "Thụ",
+          "mnemonic": "Cây gỗ (木) do bàn tay (对/寸) trồng ngay ngắn → 'cây xanh' = 树.",
+          "strokeHint": "Viết 木 bên trái, rồi 又 (giữa) và 寸 (phải). Mẹo: thân cây - tay trồng - đo cho thẳng."
         },
         "explanation": {
-          "breakdown": "HSK 1: tree",
+          "breakdown": "Hán-Việt: Thụ · Ghi nhớ: Cây gỗ (木) do bàn tay (对/寸) trồng ngay ngắn → 'cây xanh' = 树. · HSK 1: tree",
           "examples": [
             {
               "hanzi": "树",
               "pinyin": "shù",
-              "vi": "[xem EN] Tree"
+              "vi": "cây, cây cối; trồng"
             }
           ]
         }
@@ -5333,15 +5679,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "谁",
           "pinyin": "shéi",
           "rawPinyin": "shei2",
-          "meaningVi": "[xem EN] Who"
+          "meaningVi": "ai (nghi vấn)",
+          "hanViet": "Thuỳ",
+          "mnemonic": "Cất lời (讠) hỏi xem con chim (隹) ấy là của 'ai' → 谁.",
+          "strokeHint": "Viết 讠 bên trái (chấm → ngang-gập-hất), rồi 隹 bên phải (phẩy → sổ → bốn ngang xen sổ). Mẹo: hỏi xem chim của ai."
         },
         "explanation": {
-          "breakdown": "HSK 1: who",
+          "breakdown": "Hán-Việt: Thuỳ · Ghi nhớ: Cất lời (讠) hỏi xem con chim (隹) ấy là của 'ai' → 谁. · HSK 1: who",
           "examples": [
             {
               "hanzi": "谁",
               "pinyin": "shéi",
-              "vi": "[xem EN] Who"
+              "vi": "ai (nghi vấn)"
             }
           ]
         }
@@ -5355,7 +5704,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "水",
           "pinyin": "Shuǐ",
           "rawPinyin": "Shui3",
-          "meaningVi": "[xem EN] Surname Shui"
+          "meaningVi": "nước",
+          "hanViet": "Thuỷ",
+          "mnemonic": "Dòng nước giữa chảy thẳng, hai bên sóng vỗ → nước = 水."
         },
         "cloze": {
           "parts": [
@@ -5367,7 +5718,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Shuǐ",
           "answerRaw": "Shui3",
-          "translationVi": "[xem EN] Surname Shui"
+          "translationVi": "nước"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Shui",
@@ -5383,7 +5734,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "水果",
           "pinyin": "shuǐ guǒ",
           "rawPinyin": "shui3guo3",
-          "meaningVi": "[xem EN] Fruit"
+          "meaningVi": "trái cây",
+          "hanViet": "Thuỷ Quả"
         },
         "cloze": {
           "parts": [
@@ -5399,7 +5751,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "shuǐ",
           "answerRaw": "shui3",
-          "translationVi": "[xem EN] Fruit"
+          "translationVi": "trái cây"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: fruit",
@@ -5415,7 +5767,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "睡",
           "pinyin": "shuì",
           "rawPinyin": "shui4",
-          "meaningVi": "[xem EN] To sleep"
+          "meaningVi": "ngủ",
+          "hanViet": "Thuỵ",
+          "mnemonic": "Con mắt (目) mí buông rủ xuống (垂) → díp lại 'ngủ' = 睡."
         },
         "cloze": {
           "parts": [
@@ -5427,7 +5781,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "shuì",
           "answerRaw": "shui4",
-          "translationVi": "[xem EN] To sleep"
+          "translationVi": "ngủ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to sleep",
@@ -5443,7 +5797,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "手机",
           "pinyin": "shǒu jī",
           "rawPinyin": "shou3ji1",
-          "meaningVi": "[xem EN] Cell phone"
+          "meaningVi": "điện thoại di động",
+          "hanViet": "Thủ Cơ"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -5451,17 +5806,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "手机",
               "pinyin": "shǒu jī",
-              "vi": "[xem EN] Cell phone"
+              "vi": "điện thoại di động"
             },
             {
               "hanzi": "书",
               "pinyin": "Shū",
-              "vi": "[xem EN] Abbr. for 书经"
+              "vi": "sách, viết"
             },
             {
               "hanzi": "书包",
               "pinyin": "shū bāo",
-              "vi": "[xem EN] Schoolbag"
+              "vi": "cặp sách"
             }
           ]
         }
@@ -5493,15 +5848,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "她们",
           "pinyin": "tā men",
           "rawPinyin": "ta1men5",
-          "meaningVi": "[xem EN] They"
+          "meaningVi": "họ; các cô ấy (nữ)",
+          "hanViet": "Tha Môn"
         },
         "explanation": {
-          "breakdown": "HSK 1: they",
+          "breakdown": "Hán-Việt: Tha Môn · HSK 1: they",
           "examples": [
             {
               "hanzi": "她们",
               "pinyin": "tā men",
-              "vi": "[xem EN] They"
+              "vi": "họ; các cô ấy (nữ)"
             }
           ]
         }
@@ -5515,15 +5871,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "太",
           "pinyin": "tài",
           "rawPinyin": "tai4",
-          "meaningVi": "[xem EN] Highest"
+          "meaningVi": "quá, rất; to lớn",
+          "hanViet": "Thái",
+          "mnemonic": "Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.",
+          "strokeHint": "Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to."
         },
         "explanation": {
-          "breakdown": "HSK 1: highest",
+          "breakdown": "Hán-Việt: Thái · Ghi nhớ: Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太. · HSK 1: highest",
           "examples": [
             {
               "hanzi": "太",
               "pinyin": "tài",
-              "vi": "[xem EN] Highest"
+              "vi": "quá, rất; to lớn"
             }
           ]
         }
@@ -5537,15 +5896,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "天",
           "pinyin": "tiān",
           "rawPinyin": "tian1",
-          "meaningVi": "[xem EN] Day"
+          "meaningVi": "trời, bầu trời; ngày",
+          "hanViet": "Thiên",
+          "mnemonic": "Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.",
+          "strokeHint": "Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: day",
+          "breakdown": "Hán-Việt: Thiên · Ghi nhớ: Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天. · HSK 1: day",
           "examples": [
             {
               "hanzi": "天",
               "pinyin": "tiān",
-              "vi": "[xem EN] Day"
+              "vi": "trời, bầu trời; ngày"
             }
           ]
         }
@@ -5559,15 +5921,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "天气",
           "pinyin": "tiān qì",
           "rawPinyin": "tian1qi4",
-          "meaningVi": "[xem EN] Weather"
+          "meaningVi": "thời tiết",
+          "hanViet": "Thiên Khí"
         },
         "explanation": {
-          "breakdown": "HSK 1: weather",
+          "breakdown": "Hán-Việt: Thiên Khí · HSK 1: weather",
           "examples": [
             {
               "hanzi": "天气",
               "pinyin": "tiān qì",
-              "vi": "[xem EN] Weather"
+              "vi": "thời tiết"
             }
           ]
         }
@@ -5581,15 +5944,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "听",
           "pinyin": "yǐn",
           "rawPinyin": "yin3",
-          "meaningVi": "[xem EN] Smile"
+          "meaningVi": "nghe",
+          "hanViet": "Thính",
+          "mnemonic": "Lời từ miệng (口) phát ra, sắc như rìu (斤) khắc vào tai → 'nghe' rõ = 听.",
+          "strokeHint": "Viết 口 bên trái (3 nét), rồi 斤 bên phải (phẩy → phẩy → ngang → sổ). Mẹo: miệng nói, rìu khắc vào tai."
         },
         "explanation": {
-          "breakdown": "HSK 1: smile (archaic)",
+          "breakdown": "Hán-Việt: Thính · Ghi nhớ: Lời từ miệng (口) phát ra, sắc như rìu (斤) khắc vào tai → 'nghe' rõ = 听. · HSK 1: smile (archaic)",
           "examples": [
             {
               "hanzi": "听",
               "pinyin": "yǐn",
-              "vi": "[xem EN] Smile"
+              "vi": "nghe"
             }
           ]
         }
@@ -5603,15 +5969,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "听到",
           "pinyin": "tīng dào",
           "rawPinyin": "ting1dao4",
-          "meaningVi": "[xem EN] To hear"
+          "meaningVi": "nghe thấy",
+          "hanViet": "Thính Đáo"
         },
         "explanation": {
-          "breakdown": "HSK 1: to hear",
+          "breakdown": "Hán-Việt: Thính Đáo · HSK 1: to hear",
           "examples": [
             {
               "hanzi": "听到",
               "pinyin": "tīng dào",
-              "vi": "[xem EN] To hear"
+              "vi": "nghe thấy"
             }
           ]
         }
@@ -5625,7 +5992,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "听见",
           "pinyin": "tīng jiàn",
           "rawPinyin": "ting1jian4",
-          "meaningVi": "[xem EN] To hear"
+          "meaningVi": "nghe thấy",
+          "hanViet": "Thính Kiến"
         },
         "cloze": {
           "parts": [
@@ -5641,7 +6009,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "tīng",
           "answerRaw": "ting1",
-          "translationVi": "[xem EN] To hear"
+          "translationVi": "nghe thấy"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to hear",
@@ -5657,7 +6025,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "听写",
           "pinyin": "tīng xiě",
           "rawPinyin": "ting1xie3",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "viết chính tả; bài chính tả",
+          "hanViet": "Thính Tả"
         },
         "cloze": {
           "parts": [
@@ -5673,7 +6042,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "tīng",
           "answerRaw": "ting1",
-          "translationVi": "[xem EN] "
+          "translationVi": "viết chính tả; bài chính tả"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: (of a pupil) to write down (in a dictation exercise)",
@@ -5689,7 +6058,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "同学",
           "pinyin": "tóng xué",
           "rawPinyin": "tong2xue2",
-          "meaningVi": "[xem EN] To study at the same school"
+          "meaningVi": "học cùng trường",
+          "hanViet": "Đồng Học"
         },
         "cloze": {
           "parts": [
@@ -5705,7 +6075,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "tóng",
           "answerRaw": "tong2",
-          "translationVi": "[xem EN] To study at the same school"
+          "translationVi": "học cùng trường"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to study at the same school",
@@ -5721,7 +6091,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "她们",
           "pinyin": "tā men",
           "rawPinyin": "ta1men5",
-          "meaningVi": "[xem EN] They"
+          "meaningVi": "họ; các cô ấy (nữ)",
+          "hanViet": "Tha Môn"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -5729,17 +6100,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "她们",
               "pinyin": "tā men",
-              "vi": "[xem EN] They"
+              "vi": "họ; các cô ấy (nữ)"
             },
             {
               "hanzi": "太",
               "pinyin": "tài",
-              "vi": "[xem EN] Highest"
+              "vi": "quá, rất; to lớn"
             },
             {
               "hanzi": "天",
               "pinyin": "tiān",
-              "vi": "[xem EN] Day"
+              "vi": "trời, bầu trời; ngày"
             }
           ]
         }
@@ -5771,15 +6142,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "网上",
           "pinyin": "wǎng shàng",
           "rawPinyin": "wang3shang4",
-          "meaningVi": "[xem EN] Online"
+          "meaningVi": "trực tuyến",
+          "hanViet": "Võng Thượng"
         },
         "explanation": {
-          "breakdown": "HSK 1: online",
+          "breakdown": "Hán-Việt: Võng Thượng · HSK 1: online",
           "examples": [
             {
               "hanzi": "网上",
               "pinyin": "wǎng shàng",
-              "vi": "[xem EN] Online"
+              "vi": "trực tuyến"
             }
           ]
         }
@@ -5793,15 +6165,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "网友",
           "pinyin": "wǎng yǒu",
           "rawPinyin": "wang3you3",
-          "meaningVi": "[xem EN] Online friend"
+          "meaningVi": "bạn online",
+          "hanViet": "Võng Hữu"
         },
         "explanation": {
-          "breakdown": "HSK 1: online friend",
+          "breakdown": "Hán-Việt: Võng Hữu · HSK 1: online friend",
           "examples": [
             {
               "hanzi": "网友",
               "pinyin": "wǎng yǒu",
-              "vi": "[xem EN] Online friend"
+              "vi": "bạn online"
             }
           ]
         }
@@ -5815,15 +6188,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "忘",
           "pinyin": "wàng",
           "rawPinyin": "wang4",
-          "meaningVi": "[xem EN] To forget"
+          "meaningVi": "quên",
+          "hanViet": "Vong",
+          "mnemonic": "Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘.",
+          "strokeHint": "Viết 亡 trên trước (chấm → ngang → nét gập), rồi 心 dưới (nét móc → ba chấm). Mẹo: mất trên, lòng dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: to forget",
+          "breakdown": "Hán-Việt: Vong · Ghi nhớ: Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘. · HSK 1: to forget",
           "examples": [
             {
               "hanzi": "忘",
               "pinyin": "wàng",
-              "vi": "[xem EN] To forget"
+              "vi": "quên"
             }
           ]
         }
@@ -5837,15 +6213,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "忘记",
           "pinyin": "wàng jì",
           "rawPinyin": "wang4ji4",
-          "meaningVi": "[xem EN] To forget"
+          "meaningVi": "quên",
+          "hanViet": "Vong Ký"
         },
         "explanation": {
-          "breakdown": "HSK 1: to forget",
+          "breakdown": "Hán-Việt: Vong Ký · HSK 1: to forget",
           "examples": [
             {
               "hanzi": "忘记",
               "pinyin": "wàng jì",
-              "vi": "[xem EN] To forget"
+              "vi": "quên"
             }
           ]
         }
@@ -5859,15 +6236,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "问",
           "pinyin": "wèn",
           "rawPinyin": "wen4",
-          "meaningVi": "[xem EN] To ask"
+          "meaningVi": "hỏi, hỏi han",
+          "hanViet": "Vấn",
+          "mnemonic": "Ghé miệng (口) vào trước cánh cửa (门) gọi to để 'hỏi' người trong nhà → 问.",
+          "strokeHint": "Viết khung 门 (giản thể) trước, rồi 口 đặt bên trong. Mẹo: cửa bao ngoài, miệng hỏi ở trong."
         },
         "explanation": {
-          "breakdown": "HSK 1: to ask; to inquire",
+          "breakdown": "Hán-Việt: Vấn · Ghi nhớ: Ghé miệng (口) vào trước cánh cửa (门) gọi to để 'hỏi' người trong nhà → 问. · HSK 1: to ask; to inquire",
           "examples": [
             {
               "hanzi": "问",
               "pinyin": "wèn",
-              "vi": "[xem EN] To ask"
+              "vi": "hỏi, hỏi han"
             }
           ]
         }
@@ -5881,15 +6261,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "我",
           "pinyin": "wǒ",
           "rawPinyin": "wo3",
-          "meaningVi": "[xem EN] I"
+          "meaningVi": "tôi",
+          "hanViet": "Ngã",
+          "mnemonic": "Tay (扌) nắm cây giáo (戈) giữ lấy bản thân → 'tôi' = 我.",
+          "strokeHint": "Viết bên trái trước (phẩy → ngang → sổ-móc), rồi 戈 bên phải: ngang → nghiêng → móc-cong → phẩy → chấm. Mẹo: tay trước, giáo sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: I; me; my",
+          "breakdown": "Hán-Việt: Ngã · Ghi nhớ: Tay (扌) nắm cây giáo (戈) giữ lấy bản thân → 'tôi' = 我. · HSK 1: I; me; my",
           "examples": [
             {
               "hanzi": "我",
               "pinyin": "wǒ",
-              "vi": "[xem EN] I"
+              "vi": "tôi"
             }
           ]
         }
@@ -5903,7 +6286,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "我们",
           "pinyin": "wǒ men",
           "rawPinyin": "wo3men5",
-          "meaningVi": "[xem EN] We"
+          "meaningVi": "chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi",
+          "hanViet": "Ngã Môn"
         },
         "cloze": {
           "parts": [
@@ -5919,7 +6303,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "wǒ",
           "answerRaw": "wo3",
-          "translationVi": "[xem EN] We"
+          "translationVi": "chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: we",
@@ -5935,7 +6319,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "五",
           "pinyin": "wǔ",
           "rawPinyin": "wu3",
-          "meaningVi": "[xem EN] Five"
+          "meaningVi": "năm, số 5",
+          "hanViet": "Ngũ",
+          "mnemonic": "Giữa trời và đất (二) đan một nét gập chéo → con số 'năm' = 五."
         },
         "cloze": {
           "parts": [
@@ -5947,7 +6333,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "wǔ",
           "answerRaw": "wu3",
-          "translationVi": "[xem EN] Five"
+          "translationVi": "năm, số 5"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: five",
@@ -5963,7 +6349,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "午饭",
           "pinyin": "wǔ fàn",
           "rawPinyin": "wu3fan4",
-          "meaningVi": "[xem EN] Lunch"
+          "meaningVi": "bữa trưa",
+          "hanViet": "Ngọ Phạn"
         },
         "cloze": {
           "parts": [
@@ -5979,7 +6366,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "wǔ",
           "answerRaw": "wu3",
-          "translationVi": "[xem EN] Lunch"
+          "translationVi": "bữa trưa"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: lunch",
@@ -5995,7 +6382,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "网上",
           "pinyin": "wǎng shàng",
           "rawPinyin": "wang3shang4",
-          "meaningVi": "[xem EN] Online"
+          "meaningVi": "trực tuyến",
+          "hanViet": "Võng Thượng"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -6003,17 +6391,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "网上",
               "pinyin": "wǎng shàng",
-              "vi": "[xem EN] Online"
+              "vi": "trực tuyến"
             },
             {
               "hanzi": "网友",
               "pinyin": "wǎng yǒu",
-              "vi": "[xem EN] Online friend"
+              "vi": "bạn online"
             },
             {
               "hanzi": "忘",
               "pinyin": "wàng",
-              "vi": "[xem EN] To forget"
+              "vi": "quên"
             }
           ]
         }
@@ -6045,15 +6433,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "下次",
           "pinyin": "xià cì",
           "rawPinyin": "xia4ci4",
-          "meaningVi": "[xem EN] Next time"
+          "meaningVi": "lần tới",
+          "hanViet": "Hạ Thứ"
         },
         "explanation": {
-          "breakdown": "HSK 1: next time",
+          "breakdown": "Hán-Việt: Hạ Thứ · HSK 1: next time",
           "examples": [
             {
               "hanzi": "下次",
               "pinyin": "xià cì",
-              "vi": "[xem EN] Next time"
+              "vi": "lần tới"
             }
           ]
         }
@@ -6067,15 +6456,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "下课",
           "pinyin": "xià kè",
           "rawPinyin": "xia4ke4",
-          "meaningVi": "[xem EN] To finish class"
+          "meaningVi": "tan học",
+          "hanViet": "Hạ Khoá"
         },
         "explanation": {
-          "breakdown": "HSK 1: to finish class",
+          "breakdown": "Hán-Việt: Hạ Khoá · HSK 1: to finish class",
           "examples": [
             {
               "hanzi": "下课",
               "pinyin": "xià kè",
-              "vi": "[xem EN] To finish class"
+              "vi": "tan học"
             }
           ]
         }
@@ -6089,15 +6479,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "下午",
           "pinyin": "xià wǔ",
           "rawPinyin": "xia4wu3",
-          "meaningVi": "[xem EN] Afternoon"
+          "meaningVi": "buổi chiều",
+          "hanViet": "Hạ Ngọ"
         },
         "explanation": {
-          "breakdown": "HSK 1: afternoon",
+          "breakdown": "Hán-Việt: Hạ Ngọ · HSK 1: afternoon",
           "examples": [
             {
               "hanzi": "下午",
               "pinyin": "xià wǔ",
-              "vi": "[xem EN] Afternoon"
+              "vi": "buổi chiều"
             }
           ]
         }
@@ -6111,15 +6502,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "下雨",
           "pinyin": "xià yǔ",
           "rawPinyin": "xia4yu3",
-          "meaningVi": "[xem EN] To rain"
+          "meaningVi": "trời mưa",
+          "hanViet": "Hạ Vũ"
         },
         "explanation": {
-          "breakdown": "HSK 1: to rain",
+          "breakdown": "Hán-Việt: Hạ Vũ · HSK 1: to rain",
           "examples": [
             {
               "hanzi": "下雨",
               "pinyin": "xià yǔ",
-              "vi": "[xem EN] To rain"
+              "vi": "trời mưa"
             }
           ]
         }
@@ -6133,15 +6525,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "先",
           "pinyin": "xiān",
           "rawPinyin": "xian1",
-          "meaningVi": "[xem EN] Early"
+          "meaningVi": "trước, đầu tiên",
+          "hanViet": "Tiên",
+          "mnemonic": "Bàn chân người (儿) đặt lên gò đất nhú mầm (土) bước ra → kẻ đi 'trước' = 先.",
+          "strokeHint": "Viết phần trên trước (phẩy → ngang → ngang → sổ), rồi 儿 dưới (phẩy → nét hất). Mẹo: mầm vươn lên, chân bước tới trước."
         },
         "explanation": {
-          "breakdown": "HSK 1: early",
+          "breakdown": "Hán-Việt: Tiên · Ghi nhớ: Bàn chân người (儿) đặt lên gò đất nhú mầm (土) bước ra → kẻ đi 'trước' = 先. · HSK 1: early",
           "examples": [
             {
               "hanzi": "先",
               "pinyin": "xiān",
-              "vi": "[xem EN] Early"
+              "vi": "trước, đầu tiên"
             }
           ]
         }
@@ -6155,15 +6550,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "先生",
           "pinyin": "xiān sheng",
           "rawPinyin": "xian1sheng5",
-          "meaningVi": "[xem EN] Teacher"
+          "meaningVi": "giáo viên",
+          "hanViet": "Tiên Sinh"
         },
         "explanation": {
-          "breakdown": "HSK 1: teacher",
+          "breakdown": "Hán-Việt: Tiên Sinh · HSK 1: teacher",
           "examples": [
             {
               "hanzi": "先生",
               "pinyin": "xiān sheng",
-              "vi": "[xem EN] Teacher"
+              "vi": "giáo viên"
             }
           ]
         }
@@ -6177,7 +6573,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "现在",
           "pinyin": "xiàn zài",
           "rawPinyin": "xian4zai4",
-          "meaningVi": "[xem EN] Now"
+          "meaningVi": "bây giờ",
+          "hanViet": "Hiện Tại"
         },
         "cloze": {
           "parts": [
@@ -6193,7 +6590,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xiàn",
           "answerRaw": "xian4",
-          "translationVi": "[xem EN] Now"
+          "translationVi": "bây giờ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: now",
@@ -6209,7 +6606,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "想",
           "pinyin": "xiǎng",
           "rawPinyin": "xiang3",
-          "meaningVi": "[xem EN] To think"
+          "meaningVi": "muốn, nghĩ, nhớ",
+          "hanViet": "Tưởng",
+          "mnemonic": "Mắt ngắm cây (相) xong khắc vào trái tim (心) → 'nghĩ tới, muốn' = 想."
         },
         "cloze": {
           "parts": [
@@ -6221,7 +6620,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xiǎng",
           "answerRaw": "xiang3",
-          "translationVi": "[xem EN] To think"
+          "translationVi": "muốn, nghĩ, nhớ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to think (about)",
@@ -6237,7 +6636,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "小",
           "pinyin": "xiǎo",
           "rawPinyin": "xiao3",
-          "meaningVi": "[xem EN] Small"
+          "meaningVi": "nhỏ, bé",
+          "hanViet": "Tiểu",
+          "mnemonic": "Một nét móc ở giữa, hai chấm tí xíu hai bên → vật 'nhỏ bé' = 小."
         },
         "cloze": {
           "parts": [
@@ -6249,7 +6650,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xiǎo",
           "answerRaw": "xiao3",
-          "translationVi": "[xem EN] Small"
+          "translationVi": "nhỏ, bé"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: small",
@@ -6265,7 +6666,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "下次",
           "pinyin": "xià cì",
           "rawPinyin": "xia4ci4",
-          "meaningVi": "[xem EN] Next time"
+          "meaningVi": "lần tới",
+          "hanViet": "Hạ Thứ"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -6273,17 +6675,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "下次",
               "pinyin": "xià cì",
-              "vi": "[xem EN] Next time"
+              "vi": "lần tới"
             },
             {
               "hanzi": "下课",
               "pinyin": "xià kè",
-              "vi": "[xem EN] To finish class"
+              "vi": "tan học"
             },
             {
               "hanzi": "下午",
               "pinyin": "xià wǔ",
-              "vi": "[xem EN] Afternoon"
+              "vi": "buổi chiều"
             }
           ]
         }
@@ -6315,15 +6717,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "新",
           "pinyin": "Xīn",
           "rawPinyin": "Xin1",
-          "meaningVi": "[xem EN] Abbr. for Xinjiang 疆 or Singapore 坡"
+          "meaningVi": "mới, mới mẻ",
+          "hanViet": "Tân",
+          "mnemonic": "Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新.",
+          "strokeHint": "Viết phần trái 立 trên 木 (gồm 亲) trước, rồi 斤 bên phải. Mẹo: cây mới đốn bên trái, rìu bên phải."
         },
         "explanation": {
-          "breakdown": "HSK 1: abbr. for Xinjiang 疆 or Singapore 坡",
+          "breakdown": "Hán-Việt: Tân · Ghi nhớ: Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新. · HSK 1: abbr. for Xinjiang 疆 or Singapore 坡",
           "examples": [
             {
               "hanzi": "新",
               "pinyin": "Xīn",
-              "vi": "[xem EN] Abbr. for Xinjiang 疆 or Singapore 坡"
+              "vi": "mới, mới mẻ"
             }
           ]
         }
@@ -6337,15 +6742,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "新年",
           "pinyin": "xīn nián",
           "rawPinyin": "xin1nian2",
-          "meaningVi": "[xem EN] New Year"
+          "meaningVi": "Năm mới",
+          "hanViet": "Tân Niên"
         },
         "explanation": {
-          "breakdown": "HSK 1: New Year",
+          "breakdown": "Hán-Việt: Tân Niên · HSK 1: New Year",
           "examples": [
             {
               "hanzi": "新年",
               "pinyin": "xīn nián",
-              "vi": "[xem EN] New Year"
+              "vi": "Năm mới"
             }
           ]
         }
@@ -6359,15 +6765,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "星期",
           "pinyin": "xīng qī",
           "rawPinyin": "xing1qi1",
-          "meaningVi": "[xem EN] Week"
+          "meaningVi": "tuần",
+          "hanViet": "Tinh Kỳ"
         },
         "explanation": {
-          "breakdown": "HSK 1: week",
+          "breakdown": "Hán-Việt: Tinh Kỳ · HSK 1: week",
           "examples": [
             {
               "hanzi": "星期",
               "pinyin": "xīng qī",
-              "vi": "[xem EN] Week"
+              "vi": "tuần"
             }
           ]
         }
@@ -6381,15 +6788,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "星期日",
           "pinyin": "Xīng qī rì",
           "rawPinyin": "Xing1qi1ri4",
-          "meaningVi": "[xem EN] Sunday"
+          "meaningVi": "chủ nhật",
+          "hanViet": "Tinh Kỳ Nhật"
         },
         "explanation": {
-          "breakdown": "HSK 1: Sunday",
+          "breakdown": "Hán-Việt: Tinh Kỳ Nhật · HSK 1: Sunday",
           "examples": [
             {
               "hanzi": "星期日",
               "pinyin": "Xīng qī rì",
-              "vi": "[xem EN] Sunday"
+              "vi": "chủ nhật"
             }
           ]
         }
@@ -6403,15 +6811,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "星期天",
           "pinyin": "Xīng qī tiān",
           "rawPinyin": "Xing1qi1tian1",
-          "meaningVi": "[xem EN] Sunday"
+          "meaningVi": "Chủ Nhật",
+          "hanViet": "Tinh Kỳ Thiên"
         },
         "explanation": {
-          "breakdown": "HSK 1: Sunday",
+          "breakdown": "Hán-Việt: Tinh Kỳ Thiên · HSK 1: Sunday",
           "examples": [
             {
               "hanzi": "星期天",
               "pinyin": "Xīng qī tiān",
-              "vi": "[xem EN] Sunday"
+              "vi": "Chủ Nhật"
             }
           ]
         }
@@ -6425,15 +6834,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "行",
           "pinyin": "háng",
           "rawPinyin": "hang2",
-          "meaningVi": "[xem EN] Row"
+          "meaningVi": "đi, được; thực hành",
+          "hanViet": "Hành",
+          "mnemonic": "Hai bước chân (彳 và 亍) thay nhau bước → việc 'đi', 'được' = 行.",
+          "strokeHint": "Viết 彳 bên trái (phẩy → phẩy → sổ), rồi bên phải (ngang → phẩy → ngang → sổ-móc). Mẹo: hai chân nối nhau cùng đi."
         },
         "explanation": {
-          "breakdown": "HSK 1: row",
+          "breakdown": "Hán-Việt: Hành · Ghi nhớ: Hai bước chân (彳 và 亍) thay nhau bước → việc 'đi', 'được' = 行. · HSK 1: row",
           "examples": [
             {
               "hanzi": "行",
               "pinyin": "háng",
-              "vi": "[xem EN] Row"
+              "vi": "đi, được; thực hành"
             }
           ]
         }
@@ -6447,7 +6859,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "休息",
           "pinyin": "xiū xi",
           "rawPinyin": "xiu1xi5",
-          "meaningVi": "[xem EN] Rest"
+          "meaningVi": "nghỉ",
+          "hanViet": "Hưu Tức"
         },
         "cloze": {
           "parts": [
@@ -6463,7 +6876,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xiū",
           "answerRaw": "xiu1",
-          "translationVi": "[xem EN] Rest"
+          "translationVi": "nghỉ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: rest",
@@ -6479,7 +6892,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "学",
           "pinyin": "xué",
           "rawPinyin": "xue2",
-          "meaningVi": "[xem EN] To learn"
+          "meaningVi": "học",
+          "hanViet": "Học",
+          "mnemonic": "Đứa trẻ (子) ngồi dưới mái trường (冖), trên rắc chữ nghĩa → 'học' = 学."
         },
         "cloze": {
           "parts": [
@@ -6491,7 +6906,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xué",
           "answerRaw": "xue2",
-          "translationVi": "[xem EN] To learn"
+          "translationVi": "học"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to learn",
@@ -6507,7 +6922,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "学生",
           "pinyin": "xué sheng",
           "rawPinyin": "xue2sheng5",
-          "meaningVi": "[xem EN] Student"
+          "meaningVi": "học sinh",
+          "hanViet": "Học Sinh"
         },
         "cloze": {
           "parts": [
@@ -6523,7 +6939,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xué",
           "answerRaw": "xue2",
-          "translationVi": "[xem EN] Student"
+          "translationVi": "học sinh"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: student",
@@ -6539,7 +6955,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "新",
           "pinyin": "Xīn",
           "rawPinyin": "Xin1",
-          "meaningVi": "[xem EN] Abbr. for Xinjiang 疆 or Singapore 坡"
+          "meaningVi": "mới, mới mẻ",
+          "hanViet": "Tân",
+          "mnemonic": "Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新."
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -6547,17 +6965,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "新",
               "pinyin": "Xīn",
-              "vi": "[xem EN] Abbr. for Xinjiang 疆 or Singapore 坡"
+              "vi": "mới, mới mẻ"
             },
             {
               "hanzi": "新年",
               "pinyin": "xīn nián",
-              "vi": "[xem EN] New Year"
+              "vi": "Năm mới"
             },
             {
               "hanzi": "星期",
               "pinyin": "xīng qī",
-              "vi": "[xem EN] Week"
+              "vi": "tuần"
             }
           ]
         }
@@ -6589,15 +7007,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一边",
           "pinyin": "yī biān",
           "rawPinyin": "yi1bian1",
-          "meaningVi": "[xem EN] One side"
+          "meaningVi": "một bên",
+          "hanViet": "Nhất Biên"
         },
         "explanation": {
-          "breakdown": "HSK 1: one side",
+          "breakdown": "Hán-Việt: Nhất Biên · HSK 1: one side",
           "examples": [
             {
               "hanzi": "一边",
               "pinyin": "yī biān",
-              "vi": "[xem EN] One side"
+              "vi": "một bên"
             }
           ]
         }
@@ -6611,15 +7030,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一点儿",
           "pinyin": "yī diǎn r",
           "rawPinyin": "yi1dian3r5",
-          "meaningVi": "[xem EN] Erhua variant of 一点"
+          "meaningVi": "biến thể er hoá của 一點|一点[yi1 dian3]",
+          "hanViet": "Nhất Điểm Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: erhua variant of 一点",
+          "breakdown": "Hán-Việt: Nhất Điểm Nhi · HSK 1: erhua variant of 一点",
           "examples": [
             {
               "hanzi": "一点儿",
               "pinyin": "yī diǎn r",
-              "vi": "[xem EN] Erhua variant of 一点"
+              "vi": "biến thể er hoá của 一點|一点[yi1 dian3]"
             }
           ]
         }
@@ -6633,15 +7053,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一会儿",
           "pinyin": "yī huì r",
           "rawPinyin": "yi1hui4r5",
-          "meaningVi": "[xem EN] A moment"
+          "meaningVi": "một lúc",
+          "hanViet": "Nhất Hội Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: a moment",
+          "breakdown": "Hán-Việt: Nhất Hội Nhi · HSK 1: a moment",
           "examples": [
             {
               "hanzi": "一会儿",
               "pinyin": "yī huì r",
-              "vi": "[xem EN] A moment"
+              "vi": "một lúc"
             }
           ]
         }
@@ -6655,15 +7076,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一块儿",
           "pinyin": "yī kuài r",
           "rawPinyin": "yi1kuai4r5",
-          "meaningVi": "[xem EN] Erhua variant of 一块"
+          "meaningVi": "biến thể er hoá của 一塊|一块[yi1 kuai4]",
+          "hanViet": "Nhất Khối Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: erhua variant of 一块",
+          "breakdown": "Hán-Việt: Nhất Khối Nhi · HSK 1: erhua variant of 一块",
           "examples": [
             {
               "hanzi": "一块儿",
               "pinyin": "yī kuài r",
-              "vi": "[xem EN] Erhua variant of 一块"
+              "vi": "biến thể er hoá của 一塊|一块[yi1 kuai4]"
             }
           ]
         }
@@ -6677,15 +7099,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一起",
           "pinyin": "yī qǐ",
           "rawPinyin": "yi1qi3",
-          "meaningVi": "[xem EN] In the same place"
+          "meaningVi": "ở cùng một nơi",
+          "hanViet": "Nhất Khởi"
         },
         "explanation": {
-          "breakdown": "HSK 1: in the same place",
+          "breakdown": "Hán-Việt: Nhất Khởi · HSK 1: in the same place",
           "examples": [
             {
               "hanzi": "一起",
               "pinyin": "yī qǐ",
-              "vi": "[xem EN] In the same place"
+              "vi": "ở cùng một nơi"
             }
           ]
         }
@@ -6699,15 +7122,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一下儿",
           "pinyin": "yī xià r",
           "rawPinyin": "yi1xia4r5",
-          "meaningVi": "[xem EN] Erhua variant of 一下"
+          "meaningVi": "biến thể er hoá của 一下[yi1 xia4]",
+          "hanViet": "Nhất Hạ Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: erhua variant of 一下",
+          "breakdown": "Hán-Việt: Nhất Hạ Nhi · HSK 1: erhua variant of 一下",
           "examples": [
             {
               "hanzi": "一下儿",
               "pinyin": "yī xià r",
-              "vi": "[xem EN] Erhua variant of 一下"
+              "vi": "biến thể er hoá của 一下[yi1 xia4]"
             }
           ]
         }
@@ -6721,7 +7145,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一些",
           "pinyin": "yī xiē",
           "rawPinyin": "yi1xie1",
-          "meaningVi": "[xem EN] Some"
+          "meaningVi": "một số",
+          "hanViet": "Nhất Ta"
         },
         "cloze": {
           "parts": [
@@ -6737,7 +7162,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "yī",
           "answerRaw": "yi1",
-          "translationVi": "[xem EN] Some"
+          "translationVi": "một số"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: some",
@@ -6753,7 +7178,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一样",
           "pinyin": "yī yàng",
           "rawPinyin": "yi1yang4",
-          "meaningVi": "[xem EN] Same"
+          "meaningVi": "giống",
+          "hanViet": "Nhất Dạng"
         },
         "cloze": {
           "parts": [
@@ -6769,7 +7195,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "yī",
           "answerRaw": "yi1",
-          "translationVi": "[xem EN] Same"
+          "translationVi": "giống"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: same",
@@ -6785,7 +7211,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "衣服",
           "pinyin": "yī fu",
           "rawPinyin": "yi1fu5",
-          "meaningVi": "[xem EN] Clothes"
+          "meaningVi": "quần áo",
+          "hanViet": "Y Phục"
         },
         "cloze": {
           "parts": [
@@ -6801,7 +7228,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "yī",
           "answerRaw": "yi1",
-          "translationVi": "[xem EN] Clothes"
+          "translationVi": "quần áo"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: clothes",
@@ -6817,7 +7244,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一边",
           "pinyin": "yī biān",
           "rawPinyin": "yi1bian1",
-          "meaningVi": "[xem EN] One side"
+          "meaningVi": "một bên",
+          "hanViet": "Nhất Biên"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -6825,17 +7253,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "一边",
               "pinyin": "yī biān",
-              "vi": "[xem EN] One side"
+              "vi": "một bên"
             },
             {
               "hanzi": "一点儿",
               "pinyin": "yī diǎn r",
-              "vi": "[xem EN] Erhua variant of 一点"
+              "vi": "biến thể er hoá của 一點|一点[yi1 dian3]"
             },
             {
               "hanzi": "一会儿",
               "pinyin": "yī huì r",
-              "vi": "[xem EN] A moment"
+              "vi": "một lúc"
             }
           ]
         }
@@ -6867,15 +7295,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "有一些",
           "pinyin": "yǒu yī xiē",
           "rawPinyin": "you3yi1xie1",
-          "meaningVi": "[xem EN] Somewhat"
+          "meaningVi": "một chút",
+          "hanViet": "Hữu Nhất Ta"
         },
         "explanation": {
-          "breakdown": "HSK 1: somewhat",
+          "breakdown": "Hán-Việt: Hữu Nhất Ta · HSK 1: somewhat",
           "examples": [
             {
               "hanzi": "有一些",
               "pinyin": "yǒu yī xiē",
-              "vi": "[xem EN] Somewhat"
+              "vi": "một chút"
             }
           ]
         }
@@ -6889,15 +7318,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "有用",
           "pinyin": "yǒu yòng",
           "rawPinyin": "you3yong4",
-          "meaningVi": "[xem EN] Useful"
+          "meaningVi": "hữu ích",
+          "hanViet": "Hữu Dụng"
         },
         "explanation": {
-          "breakdown": "HSK 1: useful",
+          "breakdown": "Hán-Việt: Hữu Dụng · HSK 1: useful",
           "examples": [
             {
               "hanzi": "有用",
               "pinyin": "yǒu yòng",
-              "vi": "[xem EN] Useful"
+              "vi": "hữu ích"
             }
           ]
         }
@@ -6911,15 +7341,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "右",
           "pinyin": "yòu",
           "rawPinyin": "you4",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "bên phải, phía phải",
+          "hanViet": "Hữu",
+          "mnemonic": "Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右.",
+          "strokeHint": "Viết ngang → phẩy (tay) trước, rồi 口 dưới. Mẹo: tay đưa lên, miệng đón dưới."
         },
         "explanation": {
-          "breakdown": "HSK 1: (bound form) right; right-hand side",
+          "breakdown": "Hán-Việt: Hữu · Ghi nhớ: Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右. · HSK 1: (bound form) right; right-hand side",
           "examples": [
             {
               "hanzi": "右",
               "pinyin": "yòu",
-              "vi": "[xem EN] "
+              "vi": "bên phải, phía phải"
             }
           ]
         }
@@ -6933,15 +7366,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "右边",
           "pinyin": "yòu bian",
           "rawPinyin": "you4bian5",
-          "meaningVi": "[xem EN] Right side"
+          "meaningVi": "bên phải",
+          "hanViet": "Hữu Biên"
         },
         "explanation": {
-          "breakdown": "HSK 1: right side",
+          "breakdown": "Hán-Việt: Hữu Biên · HSK 1: right side",
           "examples": [
             {
               "hanzi": "右边",
               "pinyin": "yòu bian",
-              "vi": "[xem EN] Right side"
+              "vi": "bên phải"
             }
           ]
         }
@@ -6955,15 +7389,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "雨",
           "pinyin": "yǔ",
           "rawPinyin": "yu3",
-          "meaningVi": "[xem EN] Rain"
+          "meaningVi": "mưa",
+          "hanViet": "Vũ",
+          "mnemonic": "Đám mây thành khung, bốn giọt nước treo bên trong rơi xuống → 'mưa' = 雨.",
+          "strokeHint": "Ngang trên → sổ giữa → khung gập hai bên → rồi bốn chấm (trái 2, phải 2) bên trong. Mẹo: mái trời che, bốn giọt mưa lọt vào."
         },
         "explanation": {
-          "breakdown": "HSK 1: rain",
+          "breakdown": "Hán-Việt: Vũ · Ghi nhớ: Đám mây thành khung, bốn giọt nước treo bên trong rơi xuống → 'mưa' = 雨. · HSK 1: rain",
           "examples": [
             {
               "hanzi": "雨",
               "pinyin": "yǔ",
-              "vi": "[xem EN] Rain"
+              "vi": "mưa"
             }
           ]
         }
@@ -6977,15 +7414,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "元",
           "pinyin": "Yuán",
           "rawPinyin": "Yuan2",
-          "meaningVi": "[xem EN] Surname Yuan"
+          "meaningVi": "đồng tiền; khởi đầu, gốc",
+          "hanViet": "Nguyên",
+          "mnemonic": "Hai vạch (二) gối lên đôi chân người (儿) → chỉ cái 'đứng đầu, gốc', mượn làm đơn vị 'đồng' = 元.",
+          "strokeHint": "Viết 二 (ngang ngắn → ngang dài) trên, rồi 儿 (phẩy → sổ-cong-móc) dưới. Đúng 4 nét. Mẹo: hai vạch đè lên hai chân."
         },
         "explanation": {
-          "breakdown": "HSK 1: surname Yuan",
+          "breakdown": "Hán-Việt: Nguyên · Ghi nhớ: Hai vạch (二) gối lên đôi chân người (儿) → chỉ cái 'đứng đầu, gốc', mượn làm đơn vị 'đồng' = 元. · HSK 1: surname Yuan",
           "examples": [
             {
               "hanzi": "元",
               "pinyin": "Yuán",
-              "vi": "[xem EN] Surname Yuan"
+              "vi": "đồng tiền; khởi đầu, gốc"
             }
           ]
         }
@@ -6999,7 +7439,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "远",
           "pinyin": "yuǎn",
           "rawPinyin": "yuan3",
-          "meaningVi": "[xem EN] Far"
+          "meaningVi": "xa, xa xôi",
+          "hanViet": "Viễn",
+          "mnemonic": "Cứ bước đi (辶) hoài về phía cội nguồn (元) tận chân trời → 'xa' = 远."
         },
         "cloze": {
           "parts": [
@@ -7011,7 +7453,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "yuǎn",
           "answerRaw": "yuan3",
-          "translationVi": "[xem EN] Far"
+          "translationVi": "xa, xa xôi"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: far",
@@ -7027,7 +7469,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "月",
           "pinyin": "yuè",
           "rawPinyin": "yue4",
-          "meaningVi": "[xem EN] Moon"
+          "meaningVi": "trăng; tháng",
+          "hanViet": "Nguyệt",
+          "mnemonic": "Khung cong như lưỡi liềm, hai vạch trong là bóng → vầng 'trăng' = 月."
         },
         "cloze": {
           "parts": [
@@ -7039,7 +7483,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "yuè",
           "answerRaw": "yue4",
-          "translationVi": "[xem EN] Moon"
+          "translationVi": "trăng; tháng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: moon",
@@ -7055,7 +7499,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "再",
           "pinyin": "zài",
           "rawPinyin": "zai4",
-          "meaningVi": "[xem EN] Again"
+          "meaningVi": "lại, lần nữa",
+          "hanViet": "Tái",
+          "mnemonic": "Trên một (一) vạch, chồng thêm khung (冂) có vạch xuyên → làm thêm 'một lần nữa' = 再."
         },
         "cloze": {
           "parts": [
@@ -7067,7 +7513,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zài",
           "answerRaw": "zai4",
-          "translationVi": "[xem EN] Again"
+          "translationVi": "lại, lần nữa"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: again; once more; re-",
@@ -7083,7 +7529,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "有一些",
           "pinyin": "yǒu yī xiē",
           "rawPinyin": "you3yi1xie1",
-          "meaningVi": "[xem EN] Somewhat"
+          "meaningVi": "một chút",
+          "hanViet": "Hữu Nhất Ta"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -7091,17 +7538,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "有一些",
               "pinyin": "yǒu yī xiē",
-              "vi": "[xem EN] Somewhat"
+              "vi": "một chút"
             },
             {
               "hanzi": "有用",
               "pinyin": "yǒu yòng",
-              "vi": "[xem EN] Useful"
+              "vi": "hữu ích"
             },
             {
               "hanzi": "右",
               "pinyin": "yòu",
-              "vi": "[xem EN] "
+              "vi": "bên phải, phía phải"
             }
           ]
         }
@@ -7133,15 +7580,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "找到",
           "pinyin": "zhǎo dào",
           "rawPinyin": "zhao3dao4",
-          "meaningVi": "[xem EN] To find"
+          "meaningVi": "tìm thấy",
+          "hanViet": "Trảo Đáo"
         },
         "explanation": {
-          "breakdown": "HSK 1: to find",
+          "breakdown": "Hán-Việt: Trảo Đáo · HSK 1: to find",
           "examples": [
             {
               "hanzi": "找到",
               "pinyin": "zhǎo dào",
-              "vi": "[xem EN] To find"
+              "vi": "tìm thấy"
             }
           ]
         }
@@ -7155,15 +7603,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "这",
           "pinyin": "zhè",
           "rawPinyin": "zhe4",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "này, cái này",
+          "hanViet": "Giá",
+          "mnemonic": "Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这.",
+          "strokeHint": "Viết 文 trước (chấm → ngang → phẩy → mác), rồi bộ 辶 bao dưới-trái (chấm → gập → mác kéo ngang). Mẹo: viết chữ trước, đường đi bọc sau."
         },
         "explanation": {
-          "breakdown": "HSK 1: (pronoun) this; these",
+          "breakdown": "Hán-Việt: Giá · Ghi nhớ: Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这. · HSK 1: (pronoun) this; these",
           "examples": [
             {
               "hanzi": "这",
               "pinyin": "zhè",
-              "vi": "[xem EN] "
+              "vi": "này, cái này"
             }
           ]
         }
@@ -7177,15 +7628,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "这边",
           "pinyin": "zhè biān",
           "rawPinyin": "zhe4bian1",
-          "meaningVi": "[xem EN] This side"
+          "meaningVi": "bên này",
+          "hanViet": "Giá Biên"
         },
         "explanation": {
-          "breakdown": "HSK 1: this side",
+          "breakdown": "Hán-Việt: Giá Biên · HSK 1: this side",
           "examples": [
             {
               "hanzi": "这边",
               "pinyin": "zhè biān",
-              "vi": "[xem EN] This side"
+              "vi": "bên này"
             }
           ]
         }
@@ -7199,15 +7651,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "这儿",
           "pinyin": "zhè r",
           "rawPinyin": "zhe4r5",
-          "meaningVi": "[xem EN] Here"
+          "meaningVi": "ở đây",
+          "hanViet": "Giá Nhi"
         },
         "explanation": {
-          "breakdown": "HSK 1: here",
+          "breakdown": "Hán-Việt: Giá Nhi · HSK 1: here",
           "examples": [
             {
               "hanzi": "这儿",
               "pinyin": "zhè r",
-              "vi": "[xem EN] Here"
+              "vi": "ở đây"
             }
           ]
         }
@@ -7221,15 +7674,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "这里",
           "pinyin": "zhè lǐ",
           "rawPinyin": "zhe4li3",
-          "meaningVi": "[xem EN] Variant of 这里"
+          "meaningVi": "biến thể của 這裡|这里[zhe4 li3]",
+          "hanViet": "Giá Lý"
         },
         "explanation": {
-          "breakdown": "HSK 1: variant of 这里",
+          "breakdown": "Hán-Việt: Giá Lý · HSK 1: variant of 这里",
           "examples": [
             {
               "hanzi": "这里",
               "pinyin": "zhè lǐ",
-              "vi": "[xem EN] Variant of 这里"
+              "vi": "biến thể của 這裡|这里[zhe4 li3]"
             }
           ]
         }
@@ -7243,15 +7697,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "这些",
           "pinyin": "zhè xiē",
           "rawPinyin": "zhe4xie1",
-          "meaningVi": "[xem EN] These"
+          "meaningVi": "những... này",
+          "hanViet": "Giá Ta"
         },
         "explanation": {
-          "breakdown": "HSK 1: these",
+          "breakdown": "Hán-Việt: Giá Ta · HSK 1: these",
           "examples": [
             {
               "hanzi": "这些",
               "pinyin": "zhè xiē",
-              "vi": "[xem EN] These"
+              "vi": "những... này"
             }
           ]
         }
@@ -7265,7 +7720,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "着",
           "pinyin": "zhāo",
           "rawPinyin": "zhao1",
-          "meaningVi": "[xem EN] "
+          "meaningVi": "dính, chạm tới; (trợ từ tiếp diễn)",
+          "hanViet": "Trước",
+          "mnemonic": "Con dê (⺶) đứng ngay trước mắt (目) - chạm tới, 'dính' vào tầm nhìn = 着."
         },
         "cloze": {
           "parts": [
@@ -7277,7 +7734,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zhāo",
           "answerRaw": "zhao1",
-          "translationVi": "[xem EN] "
+          "translationVi": "dính, chạm tới; (trợ từ tiếp diễn)"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: (chess) move",
@@ -7293,7 +7750,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "真",
           "pinyin": "zhēn",
           "rawPinyin": "zhen1",
-          "meaningVi": "[xem EN] Really"
+          "meaningVi": "thật, chân thật",
+          "hanViet": "Chân",
+          "mnemonic": "Mười (十) con mắt (目) cùng soi từ hai phía (八) → nhìn ra điều 'thật' = 真."
         },
         "cloze": {
           "parts": [
@@ -7305,7 +7764,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zhēn",
           "answerRaw": "zhen1",
-          "translationVi": "[xem EN] Really"
+          "translationVi": "thật, chân thật"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: really",
@@ -7321,7 +7780,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "真的",
           "pinyin": "zhēn de",
           "rawPinyin": "zhen1de",
-          "meaningVi": "[xem EN] Really"
+          "meaningVi": "thực sự; thật sự; quả thật",
+          "hanViet": "Chân Đích"
         },
         "cloze": {
           "parts": [
@@ -7337,7 +7797,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zhēn",
           "answerRaw": "zhen1",
-          "translationVi": "[xem EN] Really"
+          "translationVi": "thực sự; thật sự; quả thật"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: really, truly, indeed",
@@ -7353,7 +7813,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "找到",
           "pinyin": "zhǎo dào",
           "rawPinyin": "zhao3dao4",
-          "meaningVi": "[xem EN] To find"
+          "meaningVi": "tìm thấy",
+          "hanViet": "Trảo Đáo"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -7361,17 +7822,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "找到",
               "pinyin": "zhǎo dào",
-              "vi": "[xem EN] To find"
+              "vi": "tìm thấy"
             },
             {
               "hanzi": "这",
               "pinyin": "zhè",
-              "vi": "[xem EN] "
+              "vi": "này, cái này"
             },
             {
               "hanzi": "这边",
               "pinyin": "zhè biān",
-              "vi": "[xem EN] This side"
+              "vi": "bên này"
             }
           ]
         }
@@ -7403,15 +7864,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "中学",
           "pinyin": "zhōng xué",
           "rawPinyin": "zhong1xue2",
-          "meaningVi": "[xem EN] Middle school"
+          "meaningVi": "trường trung học",
+          "hanViet": "Trung Học"
         },
         "explanation": {
-          "breakdown": "HSK 1: middle school",
+          "breakdown": "Hán-Việt: Trung Học · HSK 1: middle school",
           "examples": [
             {
               "hanzi": "中学",
               "pinyin": "zhōng xué",
-              "vi": "[xem EN] Middle school"
+              "vi": "trường trung học"
             }
           ]
         }
@@ -7425,15 +7887,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "中学生",
           "pinyin": "zhōng xué shēng",
           "rawPinyin": "zhong1xue2sheng1",
-          "meaningVi": "[xem EN] Middle-school student"
+          "meaningVi": "học sinh trung học",
+          "hanViet": "Trung Học Sinh"
         },
         "explanation": {
-          "breakdown": "HSK 1: middle-school student",
+          "breakdown": "Hán-Việt: Trung Học Sinh · HSK 1: middle-school student",
           "examples": [
             {
               "hanzi": "中学生",
               "pinyin": "zhōng xué shēng",
-              "vi": "[xem EN] Middle-school student"
+              "vi": "học sinh trung học"
             }
           ]
         }
@@ -7447,15 +7910,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "重",
           "pinyin": "chóng",
           "rawPinyin": "chong2",
-          "meaningVi": "[xem EN] To repeat"
+          "meaningVi": "nặng, hệ trọng",
+          "hanViet": "Trọng",
+          "mnemonic": "Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重.",
+          "strokeHint": "Viết phẩy trên, rồi thân giữa nhiều ngang, cuối là ngang dài đáy. Mẹo: nghìn dặm chồng lên thành nặng."
         },
         "explanation": {
-          "breakdown": "HSK 1: to repeat",
+          "breakdown": "Hán-Việt: Trọng · Ghi nhớ: Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重. · HSK 1: to repeat",
           "examples": [
             {
               "hanzi": "重",
               "pinyin": "chóng",
-              "vi": "[xem EN] To repeat"
+              "vi": "nặng, hệ trọng"
             }
           ]
         }
@@ -7469,15 +7935,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "重要",
           "pinyin": "zhòng yào",
           "rawPinyin": "zhong4yao4",
-          "meaningVi": "[xem EN] Important"
+          "meaningVi": "quan trọng; đáng kể; chính yếu",
+          "hanViet": "Trọng Yếu"
         },
         "explanation": {
-          "breakdown": "HSK 1: important",
+          "breakdown": "Hán-Việt: Trọng Yếu · HSK 1: important",
           "examples": [
             {
               "hanzi": "重要",
               "pinyin": "zhòng yào",
-              "vi": "[xem EN] Important"
+              "vi": "quan trọng; đáng kể; chính yếu"
             }
           ]
         }
@@ -7491,15 +7958,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "住",
           "pinyin": "zhù",
           "rawPinyin": "zhu4",
-          "meaningVi": "[xem EN] To live"
+          "meaningVi": "ở, cư trú",
+          "hanViet": "Trú",
+          "mnemonic": "Người (亻) làm chủ (主) một mái nhà → định cư, 'ở' đó = 住.",
+          "strokeHint": "Viết 亻 bên trái (phẩy → sổ), rồi 主 bên phải (chấm → ngang → ngang → sổ → ngang). Mẹo: người đứng cạnh ngọn đèn chủ."
         },
         "explanation": {
-          "breakdown": "HSK 1: to live",
+          "breakdown": "Hán-Việt: Trú · Ghi nhớ: Người (亻) làm chủ (主) một mái nhà → định cư, 'ở' đó = 住. · HSK 1: to live",
           "examples": [
             {
               "hanzi": "住",
               "pinyin": "zhù",
-              "vi": "[xem EN] To live"
+              "vi": "ở, cư trú"
             }
           ]
         }
@@ -7513,15 +7983,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "准备",
           "pinyin": "zhǔn bèi",
           "rawPinyin": "zhun3bei4",
-          "meaningVi": "[xem EN] Preparation"
+          "meaningVi": "sự chuẩn bị",
+          "hanViet": "Chuẩn Bị"
         },
         "explanation": {
-          "breakdown": "HSK 1: preparation",
+          "breakdown": "Hán-Việt: Chuẩn Bị · HSK 1: preparation",
           "examples": [
             {
               "hanzi": "准备",
               "pinyin": "zhǔn bèi",
-              "vi": "[xem EN] Preparation"
+              "vi": "sự chuẩn bị"
             }
           ]
         }
@@ -7535,7 +8006,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "桌子",
           "pinyin": "zhuō zi",
           "rawPinyin": "zhuo1zi5",
-          "meaningVi": "[xem EN] Table"
+          "meaningVi": "bàn",
+          "hanViet": "Trác Tử"
         },
         "cloze": {
           "parts": [
@@ -7551,7 +8023,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zhuō",
           "answerRaw": "zhuo1",
-          "translationVi": "[xem EN] Table"
+          "translationVi": "bàn"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: table",
@@ -7567,7 +8039,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "字",
           "pinyin": "zì",
           "rawPinyin": "zi4",
-          "meaningVi": "[xem EN] Letter"
+          "meaningVi": "chữ, văn tự",
+          "hanViet": "Tự",
+          "mnemonic": "Dưới mái nhà (宀) dạy con (子) tập viết → sinh ra 'chữ' = 字."
         },
         "cloze": {
           "parts": [
@@ -7579,7 +8053,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zì",
           "answerRaw": "zi4",
-          "translationVi": "[xem EN] Letter"
+          "translationVi": "chữ, văn tự"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: letter",
@@ -7595,7 +8069,9 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "子",
           "pinyin": "zǐ",
           "rawPinyin": "zi3",
-          "meaningVi": "[xem EN] Son"
+          "meaningVi": "(hậu tố danh từ)",
+          "hanViet": "Tử",
+          "mnemonic": "Hình em bé quấn tã, một ngang giang tay → 子, ở đây làm đuôi từ."
         },
         "cloze": {
           "parts": [
@@ -7607,7 +8083,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zǐ",
           "answerRaw": "zi3",
-          "translationVi": "[xem EN] Son"
+          "translationVi": "(hậu tố danh từ)"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: son",
@@ -7623,7 +8099,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "中学",
           "pinyin": "zhōng xué",
           "rawPinyin": "zhong1xue2",
-          "meaningVi": "[xem EN] Middle school"
+          "meaningVi": "trường trung học",
+          "hanViet": "Trung Học"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 18 từ trong đơn.",
@@ -7631,17 +8108,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "中学",
               "pinyin": "zhōng xué",
-              "vi": "[xem EN] Middle school"
+              "vi": "trường trung học"
             },
             {
               "hanzi": "中学生",
               "pinyin": "zhōng xué shēng",
-              "vi": "[xem EN] Middle-school student"
+              "vi": "học sinh trung học"
             },
             {
               "hanzi": "重",
               "pinyin": "chóng",
-              "vi": "[xem EN] To repeat"
+              "vi": "nặng, hệ trọng"
             }
           ]
         }
@@ -7673,15 +8150,16 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "坐下",
           "pinyin": "zuò xia",
           "rawPinyin": "zuo4xia5",
-          "meaningVi": "[xem EN] To sit down"
+          "meaningVi": "ngồi xuống",
+          "hanViet": "Toạ Hạ"
         },
         "explanation": {
-          "breakdown": "HSK 1: to sit down",
+          "breakdown": "Hán-Việt: Toạ Hạ · HSK 1: to sit down",
           "examples": [
             {
               "hanzi": "坐下",
               "pinyin": "zuò xia",
-              "vi": "[xem EN] To sit down"
+              "vi": "ngồi xuống"
             }
           ]
         }
@@ -7695,15 +8173,18 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "做",
           "pinyin": "zuò",
           "rawPinyin": "zuo4",
-          "meaningVi": "[xem EN] To make"
+          "meaningVi": "làm, chế biến",
+          "hanViet": "Tố",
+          "mnemonic": "Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做.",
+          "strokeHint": "Viết 亻 bên trái, rồi 古 ở giữa (十 → 口), rồi 攵 bên phải. Mẹo: người + đồ cũ + tay gõ → ra sản phẩm."
         },
         "explanation": {
-          "breakdown": "HSK 1: to make; to produce",
+          "breakdown": "Hán-Việt: Tố · Ghi nhớ: Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做. · HSK 1: to make; to produce",
           "examples": [
             {
               "hanzi": "做",
               "pinyin": "zuò",
-              "vi": "[xem EN] To make"
+              "vi": "làm, chế biến"
             }
           ]
         }
@@ -7717,7 +8198,8 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "坐下",
           "pinyin": "zuò xia",
           "rawPinyin": "zuo4xia5",
-          "meaningVi": "[xem EN] To sit down"
+          "meaningVi": "ngồi xuống",
+          "hanViet": "Toạ Hạ"
         },
         "explanation": {
           "breakdown": "Mini-boss · ôn 2 từ trong đơn.",
@@ -7725,12 +8207,12 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "坐下",
               "pinyin": "zuò xia",
-              "vi": "[xem EN] To sit down"
+              "vi": "ngồi xuống"
             },
             {
               "hanzi": "做",
               "pinyin": "zuò",
-              "vi": "[xem EN] To make"
+              "vi": "làm, chế biến"
             }
           ]
         }
@@ -7750,7 +8232,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u01-numbers-vocab"
         ],
-        "body": "· 爱 ài — [xem EN] To love\n· 爱好 ài hào — [xem EN] To like\n· 八 bā — [xem EN] Eight\n· 爸 bà — [xem EN] Father\n· 爸爸 bà ba — [xem EN] \n· 吧 bā — [xem EN] Bar\n· 白 Bái — [xem EN] Surname Bai\n· 白天 bái tiān — [xem EN] Daytime\n· 百 Bǎi — [xem EN] Surname Bai\n· 班 Bān — [xem EN] Surname Ban\n· 半 bàn — [xem EN] Half\n· 半年 bàn nián — [xem EN] Half a year\n· 半天 bàn tiān — [xem EN] Half of the day\n· 帮 bāng — [xem EN] Old variant of 帮\n· 帮忙 bāng máng — [xem EN] To help\n· 包 Bāo — [xem EN] Surname Bao\n· 包子 bāo zi — [xem EN] Bao\n· 杯 bēi — [xem EN] Cup"
+        "body": "· 爱 ài (Ái) — yêu, yêu thương; thích\n· 爱好 ài hào (Ái Hảo) — thích; đam mê; lấy làm thú vui; say mê\n· 八 bā (Bát) — tám, số 8\n· 爸 bà (Ba) — bố, ba\n· 爸爸 bà ba — cha; ba\n· 吧 bā (Ba) — trợ từ ngữ khí (nhé, đi)\n· 白 Bái (Bạch) — trắng; rõ ràng\n· 白天 bái tiān (Bạch Thiên) — ban ngày\n· 百 Bǎi (Bách) — trăm\n· 班 Bān (Ban) — tổ, lớp; ca làm\n· 半 bàn (Bán) — nửa, một nửa\n· 半年 bàn nián (Bán Niên) — nửa năm\n· 半天 bàn tiān (Bán Thiên) — nửa ngày\n· 帮 bāng (Bang) — giúp; nhóm, bang hội\n· 帮忙 bāng máng (Bang Mang) — giúp\n· 包 Bāo (Bao) — túi, cặp; bao bọc\n· 包子 bāo zi (Bao Tử) — bánh bao (bánh hấp có nhân)\n· 杯 bēi (Bôi) — cái chén, cái cốc"
       },
       {
         "id": "hsk1-u01-numbers-s-grammar",
@@ -7774,27 +8256,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u01-numbers-w-爱",
         "title": "爱",
-        "body": "ài · [xem EN] To love\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Ái\nyêu, yêu thương; thích\n💡 Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.\nNét: Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới.",
         "teachesConcepts": [
           "hsk1-u01-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "爱",
-        "pinyin": "ài"
+        "pinyin": "ài",
+        "hanViet": "Ái",
+        "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.",
+        "strokeHint": "Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới.",
+        "meaningVi": "yêu, yêu thương; thích"
       },
       {
         "id": "hsk1-u01-numbers-w-爱好",
         "title": "爱好",
-        "body": "ài hào · [xem EN] To like\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Ái Hảo\nthích; đam mê; lấy làm thú vui; say mê",
         "hanzi": "爱好",
-        "pinyin": "ài hào"
+        "pinyin": "ài hào",
+        "hanViet": "Ái Hảo",
+        "meaningVi": "thích; đam mê; lấy làm thú vui; say mê"
       },
       {
         "id": "hsk1-u01-numbers-w-八",
         "title": "八",
-        "body": "bā · [xem EN] Eight\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Bát\ntám, số 8\n💡 Một phẩy một mác tách rời hai phía → con số 'tám' = 八.\nNét: Viết phẩy (nghiêng trái) → mác (nghiêng phải). Đúng 2 nét, không chạm nhau. Mẹo: hai nét xoè ra như cánh.",
         "hanzi": "八",
-        "pinyin": "bā"
+        "pinyin": "bā",
+        "hanViet": "Bát",
+        "mnemonic": "Một phẩy một mác tách rời hai phía → con số 'tám' = 八.",
+        "strokeHint": "Viết phẩy (nghiêng trái) → mác (nghiêng phải). Đúng 2 nét, không chạm nhau. Mẹo: hai nét xoè ra như cánh.",
+        "meaningVi": "tám, số 8"
       }
     ]
   },
@@ -7808,7 +8300,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u02-family-vocab"
         ],
-        "body": "· 杯子 bēi zi — [xem EN] Cup\n· 北 běi — [xem EN] North\n· 北边 běi biān — [xem EN] North\n· 北京 Běi jīng — [xem EN] Beijing\n· 本 běn — [xem EN] Root\n· 本子 běn zi — [xem EN] Book\n· 比 Bǐ — [xem EN] Belgium\n· 别 Bié — [xem EN] Surname Bie\n· 别的 bié de — [xem EN] Else\n· 别人 bié ren — [xem EN] Other people\n· 病 bìng — [xem EN] Illness\n· 病人 bìng rén — [xem EN] Sick person\n· 不 bù — [xem EN] No\n· 不大 bù dà — [xem EN] Not very\n· 不对 bù duì — [xem EN] Incorrect\n· 不客气 bù kè qi — [xem EN] You're welcome\n· 不用 bù yòng — [xem EN] Need not\n· 菜 cài — [xem EN] Dish"
+        "body": "· 杯子 bēi zi (Bôi Tử) — cốc\n· 北 běi (Bắc) — hướng Bắc\n· 北边 běi biān (Bắc Biên) — phía bắc\n· 北京 Běi jīng (Bắc kinh) — Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa\n· 本 běn (Bản) — gốc; quyển (sách)\n· 本子 běn zi (Bản Tử) — sách\n· 比 Bǐ (Tỉ) — so sánh, so với\n· 别 Bié (Biệt) — khác; chia tách; chớ, đừng\n· 别的 bié de (Biệt Đích) — khác\n· 别人 bié ren (Biệt Nhân) — người khác; những người khác\n· 病 bìng (Bệnh) — bệnh, ốm đau\n· 病人 bìng rén (Bệnh Nhân) — người bệnh\n· 不 bù (Bất) — không (phủ định)\n· 不大 bù dà (Bất Đại) — không quá\n· 不对 bù duì (Bất Đối) — không chính xác\n· 不客气 bù kè qi (Bất Khách Khí) — không có chi\n· 不用 bù yòng (Bất Dụng) — không cần\n· 菜 cài (Thái) — rau; món ăn"
       },
       {
         "id": "hsk1-u02-family-s-grammar",
@@ -7832,27 +8324,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u02-family-w-杯子",
         "title": "杯子",
-        "body": "bēi zi · [xem EN] Cup\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Bôi Tử\ncốc",
         "teachesConcepts": [
           "hsk1-u02-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "杯子",
-        "pinyin": "bēi zi"
+        "pinyin": "bēi zi",
+        "hanViet": "Bôi Tử",
+        "meaningVi": "cốc"
       },
       {
         "id": "hsk1-u02-family-w-北",
         "title": "北",
-        "body": "běi · [xem EN] North\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Bắc\nhướng Bắc\n💡 Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北.\nNét: Viết bên trái trước (ngang → sổ → hất), rồi bên phải (phẩy → sổ-cong-móc). Mẹo: hai người tựa lưng nhau.",
         "hanzi": "北",
-        "pinyin": "běi"
+        "pinyin": "běi",
+        "hanViet": "Bắc",
+        "mnemonic": "Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北.",
+        "strokeHint": "Viết bên trái trước (ngang → sổ → hất), rồi bên phải (phẩy → sổ-cong-móc). Mẹo: hai người tựa lưng nhau.",
+        "meaningVi": "hướng Bắc"
       },
       {
         "id": "hsk1-u02-family-w-北边",
         "title": "北边",
-        "body": "běi biān · [xem EN] North\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Bắc Biên\nphía bắc",
         "hanzi": "北边",
-        "pinyin": "běi biān"
+        "pinyin": "běi biān",
+        "hanViet": "Bắc Biên",
+        "meaningVi": "phía bắc"
       }
     ]
   },
@@ -7866,7 +8366,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u03-family-vocab"
         ],
-        "body": "· 茶 chá — [xem EN] Tea\n· 差 chā — [xem EN] Difference\n· 常 Cháng — [xem EN] Surname Chang\n· 常常 cháng cháng — [xem EN] Frequently\n· 唱 chàng — [xem EN] To sing\n· 唱歌 chàng gē — [xem EN] To sing a song\n· 车 Chē — [xem EN] Surname Che\n· 车票 chē piào — [xem EN] Ticket\n· 车上 chē shàng — [xem EN] Car\n· 车站 chē zhàn — [xem EN] Rail station\n· 吃 chī — [xem EN] To eat\n· 吃饭 chī fàn — [xem EN] To have a meal\n· 出 chū — [xem EN] To go out\n· 出来 chū lái — [xem EN] To come out\n· 出去 chū qù — [xem EN] To go out\n· 穿 chuān — [xem EN] To wear\n· 床 chuáng — [xem EN] Bed\n· 次 cì — [xem EN] Next in sequence"
+        "body": "· 茶 chá (Trà) — trà, chè\n· 差 chā (Sai) — kém, thiếu; sai lệch\n· 常 Cháng (Thường) — thường, hay; bình thường\n· 常常 cháng cháng — thường xuyên\n· 唱 chàng (Xướng) — hát, xướng lên\n· 唱歌 chàng gē (Xướng Ca) — hát một bài hát\n· 车 Chē (Xa) — xe, xe cộ\n· 车票 chē piào (Xa Phiếu) — vé (xe buýt hoặc tàu hỏa)\n· 车上 chē shàng (Xa Thượng) — trên xe\n· 车站 chē zhàn (Xa Trạm) — ga tàu\n· 吃 chī (Ngật) — ăn\n· 吃饭 chī fàn (Ngật Phạn) — dùng bữa\n· 出 chū (Xuất) — ra, đi ra\n· 出来 chū lái (Xuất Lai) — đi ra\n· 出去 chū qù (Xuất Khứ) — đi ra ngoài\n· 穿 chuān (Xuyên) — mặc, xỏ vào; xuyên qua\n· 床 chuáng (Sàng) — cái giường\n· 次 cì (Thứ) — lần, lượt; thứ tự"
       },
       {
         "id": "hsk1-u03-family-s-grammar",
@@ -7890,27 +8390,39 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u03-family-w-茶",
         "title": "茶",
-        "body": "chá · [xem EN] Tea\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Trà\ntrà, chè\n💡 Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶.\nNét: Viết 艹 trên cùng, rồi 人 (phẩy → mác) che, rồi 木 đáy. Mẹo: lá trên, người giữa, gốc cây dưới.",
         "teachesConcepts": [
           "hsk1-u03-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "茶",
-        "pinyin": "chá"
+        "pinyin": "chá",
+        "hanViet": "Trà",
+        "mnemonic": "Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶.",
+        "strokeHint": "Viết 艹 trên cùng, rồi 人 (phẩy → mác) che, rồi 木 đáy. Mẹo: lá trên, người giữa, gốc cây dưới.",
+        "meaningVi": "trà, chè"
       },
       {
         "id": "hsk1-u03-family-w-差",
         "title": "差",
-        "body": "chā · [xem EN] Difference\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Sai\nkém, thiếu; sai lệch\n💡 Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.\nNét: Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới.",
         "hanzi": "差",
-        "pinyin": "chā"
+        "pinyin": "chā",
+        "hanViet": "Sai",
+        "mnemonic": "Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.",
+        "strokeHint": "Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới.",
+        "meaningVi": "kém, thiếu; sai lệch"
       },
       {
         "id": "hsk1-u03-family-w-常",
         "title": "常",
-        "body": "Cháng · [xem EN] Surname Chang\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thường\nthường, hay; bình thường\n💡 Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.\nNét: Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới.",
         "hanzi": "常",
-        "pinyin": "Cháng"
+        "pinyin": "Cháng",
+        "hanViet": "Thường",
+        "mnemonic": "Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.",
+        "strokeHint": "Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới.",
+        "meaningVi": "thường, hay; bình thường"
       }
     ]
   },
@@ -7924,7 +8436,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u04-numbers-vocab"
         ],
-        "body": "· 从 cóng — [xem EN] Variant of 从\n· 错 Cuò — [xem EN] Surname Cuo\n· 打 dá — [xem EN] Dozen\n· 打车 dǎ chē — [xem EN] To take a taxi\n· 打电话 dǎ diàn huà — [xem EN] To make a telephone call\n· 打开 dǎ kāi — [xem EN] To open\n· 打球 dǎ qiú — [xem EN] To play ball\n· 大 dà — [xem EN] Big\n· 大学 Dà xué — [xem EN] The Great Learning\n· 大学生 dà xué shēng — [xem EN] University student\n· 到 dào — [xem EN] To reach\n· 地 de — [xem EN] -ly\n· 地点 dì diǎn — [xem EN] Place\n· 地方 dì fāng — [xem EN] Region\n· 地上 dì shang — [xem EN] On the ground\n· 地图 dì tú — [xem EN] Map\n· 的 de — [xem EN] Of\n· 得到 dé dào — [xem EN] To get"
+        "body": "· 从 cóng (Tòng) — từ; theo, đi theo\n· 错 Cuò (Thác) — sai, nhầm lẫn\n· 打 dá (Đả) — đánh, làm, gọi (điện)\n· 打车 dǎ chē (Đả Xa) — bắt taxi (trong thành phố)\n· 打电话 dǎ diàn huà (Đả Điện Thoại) — gọi điện thoại\n· 打开 dǎ kāi (Đả Khai) — mở\n· 打球 dǎ qiú (Đả Cầu) — chơi bóng\n· 大 dà (Đại) — to, lớn\n· 大学 Dà xué (Đại Học) — Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo\n· 大学生 dà xué shēng (Đại Học Sinh) — sinh viên đại học\n· 到 dào (Đáo) — đến, tới\n· 地 de (Địa) — đất, mặt đất; nơi\n· 地点 dì diǎn (Địa Điểm) — nơi\n· 地方 dì fāng (Địa Phương) — khu vực\n· 地上 dì shang (Địa Thượng) — trên mặt đất\n· 地图 dì tú (Địa Đồ) — bản đồ\n· 的 de (Đích) — của; trợ từ định ngữ\n· 得到 dé dào (Đắc Đáo) — được; đạt được; nhận được"
       },
       {
         "id": "hsk1-u04-numbers-s-grammar",
@@ -7948,27 +8460,39 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u04-numbers-w-从",
         "title": "从",
-        "body": "cóng · [xem EN] Variant of 从\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Tòng\ntừ; theo, đi theo\n💡 Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.\nNét: Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau.",
         "teachesConcepts": [
           "hsk1-u04-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "从",
-        "pinyin": "cóng"
+        "pinyin": "cóng",
+        "hanViet": "Tòng",
+        "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.",
+        "strokeHint": "Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau.",
+        "meaningVi": "từ; theo, đi theo"
       },
       {
         "id": "hsk1-u04-numbers-w-错",
         "title": "错",
-        "body": "Cuò · [xem EN] Surname Cuo\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thác\nsai, nhầm lẫn\n💡 Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错.\nNét: Viết 钅 bên trái trước (5 nét), rồi 昔 bên phải (廿 trên: ngang → sổ → sổ → ngang, rồi 日 dưới). Mẹo: kim loại bên trái, ngày xưa bên phải.",
         "hanzi": "错",
-        "pinyin": "Cuò"
+        "pinyin": "Cuò",
+        "hanViet": "Thác",
+        "mnemonic": "Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错.",
+        "strokeHint": "Viết 钅 bên trái trước (5 nét), rồi 昔 bên phải (廿 trên: ngang → sổ → sổ → ngang, rồi 日 dưới). Mẹo: kim loại bên trái, ngày xưa bên phải.",
+        "meaningVi": "sai, nhầm lẫn"
       },
       {
         "id": "hsk1-u04-numbers-w-打",
         "title": "打",
-        "body": "dá · [xem EN] Dozen\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Đả\nđánh, làm, gọi (điện)\n💡 Tay (扌) cầm búa nện cái đinh (丁) → 'đánh, ra tay làm' = 打.\nNét: Viết 扌 bên trái (ngang → sổ-móc → hất), rồi 丁 bên phải (ngang → sổ-móc). Mẹo: tay trái, đinh phải.",
         "hanzi": "打",
-        "pinyin": "dá"
+        "pinyin": "dá",
+        "hanViet": "Đả",
+        "mnemonic": "Tay (扌) cầm búa nện cái đinh (丁) → 'đánh, ra tay làm' = 打.",
+        "strokeHint": "Viết 扌 bên trái (ngang → sổ-móc → hất), rồi 丁 bên phải (ngang → sổ-móc). Mẹo: tay trái, đinh phải.",
+        "meaningVi": "đánh, làm, gọi (điện)"
       }
     ]
   },
@@ -7982,7 +8506,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u05-numbers-vocab"
         ],
-        "body": "· 等 děng — [xem EN] Class\n· 弟 dì — [xem EN] Younger brother\n· 弟弟 dì di — [xem EN] Younger brother\n· 第 dì — [xem EN] \n· 第二 dì èr — [xem EN] Second\n· 点 diǎn — [xem EN] Point\n· 电 diàn — [xem EN] Lightning\n· 电话 diàn huà — [xem EN] Telephone\n· 电脑 diàn nǎo — [xem EN] Computer\n· 电视 diàn shì — [xem EN] Television\n· 电视机 diàn shì jī — [xem EN] Television set\n· 电影 diàn yǐng — [xem EN] Movie\n· 电影院 diàn yǐng yuàn — [xem EN] Cinema\n· 东 Dōng — [xem EN] Surname Dong\n· 东边 dōng bian — [xem EN] East\n· 东西 dōng xī — [xem EN] East and west\n· 动 dòng — [xem EN] \n· 动作 dòng zuò — [xem EN] Movement"
+        "body": "· 等 děng (Đẳng) — đợi, chờ; hạng, bằng nhau\n· 弟 dì (Đệ) — em trai, em\n· 弟弟 dì di — em trai\n· 第 dì (Đệ) — thứ (đánh số thứ tự)\n· 第二 dì èr (Đệ Nhị) — thứ hai\n· 点 diǎn (Điểm) — giờ; chấm điểm\n· 电 diàn (Điện) — điện; điện lực\n· 电话 diàn huà (Điện Thoại) — điện thoại\n· 电脑 diàn nǎo (Điện Não) — máy tính\n· 电视 diàn shì (Điện Thị) — truyền hình; TV\n· 电视机 diàn shì jī (Điện Thị Cơ) — máy thu hình\n· 电影 diàn yǐng (Điện Ảnh) — phim; điện ảnh\n· 电影院 diàn yǐng yuàn (Điện Ảnh Viện) — rạp chiếu phim; rạp phim\n· 东 Dōng (Đông) — phía đông\n· 东边 dōng bian (Đông Biên) — hướng đông\n· 东西 dōng xī (Đông Tây) — đông và tây\n· 动 dòng (Động) — chuyển động, làm; cử động\n· 动作 dòng zuò (Động Tác) — chuyển động; cử động; hành động (LT:個|个[ge4])"
       },
       {
         "id": "hsk1-u05-numbers-s-grammar",
@@ -8006,27 +8530,36 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u05-numbers-w-等",
         "title": "等",
-        "body": "děng · [xem EN] Class\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Đẳng\nđợi, chờ; hạng, bằng nhau\n💡 Cầm thẻ tre (竹) ngồi ở công đường (寺) xếp hàng 'đợi, chờ' đến lượt → 等.\nNét: Viết bộ trúc 竹 trên (hai cụm phẩy-ngang-chấm), rồi 寺 dưới (土 trên → 寸 dưới). Mẹo: thẻ tre trên, ngồi chùa chờ dưới.",
         "teachesConcepts": [
           "hsk1-u05-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "等",
-        "pinyin": "děng"
+        "pinyin": "děng",
+        "hanViet": "Đẳng",
+        "mnemonic": "Cầm thẻ tre (竹) ngồi ở công đường (寺) xếp hàng 'đợi, chờ' đến lượt → 等.",
+        "strokeHint": "Viết bộ trúc 竹 trên (hai cụm phẩy-ngang-chấm), rồi 寺 dưới (土 trên → 寸 dưới). Mẹo: thẻ tre trên, ngồi chùa chờ dưới.",
+        "meaningVi": "đợi, chờ; hạng, bằng nhau"
       },
       {
         "id": "hsk1-u05-numbers-w-弟",
         "title": "弟",
-        "body": "dì · [xem EN] Younger brother\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Đệ\nem trai, em\n💡 Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟.\nNét: Viết hai chấm rẽ trên (chấm trái → chấm phải), rồi thân giữa, phần 弓 và nét sổ-móc xuyên cuối. Mẹo: dây cuốn cung từ trên xuống.",
         "hanzi": "弟",
-        "pinyin": "dì"
+        "pinyin": "dì",
+        "hanViet": "Đệ",
+        "mnemonic": "Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟.",
+        "strokeHint": "Viết hai chấm rẽ trên (chấm trái → chấm phải), rồi thân giữa, phần 弓 và nét sổ-móc xuyên cuối. Mẹo: dây cuốn cung từ trên xuống.",
+        "meaningVi": "em trai, em"
       },
       {
         "id": "hsk1-u05-numbers-w-弟弟",
         "title": "弟弟",
-        "body": "dì di · [xem EN] Younger brother\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "em trai",
         "hanzi": "弟弟",
-        "pinyin": "dì di"
+        "pinyin": "dì di",
+        "meaningVi": "em trai"
       }
     ]
   },
@@ -8040,7 +8573,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u06-greetings-vocab"
         ],
-        "body": "· 都 Dū — [xem EN] Surname Du\n· 读 dòu — [xem EN] Comma\n· 读书 dú shū — [xem EN] To read a book\n· 对 duì — [xem EN] Right\n· 对不起 duì bu qǐ — [xem EN] I'm sorry\n· 多 duō — [xem EN] Many\n· 多少 duō shǎo — [xem EN] Number\n· 饿 è — [xem EN] To be hungry\n· 儿子 ér zi — [xem EN] Son\n· 二 èr — [xem EN] Two\n· 饭 fàn — [xem EN] Cooked rice\n· 饭店 fàn diàn — [xem EN] Restaurant\n· 房间 fáng jiān — [xem EN] Room\n· 房子 fáng zi — [xem EN] House\n· 放 fàng — [xem EN] To put\n· 放假 fàng jià — [xem EN] To have a holiday or vacation\n· 放学 fàng xué — [xem EN] To dismiss students at the end of the school day\n· 飞 fēi — [xem EN] To fly"
+        "body": "· 都 Dū (Đô) — đều, tất cả; thủ đô\n· 读 dòu (Độc) — đọc\n· 读书 dú shū (Độc Thư) — đọc sách\n· 对 duì (Đối) — đúng; đối với, đối diện\n· 对不起 duì bu qǐ (Đối Bất Khởi) — Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ\n· 多 duō (Đa) — nhiều\n· 多少 duō shǎo (Đa Thiểu) — số lượng; mức độ\n· 饿 è (Ngạ) — đói, đói bụng\n· 儿子 ér zi (Nhi Tử) — con trai\n· 二 èr (Nhị) — hai, số 2\n· 饭 fàn (Phạn) — cơm, bữa cơm\n· 饭店 fàn diàn (Phạn Điếm) — nhà hàng\n· 房间 fáng jiān (Phòng Gian) — phòng\n· 房子 fáng zi (Phòng Tử) — nhà\n· 放 fàng (Phóng) — đặt để; thả; phát ra\n· 放假 fàng jià (Phóng Giá) — nghỉ lễ hoặc kỳ nghỉ\n· 放学 fàng xué (Phóng Học) — tan học\n· 飞 fēi (Phi) — bay"
       },
       {
         "id": "hsk1-u06-greetings-s-grammar",
@@ -8064,27 +8597,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u06-greetings-w-都",
         "title": "都",
-        "body": "Dū · [xem EN] Surname Du\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Đô\nđều, tất cả; thủ đô\n💡 Mọi kẻ (者) đều dồn về thành ấp (阝) đông đúc → gom lại 'tất cả, đều' → 都.\nNét: Viết 者 bên trái (土 → 丿 → 日), rồi 阝 bên phải (gập-cong → sổ). Mẹo: người ấy bên trái, thành ấp bên phải.",
         "teachesConcepts": [
           "hsk1-u06-greetings-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "都",
-        "pinyin": "Dū"
+        "pinyin": "Dū",
+        "hanViet": "Đô",
+        "mnemonic": "Mọi kẻ (者) đều dồn về thành ấp (阝) đông đúc → gom lại 'tất cả, đều' → 都.",
+        "strokeHint": "Viết 者 bên trái (土 → 丿 → 日), rồi 阝 bên phải (gập-cong → sổ). Mẹo: người ấy bên trái, thành ấp bên phải.",
+        "meaningVi": "đều, tất cả; thủ đô"
       },
       {
         "id": "hsk1-u06-greetings-w-读",
         "title": "读",
-        "body": "dòu · [xem EN] Comma\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Độc\nđọc\n💡 Cất lời (讠) rao theo chữ như người rao bán (卖) hàng → đọc thành tiếng = 读.\nNét: Viết 讠 bên trái (chấm → ngang-gập-hất), rồi 卖 bên phải (十 → 头 dạng dưới). Mẹo: lời bên trái, chữ rao bên phải.",
         "hanzi": "读",
-        "pinyin": "dòu"
+        "pinyin": "dòu",
+        "hanViet": "Độc",
+        "mnemonic": "Cất lời (讠) rao theo chữ như người rao bán (卖) hàng → đọc thành tiếng = 读.",
+        "strokeHint": "Viết 讠 bên trái (chấm → ngang-gập-hất), rồi 卖 bên phải (十 → 头 dạng dưới). Mẹo: lời bên trái, chữ rao bên phải.",
+        "meaningVi": "đọc"
       },
       {
         "id": "hsk1-u06-greetings-w-读书",
         "title": "读书",
-        "body": "dú shū · [xem EN] To read a book\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Độc Thư\nđọc sách",
         "hanzi": "读书",
-        "pinyin": "dú shū"
+        "pinyin": "dú shū",
+        "hanViet": "Độc Thư",
+        "meaningVi": "đọc sách"
       }
     ]
   },
@@ -8098,7 +8641,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u07-family-vocab"
         ],
-        "body": "· 飞机 fēi jī — [xem EN] Airplane\n· 非常 fēi cháng — [xem EN] Very\n· 分 fēn — [xem EN] To divide\n· 风 fēng — [xem EN] Wind\n· 干 gān — [xem EN] Old variant of 干\n· 干净 gān jìng — [xem EN] Clean\n· 干什么 gàn shén me — [xem EN] What are you doing?\n· 高 Gāo — [xem EN] Surname Gao\n· 高兴 gāo xìng — [xem EN] Happy\n· 告诉 gào sù — [xem EN] To press charges\n· 哥 gē — [xem EN] Elder brother\n· 哥哥 gē ge — [xem EN] Older brother\n· 歌 gē — [xem EN] Song\n· 个 gě — [xem EN] Used in 自个儿\n· 给 gěi — [xem EN] To\n· 跟 gēn — [xem EN] Heel\n· 工人 gōng rén — [xem EN] Worker\n· 工作 gōng zuò — [xem EN] To work"
+        "body": "· 飞机 fēi jī (Phi Cơ) — máy bay\n· 非常 fēi cháng (Phi Thường) — rất; thực sự\n· 分 fēn (Phân) — phút; chia ra\n· 风 fēng (Phong) — gió\n· 干 gān (Cán) — làm; (gān) khô\n· 干净 gān jìng (Cán Tịnh) — sạch\n· 干什么 gàn shén me (Cán Thập Ma) — bạn đang làm gì?\n· 高 Gāo (Cao) — cao\n· 高兴 gāo xìng (Cao Hứng) — vui\n· 告诉 gào sù (Cáo Tố) — khởi kiện; nộp đơn khiếu nại\n· 哥 gē (Ca) — anh trai\n· 哥哥 gē ge — anh trai\n· 歌 gē (Ca) — bài hát, ca khúc\n· 个 gě (Cá) — cái, chiếc (lượng từ)\n· 给 gěi (Cấp) — cho, đưa cho\n· 跟 gēn (Cân) — gót chân; theo, cùng với\n· 工人 gōng rén (Công Nhân) — công nhân\n· 工作 gōng zuò (Công Tác) — làm việc"
       },
       {
         "id": "hsk1-u07-family-s-grammar",
@@ -8122,27 +8665,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u07-family-w-飞机",
         "title": "飞机",
-        "body": "fēi jī · [xem EN] Airplane\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Phi Cơ\nmáy bay",
         "teachesConcepts": [
           "hsk1-u07-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "飞机",
-        "pinyin": "fēi jī"
+        "pinyin": "fēi jī",
+        "hanViet": "Phi Cơ",
+        "meaningVi": "máy bay"
       },
       {
         "id": "hsk1-u07-family-w-非常",
         "title": "非常",
-        "body": "fēi cháng · [xem EN] Very\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Phi Thường\nrất; thực sự",
         "hanzi": "非常",
-        "pinyin": "fēi cháng"
+        "pinyin": "fēi cháng",
+        "hanViet": "Phi Thường",
+        "meaningVi": "rất; thực sự"
       },
       {
         "id": "hsk1-u07-family-w-分",
         "title": "分",
-        "body": "fēn · [xem EN] To divide\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Phân\nphút; chia ra\n💡 Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.\nNét: Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới.",
         "hanzi": "分",
-        "pinyin": "fēn"
+        "pinyin": "fēn",
+        "hanViet": "Phân",
+        "mnemonic": "Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.",
+        "strokeHint": "Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới.",
+        "meaningVi": "phút; chia ra"
       }
     ]
   },
@@ -8156,7 +8707,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u08-place-vocab"
         ],
-        "body": "· 关 Guān — [xem EN] Surname Guan\n· 关上 guān shàng — [xem EN] To close\n· 贵 guì — [xem EN] Expensive\n· 国 Guó — [xem EN] Surname Guo\n· 国家 guó jiā — [xem EN] Country\n· 国外 guó wài — [xem EN] Abroad\n· 过 Guō — [xem EN] Surname Guo\n· 还 Huán — [xem EN] Surname Huan\n· 还是 hái shi — [xem EN] Still\n· 还有 hái yǒu — [xem EN] Furthermore\n· 孩子 hái zi — [xem EN] Child\n· 汉语 Hàn yǔ — [xem EN] Chinese language\n· 汉字 hàn zì — [xem EN] Chinese character\n· 好 hǎo — [xem EN] Good\n· 好吃 hǎo chī — [xem EN] Tasty\n· 好看 hǎo kàn — [xem EN] Good-looking\n· 好听 hǎo tīng — [xem EN] Pleasant to hear\n· 好玩儿 hǎo wán r — [xem EN] Erhua variant of 好玩"
+        "body": "· 关 Guān (Quan) — đóng (cửa); liên quan\n· 关上 guān shàng (Quan Thượng) — đóng (cửa)\n· 贵 guì (Quý) — đắt, mắc; quý giá\n· 国 Guó (Quốc) — nước, quốc gia\n· 国家 guó jiā (Quốc Gia) — quốc gia; dân tộc; nhà nước\n· 国外 guó wài (Quốc Ngoại) — ở nước ngoài\n· 过 Guō (Quá) — qua, vượt qua, trải qua\n· 还 Huán (Hoàn) — vẫn, còn; tạm được\n· 还是 hái shi (Hoàn Thị) — vẫn (như trước)\n· 还有 hái yǒu (Hoàn Hữu) — vẫn còn; còn có\n· 孩子 hái zi (Hài Tử) — trẻ em\n· 汉语 Hàn yǔ (Hán Ngữ) — Ngôn ngữ tiếng Trung\n· 汉字 hàn zì (Hán Tự) — chữ Hán\n· 好 hǎo (Hảo) — tốt, đẹp, hay\n· 好吃 hǎo chī (Hảo Ngật) — ngon; ngon miệng\n· 好看 hǎo kàn (Hảo Khán) — ưa nhìn\n· 好听 hǎo tīng (Hảo Thính) — nghe hay\n· 好玩儿 hǎo wán r (Hảo Ngoạn Nhi) — biến thể er hoá của 好玩[hao3 wan2]"
       },
       {
         "id": "hsk1-u08-place-s-grammar",
@@ -8180,27 +8731,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u08-place-w-关",
         "title": "关",
-        "body": "Guān · [xem EN] Surname Guan\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Quan\nđóng (cửa); liên quan\n💡 Hai cánh (丷) khép lại che cả khoảng trời (天) → 'đóng lại, liên quan' = 关.\nNét: Viết 丷 trên (chấm trái → chấm phải), rồi 天 (ngang → ngang → phẩy → mác). Mẹo: khép hai cánh, che khoảng trời.",
         "teachesConcepts": [
           "hsk1-u08-place-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "关",
-        "pinyin": "Guān"
+        "pinyin": "Guān",
+        "hanViet": "Quan",
+        "mnemonic": "Hai cánh (丷) khép lại che cả khoảng trời (天) → 'đóng lại, liên quan' = 关.",
+        "strokeHint": "Viết 丷 trên (chấm trái → chấm phải), rồi 天 (ngang → ngang → phẩy → mác). Mẹo: khép hai cánh, che khoảng trời.",
+        "meaningVi": "đóng (cửa); liên quan"
       },
       {
         "id": "hsk1-u08-place-w-关上",
         "title": "关上",
-        "body": "guān shàng · [xem EN] To close\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Quan Thượng\nđóng (cửa)",
         "hanzi": "关上",
-        "pinyin": "guān shàng"
+        "pinyin": "guān shàng",
+        "hanViet": "Quan Thượng",
+        "meaningVi": "đóng (cửa)"
       },
       {
         "id": "hsk1-u08-place-w-贵",
         "title": "贵",
-        "body": "guì · [xem EN] Expensive\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Quý\nđắt, mắc; quý giá\n💡 Thứ cất kỹ trên cao (phần trên) lại gắn nhiều tiền của (贝) → giá 'đắt, quý' = 贵.\nNét: Viết phần trên (sổ → ngang-gập → ngang → sổ → ngang), rồi 贝 dưới (sổ → gập → hai ngang → phẩy → chấm). Mẹo: đồ quý trên, đống tiền dưới.",
         "hanzi": "贵",
-        "pinyin": "guì"
+        "pinyin": "guì",
+        "hanViet": "Quý",
+        "mnemonic": "Thứ cất kỹ trên cao (phần trên) lại gắn nhiều tiền của (贝) → giá 'đắt, quý' = 贵.",
+        "strokeHint": "Viết phần trên (sổ → ngang-gập → ngang → sổ → ngang), rồi 贝 dưới (sổ → gập → hai ngang → phẩy → chấm). Mẹo: đồ quý trên, đống tiền dưới.",
+        "meaningVi": "đắt, mắc; quý giá"
       }
     ]
   },
@@ -8214,7 +8775,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u09-food-vocab"
         ],
-        "body": "· 号 háo — [xem EN] Roar\n· 喝 hē — [xem EN] To drink\n· 和 hé — [xem EN] Old variant of 和\n· 很 hěn — [xem EN] \n· 后 Hòu — [xem EN] Surname Hou\n· 后边 hòu bian — [xem EN] The back\n· 后天 hòu tiān — [xem EN] The day after tomorrow\n· 花 Huā — [xem EN] Surname Hua\n· 话 huà — [xem EN] Dialect\n· 坏 huài — [xem EN] Bad\n· 回 huí — [xem EN] To circle\n· 回答 huí dá — [xem EN] To reply\n· 回到 huí dào — [xem EN] To return to\n· 回家 huí jiā — [xem EN] To return home\n· 回来 huí lai — [xem EN] To return\n· 回去 huí qu — [xem EN] To return\n· 会 huì — [xem EN] Can\n· 火车 huǒ chē — [xem EN] Train"
+        "body": "· 号 háo (Hiệu) — số hiệu; hô gọi; ngày\n· 喝 hē (Hát) — uống\n· 和 hé (Hoà) — và, với; hoà thuận\n· 很 hěn (Ngận) — rất\n· 后 Hòu (Hậu) — sau, phía sau\n· 后边 hòu bian (Hậu Biên) — phía sau; đằng sau; phần cuối\n· 后天 hòu tiān (Hậu Thiên) — ngày mốt\n· 花 Huā (Hoa) — hoa; tiêu xài; hoa mắt\n· 话 huà (Thoại) — lời nói, câu nói\n· 坏 huài (Hoại) — hỏng, xấu, hư\n· 回 huí (Hồi) — quay lại, trở về\n· 回答 huí dá (Hồi Đáp) — trả lời; đáp\n· 回到 huí dào (Hồi Đáo) — trở về\n· 回家 huí jiā (Hồi Gia) — trở về nhà\n· 回来 huí lai (Hồi Lai) — trở về; quay lại\n· 回去 huí qu (Hồi Khứ) — trở về\n· 会 huì (Hội) — biết; họp; chốc lát\n· 火车 huǒ chē (Hoả Xa) — tàu hỏa"
       },
       {
         "id": "hsk1-u09-food-s-grammar",
@@ -8238,27 +8799,39 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u09-food-w-号",
         "title": "号",
-        "body": "háo · [xem EN] Roar\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hiệu\nsố hiệu; hô gọi; ngày\n💡 Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.\nNét: Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới.",
         "teachesConcepts": [
           "hsk1-u09-food-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "号",
-        "pinyin": "háo"
+        "pinyin": "háo",
+        "hanViet": "Hiệu",
+        "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.",
+        "strokeHint": "Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới.",
+        "meaningVi": "số hiệu; hô gọi; ngày"
       },
       {
         "id": "hsk1-u09-food-w-喝",
         "title": "喝",
-        "body": "hē · [xem EN] To drink\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hát\nuống\n💡 Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝.\nNét: Viết 口 bên trái trước (3 nét), rồi 曷 bên phải (日 trên + phần dưới). Mẹo: miệng nhỏ bên trái, ngụm to bên phải.",
         "hanzi": "喝",
-        "pinyin": "hē"
+        "pinyin": "hē",
+        "hanViet": "Hát",
+        "mnemonic": "Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝.",
+        "strokeHint": "Viết 口 bên trái trước (3 nét), rồi 曷 bên phải (日 trên + phần dưới). Mẹo: miệng nhỏ bên trái, ngụm to bên phải.",
+        "meaningVi": "uống"
       },
       {
         "id": "hsk1-u09-food-w-和",
         "title": "和",
-        "body": "hé · [xem EN] Old variant of 和\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hoà\nvà, với; hoà thuận\n💡 Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.\nNét: Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải.",
         "hanzi": "和",
-        "pinyin": "hé"
+        "pinyin": "hé",
+        "hanViet": "Hoà",
+        "mnemonic": "Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.",
+        "strokeHint": "Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải.",
+        "meaningVi": "và, với; hoà thuận"
       }
     ]
   },
@@ -8272,7 +8845,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u10-family-vocab"
         ],
-        "body": "· 机场 jī chǎng — [xem EN] Airport\n· 机票 jī piào — [xem EN] Air ticket\n· 鸡蛋 jī dàn — [xem EN] \n· 几 jī — [xem EN] Small table\n· 记 jì — [xem EN] To record\n· 记得 jì de — [xem EN] To remember\n· 记住 jì zhu — [xem EN] To remember\n· 家 jiā — [xem EN] Used in 家伙 and 家俱\n· 家里 jiā lǐ — [xem EN] Home\n· 家人 jiā rén — [xem EN] Family member\n· 间 jiān — [xem EN] Between\n· 见 jiàn — [xem EN] To see\n· 见面 jiàn miàn — [xem EN] To meet\n· 叫 jiào — [xem EN] To shout\n· 教 Jiào — [xem EN] Surname Jiao\n· 教学楼 jiào xué lóu — [xem EN] Teaching block\n· 介绍 jiè shào — [xem EN] To introduce\n· 姐 jiě — [xem EN] Older sister"
+        "body": "· 机场 jī chǎng (Cơ Trường) — sân bay; phi trường\n· 机票 jī piào (Cơ Phiếu) — vé máy bay\n· 鸡蛋 jī dàn (Kê Đản) — trứng (gà)\n· 几 jī (Kỷ) — mấy, bao nhiêu\n· 记 jì (Ký) — ghi, nhớ, ghi chép\n· 记得 jì de (Ký Đắc) — nhớ\n· 记住 jì zhu (Ký Trú) — nhớ\n· 家 jiā (Gia) — nhà, gia đình\n· 家里 jiā lǐ (Gia Lý) — nhà\n· 家人 jiā rén (Gia Nhân) — thành viên gia đình\n· 间 jiān (Gian) — gian, phòng; khoảng giữa\n· 见 jiàn (Kiến) — thấy, gặp\n· 见面 jiàn miàn (Kiến Diện) — gặp mặt; gặp nhau\n· 叫 jiào (Khiếu) — gọi, kêu\n· 教 Jiào (Giáo) — dạy, giảng dạy\n· 教学楼 jiào xué lóu (Giáo Học Lâu) — tòa nhà trường học; tòa nhà học thuật\n· 介绍 jiè shào (Giới Thiệu) — giới thiệu (ai với ai)\n· 姐 jiě (Tỉ) — chị, chị gái"
       },
       {
         "id": "hsk1-u10-family-s-grammar",
@@ -8296,27 +8869,33 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u10-family-w-机场",
         "title": "机场",
-        "body": "jī chǎng · [xem EN] Airport\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Cơ Trường\nsân bay; phi trường",
         "teachesConcepts": [
           "hsk1-u10-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "机场",
-        "pinyin": "jī chǎng"
+        "pinyin": "jī chǎng",
+        "hanViet": "Cơ Trường",
+        "meaningVi": "sân bay; phi trường"
       },
       {
         "id": "hsk1-u10-family-w-机票",
         "title": "机票",
-        "body": "jī piào · [xem EN] Air ticket\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Cơ Phiếu\nvé máy bay",
         "hanzi": "机票",
-        "pinyin": "jī piào"
+        "pinyin": "jī piào",
+        "hanViet": "Cơ Phiếu",
+        "meaningVi": "vé máy bay"
       },
       {
         "id": "hsk1-u10-family-w-鸡蛋",
         "title": "鸡蛋",
-        "body": "jī dàn · [xem EN] \n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Kê Đản\ntrứng (gà)",
         "hanzi": "鸡蛋",
-        "pinyin": "jī dàn"
+        "pinyin": "jī dàn",
+        "hanViet": "Kê Đản",
+        "meaningVi": "trứng (gà)"
       }
     ]
   },
@@ -8330,7 +8909,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u11-numbers-vocab"
         ],
-        "body": "· 姐姐 jiě jie — [xem EN] Older sister\n· 今年 jīn nián — [xem EN] This year\n· 今天 jīn tiān — [xem EN] Today\n· 进 jìn — [xem EN] To go forward\n· 进来 jìn lái — [xem EN] To come in\n· 进去 jìn qù — [xem EN] To go in\n· 九 jiǔ — [xem EN] Nine\n· 就 jiù — [xem EN] \n· 觉得 jué de — [xem EN] To think that ...\n· 开 kāi — [xem EN] To open\n· 开车 kāi chē — [xem EN] To drive a car\n· 开会 kāi huì — [xem EN] To hold a meeting\n· 开玩笑 kāi wán xiào — [xem EN] To play a joke\n· 看 kān — [xem EN] To look after\n· 看病 kàn bìng — [xem EN] To visit a doctor\n· 看到 kàn dào — [xem EN] To see\n· 看见 kàn jiàn — [xem EN] To see\n· 考 kǎo — [xem EN] To beat"
+        "body": "· 姐姐 jiě jie — chị gái\n· 今年 jīn nián (Kim Niên) — năm nay\n· 今天 jīn tiān (Kim Thiên) — hôm nay\n· 进 jìn (Tiến) — vào, tiến vào\n· 进来 jìn lái (Tiến Lai) — đến\n· 进去 jìn qù (Tiến Khứ) — đi vào\n· 九 jiǔ (Cửu) — chín, số 9\n· 就 jiù (Tựu) — liền, ngay, thì; thành tựu\n· 觉得 jué de (Giác Đắc) — nghĩ rằng ...; cảm thấy rằng ...\n· 开 kāi (Khai) — mở, khai mở; lái xe\n· 开车 kāi chē (Khai Xa) — lái xe\n· 开会 kāi huì (Khai Hội) — tổ chức cuộc họp\n· 开玩笑 kāi wán xiào (Khai Ngoạn Tiếu) — đùa giỡn; chế nhạo; nói đùa\n· 看 kān (Khán) — nhìn, xem, coi\n· 看病 kàn bìng (Khán Bệnh) — đi khám bệnh\n· 看到 kàn dào (Khán Đáo) — nhìn thấy\n· 看见 kàn jiàn (Khán Kiến) — nhìn thấy\n· 考 kǎo (Khảo) — thi, khảo sát; kiểm tra"
       },
       {
         "id": "hsk1-u11-numbers-s-grammar",
@@ -8354,27 +8933,32 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u11-numbers-w-姐姐",
         "title": "姐姐",
-        "body": "jiě jie · [xem EN] Older sister\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "chị gái",
         "teachesConcepts": [
           "hsk1-u11-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "姐姐",
-        "pinyin": "jiě jie"
+        "pinyin": "jiě jie",
+        "meaningVi": "chị gái"
       },
       {
         "id": "hsk1-u11-numbers-w-今年",
         "title": "今年",
-        "body": "jīn nián · [xem EN] This year\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Kim Niên\nnăm nay",
         "hanzi": "今年",
-        "pinyin": "jīn nián"
+        "pinyin": "jīn nián",
+        "hanViet": "Kim Niên",
+        "meaningVi": "năm nay"
       },
       {
         "id": "hsk1-u11-numbers-w-今天",
         "title": "今天",
-        "body": "jīn tiān · [xem EN] Today\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Kim Thiên\nhôm nay",
         "hanzi": "今天",
-        "pinyin": "jīn tiān"
+        "pinyin": "jīn tiān",
+        "hanViet": "Kim Thiên",
+        "meaningVi": "hôm nay"
       }
     ]
   },
@@ -8388,7 +8972,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u12-family-vocab"
         ],
-        "body": "· 考试 kǎo shì — [xem EN] To take an exam\n· 渴 kě — [xem EN] Thirsty\n· 课 kè — [xem EN] Subject\n· 课本 kè běn — [xem EN] Textbook\n· 课文 kè wén — [xem EN] Text\n· 口 kǒu — [xem EN] Mouth\n· 块 kuài — [xem EN] Lump\n· 快 kuài — [xem EN] Rapid\n· 来 lái — [xem EN] To come\n· 来到 lái dào — [xem EN] To arrive\n· 老 lǎo — [xem EN] Prefix used before the surname of a person or a numeral indicating the order of birth of the children in a family or to indicate affection or familiarity\n· 老人 lǎo rén — [xem EN] Old man or woman\n· 老师 lǎo shī — [xem EN] Teacher\n· 了 le — [xem EN] \n· 累 lěi — [xem EN] To accumulate\n· 冷 Lěng — [xem EN] Surname Leng\n· 里 lǐ — [xem EN] Variant of 里\n· 里边 lǐ bian — [xem EN] Inside"
+        "body": "· 考试 kǎo shì (Khảo Thí) — dự thi\n· 渴 kě (Khát) — khát nước; khao khát\n· 课 kè (Khoá) — bài học, tiết học\n· 课本 kè běn (Khoá Bản) — sách giáo khoa\n· 课文 kè wén (Khoá Văn) — bài đọc\n· 口 kǒu (Khẩu) — miệng; cửa, lối ra vào\n· 块 kuài (Khối) — cục, miếng, đồng\n· 快 kuài (Khoái) — nhanh; vui sướng\n· 来 lái (Lai) — đến, tới\n· 来到 lái dào (Lai Đáo) — đến; tới\n· 老 lǎo (Lão) — già, lớn tuổi; kính ngữ\n· 老人 lǎo rén (Lão Nhân) — ông già hoặc bà già\n· 老师 lǎo shī (Lão Sư) — giáo viên\n· 了 le (Liễu) — thông suốt, xong; (trợ từ: le)\n· 累 lěi (Luỹ) — chồng chất, tích dồn (lěi); mệt (lèi)\n· 冷 Lěng (Lãnh) — lạnh, rét\n· 里 lǐ (Lý) — bên trong; làng, dặm\n· 里边 lǐ bian (Lý Biên) — bên trong"
       },
       {
         "id": "hsk1-u12-family-s-grammar",
@@ -8412,27 +8996,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u12-family-w-考试",
         "title": "考试",
-        "body": "kǎo shì · [xem EN] To take an exam\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Khảo Thí\ndự thi",
         "teachesConcepts": [
           "hsk1-u12-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "考试",
-        "pinyin": "kǎo shì"
+        "pinyin": "kǎo shì",
+        "hanViet": "Khảo Thí",
+        "meaningVi": "dự thi"
       },
       {
         "id": "hsk1-u12-family-w-渴",
         "title": "渴",
-        "body": "kě · [xem EN] Thirsty\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Khát\nkhát nước; khao khát\n💡 Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.\nNét: Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải.",
         "hanzi": "渴",
-        "pinyin": "kě"
+        "pinyin": "kě",
+        "hanViet": "Khát",
+        "mnemonic": "Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.",
+        "strokeHint": "Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải.",
+        "meaningVi": "khát nước; khao khát"
       },
       {
         "id": "hsk1-u12-family-w-课",
         "title": "课",
-        "body": "kè · [xem EN] Subject\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Khoá\nbài học, tiết học\n💡 Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课.\nNét: Viết 讠 bên trái (chấm → gập → ngang), rồi 果 bên phải (sổ → ngang-gập → ngang → ngang → sổ → phẩy → mác). Mẹo: lời nói trước, trái quả tri thức sau.",
         "hanzi": "课",
-        "pinyin": "kè"
+        "pinyin": "kè",
+        "hanViet": "Khoá",
+        "mnemonic": "Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课.",
+        "strokeHint": "Viết 讠 bên trái (chấm → gập → ngang), rồi 果 bên phải (sổ → ngang-gập → ngang → ngang → sổ → phẩy → mác). Mẹo: lời nói trước, trái quả tri thức sau.",
+        "meaningVi": "bài học, tiết học"
       }
     ]
   },
@@ -8446,7 +9040,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u13-numbers-vocab"
         ],
-        "body": "· 两 liǎng — [xem EN] Two\n· 零 líng — [xem EN] Zero\n· 六 liù — [xem EN] Six\n· 楼 Lóu — [xem EN] Surname Lou\n· 楼上 lóu shàng — [xem EN] Upstairs\n· 楼下 lóu xià — [xem EN] Downstairs\n· 路 Lù — [xem EN] Surname Lu\n· 路口 lù kǒu — [xem EN] Crossing\n· 路上 lù shang — [xem EN] On the road\n· 妈 mā — [xem EN] Ma\n· 妈妈 mā ma — [xem EN] Mama\n· 马路 mǎ lù — [xem EN] Street\n· 马上 mǎ shàng — [xem EN] At once\n· 吗 má — [xem EN] \n· 买 mǎi — [xem EN] To buy\n· 慢 màn — [xem EN] Slow\n· 忙 máng — [xem EN] Busy\n· 毛 Máo — [xem EN] Surname Mao"
+        "body": "· 两 liǎng (Lưỡng) — hai\n· 零 líng (Linh) — số không; lẻ, vụn\n· 六 liù (Lục) — sáu, số 6\n· 楼 Lóu (Lâu) — toà nhà, lầu, tầng\n· 楼上 lóu shàng (Lâu Thượng) — tầng trên\n· 楼下 lóu xià (Lâu Hạ) — tầng dưới\n· 路 Lù (Lộ) — đường, con đường, lối đi\n· 路口 lù kǒu (Lộ Khẩu) — giao lộ\n· 路上 lù shang (Lộ Thượng) — trên đường\n· 妈 mā (Ma) — mẹ\n· 妈妈 mā ma — mẹ\n· 马路 mǎ lù (Mã Lộ) — đường phố\n· 马上 mǎ shàng (Mã Thượng) — ngay lập tức\n· 吗 má (Mạ) — trợ từ nghi vấn\n· 买 mǎi (Mãi) — mua\n· 慢 màn (Mạn) — chậm, chậm chạp\n· 忙 máng (Mang) — bận, bận rộn\n· 毛 Máo (mao) — họ [Mao2]"
       },
       {
         "id": "hsk1-u13-numbers-s-grammar",
@@ -8470,27 +9064,39 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u13-numbers-w-两",
         "title": "两",
-        "body": "liǎng · [xem EN] Two\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Lưỡng\nhai\n💡 Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百).\nNét: Ngang trên, sổ trái, ngang-gập-móc, rồi hai chữ 人 nhỏ bên trong.",
         "teachesConcepts": [
           "hsk1-u13-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "两",
-        "pinyin": "liǎng"
+        "pinyin": "liǎng",
+        "hanViet": "Lưỡng",
+        "mnemonic": "Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百).",
+        "strokeHint": "Ngang trên, sổ trái, ngang-gập-móc, rồi hai chữ 人 nhỏ bên trong.",
+        "meaningVi": "hai"
       },
       {
         "id": "hsk1-u13-numbers-w-零",
         "title": "零",
-        "body": "líng · [xem EN] Zero\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Linh\nsố không; lẻ, vụn\n💡 Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.\nNét: Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới.",
         "hanzi": "零",
-        "pinyin": "líng"
+        "pinyin": "líng",
+        "hanViet": "Linh",
+        "mnemonic": "Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.",
+        "strokeHint": "Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới.",
+        "meaningVi": "số không; lẻ, vụn"
       },
       {
         "id": "hsk1-u13-numbers-w-六",
         "title": "六",
-        "body": "liù · [xem EN] Six\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Lục\nsáu, số 6\n💡 Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六.\nNét: Viết chấm trên → ngang, rồi phẩy (trái) → chấm (phải). Đúng 4 nét. Mẹo: chấm nóc, ngang mái, hai chân dạng ra.",
         "hanzi": "六",
-        "pinyin": "liù"
+        "pinyin": "liù",
+        "hanViet": "Lục",
+        "mnemonic": "Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六.",
+        "strokeHint": "Viết chấm trên → ngang, rồi phẩy (trái) → chấm (phải). Đúng 4 nét. Mẹo: chấm nóc, ngang mái, hai chân dạng ra.",
+        "meaningVi": "sáu, số 6"
       }
     ]
   },
@@ -8504,7 +9110,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u14-family-vocab"
         ],
-        "body": "· 没 méi — [xem EN] \n· 没关系 méi guān xi — [xem EN] It doesn't matter\n· 没什么 méi shén me — [xem EN] Nothing\n· 没事儿 méi shì r — [xem EN] To have spare time\n· 没有 méi yǒu — [xem EN] Haven't\n· 妹 mèi — [xem EN] Younger sister\n· 妹妹 mèi mei — [xem EN] Younger sister\n· 门 Mén — [xem EN] Surname Men\n· 门口 mén kǒu — [xem EN] Doorway\n· 门票 mén piào — [xem EN] Ticket\n· 们 men — [xem EN] Plural marker for pronouns\n· 米饭 mǐ fàn — [xem EN] \n· 面包 miàn bāo — [xem EN] Bread\n· 面条儿 miàn tiáo r — [xem EN] Erhua variant of 面条\n· 名字 míng zi — [xem EN] Name\n· 明白 míng bai — [xem EN] Clear\n· 明年 míng nián — [xem EN] Next year\n· 明天 míng tiān — [xem EN] Tomorrow"
+        "body": "· 没 méi (Một) — không có; chìm mất\n· 没关系 méi guān xi (Một Quan Hệ) — không sao đâu\n· 没什么 méi shén me (Một Thập Ma) — không sao; không có gì; đừng bận tâm\n· 没事儿 méi shì r (Một Sự Nhi) — có thời gian rảnh\n· 没有 méi yǒu (Một Hữu) — không có\n· 妹 mèi (Muội) — em gái\n· 妹妹 mèi mei — em gái\n· 门 Mén (Môn) — cửa, cổng\n· 门口 mén kǒu (Môn Khẩu) — cửa ra vào\n· 门票 mén piào (Môn Phiếu) — vé (xem kịch, rạp chiếu phim, v.v.)\n· 们 men (Môn) — (đuôi số nhiều)\n· 米饭 mǐ fàn (Mễ Phạn) — đã nấu\n· 面包 miàn bāo (Diện Bao) — bánh mì\n· 面条儿 miàn tiáo r (Diện Điều Nhi) — biến thể er hoá của 麵條|面条[mian4 tiao2]\n· 名字 míng zi (Danh Tự) — tên (của người hoặc vật)\n· 明白 míng bai (Minh Bạch) — rõ ràng\n· 明年 míng nián (Minh Niên) — năm sau\n· 明天 míng tiān (Minh Thiên) — ngày mai"
       },
       {
         "id": "hsk1-u14-family-s-grammar",
@@ -8528,27 +9134,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u14-family-w-没",
         "title": "没",
-        "body": "méi · [xem EN] \n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Một\nkhông có; chìm mất\n💡 Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.\nNét: Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất.",
         "teachesConcepts": [
           "hsk1-u14-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "没",
-        "pinyin": "méi"
+        "pinyin": "méi",
+        "hanViet": "Một",
+        "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.",
+        "strokeHint": "Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất.",
+        "meaningVi": "không có; chìm mất"
       },
       {
         "id": "hsk1-u14-family-w-没关系",
         "title": "没关系",
-        "body": "méi guān xi · [xem EN] It doesn't matter\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Một Quan Hệ\nkhông sao đâu",
         "hanzi": "没关系",
-        "pinyin": "méi guān xi"
+        "pinyin": "méi guān xi",
+        "hanViet": "Một Quan Hệ",
+        "meaningVi": "không sao đâu"
       },
       {
         "id": "hsk1-u14-family-w-没什么",
         "title": "没什么",
-        "body": "méi shén me · [xem EN] Nothing\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Một Thập Ma\nkhông sao; không có gì; đừng bận tâm",
         "hanzi": "没什么",
-        "pinyin": "méi shén me"
+        "pinyin": "méi shén me",
+        "hanViet": "Một Thập Ma",
+        "meaningVi": "không sao; không có gì; đừng bận tâm"
       }
     ]
   },
@@ -8562,7 +9176,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u15-numbers-vocab"
         ],
-        "body": "· 拿 ná — [xem EN] Old variant of 拿\n· 哪 nǎ — [xem EN] How\n· 哪儿 nǎ r — [xem EN] Where?\n· 哪里 nǎ lǐ — [xem EN] Where?\n· 哪些 nǎ xiē — [xem EN] Which ones?\n· 那 Nā — [xem EN] Surname Na\n· 那边 nà bian — [xem EN] Over there\n· 那儿 nà r — [xem EN] There\n· 那里 nà li — [xem EN] There\n· 那些 nà xiē — [xem EN] Those\n· 奶 nǎi — [xem EN] Breast\n· 奶奶 nǎi nai — [xem EN] \n· 男 nán — [xem EN] Male\n· 男孩儿 nán hái r — [xem EN] Erhua variant of 男孩\n· 男朋友 nán péng you — [xem EN] Boyfriend\n· 男人 nán rén — [xem EN] A man\n· 男生 nán shēng — [xem EN] Schoolboy\n· 南 Nán — [xem EN] Surname Nan"
+        "body": "· 拿 ná (Nã) — cầm, lấy, mang\n· 哪 nǎ (Na) — nào, đâu (nghi vấn)\n· 哪儿 nǎ r (Na Nhi) — ở đâu?\n· 哪里 nǎ lǐ (Na Lý) — ở đâu?\n· 哪些 nǎ xiē (Na Ta) — những cái nào?\n· 那 Nā (Na) — kia, đó\n· 那边 nà bian (Na Biên) — đằng kia\n· 那儿 nà r (Na Nhi) — ở đó\n· 那里 nà li (Na Lý) — ở đó; nơi đó\n· 那些 nà xiē (Na Ta) — những cái đó\n· 奶 nǎi (Nãi) — sữa; bà\n· 奶奶 nǎi nai — bà (bà nội)\n· 男 nán (Nam) — nam giới, con trai\n· 男孩儿 nán hái r (Nam Hài Nhi) — biến thể er hoá của 男孩[nan2 hai2]\n· 男朋友 nán péng you (Nam Bằng Hữu) — bạn trai\n· 男人 nán rén (Nam Nhân) — một người đàn ông\n· 男生 nán shēng (Nam Sinh) — nam sinh\n· 南 Nán (Nam) — hướng Nam"
       },
       {
         "id": "hsk1-u15-numbers-s-grammar",
@@ -8586,27 +9200,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u15-numbers-w-拿",
         "title": "拿",
-        "body": "ná · [xem EN] Old variant of 拿\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nã\ncầm, lấy, mang\n💡 Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.\nNét: Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới.",
         "teachesConcepts": [
           "hsk1-u15-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "拿",
-        "pinyin": "ná"
+        "pinyin": "ná",
+        "hanViet": "Nã",
+        "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.",
+        "strokeHint": "Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới.",
+        "meaningVi": "cầm, lấy, mang"
       },
       {
         "id": "hsk1-u15-numbers-w-哪",
         "title": "哪",
-        "body": "nǎ · [xem EN] How\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Na\nnào, đâu (nghi vấn)\n💡 Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪.\nNét: Viết 口 bên trái trước (3 nét), rồi 那 bên phải (phần 冄 → tai phải 阝). Mẹo: miệng hỏi về cái 'kia'.",
         "hanzi": "哪",
-        "pinyin": "nǎ"
+        "pinyin": "nǎ",
+        "hanViet": "Na",
+        "mnemonic": "Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪.",
+        "strokeHint": "Viết 口 bên trái trước (3 nét), rồi 那 bên phải (phần 冄 → tai phải 阝). Mẹo: miệng hỏi về cái 'kia'.",
+        "meaningVi": "nào, đâu (nghi vấn)"
       },
       {
         "id": "hsk1-u15-numbers-w-哪儿",
         "title": "哪儿",
-        "body": "nǎ r · [xem EN] Where?\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Na Nhi\nở đâu?",
         "hanzi": "哪儿",
-        "pinyin": "nǎ r"
+        "pinyin": "nǎ r",
+        "hanViet": "Na Nhi",
+        "meaningVi": "ở đâu?"
       }
     ]
   },
@@ -8620,7 +9244,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u16-family-vocab"
         ],
-        "body": "· 南边 nán bian — [xem EN] South\n· 难 nán — [xem EN] Difficult\n· 呢 ne — [xem EN] Particle indicating that a previously asked question is to be applied to the preceding word\n· 能 Néng — [xem EN] Surname Neng\n· 你 nǐ — [xem EN] You\n· 你们 nǐ men — [xem EN] You\n· 年 Nián — [xem EN] Surname Nian\n· 您 nín — [xem EN] You\n· 牛奶 niú nǎi — [xem EN] Cow's milk\n· 女 nǚ — [xem EN] Female\n· 女儿 nǚ ér — [xem EN] Daughter\n· 女孩儿 nǚ hái r — [xem EN] Erhua variant of 女孩\n· 女朋友 nǚ péng you — [xem EN] Girlfriend\n· 女人 nǚ rén — [xem EN] Woman\n· 女生 nǚ shēng — [xem EN] Schoolgirl\n· 旁边 páng biān — [xem EN] Side\n· 跑 páo — [xem EN] \n· 朋友 péng you — [xem EN] Friend"
+        "body": "· 南边 nán bian (Nam Biên) — phía nam\n· 难 nán (Nan) — khó, gian nan\n· 呢 ne (Ni) — trợ từ ngữ khí (hỏi lại / tiếp diễn)\n· 能 Néng (Năng) — có thể, được; năng lực\n· 你 nǐ (Nễ) — bạn, ngươi\n· 你们 nǐ men (Nễ Môn) — các bạn (số nhiều)\n· 年 Nián (Niên) — năm\n· 您 nín (Nâm) — ngài (bạn - kính ngữ)\n· 牛奶 niú nǎi (Ngưu Nãi) — sữa bò\n· 女 nǚ (Nữ) — nữ, phụ nữ, con gái\n· 女儿 nǚ ér (Nữ Nhi) — con gái\n· 女孩儿 nǚ hái r (Nữ Hài Nhi) — biến thể er hoá của 女孩[nu:3 hai2]\n· 女朋友 nǚ péng you (Nữ Bằng Hữu) — bạn gái\n· 女人 nǚ rén (Nữ Nhân) — phụ nữ\n· 女生 nǚ shēng (Nữ Sinh) — nữ sinh\n· 旁边 páng biān (Bàng Biên) — bên; nơi liền kề\n· 跑 páo (Bào) — chạy\n· 朋友 péng you (Bằng Hữu) — bạn"
       },
       {
         "id": "hsk1-u16-family-s-grammar",
@@ -8644,27 +9268,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u16-family-w-南边",
         "title": "南边",
-        "body": "nán bian · [xem EN] South\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nam Biên\nphía nam",
         "teachesConcepts": [
           "hsk1-u16-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "南边",
-        "pinyin": "nán bian"
+        "pinyin": "nán bian",
+        "hanViet": "Nam Biên",
+        "meaningVi": "phía nam"
       },
       {
         "id": "hsk1-u16-family-w-难",
         "title": "难",
-        "body": "nán · [xem EN] Difficult\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nan\nkhó, gian nan\n💡 Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难.\nNét: Viết 又 bên trái (phẩy-gập → mác), rồi 隹 bên phải (phẩy → sổ → bốn ngang chen sổ). Mẹo: tay bên trái chộp con chim bên phải.",
         "hanzi": "难",
-        "pinyin": "nán"
+        "pinyin": "nán",
+        "hanViet": "Nan",
+        "mnemonic": "Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难.",
+        "strokeHint": "Viết 又 bên trái (phẩy-gập → mác), rồi 隹 bên phải (phẩy → sổ → bốn ngang chen sổ). Mẹo: tay bên trái chộp con chim bên phải.",
+        "meaningVi": "khó, gian nan"
       },
       {
         "id": "hsk1-u16-family-w-呢",
         "title": "呢",
-        "body": "ne · [xem EN] Particle indicating that a previously asked question is to be applied to the preceding word\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Ni\ntrợ từ ngữ khí (hỏi lại / tiếp diễn)\n💡 Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢.\nNét: Viết 口 bên trái trước (3 nét), rồi 尼 bên phải (尸: phẩy → sổ → ngang-gập-móc; rồi 匕: phẩy → sổ-cong-móc). Mẹo: miệng nói nhẹ, ni cô ngồi bên.",
         "hanzi": "呢",
-        "pinyin": "ne"
+        "pinyin": "ne",
+        "hanViet": "Ni",
+        "mnemonic": "Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢.",
+        "strokeHint": "Viết 口 bên trái trước (3 nét), rồi 尼 bên phải (尸: phẩy → sổ → ngang-gập-móc; rồi 匕: phẩy → sổ-cong-móc). Mẹo: miệng nói nhẹ, ni cô ngồi bên.",
+        "meaningVi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)"
       }
     ]
   },
@@ -8678,7 +9312,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u17-greetings-vocab"
         ],
-        "body": "· 票 piào — [xem EN] Ticket\n· 七 qī — [xem EN] Seven\n· 起 qǐ — [xem EN] To rise\n· 起床 qǐ chuáng — [xem EN] To get out of bed\n· 起来 qǐ lai — [xem EN] To stand up\n· 汽车 qì chē — [xem EN] Car\n· 前 qián — [xem EN] Front\n· 前边 qián bian — [xem EN] Front\n· 前天 qián tiān — [xem EN] The day before yesterday\n· 钱 Qián — [xem EN] Surname Qian\n· 钱包 qián bāo — [xem EN] Purse\n· 请 qǐng — [xem EN] To ask\n· 请假 qǐng jià — [xem EN] To request leave of absence\n· 请进 qǐng jìn — [xem EN] \"please come in\"\n· 请问 qǐng wèn — [xem EN] Excuse me\n· 请坐 qǐng zuò — [xem EN] Please\n· 球 qiú — [xem EN] Ball\n· 去 qù — [xem EN] To go"
+        "body": "· 票 piào (Phiếu) — vé, phiếu\n· 七 qī (Thất) — bảy, số 7\n· 起 qǐ (Khởi) — đứng dậy, nổi lên, khởi đầu\n· 起床 qǐ chuáng (Khởi Sàng) — thức dậy; ngủ dậy\n· 起来 qǐ lai (Khởi Lai) — đứng lên; thức dậy\n· 汽车 qì chē (Khí Xa) — xe hơi\n· 前 qián (Tiền) — phía trước; trước đây\n· 前边 qián bian (Tiền Biên) — phía trước\n· 前天 qián tiān (Tiền Thiên) — ngày hôm kia\n· 钱 Qián (Tiền) — tiền\n· 钱包 qián bāo (Tiền Bao) — ví\n· 请 qǐng (Thỉnh) — mời, xin (lịch sự)\n· 请假 qǐng jià (Thỉnh Giá) — xin nghỉ phép\n· 请进 qǐng jìn (Thỉnh Tiến) — \"mời vào\"\n· 请问 qǐng wèn (Thỉnh Vấn) — xin lỗi, cho tôi hỏi...?\n· 请坐 qǐng zuò (Thỉnh Toạ) — xin mời ngồi\n· 球 qiú (Cầu) — quả bóng; quả cầu\n· 去 qù (Khứ) — đi, đi đến"
       },
       {
         "id": "hsk1-u17-greetings-s-grammar",
@@ -8702,27 +9336,39 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u17-greetings-w-票",
         "title": "票",
-        "body": "piào · [xem EN] Ticket\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Phiếu\nvé, phiếu\n💡 Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票.\nNét: Viết phần trên 覀 (ngang → sổ → sổ → ngang...) trước, rồi 示 dưới (ngang → ngang → sổ-móc → chấm trái → chấm phải). Mẹo: bìa trên, bàn bày dưới.",
         "teachesConcepts": [
           "hsk1-u17-greetings-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "票",
-        "pinyin": "piào"
+        "pinyin": "piào",
+        "hanViet": "Phiếu",
+        "mnemonic": "Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票.",
+        "strokeHint": "Viết phần trên 覀 (ngang → sổ → sổ → ngang...) trước, rồi 示 dưới (ngang → ngang → sổ-móc → chấm trái → chấm phải). Mẹo: bìa trên, bàn bày dưới.",
+        "meaningVi": "vé, phiếu"
       },
       {
         "id": "hsk1-u17-greetings-w-七",
         "title": "七",
-        "body": "qī · [xem EN] Seven\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thất\nbảy, số 7\n💡 Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七.\nNét: Viết ngang → sổ-gập-móc (cắt chéo qua ngang rồi hất lên). Đúng 2 nét. Mẹo: gạch ngang, móc câu xiên qua.",
         "hanzi": "七",
-        "pinyin": "qī"
+        "pinyin": "qī",
+        "hanViet": "Thất",
+        "mnemonic": "Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七.",
+        "strokeHint": "Viết ngang → sổ-gập-móc (cắt chéo qua ngang rồi hất lên). Đúng 2 nét. Mẹo: gạch ngang, móc câu xiên qua.",
+        "meaningVi": "bảy, số 7"
       },
       {
         "id": "hsk1-u17-greetings-w-起",
         "title": "起",
-        "body": "qǐ · [xem EN] To rise\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Khởi\nđứng dậy, nổi lên, khởi đầu\n💡 Tự mình (己) cất bước chạy (走) lên → 'đứng dậy, khởi' = 起.\nNét: Viết 走 bao bên trái-dưới trước (土 → phẩy → ngang-mác), rồi 己 bên phải (gập → ngang → sổ-cong-móc). Mẹo: chạy mang theo chính mình → bật dậy.",
         "hanzi": "起",
-        "pinyin": "qǐ"
+        "pinyin": "qǐ",
+        "hanViet": "Khởi",
+        "mnemonic": "Tự mình (己) cất bước chạy (走) lên → 'đứng dậy, khởi' = 起.",
+        "strokeHint": "Viết 走 bao bên trái-dưới trước (土 → phẩy → ngang-mác), rồi 己 bên phải (gập → ngang → sổ-cong-móc). Mẹo: chạy mang theo chính mình → bật dậy.",
+        "meaningVi": "đứng dậy, nổi lên, khởi đầu"
       }
     ]
   },
@@ -8736,7 +9382,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u18-family-vocab"
         ],
-        "body": "· 去年 qù nián — [xem EN] Last year\n· 热 rè — [xem EN] To warm up\n· 人 rén — [xem EN] Person\n· 认识 rèn shi — [xem EN] To know\n· 认真 rèn zhēn — [xem EN] Conscientious\n· 日 Rì — [xem EN] Abbr. for 本\n· 日期 rì qī — [xem EN] Date\n· 肉 ròu — [xem EN] Meat\n· 三 Sān — [xem EN] Surname San\n· 山 Shān — [xem EN] Surname Shan\n· 商场 shāng chǎng — [xem EN] Shopping mall\n· 商店 shāng diàn — [xem EN] Store\n· 上 shǎng — [xem EN] Used in 上声\n· 上班 shàng bān — [xem EN] To go to work\n· 上边 shàng bian — [xem EN] The top\n· 上车 shàng chē — [xem EN] To get on or into\n· 上次 shàng cì — [xem EN] Last time\n· 上课 shàng kè — [xem EN] To go to class"
+        "body": "· 去年 qù nián (Khứ Niên) — năm ngoái\n· 热 rè (Nhiệt) — nóng, nhiệt\n· 人 rén (Nhân) — người\n· 认识 rèn shi (Nhận Thức) — biết\n· 认真 rèn zhēn (Nhận Chân) — tận tâm\n· 日 Rì (Nhật) — ngày; mặt trời\n· 日期 rì qī (Nhật Kỳ) — ngày tháng\n· 肉 ròu (Nhục) — thịt\n· 三 Sān (Tam) — ba (số 3)\n· 山 Shān (Sơn) — núi\n· 商场 shāng chǎng (Thương Trường) — trung tâm mua sắm\n· 商店 shāng diàn (Thương Điếm) — cửa hàng; tiệm\n· 上 shǎng (Thượng) — trên; lên\n· 上班 shàng bān (Thượng Ban) — đi làm\n· 上边 shàng bian (Thượng Biên) — phía trên\n· 上车 shàng chē (Thượng Xa) — lên (xe buýt, tàu, ô tô, v.v.)\n· 上次 shàng cì (Thượng Thứ) — lần trước\n· 上课 shàng kè (Thượng Khoá) — đi học"
       },
       {
         "id": "hsk1-u18-family-s-grammar",
@@ -8760,27 +9406,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u18-family-w-去年",
         "title": "去年",
-        "body": "qù nián · [xem EN] Last year\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Khứ Niên\nnăm ngoái",
         "teachesConcepts": [
           "hsk1-u18-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "去年",
-        "pinyin": "qù nián"
+        "pinyin": "qù nián",
+        "hanViet": "Khứ Niên",
+        "meaningVi": "năm ngoái"
       },
       {
         "id": "hsk1-u18-family-w-热",
         "title": "热",
-        "body": "rè · [xem EN] To warm up\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nhiệt\nnóng, nhiệt\n💡 Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热.\nNét: Phần trên viết 执 (cầm nắm), rồi bốn chấm lửa (灬) bên dưới, viết từ trái sang phải.",
         "hanzi": "热",
-        "pinyin": "rè"
+        "pinyin": "rè",
+        "hanViet": "Nhiệt",
+        "mnemonic": "Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热.",
+        "strokeHint": "Phần trên viết 执 (cầm nắm), rồi bốn chấm lửa (灬) bên dưới, viết từ trái sang phải.",
+        "meaningVi": "nóng, nhiệt"
       },
       {
         "id": "hsk1-u18-family-w-人",
         "title": "人",
-        "body": "rén · [xem EN] Person\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nhân\nngười\n💡 Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人.\nNét: Viết phẩy (nghiêng trái) trước, rồi mác (nghiêng phải) sau. Đúng 2 nét. Mẹo: chân trái trước, chân phải sau.",
         "hanzi": "人",
-        "pinyin": "rén"
+        "pinyin": "rén",
+        "hanViet": "Nhân",
+        "mnemonic": "Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人.",
+        "strokeHint": "Viết phẩy (nghiêng trái) trước, rồi mác (nghiêng phải) sau. Đúng 2 nét. Mẹo: chân trái trước, chân phải sau.",
+        "meaningVi": "người"
       }
     ]
   },
@@ -8794,7 +9450,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u19-numbers-vocab"
         ],
-        "body": "· 上网 shàng wǎng — [xem EN] To go online\n· 上午 shàng wǔ — [xem EN] Morning\n· 上学 shàng xué — [xem EN] To go to school\n· 少 shǎo — [xem EN] Few\n· 身上 shēn shang — [xem EN] On the body\n· 身体 shēn tǐ — [xem EN] The body\n· 什么 shén me — [xem EN] What?\n· 生病 shēng bìng — [xem EN] To fall ill\n· 生气 shēng qì — [xem EN] To get angry\n· 生日 shēng rì — [xem EN] Birthday\n· 十 shí — [xem EN] Ten\n· 时候 shí hou — [xem EN] Time\n· 时间 shí jiān — [xem EN] Time\n· 事 shì — [xem EN] Matter\n· 试 shì — [xem EN] To test\n· 是 shì — [xem EN] To be\n· 是不是 shì bù shì — [xem EN] Is or isn't\n· 手 shǒu — [xem EN] Hand"
+        "body": "· 上网 shàng wǎng (Thượng Võng) — lên mạng\n· 上午 shàng wǔ (Thượng Ngọ) — buổi sáng\n· 上学 shàng xué (Thượng Học) — đi học\n· 少 shǎo (Thiểu) — ít\n· 身上 shēn shang (Thân Thượng) — trên cơ thể\n· 身体 shēn tǐ (Thân Thể) — cơ thể\n· 什么 shén me (Thập Ma) — gì?\n· 生病 shēng bìng (Sinh Bệnh) — bị ốm\n· 生气 shēng qì (Sinh Khí) — nổi giận; tức giận\n· 生日 shēng rì (Sinh Nhật) — sinh nhật\n· 十 shí (Thập) — mười; trọn vẹn\n· 时候 shí hou (Thời Hậu) — thời gian\n· 时间 shí jiān (Thời Gian) — thời gian\n· 事 shì (Sự) — việc, sự việc\n· 试 shì (Thí) — thử, kiểm tra\n· 是 shì (Thị) — là, đúng, phải\n· 是不是 shì bù shì (Thị Bất Thị) — có phải hay không\n· 手 shǒu (Thủ) — tay, bàn tay"
       },
       {
         "id": "hsk1-u19-numbers-s-grammar",
@@ -8818,27 +9474,33 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u19-numbers-w-上网",
         "title": "上网",
-        "body": "shàng wǎng · [xem EN] To go online\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thượng Võng\nlên mạng",
         "teachesConcepts": [
           "hsk1-u19-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "上网",
-        "pinyin": "shàng wǎng"
+        "pinyin": "shàng wǎng",
+        "hanViet": "Thượng Võng",
+        "meaningVi": "lên mạng"
       },
       {
         "id": "hsk1-u19-numbers-w-上午",
         "title": "上午",
-        "body": "shàng wǔ · [xem EN] Morning\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thượng Ngọ\nbuổi sáng",
         "hanzi": "上午",
-        "pinyin": "shàng wǔ"
+        "pinyin": "shàng wǔ",
+        "hanViet": "Thượng Ngọ",
+        "meaningVi": "buổi sáng"
       },
       {
         "id": "hsk1-u19-numbers-w-上学",
         "title": "上学",
-        "body": "shàng xué · [xem EN] To go to school\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thượng Học\nđi học",
         "hanzi": "上学",
-        "pinyin": "shàng xué"
+        "pinyin": "shàng xué",
+        "hanViet": "Thượng Học",
+        "meaningVi": "đi học"
       }
     ]
   },
@@ -8852,7 +9514,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u20-numbers-vocab"
         ],
-        "body": "· 手机 shǒu jī — [xem EN] Cell phone\n· 书 Shū — [xem EN] Abbr. for 书经\n· 书包 shū bāo — [xem EN] Schoolbag\n· 书店 shū diàn — [xem EN] Bookstore\n· 树 shù — [xem EN] Tree\n· 谁 shéi — [xem EN] Who\n· 水 Shuǐ — [xem EN] Surname Shui\n· 水果 shuǐ guǒ — [xem EN] Fruit\n· 睡 shuì — [xem EN] To sleep\n· 睡觉 shuì jiào — [xem EN] To go to bed\n· 说 shuì — [xem EN] To persuade\n· 说话 shuō huà — [xem EN] To speak\n· 四 sì — [xem EN] Four\n· 送 sòng — [xem EN] To send\n· 岁 suì — [xem EN] Variant of 岁\n· 他 tā — [xem EN] He\n· 他们 tā men — [xem EN] They\n· 她 tā — [xem EN] She"
+        "body": "· 手机 shǒu jī (Thủ Cơ) — điện thoại di động\n· 书 Shū (Thư) — sách, viết\n· 书包 shū bāo (Thư Bao) — cặp sách\n· 书店 shū diàn (Thư Điếm) — nhà sách\n· 树 shù (Thụ) — cây, cây cối; trồng\n· 谁 shéi (Thuỳ) — ai (nghi vấn)\n· 水 Shuǐ (Thuỷ) — nước\n· 水果 shuǐ guǒ (Thuỷ Quả) — trái cây\n· 睡 shuì (Thuỵ) — ngủ\n· 睡觉 shuì jiào (Thuỵ Giác) — đi ngủ\n· 说 shuì (Thuyết) — nói, nói chuyện\n· 说话 shuō huà (Thuyết Thoại) — nói\n· 四 sì (Tứ) — bốn, số 4\n· 送 sòng (Tống) — giao, tặng, tiễn\n· 岁 suì (Tuế) — tuổi, năm tuổi\n· 他 tā (Tha) — anh ấy; cái khác\n· 他们 tā men (Tha Môn) — họ; bọn họ\n· 她 tā (Tha) — cô ấy (ngôi thứ ba, nữ)"
       },
       {
         "id": "hsk1-u20-numbers-s-grammar",
@@ -8876,27 +9538,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u20-numbers-w-手机",
         "title": "手机",
-        "body": "shǒu jī · [xem EN] Cell phone\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thủ Cơ\nđiện thoại di động",
         "teachesConcepts": [
           "hsk1-u20-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "手机",
-        "pinyin": "shǒu jī"
+        "pinyin": "shǒu jī",
+        "hanViet": "Thủ Cơ",
+        "meaningVi": "điện thoại di động"
       },
       {
         "id": "hsk1-u20-numbers-w-书",
         "title": "书",
-        "body": "Shū · [xem EN] Abbr. for 书经\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thư\nsách, viết\n💡 Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书.\nNét: Viết ngang-gập-móc, rồi nét sổ xuyên, nét ngang, cuối là chấm. Đúng 4 nét. Mẹo: bút lia, một chấm.",
         "hanzi": "书",
-        "pinyin": "Shū"
+        "pinyin": "Shū",
+        "hanViet": "Thư",
+        "mnemonic": "Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书.",
+        "strokeHint": "Viết ngang-gập-móc, rồi nét sổ xuyên, nét ngang, cuối là chấm. Đúng 4 nét. Mẹo: bút lia, một chấm.",
+        "meaningVi": "sách, viết"
       },
       {
         "id": "hsk1-u20-numbers-w-书包",
         "title": "书包",
-        "body": "shū bāo · [xem EN] Schoolbag\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thư Bao\ncặp sách",
         "hanzi": "书包",
-        "pinyin": "shū bāo"
+        "pinyin": "shū bāo",
+        "hanViet": "Thư Bao",
+        "meaningVi": "cặp sách"
       }
     ]
   },
@@ -8910,7 +9580,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u21-food-vocab"
         ],
-        "body": "· 她们 tā men — [xem EN] They\n· 太 tài — [xem EN] Highest\n· 天 tiān — [xem EN] Day\n· 天气 tiān qì — [xem EN] Weather\n· 听 yǐn — [xem EN] Smile\n· 听到 tīng dào — [xem EN] To hear\n· 听见 tīng jiàn — [xem EN] To hear\n· 听写 tīng xiě — [xem EN] \n· 同学 tóng xué — [xem EN] To study at the same school\n· 图书馆 tú shū guǎn — [xem EN] Library\n· 外 wài — [xem EN] Outside\n· 外边 wài bian — [xem EN] Outside\n· 外国 wài guó — [xem EN] Foreign\n· 外语 wài yǔ — [xem EN] Foreign language\n· 玩儿 wán r — [xem EN] To play\n· 晚 wǎn — [xem EN] Evening\n· 晚饭 wǎn fàn — [xem EN] Evening meal\n· 晚上 wǎn shang — [xem EN] Evening"
+        "body": "· 她们 tā men (Tha Môn) — họ; các cô ấy (nữ)\n· 太 tài (Thái) — quá, rất; to lớn\n· 天 tiān (Thiên) — trời, bầu trời; ngày\n· 天气 tiān qì (Thiên Khí) — thời tiết\n· 听 yǐn (Thính) — nghe\n· 听到 tīng dào (Thính Đáo) — nghe thấy\n· 听见 tīng jiàn (Thính Kiến) — nghe thấy\n· 听写 tīng xiě (Thính Tả) — viết chính tả; bài chính tả\n· 同学 tóng xué (Đồng Học) — học cùng trường\n· 图书馆 tú shū guǎn (Đồ Thư Quán) — thư viện\n· 外 wài (Ngoại) — ngoài, bên ngoài\n· 外边 wài bian (Ngoại Biên) — bên ngoài\n· 外国 wài guó (Ngoại Quốc) — nước ngoài\n· 外语 wài yǔ (Ngoại Ngữ) — ngôn ngữ nước ngoài\n· 玩儿 wán r (Ngoạn Nhi) — chơi\n· 晚 wǎn (Vãn) — muộn, tối; buổi tối\n· 晚饭 wǎn fàn (Vãn Phạn) — bữa tối\n· 晚上 wǎn shang (Vãn Thượng) — buổi tối"
       },
       {
         "id": "hsk1-u21-food-s-grammar",
@@ -8934,27 +9604,37 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u21-food-w-她们",
         "title": "她们",
-        "body": "tā men · [xem EN] They\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Tha Môn\nhọ; các cô ấy (nữ)",
         "teachesConcepts": [
           "hsk1-u21-food-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "她们",
-        "pinyin": "tā men"
+        "pinyin": "tā men",
+        "hanViet": "Tha Môn",
+        "meaningVi": "họ; các cô ấy (nữ)"
       },
       {
         "id": "hsk1-u21-food-w-太",
         "title": "太",
-        "body": "tài · [xem EN] Highest\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thái\nquá, rất; to lớn\n💡 Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.\nNét: Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to.",
         "hanzi": "太",
-        "pinyin": "tài"
+        "pinyin": "tài",
+        "hanViet": "Thái",
+        "mnemonic": "Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.",
+        "strokeHint": "Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to.",
+        "meaningVi": "quá, rất; to lớn"
       },
       {
         "id": "hsk1-u21-food-w-天",
         "title": "天",
-        "body": "tiān · [xem EN] Day\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Thiên\ntrời, bầu trời; ngày\n💡 Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.\nNét: Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới.",
         "hanzi": "天",
-        "pinyin": "tiān"
+        "pinyin": "tiān",
+        "hanViet": "Thiên",
+        "mnemonic": "Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.",
+        "strokeHint": "Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới.",
+        "meaningVi": "trời, bầu trời; ngày"
       }
     ]
   },
@@ -8968,7 +9648,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u22-numbers-vocab"
         ],
-        "body": "· 网上 wǎng shàng — [xem EN] Online\n· 网友 wǎng yǒu — [xem EN] Online friend\n· 忘 wàng — [xem EN] To forget\n· 忘记 wàng jì — [xem EN] To forget\n· 问 wèn — [xem EN] To ask\n· 我 wǒ — [xem EN] I\n· 我们 wǒ men — [xem EN] We\n· 五 wǔ — [xem EN] Five\n· 午饭 wǔ fàn — [xem EN] Lunch\n· 洗 xǐ — [xem EN] To wash\n· 洗手间 xǐ shǒu jiān — [xem EN] Toilet\n· 喜欢 xǐ huan — [xem EN] To like\n· 西 Xī — [xem EN] The West\n· 西边 xī biān — [xem EN] West\n· 下 xià — [xem EN] Down\n· 下班 xià bān — [xem EN] To finish work\n· 下边 xià bian — [xem EN] Under\n· 下车 xià chē — [xem EN] To get off or out of"
+        "body": "· 网上 wǎng shàng (Võng Thượng) — trực tuyến\n· 网友 wǎng yǒu (Võng Hữu) — bạn online\n· 忘 wàng (Vong) — quên\n· 忘记 wàng jì (Vong Ký) — quên\n· 问 wèn (Vấn) — hỏi, hỏi han\n· 我 wǒ (Ngã) — tôi\n· 我们 wǒ men (Ngã Môn) — chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi\n· 五 wǔ (Ngũ) — năm, số 5\n· 午饭 wǔ fàn (Ngọ Phạn) — bữa trưa\n· 洗 xǐ (Tẩy) — rửa, giặt, tắm rửa\n· 洗手间 xǐ shǒu jiān (Tẩy Thủ Gian) — nhà vệ sinh\n· 喜欢 xǐ huan (Hỉ Hoan) — thích; ưa thích\n· 西 Xī (Tây) — phía tây\n· 西边 xī biān (Tây Biên) — phía tây\n· 下 xià (Hạ) — dưới, xuống\n· 下班 xià bān (Hạ Ban) — tan làm\n· 下边 xià bian (Hạ Biên) — ở dưới\n· 下车 xià chē (Hạ Xa) — xuống (xe buýt, tàu, ô tô,...)"
       },
       {
         "id": "hsk1-u22-numbers-s-grammar",
@@ -8992,27 +9672,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u22-numbers-w-网上",
         "title": "网上",
-        "body": "wǎng shàng · [xem EN] Online\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Võng Thượng\ntrực tuyến",
         "teachesConcepts": [
           "hsk1-u22-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "网上",
-        "pinyin": "wǎng shàng"
+        "pinyin": "wǎng shàng",
+        "hanViet": "Võng Thượng",
+        "meaningVi": "trực tuyến"
       },
       {
         "id": "hsk1-u22-numbers-w-网友",
         "title": "网友",
-        "body": "wǎng yǒu · [xem EN] Online friend\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Võng Hữu\nbạn online",
         "hanzi": "网友",
-        "pinyin": "wǎng yǒu"
+        "pinyin": "wǎng yǒu",
+        "hanViet": "Võng Hữu",
+        "meaningVi": "bạn online"
       },
       {
         "id": "hsk1-u22-numbers-w-忘",
         "title": "忘",
-        "body": "wàng · [xem EN] To forget\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Vong\nquên\n💡 Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘.\nNét: Viết 亡 trên trước (chấm → ngang → nét gập), rồi 心 dưới (nét móc → ba chấm). Mẹo: mất trên, lòng dưới.",
         "hanzi": "忘",
-        "pinyin": "wàng"
+        "pinyin": "wàng",
+        "hanViet": "Vong",
+        "mnemonic": "Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘.",
+        "strokeHint": "Viết 亡 trên trước (chấm → ngang → nét gập), rồi 心 dưới (nét móc → ba chấm). Mẹo: mất trên, lòng dưới.",
+        "meaningVi": "quên"
       }
     ]
   },
@@ -9026,7 +9714,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u23-food-vocab"
         ],
-        "body": "· 下次 xià cì — [xem EN] Next time\n· 下课 xià kè — [xem EN] To finish class\n· 下午 xià wǔ — [xem EN] Afternoon\n· 下雨 xià yǔ — [xem EN] To rain\n· 先 xiān — [xem EN] Early\n· 先生 xiān sheng — [xem EN] Teacher\n· 现在 xiàn zài — [xem EN] Now\n· 想 xiǎng — [xem EN] To think\n· 小 xiǎo — [xem EN] Small\n· 小孩儿 xiǎo hái r — [xem EN] Erhua variant of 小孩\n· 小姐 xiǎo jie — [xem EN] Young lady\n· 小朋友 xiǎo péng yǒu — [xem EN] Child\n· 小时 xiǎo shí — [xem EN] Hour\n· 小学 xiǎo xué — [xem EN] Elementary school\n· 小学生 xiǎo xué shēng — [xem EN] Primary school student\n· 笑 xiào — [xem EN] Old variant of 笑\n· 写 xiě — [xem EN] To write\n· 谢谢 xiè xie — [xem EN] To thank"
+        "body": "· 下次 xià cì (Hạ Thứ) — lần tới\n· 下课 xià kè (Hạ Khoá) — tan học\n· 下午 xià wǔ (Hạ Ngọ) — buổi chiều\n· 下雨 xià yǔ (Hạ Vũ) — trời mưa\n· 先 xiān (Tiên) — trước, đầu tiên\n· 先生 xiān sheng (Tiên Sinh) — giáo viên\n· 现在 xiàn zài (Hiện Tại) — bây giờ\n· 想 xiǎng (Tưởng) — muốn, nghĩ, nhớ\n· 小 xiǎo (Tiểu) — nhỏ, bé\n· 小孩儿 xiǎo hái r (Tiểu Hài Nhi) — biến thể er hoá của 小孩[xiao3 hai2]\n· 小姐 xiǎo jie (Tiểu Tỉ) — cô gái\n· 小朋友 xiǎo péng yǒu (Tiểu Bằng Hữu) — trẻ em\n· 小时 xiǎo shí (Tiểu Thời) — giờ\n· 小学 xiǎo xué (Tiểu Học) — trường tiểu học; trường cấp một\n· 小学生 xiǎo xué shēng (Tiểu Học Sinh) — học sinh tiểu học\n· 笑 xiào (Tiếu) — cười\n· 写 xiě (Tả) — viết\n· 谢谢 xiè xie — cảm ơn"
       },
       {
         "id": "hsk1-u23-food-s-grammar",
@@ -9050,27 +9738,33 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u23-food-w-下次",
         "title": "下次",
-        "body": "xià cì · [xem EN] Next time\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hạ Thứ\nlần tới",
         "teachesConcepts": [
           "hsk1-u23-food-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "下次",
-        "pinyin": "xià cì"
+        "pinyin": "xià cì",
+        "hanViet": "Hạ Thứ",
+        "meaningVi": "lần tới"
       },
       {
         "id": "hsk1-u23-food-w-下课",
         "title": "下课",
-        "body": "xià kè · [xem EN] To finish class\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hạ Khoá\ntan học",
         "hanzi": "下课",
-        "pinyin": "xià kè"
+        "pinyin": "xià kè",
+        "hanViet": "Hạ Khoá",
+        "meaningVi": "tan học"
       },
       {
         "id": "hsk1-u23-food-w-下午",
         "title": "下午",
-        "body": "xià wǔ · [xem EN] Afternoon\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hạ Ngọ\nbuổi chiều",
         "hanzi": "下午",
-        "pinyin": "xià wǔ"
+        "pinyin": "xià wǔ",
+        "hanViet": "Hạ Ngọ",
+        "meaningVi": "buổi chiều"
       }
     ]
   },
@@ -9084,7 +9778,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u24-numbers-vocab"
         ],
-        "body": "· 新 Xīn — [xem EN] Abbr. for Xinjiang 疆 or Singapore 坡\n· 新年 xīn nián — [xem EN] New Year\n· 星期 xīng qī — [xem EN] Week\n· 星期日 Xīng qī rì — [xem EN] Sunday\n· 星期天 Xīng qī tiān — [xem EN] Sunday\n· 行 háng — [xem EN] Row\n· 休息 xiū xi — [xem EN] Rest\n· 学 xué — [xem EN] To learn\n· 学生 xué sheng — [xem EN] Student\n· 学习 xué xí — [xem EN] To learn\n· 学校 xué xiào — [xem EN] School\n· 学院 xué yuàn — [xem EN] College\n· 要 yāo — [xem EN] \n· 也 Yě — [xem EN] Surname Ye\n· 页 xié — [xem EN] Head\n· 爷爷 yé ye — [xem EN] \n· 一 yī — [xem EN] One\n· 一半 yī bàn — [xem EN] Half"
+        "body": "· 新 Xīn (Tân) — mới, mới mẻ\n· 新年 xīn nián (Tân Niên) — Năm mới\n· 星期 xīng qī (Tinh Kỳ) — tuần\n· 星期日 Xīng qī rì (Tinh Kỳ Nhật) — chủ nhật\n· 星期天 Xīng qī tiān (Tinh Kỳ Thiên) — Chủ Nhật\n· 行 háng (Hành) — đi, được; thực hành\n· 休息 xiū xi (Hưu Tức) — nghỉ\n· 学 xué (Học) — học\n· 学生 xué sheng (Học Sinh) — học sinh\n· 学习 xué xí (Học Tập) — học\n· 学校 xué xiào (Học Hiệu) — trường học\n· 学院 xué yuàn (Học Viện) — trường cao đẳng\n· 要 yāo (Yếu) — cần, muốn; quan trọng\n· 也 Yě (Dã) — cũng\n· 页 xié — đầu\n· 爷爷 yé ye — ông nội\n· 一 yī (Nhất) — một, số một\n· 一半 yī bàn (Nhất Bán) — một nửa"
       },
       {
         "id": "hsk1-u24-numbers-s-grammar",
@@ -9108,27 +9802,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u24-numbers-w-新",
         "title": "新",
-        "body": "Xīn · [xem EN] Abbr. for Xinjiang 疆 or Singapore 坡\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Tân\nmới, mới mẻ\n💡 Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新.\nNét: Viết phần trái 立 trên 木 (gồm 亲) trước, rồi 斤 bên phải. Mẹo: cây mới đốn bên trái, rìu bên phải.",
         "teachesConcepts": [
           "hsk1-u24-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "新",
-        "pinyin": "Xīn"
+        "pinyin": "Xīn",
+        "hanViet": "Tân",
+        "mnemonic": "Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新.",
+        "strokeHint": "Viết phần trái 立 trên 木 (gồm 亲) trước, rồi 斤 bên phải. Mẹo: cây mới đốn bên trái, rìu bên phải.",
+        "meaningVi": "mới, mới mẻ"
       },
       {
         "id": "hsk1-u24-numbers-w-新年",
         "title": "新年",
-        "body": "xīn nián · [xem EN] New Year\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Tân Niên\nNăm mới",
         "hanzi": "新年",
-        "pinyin": "xīn nián"
+        "pinyin": "xīn nián",
+        "hanViet": "Tân Niên",
+        "meaningVi": "Năm mới"
       },
       {
         "id": "hsk1-u24-numbers-w-星期",
         "title": "星期",
-        "body": "xīng qī · [xem EN] Week\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Tinh Kỳ\ntuần",
         "hanzi": "星期",
-        "pinyin": "xīng qī"
+        "pinyin": "xīng qī",
+        "hanViet": "Tinh Kỳ",
+        "meaningVi": "tuần"
       }
     ]
   },
@@ -9142,7 +9844,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u25-numbers-vocab"
         ],
-        "body": "· 一边 yī biān — [xem EN] One side\n· 一点儿 yī diǎn r — [xem EN] Erhua variant of 一点\n· 一会儿 yī huì r — [xem EN] A moment\n· 一块儿 yī kuài r — [xem EN] Erhua variant of 一块\n· 一起 yī qǐ — [xem EN] In the same place\n· 一下儿 yī xià r — [xem EN] Erhua variant of 一下\n· 一些 yī xiē — [xem EN] Some\n· 一样 yī yàng — [xem EN] Same\n· 衣服 yī fu — [xem EN] Clothes\n· 医生 yī shēng — [xem EN] Doctor\n· 医院 yī yuàn — [xem EN] Hospital\n· 用 yòng — [xem EN] To use\n· 有 yǒu — [xem EN] To have\n· 有的 yǒu de — [xem EN] \n· 有名 yǒu míng — [xem EN] Famous\n· 有时 yǒu shí — [xem EN] Sometimes\n· 有时候 yǒu shí hou — [xem EN] Sometimes\n· 有些 yǒu xiē — [xem EN] Some"
+        "body": "· 一边 yī biān (Nhất Biên) — một bên\n· 一点儿 yī diǎn r (Nhất Điểm Nhi) — biến thể er hoá của 一點|一点[yi1 dian3]\n· 一会儿 yī huì r (Nhất Hội Nhi) — một lúc\n· 一块儿 yī kuài r (Nhất Khối Nhi) — biến thể er hoá của 一塊|一块[yi1 kuai4]\n· 一起 yī qǐ (Nhất Khởi) — ở cùng một nơi\n· 一下儿 yī xià r (Nhất Hạ Nhi) — biến thể er hoá của 一下[yi1 xia4]\n· 一些 yī xiē (Nhất Ta) — một số\n· 一样 yī yàng (Nhất Dạng) — giống\n· 衣服 yī fu (Y Phục) — quần áo\n· 医生 yī shēng (Y Sinh) — bác sĩ\n· 医院 yī yuàn (Y Viện) — bệnh viện\n· 用 yòng (Dụng) — dùng; cần\n· 有 yǒu (Hữu) — có, sở hữu\n· 有的 yǒu de (Hữu Đích) — một số (người...)\n· 有名 yǒu míng (Hữu Danh) — nổi tiếng\n· 有时 yǒu shí (Hữu Thời) — đôi khi\n· 有时候 yǒu shí hou (Hữu Thời Hậu) — đôi khi\n· 有些 yǒu xiē (Hữu Ta) — một số"
       },
       {
         "id": "hsk1-u25-numbers-s-grammar",
@@ -9166,27 +9868,33 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u25-numbers-w-一边",
         "title": "一边",
-        "body": "yī biān · [xem EN] One side\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nhất Biên\nmột bên",
         "teachesConcepts": [
           "hsk1-u25-numbers-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "一边",
-        "pinyin": "yī biān"
+        "pinyin": "yī biān",
+        "hanViet": "Nhất Biên",
+        "meaningVi": "một bên"
       },
       {
         "id": "hsk1-u25-numbers-w-一点儿",
         "title": "一点儿",
-        "body": "yī diǎn r · [xem EN] Erhua variant of 一点\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nhất Điểm Nhi\nbiến thể er hoá của 一點|一点[yi1 dian3]",
         "hanzi": "一点儿",
-        "pinyin": "yī diǎn r"
+        "pinyin": "yī diǎn r",
+        "hanViet": "Nhất Điểm Nhi",
+        "meaningVi": "biến thể er hoá của 一點|一点[yi1 dian3]"
       },
       {
         "id": "hsk1-u25-numbers-w-一会儿",
         "title": "一会儿",
-        "body": "yī huì r · [xem EN] A moment\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Nhất Hội Nhi\nmột lúc",
         "hanzi": "一会儿",
-        "pinyin": "yī huì r"
+        "pinyin": "yī huì r",
+        "hanViet": "Nhất Hội Nhi",
+        "meaningVi": "một lúc"
       }
     ]
   },
@@ -9200,7 +9908,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u26-greetings-vocab"
         ],
-        "body": "· 有一些 yǒu yī xiē — [xem EN] Somewhat\n· 有用 yǒu yòng — [xem EN] Useful\n· 右 yòu — [xem EN] \n· 右边 yòu bian — [xem EN] Right side\n· 雨 yǔ — [xem EN] Rain\n· 元 Yuán — [xem EN] Surname Yuan\n· 远 yuǎn — [xem EN] Far\n· 月 yuè — [xem EN] Moon\n· 再 zài — [xem EN] Again\n· 再见 zài jiàn — [xem EN] Goodbye\n· 在 zài — [xem EN] To exist\n· 在家 zài jiā — [xem EN] To be at home\n· 早 zǎo — [xem EN] Early\n· 早饭 zǎo fàn — [xem EN] Breakfast\n· 早上 zǎo shang — [xem EN] Early morning\n· 怎么 zěn me — [xem EN] How?\n· 站 zhàn — [xem EN] Station\n· 找 zhǎo — [xem EN] To try to find"
+        "body": "· 有一些 yǒu yī xiē (Hữu Nhất Ta) — một chút\n· 有用 yǒu yòng (Hữu Dụng) — hữu ích\n· 右 yòu (Hữu) — bên phải, phía phải\n· 右边 yòu bian (Hữu Biên) — bên phải\n· 雨 yǔ (Vũ) — mưa\n· 元 Yuán (Nguyên) — đồng tiền; khởi đầu, gốc\n· 远 yuǎn (Viễn) — xa, xa xôi\n· 月 yuè (Nguyệt) — trăng; tháng\n· 再 zài (Tái) — lại, lần nữa\n· 再见 zài jiàn (Tái Kiến) — tạm biệt\n· 在 zài (Tại) — ở, tại; đang\n· 在家 zài jiā (Tại Gia) — ở nhà\n· 早 zǎo (Tảo) — sớm, buổi sáng\n· 早饭 zǎo fàn (Tảo Phạn) — bữa sáng\n· 早上 zǎo shang (Tảo Thượng) — buổi sáng sớm\n· 怎么 zěn me (Chẩm Ma) — như thế nào?\n· 站 zhàn (Trạm) — đứng; trạm, bến\n· 找 zhǎo (Trảo) — tìm, tìm kiếm"
       },
       {
         "id": "hsk1-u26-greetings-s-grammar",
@@ -9224,27 +9932,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u26-greetings-w-有一些",
         "title": "有一些",
-        "body": "yǒu yī xiē · [xem EN] Somewhat\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hữu Nhất Ta\nmột chút",
         "teachesConcepts": [
           "hsk1-u26-greetings-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "有一些",
-        "pinyin": "yǒu yī xiē"
+        "pinyin": "yǒu yī xiē",
+        "hanViet": "Hữu Nhất Ta",
+        "meaningVi": "một chút"
       },
       {
         "id": "hsk1-u26-greetings-w-有用",
         "title": "有用",
-        "body": "yǒu yòng · [xem EN] Useful\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hữu Dụng\nhữu ích",
         "hanzi": "有用",
-        "pinyin": "yǒu yòng"
+        "pinyin": "yǒu yòng",
+        "hanViet": "Hữu Dụng",
+        "meaningVi": "hữu ích"
       },
       {
         "id": "hsk1-u26-greetings-w-右",
         "title": "右",
-        "body": "yòu · [xem EN] \n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Hữu\nbên phải, phía phải\n💡 Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右.\nNét: Viết ngang → phẩy (tay) trước, rồi 口 dưới. Mẹo: tay đưa lên, miệng đón dưới.",
         "hanzi": "右",
-        "pinyin": "yòu"
+        "pinyin": "yòu",
+        "hanViet": "Hữu",
+        "mnemonic": "Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右.",
+        "strokeHint": "Viết ngang → phẩy (tay) trước, rồi 口 dưới. Mẹo: tay đưa lên, miệng đón dưới.",
+        "meaningVi": "bên phải, phía phải"
       }
     ]
   },
@@ -9258,7 +9974,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u27-time-vocab"
         ],
-        "body": "· 找到 zhǎo dào — [xem EN] To find\n· 这 zhè — [xem EN] \n· 这边 zhè biān — [xem EN] This side\n· 这儿 zhè r — [xem EN] Here\n· 这里 zhè lǐ — [xem EN] Variant of 这里\n· 这些 zhè xiē — [xem EN] These\n· 着 zhāo — [xem EN] \n· 真 zhēn — [xem EN] Really\n· 真的 zhēn de — [xem EN] Really\n· 正 zhēng — [xem EN] First month of the lunar year\n· 正在 zhèng zài — [xem EN] Just at\n· 知道 zhī dào — [xem EN] To know\n· 知识 zhī shi — [xem EN] Knowledge\n· 中 Zhōng — [xem EN] China\n· 中国 Zhōng guó — [xem EN] China\n· 中间 zhōng jiān — [xem EN] The middle\n· 中文 Zhōng wén — [xem EN] Chinese language\n· 中午 zhōng wǔ — [xem EN] Noon"
+        "body": "· 找到 zhǎo dào (Trảo Đáo) — tìm thấy\n· 这 zhè (Giá) — này, cái này\n· 这边 zhè biān (Giá Biên) — bên này\n· 这儿 zhè r (Giá Nhi) — ở đây\n· 这里 zhè lǐ (Giá Lý) — biến thể của 這裡|这里[zhe4 li3]\n· 这些 zhè xiē (Giá Ta) — những... này\n· 着 zhāo (Trước) — dính, chạm tới; (trợ từ tiếp diễn)\n· 真 zhēn (Chân) — thật, chân thật\n· 真的 zhēn de (Chân Đích) — thực sự; thật sự; quả thật\n· 正 zhēng (Chính) — ngay thẳng, chính, đúng\n· 正在 zhèng zài (Chính Tại) — đang ở (thời điểm đó)\n· 知道 zhī dào (Tri Đạo) — biết; nhận thức được\n· 知识 zhī shi (Tri Thức) — kiến thức\n· 中 Zhōng (Trung) — giữa, trung tâm; trung học\n· 中国 Zhōng guó (Trung Quốc) — Trung Quốc\n· 中间 zhōng jiān (Trung Gian) — ở giữa; bên trong\n· 中文 Zhōng wén (Trung Văn) — ngôn ngữ Trung Quốc\n· 中午 zhōng wǔ (Trung Ngọ) — buổi trưa"
       },
       {
         "id": "hsk1-u27-time-s-grammar",
@@ -9282,27 +9998,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u27-time-w-找到",
         "title": "找到",
-        "body": "zhǎo dào · [xem EN] To find\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Trảo Đáo\ntìm thấy",
         "teachesConcepts": [
           "hsk1-u27-time-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "找到",
-        "pinyin": "zhǎo dào"
+        "pinyin": "zhǎo dào",
+        "hanViet": "Trảo Đáo",
+        "meaningVi": "tìm thấy"
       },
       {
         "id": "hsk1-u27-time-w-这",
         "title": "这",
-        "body": "zhè · [xem EN] \n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Giá\nnày, cái này\n💡 Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这.\nNét: Viết 文 trước (chấm → ngang → phẩy → mác), rồi bộ 辶 bao dưới-trái (chấm → gập → mác kéo ngang). Mẹo: viết chữ trước, đường đi bọc sau.",
         "hanzi": "这",
-        "pinyin": "zhè"
+        "pinyin": "zhè",
+        "hanViet": "Giá",
+        "mnemonic": "Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这.",
+        "strokeHint": "Viết 文 trước (chấm → ngang → phẩy → mác), rồi bộ 辶 bao dưới-trái (chấm → gập → mác kéo ngang). Mẹo: viết chữ trước, đường đi bọc sau.",
+        "meaningVi": "này, cái này"
       },
       {
         "id": "hsk1-u27-time-w-这边",
         "title": "这边",
-        "body": "zhè biān · [xem EN] This side\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Giá Biên\nbên này",
         "hanzi": "这边",
-        "pinyin": "zhè biān"
+        "pinyin": "zhè biān",
+        "hanViet": "Giá Biên",
+        "meaningVi": "bên này"
       }
     ]
   },
@@ -9316,7 +10040,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u28-family-vocab"
         ],
-        "body": "· 中学 zhōng xué — [xem EN] Middle school\n· 中学生 zhōng xué shēng — [xem EN] Middle-school student\n· 重 chóng — [xem EN] To repeat\n· 重要 zhòng yào — [xem EN] Important\n· 住 zhù — [xem EN] To live\n· 准备 zhǔn bèi — [xem EN] Preparation\n· 桌子 zhuō zi — [xem EN] Table\n· 字 zì — [xem EN] Letter\n· 子 zǐ — [xem EN] Son\n· 走 zǒu — [xem EN] To walk\n· 走路 zǒu lù — [xem EN] To walk\n· 最 zuì — [xem EN] Variant of 最\n· 最好 zuì hǎo — [xem EN] Best\n· 最后 zuì hòu — [xem EN] Final\n· 昨天 zuó tiān — [xem EN] Yesterday\n· 左 Zuǒ — [xem EN] Surname Zuo\n· 左边 zuǒ bian — [xem EN] Left\n· 坐 Zuò — [xem EN] Surname Zuo"
+        "body": "· 中学 zhōng xué (Trung Học) — trường trung học\n· 中学生 zhōng xué shēng (Trung Học Sinh) — học sinh trung học\n· 重 chóng (Trọng) — nặng, hệ trọng\n· 重要 zhòng yào (Trọng Yếu) — quan trọng; đáng kể; chính yếu\n· 住 zhù (Trú) — ở, cư trú\n· 准备 zhǔn bèi (Chuẩn Bị) — sự chuẩn bị\n· 桌子 zhuō zi (Trác Tử) — bàn\n· 字 zì (Tự) — chữ, văn tự\n· 子 zǐ (Tử) — (hậu tố danh từ)\n· 走 zǒu (Tẩu) — đi, đi bộ, bước đi\n· 走路 zǒu lù (Tẩu Lộ) — đi bộ\n· 最 zuì (Tối) — nhất, cực nhất\n· 最好 zuì hǎo (Tối Hảo) — tốt nhất\n· 最后 zuì hòu (Tối Hậu) — cuối cùng\n· 昨天 zuó tiān (Tạc Thiên) — hôm qua\n· 左 Zuǒ (Tả) — bên trái\n· 左边 zuǒ bian (Tả Biên) — bên trái\n· 坐 Zuò (Toạ) — ngồi"
       },
       {
         "id": "hsk1-u28-family-s-grammar",
@@ -9340,27 +10064,35 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u28-family-w-中学",
         "title": "中学",
-        "body": "zhōng xué · [xem EN] Middle school\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Trung Học\ntrường trung học",
         "teachesConcepts": [
           "hsk1-u28-family-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "中学",
-        "pinyin": "zhōng xué"
+        "pinyin": "zhōng xué",
+        "hanViet": "Trung Học",
+        "meaningVi": "trường trung học"
       },
       {
         "id": "hsk1-u28-family-w-中学生",
         "title": "中学生",
-        "body": "zhōng xué shēng · [xem EN] Middle-school student\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Trung Học Sinh\nhọc sinh trung học",
         "hanzi": "中学生",
-        "pinyin": "zhōng xué shēng"
+        "pinyin": "zhōng xué shēng",
+        "hanViet": "Trung Học Sinh",
+        "meaningVi": "học sinh trung học"
       },
       {
         "id": "hsk1-u28-family-w-重",
         "title": "重",
-        "body": "chóng · [xem EN] To repeat\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Trọng\nnặng, hệ trọng\n💡 Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重.\nNét: Viết phẩy trên, rồi thân giữa nhiều ngang, cuối là ngang dài đáy. Mẹo: nghìn dặm chồng lên thành nặng.",
         "hanzi": "重",
-        "pinyin": "chóng"
+        "pinyin": "chóng",
+        "hanViet": "Trọng",
+        "mnemonic": "Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重.",
+        "strokeHint": "Viết phẩy trên, rồi thân giữa nhiều ngang, cuối là ngang dài đáy. Mẹo: nghìn dặm chồng lên thành nặng.",
+        "meaningVi": "nặng, hệ trọng"
       }
     ]
   },
@@ -9374,7 +10106,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u29-unit-29-vocab"
         ],
-        "body": "· 坐下 zuò xia — [xem EN] To sit down\n· 做 zuò — [xem EN] To make"
+        "body": "· 坐下 zuò xia (Toạ Hạ) — ngồi xuống\n· 做 zuò (Tố) — làm, chế biến"
       },
       {
         "id": "hsk1-u29-unit-29-s-grammar",
@@ -9398,20 +10130,26 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u29-unit-29-w-坐下",
         "title": "坐下",
-        "body": "zuò xia · [xem EN] To sit down\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Toạ Hạ\nngồi xuống",
         "teachesConcepts": [
           "hsk1-u29-unit-29-vocab",
           "hsk-pinyin-ready"
         ],
         "hanzi": "坐下",
-        "pinyin": "zuò xia"
+        "pinyin": "zuò xia",
+        "hanViet": "Toạ Hạ",
+        "meaningVi": "ngồi xuống"
       },
       {
         "id": "hsk1-u29-unit-29-w-做",
         "title": "做",
-        "body": "zuò · [xem EN] To make\n⚠ Nghĩa Việt cần Lap duyệt.",
+        "body": "Hán-Việt: Tố\nlàm, chế biến\n💡 Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做.\nNét: Viết 亻 bên trái, rồi 古 ở giữa (十 → 口), rồi 攵 bên phải. Mẹo: người + đồ cũ + tay gõ → ra sản phẩm.",
         "hanzi": "做",
-        "pinyin": "zuò"
+        "pinyin": "zuò",
+        "hanViet": "Tố",
+        "mnemonic": "Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做.",
+        "strokeHint": "Viết 亻 bên trái, rồi 古 ở giữa (十 → 口), rồi 攵 bên phải. Mẹo: người + đồ cũ + tay gõ → ra sản phẩm.",
+        "meaningVi": "làm, chế biến"
       }
     ]
   }

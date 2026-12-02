@@ -13,6 +13,7 @@ import { SpeakerButton } from '../ds/SpeakerButton'
 import { ToneGlyph } from '../ds/ToneGlyph'
 import { IconCheck } from '../ds/icons'
 import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGenderShortcut'
+import { HskLexiconRow } from '../ds/HskLexiconRow'
 import type { VoiceGender } from '../types/settings'
 
 export function LessonScreen() {
@@ -133,6 +134,19 @@ export function LessonScreen() {
                 </div>
               </div>
             </div>
+
+            {slide.hanzi && (slide.meaningVi || slide.hanViet) ? (
+              <section className="panel" data-testid="hsk-lexicon-panel">
+                <HskLexiconRow
+                  hanzi={slide.hanzi}
+                  pinyin={slide.pinyin}
+                  meaningVi={slide.meaningVi}
+                  hanViet={slide.hanViet}
+                  mnemonic={slide.mnemonic}
+                  strokeHint={slide.strokeHint}
+                />
+              </section>
+            ) : null}
 
             {slide.showToneChart ? (
               <>

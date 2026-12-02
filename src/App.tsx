@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { defaultFirstChapterId, isFreshLearner } from './lib/freshStart'
+import { assembleFullCatalog, loadHsk1Curriculum } from './data/chapters'
+import { registerHsk1Lessons } from './data/lessons'
 import { useGameStore } from './store/gameStore'
 import { useSettingsStore } from './store/settingsStore'
 import { MenuScreen } from './screens/MenuScreen'
@@ -20,6 +22,10 @@ export default function App() {
   const fontSize = useSettingsStore((s) => s.fontSize)
 
   useEffect(() => {
+    void loadHsk1Curriculum().then(({ chapters, lessons }) => {
+      registerHsk1Lessons(lessons)
+      useGameStore.setState({ chapters: assembleFullCatalog(chapters) })
+    })
     hydrate()
     hydrateSettings()
     const settings = useSettingsStore.getState()

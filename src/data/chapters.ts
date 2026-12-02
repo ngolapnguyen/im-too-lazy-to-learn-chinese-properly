@@ -3,12 +3,6 @@ import { applyAudioUrls } from '../lib/applyAudioUrls'
 import { CHAPTER_NODE_ORDER } from './nodeConcepts'
 import { reorderChapterNodes } from '../lib/curriculum'
 import { hskPlaceholderChapters } from './curriculum/hsk-placeholders'
-import {
-  hsk1Chapters,
-  hsk1NodeOrder,
-} from './curriculum/generated/hsk1-bundle'
-
-// intro content: see same file body below (chaptersRaw)
 import { introChaptersRaw } from './introChapters'
 
 function orderChapter(ch: Chapter, orderMap: Record<string, string[]>): Chapter {
@@ -21,7 +15,26 @@ const intro = introChaptersRaw.map((ch) => ({
   track: 'intro' as const,
 }))
 
-const hsk1 = hsk1Chapters.map((ch) => orderChapter(ch, hsk1NodeOrder))
+/** Small boot catalog; HSK units inserted after lazy load. */
+export const chaptersBoot: Chapter[] = applyAudioUrls([...intro, ...hskPlaceholderChapters])
 
-/** Intro + HSK 1 (generated) + locked placeholders. Lazy alternative: see `loadHskLevel1Chapters`. */
-export const chapters = applyAudioUrls([...intro, ...hsk1, ...hskPlaceholderChapters])
+export async function loadHsk1Curriculum(): Promise<{
+  chapters: Chapter[]
+  lessons: import('./lessons').ChapterLesson[]
+}> {
+  const { hsk1Chapters, hsk1NodeOrder, hsk1Lessons } = await import('./curriculum/generated/hsk1-bundle')
+  return {
+    chapters: hsk1Chapters.map((ch) => orderChapter(ch, hsk1NodeOrder)),
+    lessons: hsk1Lessons,
+  }
+}
+
+/** @deprecated use loadHsk1Curriculum */
+export async function loadHsk1Chapters(): Promise<Chapter[]> {
+  const { chapters } = await loadHsk1Curriculum()
+  return chapters
+}
+
+export function assembleFullCatalog(hsk1: Chapter[]): Chapter[] {
+  return applyAudioUrls([...intro, ...hsk1, ...hskPlaceholderChapters])
+}

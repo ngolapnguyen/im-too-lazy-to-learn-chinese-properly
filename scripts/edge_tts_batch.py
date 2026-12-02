@@ -70,7 +70,9 @@ async def run_batch(catalog_path: Path, audio_dir: Path, skip_existing: bool, co
     errors: list[tuple[str, str]] = []
 
     async def worker(entry: dict) -> None:
-        out_path = audio_dir / f"{entry['id']}.mp3"
+        subdir = (entry.get("subdir") or "").strip("/")
+        rel = f"{subdir}/{entry['id']}.mp3" if subdir else f"{entry['id']}.mp3"
+        out_path = audio_dir / rel
         async with sem:
             eid, err = await synthesize_one(entry, out_path, skip_existing)
             if err:
@@ -84,7 +86,14 @@ async def run_batch(catalog_path: Path, audio_dir: Path, skip_existing: bool, co
         "version": 1,
         "generatedAt": data.get("generatedAt"),
         "voices": data.get("voices"),
-        "files": {e["id"]: f"/audio/{e['id']}.mp3" for e in entries},
+        "files": {
+            e["id"]: (
+                f"/audio/{e['subdir'].strip('/')}/{e['id']}.mp3"
+                if (e.get("subdir") or "").strip("/")
+                else f"/audio/{e['id']}.mp3"
+            )
+            for e in entries
+        },
         "bySpeakText": {"female": {}, "male": {}},
         "byHanziRaw": {"female": {}, "male": {}},
     }

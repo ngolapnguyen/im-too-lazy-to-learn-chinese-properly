@@ -1,8 +1,18 @@
 import { test, expect } from '@playwright/test'
 
 test('HSK map shows level 1 unit and locked level 2', async ({ page }) => {
+  test.setTimeout(60_000)
   await page.goto('/')
-  await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
+  await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined', {
+    timeout: 45_000,
+  })
+  await page.waitForFunction(
+    () => {
+      const g = (window as unknown as { __game: { getState: () => { chapters: { id: string }[] } } }).__game.getState()
+      return g.chapters.some((c) => c.id.startsWith('hsk1-u'))
+    },
+    { timeout: 45_000 },
+  )
   const hsk2Index = await page.evaluate(() => {
     localStorage.setItem(
       'chinese-puzzle-settings-v2',

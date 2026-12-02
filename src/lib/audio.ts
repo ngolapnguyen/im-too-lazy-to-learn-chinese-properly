@@ -12,6 +12,14 @@ type Manifest = {
 
 const m = manifest as Manifest
 
+const audioBase = (import.meta.env.VITE_AUDIO_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+
+function withBase(url: string | undefined): string | undefined {
+  if (!url) return undefined
+  if (url.startsWith('http') || !audioBase) return url
+  return `${audioBase}${url}`
+}
+
 function activeVoice(): 'female' | 'male' {
   return useSettingsStore.getState().voiceGender ?? 'female'
 }
@@ -61,7 +69,7 @@ export function resolveAudioUrl(opts: {
   rawPinyin?: string
   label?: string
 }): string | undefined {
-  if (opts.audioUrl) return opts.audioUrl
+  if (opts.audioUrl) return withBase(opts.audioUrl)
   const speak =
     opts.hanzi ??
     (opts.label ? labelToSpeak(opts.label) : labelToSpeak(opts.pinyin ?? opts.rawPinyin ?? ''))
@@ -71,13 +79,13 @@ export function resolveAudioUrl(opts: {
   const bySpeak = voiceMap(m.bySpeakText)
   const maleId = `${id}__male`
   const files = m.files
-  return (
+  const pick =
     (activeVoice() === 'male' ? files[maleId] : undefined) ??
     files[id] ??
     (opts.hanzi && opts.rawPinyin ? byHanzi?.[`${opts.hanzi}|${opts.rawPinyin}`] : undefined) ??
     (opts.hanzi ? byHanzi?.[opts.hanzi] : undefined) ??
     bySpeak?.[speak]
-  )
+  return withBase(pick)
 }
 
 function volumeScale(): number {

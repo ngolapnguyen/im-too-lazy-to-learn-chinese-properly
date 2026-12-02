@@ -11,4 +11,5 @@ const level = process.argv[2] ?? '1'
 const llm = process.argv.includes('--llm')
 
 execSync(`npx tsx scripts/import-hsk30-vocabulary.ts ${level}`, { stdio: 'inherit' })
+execSync(`npx tsx scripts/enrich-hsk30-lexicon.ts ${level}`, { stdio: 'inherit' })
 execSync(`npx tsx scripts/build-hsk30-level.ts ${level}${llm ? ' --llm' : ''}`, { stdio: 'inherit' })
