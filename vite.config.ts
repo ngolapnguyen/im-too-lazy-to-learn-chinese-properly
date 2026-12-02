@@ -9,6 +9,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('curriculum/generated/hsk1-bundle')) return 'hsk1-curriculum'
+          if (id.includes('audioManifest.json')) return 'audio-manifest'
+          if (id.includes('strokes-bundle.json')) return 'hanzi-strokes'
+          if (id.includes('hsk30-l1-words.json')) return 'hsk-lexicon'
         },
       },
     },
@@ -16,5 +19,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.{test,spec}.ts', 'src/**/*.flow.test.ts'],
+    setupFiles: ['src/vitest.setup.ts'],
   },
 })

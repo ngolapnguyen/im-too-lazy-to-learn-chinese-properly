@@ -3,8 +3,17 @@ import type { Chapter, GameScreen, NodeAttemptRecord, PuzzleNode, ReviewItem, Sh
 import { chapterLessonComplete } from '../lib/freshStart'
 import { failMessageVi } from '../lib/gameLogic'
 import { defaultProgress, loadProgress, saveProgress } from '../lib/storage'
+import { loadPlayerSave, commitPlayerSave } from '../lib/playerSave'
 import { chaptersBoot } from '../data/chapters'
-import { scheduleWordReview, seedFromHanzi } from '../db/reviewDb'
+import {
+  dueWordReviews,
+  gradeReviewCard,
+  persistGradedCard,
+  scheduleWordReview,
+  seedFromHanzi,
+  reviewDb,
+} from '../db/reviewDb'
+import { REVIEW_BOSS_CHAPTER, buildReviewNodeList } from '../lib/reviewSession'
 import { useSettingsStore } from './settingsStore'
 import { computeStars, nodeSegment } from '../lib/chapterFlow'
 import { shouldReduceMotion } from '../lib/motion'
@@ -43,6 +52,11 @@ export interface GameState {
   chapterStars: Record<string, number>
   /** Reserved hook for FSRS */
   masterySeed: Record<string, number>
+  reviewBossActive: boolean
+  reviewStreak: number
+  reviewSessionTotal: number
+  startReviewBoss: () => Promise<void>
+  finishReviewBoss: () => void
   selectChapter: (id: string) => void
   startChapter: () => void
   startChapterAt: (nodeIndex: number) => void
@@ -105,6 +119,9 @@ export const useGameStore = create<GameState>((set, get) => ({
   viewNodeIndex: null,
   nodeAttempts: {},
   masterySeed: {},
+  reviewBossActive: false,
+  reviewStreak: 0,
+  reviewSessionTotal: 0,
   menuIndex: 0,
   combatFx: { boss: 'idle', player: 'idle' },
   sessionAttempts: 0,
@@ -114,18 +131,26 @@ export const useGameStore = create<GameState>((set, get) => ({
   chapterStars: {},
 
   hydrate: () => {
-    const p = loadProgress()
-    if (!p) return
+    const bundle = loadPlayerSave()
+    const p = bundle.progress
+  const settings = useSettingsStore.getState()
     set({
       reviewQueue: p.reviewQueue,
       completedChapters: p.completedChapters,
       chapterStars: p.chapterStars ?? {},
+      nodeAttempts: bundle.nodeAttempts ?? {},
+      selectedChapterId: p.chapterId ? p.chapterId : get().selectedChapterId,
+      nodeIndex: p.chapterId ? p.nodeIndex : get().nodeIndex,
+      hp: p.chapterId ? p.hp : settings.hp,
+      combo: p.combo,
+      bossHp: p.bossHp ?? settings.bossHp,
+      bossRetries: p.bossRetries ?? 0,
     })
   },
 
   persist: () => {
     const s = get()
-    saveProgress({
+    const snapshot = {
       chapterId: s.selectedChapterId ?? '',
       nodeIndex: s.nodeIndex,
       hp: s.hp,
@@ -136,7 +161,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       completedChapters: s.completedChapters,
       chapterStars: s.chapterStars,
       lastPlayedAt: Date.now(),
-    })
+    }
+    commitPlayerSave({ progress: snapshot, nodeAttempts: s.nodeAttempts })
   },
 
   selectChapter: (id) => set({ selectedChapterId: id, menuIndex: 0 }),
@@ -308,6 +334,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   clearTimer: () => set({ timerStartedAt: null }),
 
   recordWrong: (node, kind) => {
+    if (get().reviewBossActive) return
     const item: ReviewItem = {
       nodeId: node.id,
       chapterId: node.chapterId,
@@ -324,7 +351,15 @@ export const useGameStore = create<GameState>((set, get) => ({
     const cur = get().currentNode()
     if (cur) {
       const hz = cur.prompt.hanzi
-      if (hz) {
+      if (hz && get().reviewBossActive) {
+        void (async () => {
+          const row = await reviewDb.words.get(hz)
+          if (row) {
+            const next = gradeReviewCard(row, true)
+            if (next) await persistGradedCard(next)
+          }
+        })()
+      } else if (hz) {
         void seedFromHanzi(hz, cur.chapterId)
         scheduleWordReview(hz, cur.chapterId, cur.id, true)
       }
@@ -341,6 +376,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
     set((s) => ({
       combo: s.combo + 1,
+      reviewStreak: s.reviewBossActive ? s.reviewStreak + 1 : s.reviewStreak,
       nodeResolved: true,
       explanationUnlocked: !boss,
       lastMessage: 'Chính xác! [Enter] tiếp',
@@ -351,6 +387,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         ? { boss: 'hit' as BossState, player: 'celebrate' }
         : { boss: 'idle', player: 'celebrate' },
     }))
+    get().persist()
     globalThis.setTimeout?.(() => {
       useGameStore.setState({ combatFx: { boss: 'idle', player: 'idle' } })
     }, 500)
@@ -419,8 +456,20 @@ export const useGameStore = create<GameState>((set, get) => ({
       }
       return next
     })
-    if (node.prompt.hanzi) scheduleWordReview(node.prompt.hanzi, node.chapterId, node.id, false)
+    if (get().reviewBossActive && node.prompt.hanzi) {
+      void (async () => {
+        const row = await reviewDb.words.get(node.prompt.hanzi!)
+        if (row) {
+          const next = gradeReviewCard(row, false)
+          if (next) await persistGradedCard(next)
+        }
+      })()
+      set({ reviewStreak: 0 })
+    } else if (node.prompt.hanzi) {
+      scheduleWordReview(node.prompt.hanzi, node.chapterId, node.id, false)
+    }
     get().recordWrong(node, kind)
+    get().persist()
     get().triggerShake()
     globalThis.setTimeout?.(() => {
       useGameStore.setState({
@@ -458,6 +507,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     if (nextIdx >= ch.nodes.length) {
+      if (ch.id === REVIEW_BOSS_CHAPTER) {
+        get().finishReviewBoss()
+        return true
+      }
       const acc = s.sessionAttempts > 0 ? s.sessionSuccesses / s.sessionAttempts : 1
       const stars = computeStars(s.hp, s.startSessionHp, acc)
       set({
@@ -483,6 +536,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         timerCarryMs: 0,
         combatFx: { boss: 'idle', player: 'idle' },
       })
+      get().persist()
       return true
     }
 
@@ -496,6 +550,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       timerCarryMs: 0,
       paused: false,
     })
+    get().persist()
     return true
   },
 
@@ -574,6 +629,59 @@ export const useGameStore = create<GameState>((set, get) => ({
     return node ? ch!.bossNodeIds.includes(node.id) : false
   },
 
+  startReviewBoss: async () => {
+    const cards = await dueWordReviews(20)
+    const nodes = buildReviewNodeList(cards)
+    if (!nodes.length) {
+      set({ lastMessage: 'Không có thẻ ôn hôm nay — chơi vài ải để bổ sung từ.', screen: 'menu' })
+      return
+    }
+    const chapter: Chapter = {
+      id: REVIEW_BOSS_CHAPTER,
+      phase: 1,
+      title: 'Review hôm nay',
+      mapLabel: 'Ôn FSRS',
+      theme: 'library',
+      description: 'Ôn từ đến hạn — không trừ HP.',
+      nodes,
+      warmupNodeIds: [],
+      bossNodeIds: [],
+      track: 'hsk',
+    }
+    useSettingsStore.getState().patch({ practiceMode: true })
+    set((s) => ({
+      chapters: [...s.chapters.filter((c) => c.id !== REVIEW_BOSS_CHAPTER), chapter],
+      selectedChapterId: REVIEW_BOSS_CHAPTER,
+      screen: 'review-boss',
+      nodeIndex: 0,
+      reviewBossActive: true,
+      reviewStreak: 0,
+      reviewSessionTotal: nodes.length,
+      hp: s.hp,
+      nodeResolved: false,
+      explanationOpen: false,
+      lastMessage: null,
+      timerStartedAt: Date.now(),
+      timerCarryMs: 0,
+      sessionAttempts: 0,
+      sessionSuccesses: 0,
+      sessionMissed: [],
+    }))
+  },
+
+  finishReviewBoss: () => {
+    const streak = get().reviewStreak
+    const total = get().reviewSessionTotal
+    useSettingsStore.getState().patch({ practiceMode: false })
+    set({
+      reviewBossActive: false,
+      screen: 'menu',
+      selectedChapterId: null,
+      lastMessage: `Xong ôn tập: ${total} thẻ · chuỗi cao nhất ${streak}.`,
+      nodeResolved: false,
+    })
+  },
+
   menuDown: (dir) => {
     const screen = get().screen
     const max =
@@ -589,3 +697,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     }))
   },
 }))
+
+if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_E2E === '1' && typeof window !== 'undefined') {
+  ;(window as unknown as { __game?: typeof useGameStore }).__game = useGameStore
+}

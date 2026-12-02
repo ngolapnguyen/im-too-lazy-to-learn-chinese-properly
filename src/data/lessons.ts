@@ -8,6 +8,31 @@ export interface LessonWarmup {
 
 import type { ConceptId } from './concepts'
 import { ch1InitialPairDrills } from './lessonInitialPairDrills'
+import { ch1RadicalDeck20 } from './introRadicalDeck'
+
+export interface LessonRadicalCard {
+  hanzi: string
+  pinyin: string
+  rawPinyin: string
+  hanViet?: string
+  meaningVi: string
+  mnemonic: string
+  examples: { hanzi: string; pinyin: string; meaningVi: string; radicalAt: number }[]
+}
+
+export interface LessonRadicalQuiz {
+  id: string
+  promptVi: string
+  correctHanzi: string
+  choices: { keyBinding: '1' | '2' | '3' | '4'; hanzi: string }[]
+}
+
+export interface LessonRadicalDeck {
+  id: string
+  title: string
+  cardsPerQuiz?: number
+  cards: LessonRadicalCard[]
+}
 
 export interface LessonMinimalPairDrill {
   id: string
@@ -37,6 +62,7 @@ export interface LessonSlide {
   body: string
   teachesConcepts?: (ConceptId | string)[]
   minimalPairDrills?: LessonMinimalPairDrill[]
+  radicalDeck?: LessonRadicalDeck
   hanzi?: string
   pinyin?: string
   meaningVi?: string
@@ -136,8 +162,7 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch1-s-structure',
         title: 'Cấu trúc chữ & bộ thủ là gì',
         teachesConcepts: ['char-structure', 'radicals-intro'],
-        body:
-          'Hầu hết chữ ghép từ ít nhất hai phần. Ba kiểu hay gặp: 左右 trái–phải (休：亻 + 木), 上下 trên–dưới (明：日 + 月), 包围 bọc ngoài (国：囗 + bên trong). Bộ thủ (radical) = phần gợi ý nghĩa hoặc âm — thường đứng trái hoặc trên. Ví dụ 氵 liên quan nước, 讠 liên quan lời. Ải sau sẽ bắt bạn nhận bộ và ghép bộ — học nét & cấu trúc trước để không “đoán mò”.',
+        body: 'Ba kiểu ghép thường gặp: trái–phải, trên–dưới, bọc ngoài. Bộ thủ gợi ý nghĩa — xem ví dụ 明 bên dưới.',
         hanzi: '明',
         pinyin: 'míng',
         radicalCompose: {
@@ -160,8 +185,8 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch1-s-radicals',
         title: '20 bộ thủ đầu (nhận diện)',
         teachesConcepts: ['radicals-20', 'visual-glyphs'],
-        body:
-          'Chữ Hán ghép từ bộ thủ (hình gợi nghĩa). Học nhận mặt: 人 người · 木 cây · 日 nhật · 月 nguyệt · 水 thủy · 火 hỏa · 土 thổ · 女 nữ · 子 tử · 口 khẩu · 目 mục · 手 thủ · 心 tâm · 口 miệng · 竹 trúc · 糸 mịch · 言 ngôn · 金 kim · 足 túc · 马 mã · 车 xa. Trong ải bạn gõ phím bộ theo thứ tự trái→phải.',
+        body: 'Một bộ mỗi thẻ: nghe, xem nét, rồi kiểm tra nhanh sau mỗi nhóm 5 bộ.',
+        radicalDeck: ch1RadicalDeck20,
       },
       {
         id: 'ch1-s7',
@@ -183,8 +208,10 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch1-s8',
         title: 'Ngữ pháp & dạng ải',
         teachesConcepts: ['grammar-svo', 'cloze-typing', 'token-reorder', 'syntax-hunt', 'tone-speaking', 'visual-glyphs', 'pinyin-typing', 'tone-audio'],
-        body:
-          'Trật tự SVO giống Việt (我喝水). Trong ải bạn còn gặp: gõ pinyin / điền ô trống · sắp từ · tìm từ sai · nhận mặt chữ · nói thanh — tất cả dùng phím 1–4 hoặc gõ, không cần chuột.',
+        body: 'Câu Trung thường SVO như tiếng Việt.',
+        hanzi: '我喝水',
+        pinyin: 'wǒ hē shuǐ',
+        meaningVi: 'Tôi uống nước.',
       },
     ],
   },
@@ -242,10 +269,16 @@ export const introLessons: ChapterLesson[] = [
       },
       {
         id: 'ch2-s4',
-        title: 'Bộ 人 木 日 月 水 火 土 女 子 口',
+        title: 'Ôn 10 bộ thủ cơ bản',
         teachesConcepts: ['radicals-20', 'radicals-intro', 'visual-glyphs', 'cloze-typing', 'syntax-hunt', 'hsk-pinyin-ready'],
-        body:
-          'Học nhận diện bộ: 人 người, 木 cây, 日 mặt trời, 月 trăng, 水 nước, 火 lửa, 土 đất, 女 nữ, 子 con, 口 miệng. Mỗi bộ có phím riêng trong trò.',
+        body: 'Ôn lại 10 bộ đầu — cùng thẻ tương tác như chương 1.',
+        radicalDeck: {
+          ...ch1RadicalDeck20,
+          id: 'ch2-radicals-10',
+          title: '10 bộ thủ — ôn',
+          cards: ch1RadicalDeck20.cards.slice(0, 10),
+          cardsPerQuiz: 5,
+        },
       },
       {
         id: 'ch2-s5',

@@ -20,7 +20,14 @@ async function bootPlaying(
         : { tutorialComplete: true, autoPlay: false, timerOn: false }
       localStorage.setItem(
         'chinese-puzzle-settings-v2',
-        JSON.stringify({ ...settings, tutorialComplete: true, autoPlay: false, timerOn: false }),
+        JSON.stringify({
+          ...settings,
+          tutorialComplete: true,
+          lessonsSeen: { 'ch1-zh-z-tones': true, ...(settings.lessonsSeen ?? {}) },
+          lessonSlideProgress: { 'ch1-zh-z-tones': 8, ...(settings.lessonSlideProgress ?? {}) },
+          autoPlay: false,
+          timerOn: false,
+        }),
       )
       game.setState({
         screen: scr,
@@ -36,7 +43,15 @@ async function bootPlaying(
     },
     { nodeIndex, screen },
   )
-  await page.waitForSelector('[data-testid="answer-area"]', { timeout: 15000 })
+  await page.waitForFunction(
+    () => {
+      const g = (window as unknown as { __game: { getState: () => { chapters: { id: string; nodes?: unknown[] }[] } } }).__game.getState()
+      const ch = g.chapters.find((c) => c.id === 'ch1-zh-z-tones')
+      return (ch?.nodes?.length ?? 0) > 5
+    },
+    { timeout: 60_000 },
+  )
+  await page.waitForSelector('[data-testid="answer-area"], [data-testid="quiz-body"]', { timeout: 25000 })
 }
 
 async function expectFullWidthAnswer(

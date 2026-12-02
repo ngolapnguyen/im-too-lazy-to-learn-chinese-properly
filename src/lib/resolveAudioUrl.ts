@@ -1,5 +1,5 @@
 import pinyinMap from './pinyinSpeakHanzi.json'
-import manifest from '../data/audioManifest.json'
+import { getAudioManifest } from './audioManifestLoader'
 import { makeAudioEntryId } from './audioId'
 
 type VoiceMap = Record<string, string>
@@ -9,7 +9,9 @@ type Manifest = {
   byHanziRaw: VoiceMap | { female: VoiceMap; male: VoiceMap }
 }
 
-const m = manifest as Manifest
+function manifest(): Manifest {
+  return getAudioManifest() as Manifest
+}
 
 function pickVoiceMap(field: Manifest['bySpeakText'] | Manifest['byHanziRaw']): VoiceMap {
   if (
@@ -24,8 +26,14 @@ function pickVoiceMap(field: Manifest['bySpeakText'] | Manifest['byHanziRaw']): 
   return field as VoiceMap
 }
 
-const bySpeakText = pickVoiceMap(m.bySpeakText)
-const byHanziRaw = pickVoiceMap(m.byHanziRaw)
+function maps() {
+  const m = manifest()
+  return {
+    bySpeakText: pickVoiceMap(m.bySpeakText),
+    byHanziRaw: pickVoiceMap(m.byHanziRaw),
+    files: m.files,
+  }
+}
 
 export function labelToSpeakText(label: string): string {
   if (/[\u4e00-\u9fff]/.test(label)) return label
@@ -51,8 +59,9 @@ export function resolveAudioUrl(opts: {
   const speak = opts.speakText ?? opts.hanzi ?? fromLabel ?? opts.pinyin ?? ''
   if (!speak) return undefined
   const rawKey = normalizeRaw(opts.rawPinyin)
+  const { files, byHanziRaw, bySpeakText } = maps()
   const id = makeAudioEntryId(speak, rawKey)
-  if (m.files[id]) return m.files[id]
+  if (files[id]) return files[id]
   if (opts.hanzi && rawKey && byHanziRaw[`${opts.hanzi}|${rawKey}`]) {
     return byHanziRaw[`${opts.hanzi}|${rawKey}`]
   }

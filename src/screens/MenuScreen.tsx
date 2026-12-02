@@ -18,6 +18,7 @@ export function MenuScreen() {
   const resumeFromSave = useGameStore((s) => s.resumeFromSave)
   const restartChapterFromScratch = useGameStore((s) => s.restartChapterFromScratch)
   const reviewCount = useGameStore((s) => s.reviewQueue.length)
+  const startReviewBoss = useGameStore((s) => s.startReviewBoss)
 
   const continueSub = useMemo(() => {
     const p = loadProgress()
@@ -57,8 +58,7 @@ export function MenuScreen() {
       sub: `${reviewCount || 0} thẻ trong hàng đợi · không HP`,
       key: 'R',
       action: () => {
-        patch({ practiceMode: true })
-        setScreen('chapter-select')
+        void startReviewBoss()
       },
     },
     {
@@ -91,8 +91,7 @@ export function MenuScreen() {
       }
       if (e.key === 'r' || e.key === 'R') {
         e.preventDefault()
-        patch({ practiceMode: true })
-        setScreen('chapter-select')
+        void startReviewBoss()
       }
       if (e.key === '?' || e.key === '/') {
         e.preventDefault()

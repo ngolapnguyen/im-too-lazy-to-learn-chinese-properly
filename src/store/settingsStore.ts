@@ -52,10 +52,15 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 
   markLessonSlideProgress: (chapterId, slideIndex) => {
     const prev = get().lessonSlideProgress[chapterId] ?? -1
-    if (slideIndex <= prev) return
-    const lessonSlideProgress = { ...get().lessonSlideProgress, [chapterId]: slideIndex }
+    const nextIdx = Math.max(prev, slideIndex)
+    if (nextIdx === prev) return
+    const lessonSlideProgress = { ...get().lessonSlideProgress, [chapterId]: nextIdx }
     get().patch({ lessonSlideProgress })
   },
 
   completeTutorial: () => get().patch({ tutorialComplete: true }),
 }))
+
+if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_E2E === '1' && typeof window !== 'undefined') {
+  ;(window as unknown as { __settings?: typeof useSettingsStore }).__settings = useSettingsStore
+}

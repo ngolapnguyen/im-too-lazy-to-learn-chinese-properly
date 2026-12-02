@@ -1,7 +1,8 @@
 import { DEFAULT_SETTINGS, type DifficultyPreset, type FontSize, type GameSettings } from '../types/settings'
 import { PRESET_HP, PRESET_MULTIPLIER } from './gameLogic'
+import { commitPlayerSave, loadPlayerSave } from './playerSave'
 
-const KEY = 'chinese-puzzle-settings-v2'
+export const SETTINGS_STORAGE_KEY = 'chinese-puzzle-settings-v2'
 
 type LegacyV1 = Partial<GameSettings> & {
   timerEnabled?: boolean
@@ -19,7 +20,7 @@ function fontScaleToSize(scale?: string): FontSize {
   return 'm'
 }
 
-function migrateRaw(raw: LegacyV1): GameSettings {
+export function migrateSettingsRaw(raw: LegacyV1): GameSettings {
   const base = { ...DEFAULT_SETTINGS, ...raw }
   const fontSize = base.fontSize ?? fontScaleToSize(raw.fontScale)
   const reducedMotion = base.reducedMotion ?? raw.reduceMotion ?? false
@@ -45,26 +46,18 @@ function migrateRaw(raw: LegacyV1): GameSettings {
 
 export function loadSettings(): GameSettings {
   try {
-    const rawV2 = localStorage.getItem(KEY)
-    if (rawV2) return migrateRaw(JSON.parse(rawV2) as LegacyV1)
-    const rawV1 = localStorage.getItem('chinese-puzzle-settings-v1')
-    if (rawV1) {
-      const next = migrateRaw(JSON.parse(rawV1) as LegacyV1)
-      saveSettings(next)
-      return next
-    }
-    return { ...DEFAULT_SETTINGS }
+    return loadPlayerSave().settings
   } catch {
     return { ...DEFAULT_SETTINGS }
   }
 }
 
 export function saveSettings(s: GameSettings): void {
-  localStorage.setItem(KEY, JSON.stringify(s))
+  commitPlayerSave({ settings: migrateSettingsRaw(s) })
 }
 
 export function applyDifficultyPreset(preset: DifficultyPreset): GameSettings {
-  const base = loadSettings()
+  const base = loadPlayerSave().settings
   const next: GameSettings = {
     ...base,
     difficulty: preset,

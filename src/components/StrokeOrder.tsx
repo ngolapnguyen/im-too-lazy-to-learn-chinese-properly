@@ -6,7 +6,7 @@ import {
   polylineLength,
   type HanziGraphicsRecord,
 } from '../lib/hanziGraphics'
-import { getHanziStrokes } from '../lib/hanziStrokesData'
+import { getHanziStrokes, preloadStrokesBundle } from '../lib/hanziStrokesData'
 import { DsButton } from '../ds/Button'
 
 const DUR: Record<'slow' | 'normal', number> = { slow: 1400, normal: 650 }
@@ -25,7 +25,11 @@ export function StrokeOrder({
   keyboardEnabled?: boolean
   className?: string
 }) {
-  const record = useMemo(() => getHanziStrokes(hanzi), [hanzi])
+  const [strokesReady, setStrokesReady] = useState(Boolean(getHanziStrokes(hanzi)))
+  const record = useMemo(() => getHanziStrokes(hanzi), [hanzi, strokesReady])
+  useEffect(() => {
+    void preloadStrokesBundle().then(() => setStrokesReady(true))
+  }, [hanzi])
   const reducedMotion = useSettingsStore((s) => s.reducedMotion)
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(!reducedMotion)

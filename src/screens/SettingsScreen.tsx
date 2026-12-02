@@ -5,6 +5,7 @@ import type { DifficultyPreset, FontSize, KeyStyle } from '../types/settings'
 import { DsButton } from '../ds/Button'
 import { DEFAULT_SETTINGS } from '../types/settings'
 import { PRESET_HP, PRESET_MULTIPLIER } from '../lib/gameLogic'
+import { ProgressSavePanel } from '../components/ProgressSavePanel'
 
 const DIFF_LABEL: Record<DifficultyPreset, string> = {
   easy: 'Dễ',
@@ -35,7 +36,7 @@ export function SettingsScreen() {
   }
 
   return (
-    <div className="screen">
+    <div className="screen is-fluid">
       <header className="hud">
         <div className="wrap hud-in">
           <div className="brand px">Cài đặt</div>
@@ -107,6 +108,8 @@ export function SettingsScreen() {
           />
         </section>
 
+        <ProgressSavePanel />
+
         <section className="stack">
           <h3 className="t-h3">Điều khiển</h3>
           <SettingToggle
@@ -141,8 +144,30 @@ export function SettingsScreen() {
 
       <footer className="dock">
         <div className="wrap dock-in">
-          <DsButton variant="ghost" onClick={() => patch(DEFAULT_SETTINGS)}>
-            Khôi phục mặc định
+          <DsButton
+            variant="ghost"
+            onClick={() =>
+              patch({
+                difficulty: DEFAULT_SETTINGS.difficulty,
+                fontSize: DEFAULT_SETTINGS.fontSize,
+                reducedMotion: DEFAULT_SETTINGS.reducedMotion,
+                toneColors: DEFAULT_SETTINGS.toneColors,
+                voiceVolume: DEFAULT_SETTINGS.voiceVolume,
+                voiceRate: DEFAULT_SETTINGS.voiceRate,
+                autoPlay: DEFAULT_SETTINGS.autoPlay,
+                keyStyle: DEFAULT_SETTINGS.keyStyle,
+                selectSubmits: DEFAULT_SETTINGS.selectSubmits,
+                timerOn: DEFAULT_SETTINGS.timerOn,
+                timeMultiplier: DEFAULT_SETTINGS.timeMultiplier,
+                hp: DEFAULT_SETTINGS.hp,
+                bossHp: DEFAULT_SETTINGS.bossHp,
+                showPinyinAfterMistake: DEFAULT_SETTINGS.showPinyinAfterMistake,
+                soundMuted: DEFAULT_SETTINGS.soundMuted,
+                voiceGender: DEFAULT_SETTINGS.voiceGender,
+              })
+            }
+          >
+            Khôi phục cài đặt mặc định
           </DsButton>
           <div className="grow" />
           <DsButton variant="ghost" onClick={() => setScreen('menu')} keyHint="Esc">

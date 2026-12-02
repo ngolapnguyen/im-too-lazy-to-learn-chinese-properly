@@ -19,6 +19,10 @@ body,
   align-items: stretch;
 }
 
+.screen.is-fluid [data-testid='content-column'] {
+  max-width: none;
+}
+
 [data-testid='content-column'] .stack,
 [data-testid='answer-area'] {
   width: 100%;

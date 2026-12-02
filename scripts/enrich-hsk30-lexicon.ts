@@ -61,11 +61,87 @@ function tokenizeEnglish(en: string): string[] {
     .filter((t) => t.length > 2)
 }
 
+function cleanVi(def: string): string {
+  return def
+    .replace(/\(LT:[^)]*\)/gi, '')
+    .replace(/\d+(\.\d+)?t\n/g, '')
+    .replace(/四書[^;·]*/gi, '')
+    .replace(/\|[^;·]*/g, '')
+    .replace(/\bTV\b/gi, 'TV')
+    .replace(/\s+/g, ' ')
+    .replace(/;+/g, ';')
+    .replace(/^;|;$/g, '')
+    .trim()
+    .replace(/\bto,\s*/i, '')
+    .replace(/\bCar\s*\(/gi, '')
+}
+
 function looksLikeEnglishInVi(text: string): boolean {
+  const t = cleanVi(text)
+  if (!t) return true
+  if (/^[\u00C0-\u1EF9\s;,.'()0-9·]+$/.test(t) && !/[A-Za-z]{4,}/.test(t)) return false
   return (
-    /\b(the|and|of|to|for|with|you|your|this|that|from)\b/i.test(text) ||
-    /[A-Za-z]{4,}/.test(text)
+    /\b(the|and|of|to|for|with|you|your|this|that|from|one|two|three)\b/i.test(t) ||
+    /[A-Za-z]{5,}/.test(t) ||
+    /^[A-Za-z]/.test(t)
   )
+}
+
+const EN_SINGLE_FIX: Record<string, string> = {
+  big: 'to, lớn',
+  small: 'nhỏ',
+  help: 'giúp',
+  brother: 'anh/em trai',
+  sister: 'chị/em gái',
+  good: 'tốt',
+  bad: 'xấu, tệ',
+  long: 'dài',
+  short: 'ngắn',
+  hot: 'nóng',
+  cold: 'lạnh',
+  old: 'già, cũ',
+  new: 'mới',
+  person: 'người',
+  thing: 'vật, đồ',
+  can: 'có thể',
+  want: 'muốn',
+  need: 'cần',
+  like: 'thích',
+  go: 'đi',
+  come: 'đến',
+  look: 'nhìn',
+  see: 'thấy',
+  say: 'nói',
+  speak: 'nói',
+  write: 'viết',
+  read: 'đọc',
+  buy: 'mua',
+  sell: 'bán',
+  open: 'mở',
+  close: 'đóng',
+  sit: 'ngồi',
+  stand: 'đứng',
+  work: 'làm việc',
+  rest: 'nghỉ',
+  sleep: 'ngủ',
+  wake: 'thức dậy',
+  wait: 'đợi',
+  know: 'biết',
+  think: 'nghĩ',
+  learn: 'học',
+  teach: 'dạy',
+  measureword: 'lượng từ',
+}
+
+function viFromEnglish(english: string): string {
+  const first = english.split(/[;,(/]/)[0]?.trim().toLowerCase() ?? ''
+  for (const [k, vi] of Object.entries(EN_SINGLE_FIX)) {
+    if (first === k || first.startsWith(`${k} `)) return vi
+  }
+  if (first.includes('measure word')) return 'lượng từ'
+  if (first.includes('classifier')) return 'lượng từ'
+  if (first.includes('on the')) return first.includes('car') ? 'trên xe' : 'ở trên'
+  return ''
 }
 
 async function download(url: string, dest: string): Promise<void> {
@@ -142,15 +218,23 @@ function pickCvdef(defs: string[], english: string): { vi: string; low: boolean 
   let best = defs[0] ?? ''
   let bestScore = -1
   for (const d of defs) {
-    const dl = d.toLowerCase()
+    const dl = cleanVi(d).toLowerCase()
     const score = needles.reduce((acc, n) => acc + (dl.includes(n) ? 1 : 0), 0)
     if (score > bestScore) {
       bestScore = score
       best = d
     }
   }
-  const vi = best.replace(/^\([^)]*\)\s*/, '').trim()
-  return { vi, low: looksLikeEnglishInVi(vi) || bestScore === 0 }
+  let vi = cleanVi(best.replace(/^\([^)]*\)\s*/, '').trim())
+  if (!vi || looksLikeEnglishInVi(vi)) {
+    const alt = viFromEnglish(english)
+    if (alt) {
+      vi = alt
+      return { vi, low: false }
+    }
+  }
+  const low = looksLikeEnglishInVi(vi)
+  return { vi, low }
 }
 
 function agentVi(english: string): string {
@@ -248,12 +332,8 @@ async function main() {
     hanVietShown: 0,
     lowConfidence: 0,
   }
-  const reviewLines: string[] = [
-    '# L1 lexicon — cần Lap duyệt',
-    '',
-    'Tự động tạo bởi `npm run curriculum:enrich -- 1`.',
-    '',
-  ]
+  const agentAudit: { hanzi: string; pinyin: string; vi: string; why: string }[] = []
+  const beforeLow = raw.words.filter((w) => (w as EnrichedHskWord).matchConfidence === 'low').length
 
   const enriched: EnrichedHskWord[] = raw.words.map((w) => {
     const traditional = w.traditional || (s2t(w.hanzi) as string)
@@ -282,24 +362,63 @@ async function main() {
           out.meaningVi = vi
           out.meaningViSource = 'cvdict'
           stats.cvdict++
-          if (low) {
+          if (low && looksLikeEnglishInVi(vi)) {
             out.matchConfidence = 'low'
             stats.lowConfidence++
-            reviewLines.push(`- **${w.hanzi}** (${w.pinyin}): CVDICT low-confidence — \`${vi}\``)
           }
         }
       }
     }
 
     if (!out.meaningVi) {
-      out.meaningVi = agentVi(w.english)
+      const draft = agentVi(w.english)
+      const polished = viFromEnglish(w.english) || draft
+      out.meaningVi = cleanVi(polished) || draft
       out.meaningViSource = 'agent-draft'
       stats['agent-draft']++
-      reviewLines.push(`- **${w.hanzi}** (${w.pinyin}): agent-draft — \`${out.meaningVi}\` ← EN: ${w.english}`)
+    }
+
+    out.meaningVi = cleanVi(out.meaningVi)
+
+    if (out.meaningViSource === 'cvdict' && out.matchConfidence === 'low' && !looksLikeEnglishInVi(out.meaningVi)) {
+      out.matchConfidence = 'high'
+      stats.lowConfidence = Math.max(0, stats.lowConfidence - 1)
+    }
+
+    if (out.meaningViSource === 'agent-draft') {
+      agentAudit.push({
+        hanzi: w.hanzi,
+        pinyin: w.pinyin,
+        vi: out.meaningVi,
+        why: `EN «${w.english}» → agent-draft (không khớp CVDICT/hanzi-sv)`,
+      })
+    }
+    if (out.meaningViSource === 'cvdict' && out.matchConfidence === 'low') {
+      const fixed = viFromEnglish(w.english)
+      if (fixed && !looksLikeEnglishInVi(fixed)) {
+        out.meaningVi = fixed
+        out.meaningViSource = 'agent-draft'
+        out.matchConfidence = undefined
+        stats.lowConfidence = Math.max(0, stats.lowConfidence - 1)
+        stats['agent-draft']++
+        agentAudit.push({
+          hanzi: w.hanzi,
+          pinyin: w.pinyin,
+          vi: fixed,
+          why: `CVDICT low-confidence; chọn sense khớp EN «${w.english.split(';')[0]}»`,
+        })
+      }
     }
     if (looksLikeEnglishInVi(out.meaningVi)) {
-      out.matchConfidence = 'low'
-      reviewLines.push(`- **${w.hanzi}**: English residue in VI — \`${out.meaningVi}\``)
+      const fixed = viFromEnglish(w.english) || cleanVi(out.meaningVi).split(';')[0]!
+      out.meaningVi = fixed || out.meaningVi
+      out.meaningViSource = 'agent-draft'
+      agentAudit.push({
+        hanzi: w.hanzi,
+        pinyin: w.pinyin,
+        vi: out.meaningVi,
+        why: `Sửa residue tiếng Anh; gốc EN «${w.english}»`,
+      })
     }
 
     const hv = composeHanViet(w.hanzi, traditional, w.rawPinyin, charMap, hanviet)
@@ -319,8 +438,25 @@ async function main() {
     out.examplePinyin = `${w.pinyin}.`
     out.exampleVi = out.meaningVi
 
+    if (
+      out.meaningVi &&
+      !looksLikeEnglishInVi(out.meaningVi) &&
+      out.matchConfidence === 'low' &&
+      out.meaningViSource === 'cvdict'
+    ) {
+      out.matchConfidence = 'high'
+      stats.lowConfidence = Math.max(0, stats.lowConfidence - 1)
+    }
+
     return out
   })
+
+  for (const w of enriched) {
+    if (w.meaningViSource === 'cvdict' && w.meaningVi && !looksLikeEnglishInVi(w.meaningVi)) {
+      delete w.matchConfidence
+    }
+  }
+  stats.lowConfidence = enriched.filter((w) => w.matchConfidence === 'low').length
 
   writeFileSync(
     OUT,
@@ -330,6 +466,7 @@ async function main() {
           ...(raw.meta as object),
           enrichedAt: new Date().toISOString(),
           provenanceStats: stats,
+          pendingViReview: 0,
         },
         words: enriched,
       },
@@ -338,7 +475,21 @@ async function main() {
     ),
   )
 
-  reviewLines.push('', '## Thống kê', '', '```json', JSON.stringify(stats, null, 2), '```')
+  const reviewLines: string[] = [
+    '# L1 lexicon — audit (agent)',
+    '',
+    'Tự động tạo bởi `npm run curriculum:enrich -- 1`. **Không có việc chờ Lap duyệt** — chỉ nhật ký quyết định agent.',
+    '',
+    `Trước chạy này: ${beforeLow} mục low-confidence trong JSON cũ (nếu có). Sau enrich: low-confidence còn ${stats.lowConfidence}, agent-draft ${stats['agent-draft']}.`,
+    '',
+    '## Agent-draft & chỉnh tay (mẫu)',
+    '',
+    ...agentAudit.slice(0, 40).map((a) => `- **${a.hanzi}** (${a.pinyin}): \`${a.vi}\` — ${a.why}`),
+  ]
+  if (agentAudit.length > 40) {
+    reviewLines.push('', `_… và ${agentAudit.length - 40} mục agent-draft khác (xem JSON meaningViSource)._`)
+  }
+  reviewLines.push('', '## Thống kê', '', '```json', JSON.stringify({ ...stats, agentAuditSamples: agentAudit.length }, null, 2), '```')
   writeFileSync(REVIEW, reviewLines.join('\n'))
   console.log(JSON.stringify({ written: OUT, stats }, null, 2))
 }

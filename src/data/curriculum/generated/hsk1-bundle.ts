@@ -4,11 +4,11 @@ import type { ChapterLesson } from '../../lessons'
 
 export const hsk1Meta = {
   "level": 1,
-  "generatedAt": "2026-12-02T15:05:07.515Z",
+  "generatedAt": "2026-12-02T16:50:21.217Z",
   "stats": {
     "words": 506,
     "units": 29,
-    "nodes": 283,
+    "nodes": 311,
     "clipsEstimate": 506
   },
   "llmUsed": false,
@@ -26,33 +26,75 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · Câu với 是 (thì là)",
     "warmupNodeIds": [
-      "hsk1-u01-numbers-n01"
+      "hsk1-u01-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u01-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u01-numbers-n01",
+        "id": "hsk1-u01-numbers-n00",
         "chapterId": "hsk1-u01-numbers",
-        "type": "STRICT_PINYIN_TYPING",
-        "timeLimitMs": 12000,
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
         "prompt": {
           "hanzi": "爱",
           "pinyin": "ài",
           "rawPinyin": "ai4",
-          "meaningVi": "yêu, yêu thương; thích",
-          "hanViet": "Ái",
-          "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.",
-          "strokeHint": "Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới."
+          "meaningVi": "yêu, yêu thương",
+          "hanViet": "Ái"
         },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "ài",
+            "hanzi": "爱",
+            "rawPinyin": "ai4",
+            "meaningVi": "yêu, yêu thương",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "bā",
+            "hanzi": "八",
+            "rawPinyin": "ba1",
+            "meaningVi": "tám, số 8",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "bà",
+            "hanzi": "爸",
+            "rawPinyin": "ba4",
+            "meaningVi": "bố, ba",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "bā",
+            "hanzi": "吧",
+            "rawPinyin": "ba1",
+            "meaningVi": "trợ từ ngữ khí (nhé, đi)",
+            "isCorrect": false
+          }
+        ],
         "explanation": {
-          "breakdown": "Hán-Việt: Ái · Ghi nhớ: Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱. · HSK 1: to love; to be fond of; to like",
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
           "examples": [
             {
               "hanzi": "爱",
               "pinyin": "ài",
-              "vi": "yêu, yêu thương; thích"
+              "vi": "yêu, yêu thương"
+            },
+            {
+              "hanzi": "八",
+              "pinyin": "bā",
+              "vi": "tám, số 8"
+            },
+            {
+              "hanzi": "爸",
+              "pinyin": "bà",
+              "vi": "bố, ba"
             }
           ]
         }
@@ -63,10 +105,35 @@ export const hsk1Chapters: Chapter[] = [
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
         "prompt": {
+          "hanzi": "爱",
+          "pinyin": "ài",
+          "rawPinyin": "ai4",
+          "meaningVi": "yêu, yêu thương",
+          "hanViet": "Ái",
+          "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.",
+          "strokeHint": "Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới."
+        },
+        "explanation": {
+          "breakdown": "Hán-Việt: Ái · Ghi nhớ: Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱. · HSK 1: to love; to be fond of; to like",
+          "examples": [
+            {
+              "hanzi": "爱",
+              "pinyin": "ài",
+              "vi": "yêu, yêu thương"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u01-numbers-n03",
+        "chapterId": "hsk1-u01-numbers",
+        "type": "STRICT_PINYIN_TYPING",
+        "timeLimitMs": 12000,
+        "prompt": {
           "hanzi": "爱好",
           "pinyin": "ài hào",
           "rawPinyin": "ai4hao4",
-          "meaningVi": "thích; đam mê; lấy làm thú vui; say mê",
+          "meaningVi": "thích",
           "hanViet": "Ái Hảo"
         },
         "explanation": {
@@ -75,13 +142,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "爱好",
               "pinyin": "ài hào",
-              "vi": "thích; đam mê; lấy làm thú vui; say mê"
+              "vi": "thích"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u01-numbers-n03",
+        "id": "hsk1-u01-numbers-n04",
         "chapterId": "hsk1-u01-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -106,7 +173,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u01-numbers-n04",
+        "id": "hsk1-u01-numbers-n05",
         "chapterId": "hsk1-u01-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -131,7 +198,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u01-numbers-n05",
+        "id": "hsk1-u01-numbers-n06",
         "chapterId": "hsk1-u01-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -139,7 +206,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爸爸",
           "pinyin": "bà ba",
           "rawPinyin": "ba4ba5",
-          "meaningVi": "cha; ba"
+          "meaningVi": "cha"
         },
         "explanation": {
           "breakdown": "HSK 1: (coll.) father; dad",
@@ -147,13 +214,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "爸爸",
               "pinyin": "bà ba",
-              "vi": "cha; ba"
+              "vi": "cha"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u01-numbers-n06",
+        "id": "hsk1-u01-numbers-n07",
         "chapterId": "hsk1-u01-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -178,7 +245,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u01-numbers-n07",
+        "id": "hsk1-u01-numbers-n08",
         "chapterId": "hsk1-u01-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -186,7 +253,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "白",
           "pinyin": "Bái",
           "rawPinyin": "Bai2",
-          "meaningVi": "trắng; rõ ràng",
+          "meaningVi": "trắng",
           "hanViet": "Bạch",
           "mnemonic": "Một tia nắng (丿) rọi lên mặt trời (日) → sáng loá đến 'trắng' tinh = 白."
         },
@@ -200,7 +267,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Bái",
           "answerRaw": "Bai2",
-          "translationVi": "trắng; rõ ràng"
+          "translationVi": "trắng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Bai",
@@ -208,7 +275,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u01-numbers-n08",
+        "id": "hsk1-u01-numbers-n09",
         "chapterId": "hsk1-u01-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -241,7 +308,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u01-numbers-n09",
+        "id": "hsk1-u01-numbers-n10",
         "chapterId": "hsk1-u01-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -279,7 +346,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "爱",
           "pinyin": "ài",
           "rawPinyin": "ai4",
-          "meaningVi": "yêu, yêu thương; thích",
+          "meaningVi": "yêu, yêu thương",
           "hanViet": "Ái",
           "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱."
         },
@@ -289,12 +356,12 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "爱",
               "pinyin": "ài",
-              "vi": "yêu, yêu thương; thích"
+              "vi": "yêu, yêu thương"
             },
             {
               "hanzi": "爱好",
               "pinyin": "ài hào",
-              "vi": "thích; đam mê; lấy làm thú vui; say mê"
+              "vi": "thích"
             },
             {
               "hanzi": "八",
@@ -316,14 +383,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · Câu hỏi với 吗",
     "warmupNodeIds": [
-      "hsk1-u02-family-n01"
+      "hsk1-u02-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u02-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u02-family-n01",
+        "id": "hsk1-u02-family-n00",
+        "chapterId": "hsk1-u02-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "北",
+          "pinyin": "běi",
+          "rawPinyin": "bei3",
+          "meaningVi": "hướng Bắc",
+          "hanViet": "Bắc"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "běi",
+            "hanzi": "北",
+            "rawPinyin": "bei3",
+            "meaningVi": "hướng Bắc",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "běn",
+            "hanzi": "本",
+            "rawPinyin": "ben3",
+            "meaningVi": "gốc",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Bǐ",
+            "hanzi": "比",
+            "rawPinyin": "Bi3",
+            "meaningVi": "so sánh, so với",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "Bié",
+            "hanzi": "别",
+            "rawPinyin": "Bie2",
+            "meaningVi": "khác",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "北",
+              "pinyin": "běi",
+              "vi": "hướng Bắc"
+            },
+            {
+              "hanzi": "本",
+              "pinyin": "běn",
+              "vi": "gốc"
+            },
+            {
+              "hanzi": "比",
+              "pinyin": "Bǐ",
+              "vi": "so sánh, so với"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u02-family-n02",
         "chapterId": "hsk1-u02-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -346,7 +480,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n02",
+        "id": "hsk1-u02-family-n03",
         "chapterId": "hsk1-u02-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -371,7 +505,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n03",
+        "id": "hsk1-u02-family-n04",
         "chapterId": "hsk1-u02-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -394,7 +528,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n04",
+        "id": "hsk1-u02-family-n05",
         "chapterId": "hsk1-u02-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -417,7 +551,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n05",
+        "id": "hsk1-u02-family-n06",
         "chapterId": "hsk1-u02-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -425,7 +559,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "本",
           "pinyin": "běn",
           "rawPinyin": "ben3",
-          "meaningVi": "gốc; quyển (sách)",
+          "meaningVi": "gốc",
           "hanViet": "Bản",
           "mnemonic": "Thêm một vạch (一) ngay phần rễ cây (木) để chỉ 'gốc' → cũng là lượng từ 'quyển' = 本.",
           "strokeHint": "Viết 木 trước (ngang → sổ → phẩy → mác), rồi vạch ngang ngắn ở gốc cuối cùng. Mẹo: vẽ cây rồi gạch dấu ở rễ."
@@ -436,13 +570,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "本",
               "pinyin": "běn",
-              "vi": "gốc; quyển (sách)"
+              "vi": "gốc"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u02-family-n06",
+        "id": "hsk1-u02-family-n07",
         "chapterId": "hsk1-u02-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -465,7 +599,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n07",
+        "id": "hsk1-u02-family-n08",
         "chapterId": "hsk1-u02-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -495,7 +629,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n08",
+        "id": "hsk1-u02-family-n09",
         "chapterId": "hsk1-u02-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -503,7 +637,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "别",
           "pinyin": "Bié",
           "rawPinyin": "Bie2",
-          "meaningVi": "khác; chia tách; chớ, đừng",
+          "meaningVi": "khác",
           "hanViet": "Biệt",
           "mnemonic": "Lấy dao (刂) cắt tách riêng (另) ra → 'khác, chia tách' = 别."
         },
@@ -517,7 +651,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Bié",
           "answerRaw": "Bie2",
-          "translationVi": "khác; chia tách; chớ, đừng"
+          "translationVi": "khác"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Bie",
@@ -525,7 +659,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u02-family-n09",
+        "id": "hsk1-u02-family-n10",
         "chapterId": "hsk1-u02-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -602,14 +736,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · Phủ định 不",
     "warmupNodeIds": [
-      "hsk1-u03-family-n01"
+      "hsk1-u03-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u03-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u03-family-n01",
+        "id": "hsk1-u03-family-n00",
+        "chapterId": "hsk1-u03-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "rawPinyin": "cha2",
+          "meaningVi": "trà, chè",
+          "hanViet": "Trà"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "chá",
+            "hanzi": "茶",
+            "rawPinyin": "cha2",
+            "meaningVi": "trà, chè",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "chā",
+            "hanzi": "差",
+            "rawPinyin": "cha1",
+            "meaningVi": "kém, thiếu",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Cháng",
+            "hanzi": "常",
+            "rawPinyin": "Chang2",
+            "meaningVi": "thường, hay",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "chàng",
+            "hanzi": "唱",
+            "rawPinyin": "chang4",
+            "meaningVi": "hát, xướng lên",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "茶",
+              "pinyin": "chá",
+              "vi": "trà, chè"
+            },
+            {
+              "hanzi": "差",
+              "pinyin": "chā",
+              "vi": "kém, thiếu"
+            },
+            {
+              "hanzi": "常",
+              "pinyin": "Cháng",
+              "vi": "thường, hay"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u03-family-n02",
         "chapterId": "hsk1-u03-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -634,7 +835,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u03-family-n02",
+        "id": "hsk1-u03-family-n03",
         "chapterId": "hsk1-u03-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -642,7 +843,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "差",
           "pinyin": "chā",
           "rawPinyin": "cha1",
-          "meaningVi": "kém, thiếu; sai lệch",
+          "meaningVi": "kém, thiếu",
           "hanViet": "Sai",
           "mnemonic": "Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.",
           "strokeHint": "Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới."
@@ -653,13 +854,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "差",
               "pinyin": "chā",
-              "vi": "kém, thiếu; sai lệch"
+              "vi": "kém, thiếu"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u03-family-n03",
+        "id": "hsk1-u03-family-n04",
         "chapterId": "hsk1-u03-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -667,7 +868,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "常",
           "pinyin": "Cháng",
           "rawPinyin": "Chang2",
-          "meaningVi": "thường, hay; bình thường",
+          "meaningVi": "thường, hay",
           "hanViet": "Thường",
           "mnemonic": "Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.",
           "strokeHint": "Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới."
@@ -678,13 +879,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "常",
               "pinyin": "Cháng",
-              "vi": "thường, hay; bình thường"
+              "vi": "thường, hay"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u03-family-n04",
+        "id": "hsk1-u03-family-n05",
         "chapterId": "hsk1-u03-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -706,7 +907,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u03-family-n05",
+        "id": "hsk1-u03-family-n06",
         "chapterId": "hsk1-u03-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -731,7 +932,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u03-family-n06",
+        "id": "hsk1-u03-family-n07",
         "chapterId": "hsk1-u03-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -754,7 +955,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u03-family-n07",
+        "id": "hsk1-u03-family-n08",
         "chapterId": "hsk1-u03-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -784,7 +985,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u03-family-n08",
+        "id": "hsk1-u03-family-n09",
         "chapterId": "hsk1-u03-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -817,7 +1018,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u03-family-n09",
+        "id": "hsk1-u03-family-n10",
         "chapterId": "hsk1-u03-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -825,7 +1026,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "车上",
           "pinyin": "chē shàng",
           "rawPinyin": "che1shang4",
-          "meaningVi": "trên xe",
+          "meaningVi": "xe ô tô",
           "hanViet": "Xa Thượng"
         },
         "cloze": {
@@ -842,7 +1043,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "chē",
           "answerRaw": "che1",
-          "translationVi": "trên xe"
+          "translationVi": "xe ô tô"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: Car",
@@ -873,12 +1074,12 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "差",
               "pinyin": "chā",
-              "vi": "kém, thiếu; sai lệch"
+              "vi": "kém, thiếu"
             },
             {
               "hanzi": "常",
               "pinyin": "Cháng",
-              "vi": "thường, hay; bình thường"
+              "vi": "thường, hay"
             }
           ]
         }
@@ -895,14 +1096,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · 很 + tính từ",
     "warmupNodeIds": [
-      "hsk1-u04-numbers-n01"
+      "hsk1-u04-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u04-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u04-numbers-n01",
+        "id": "hsk1-u04-numbers-n00",
+        "chapterId": "hsk1-u04-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "rawPinyin": "cong2",
+          "meaningVi": "từ",
+          "hanViet": "Tòng"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "cóng",
+            "hanzi": "从",
+            "rawPinyin": "cong2",
+            "meaningVi": "từ",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "Cuò",
+            "hanzi": "错",
+            "rawPinyin": "Cuo4",
+            "meaningVi": "sai, nhầm lẫn",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "dá",
+            "hanzi": "打",
+            "rawPinyin": "da2",
+            "meaningVi": "đánh, làm, gọi (điện)",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "dà",
+            "hanzi": "大",
+            "rawPinyin": "da4",
+            "meaningVi": "to, lớn",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "从",
+              "pinyin": "cóng",
+              "vi": "từ"
+            },
+            {
+              "hanzi": "错",
+              "pinyin": "Cuò",
+              "vi": "sai, nhầm lẫn"
+            },
+            {
+              "hanzi": "打",
+              "pinyin": "dá",
+              "vi": "đánh, làm, gọi (điện)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u04-numbers-n02",
         "chapterId": "hsk1-u04-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -910,7 +1178,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "从",
           "pinyin": "cóng",
           "rawPinyin": "cong2",
-          "meaningVi": "từ; theo, đi theo",
+          "meaningVi": "từ",
           "hanViet": "Tòng",
           "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.",
           "strokeHint": "Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau."
@@ -921,13 +1189,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "从",
               "pinyin": "cóng",
-              "vi": "từ; theo, đi theo"
+              "vi": "từ"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u04-numbers-n02",
+        "id": "hsk1-u04-numbers-n03",
         "chapterId": "hsk1-u04-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -952,7 +1220,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n03",
+        "id": "hsk1-u04-numbers-n04",
         "chapterId": "hsk1-u04-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -977,7 +1245,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n04",
+        "id": "hsk1-u04-numbers-n05",
         "chapterId": "hsk1-u04-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1000,7 +1268,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n05",
+        "id": "hsk1-u04-numbers-n06",
         "chapterId": "hsk1-u04-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1023,7 +1291,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n06",
+        "id": "hsk1-u04-numbers-n07",
         "chapterId": "hsk1-u04-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1046,7 +1314,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n07",
+        "id": "hsk1-u04-numbers-n08",
         "chapterId": "hsk1-u04-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1079,7 +1347,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n08",
+        "id": "hsk1-u04-numbers-n09",
         "chapterId": "hsk1-u04-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1109,7 +1377,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u04-numbers-n09",
+        "id": "hsk1-u04-numbers-n10",
         "chapterId": "hsk1-u04-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1117,7 +1385,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "大学",
           "pinyin": "Dà xué",
           "rawPinyin": "Da4xue2",
-          "meaningVi": "Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo",
+          "meaningVi": "Đại học, một trong Tứ thư",
           "hanViet": "Đại Học"
         },
         "cloze": {
@@ -1134,7 +1402,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Dà",
           "answerRaw": "Da4",
-          "translationVi": "Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo"
+          "translationVi": "Đại học, một trong Tứ thư"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: the Great Learning, one of the Four Books 四书 in Confucianism",
@@ -1150,7 +1418,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "从",
           "pinyin": "cóng",
           "rawPinyin": "cong2",
-          "meaningVi": "từ; theo, đi theo",
+          "meaningVi": "từ",
           "hanViet": "Tòng",
           "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从."
         },
@@ -1160,7 +1428,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "从",
               "pinyin": "cóng",
-              "vi": "từ; theo, đi theo"
+              "vi": "từ"
             },
             {
               "hanzi": "错",
@@ -1187,14 +1455,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · Số + lượng từ 个",
     "warmupNodeIds": [
-      "hsk1-u05-numbers-n01"
+      "hsk1-u05-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u05-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u05-numbers-n01",
+        "id": "hsk1-u05-numbers-n00",
+        "chapterId": "hsk1-u05-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "等",
+          "pinyin": "děng",
+          "rawPinyin": "deng3",
+          "meaningVi": "đợi, chờ; hạng, bằng nhau",
+          "hanViet": "Đẳng"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "děng",
+            "hanzi": "等",
+            "rawPinyin": "deng3",
+            "meaningVi": "đợi, chờ; hạng, bằng nhau",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "dì",
+            "hanzi": "弟",
+            "rawPinyin": "di4",
+            "meaningVi": "em trai, em",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "dì",
+            "hanzi": "第",
+            "rawPinyin": "di4",
+            "meaningVi": "thứ (đánh số thứ tự)",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "diǎn",
+            "hanzi": "点",
+            "rawPinyin": "dian3",
+            "meaningVi": "giờ",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "等",
+              "pinyin": "děng",
+              "vi": "đợi, chờ; hạng, bằng nhau"
+            },
+            {
+              "hanzi": "弟",
+              "pinyin": "dì",
+              "vi": "em trai, em"
+            },
+            {
+              "hanzi": "第",
+              "pinyin": "dì",
+              "vi": "thứ (đánh số thứ tự)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u05-numbers-n02",
         "chapterId": "hsk1-u05-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1219,7 +1554,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n02",
+        "id": "hsk1-u05-numbers-n03",
         "chapterId": "hsk1-u05-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1244,7 +1579,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n03",
+        "id": "hsk1-u05-numbers-n04",
         "chapterId": "hsk1-u05-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1266,7 +1601,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n04",
+        "id": "hsk1-u05-numbers-n05",
         "chapterId": "hsk1-u05-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1291,7 +1626,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n05",
+        "id": "hsk1-u05-numbers-n06",
         "chapterId": "hsk1-u05-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1314,7 +1649,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n06",
+        "id": "hsk1-u05-numbers-n07",
         "chapterId": "hsk1-u05-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1322,7 +1657,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "点",
           "pinyin": "diǎn",
           "rawPinyin": "dian3",
-          "meaningVi": "giờ; chấm điểm",
+          "meaningVi": "giờ",
           "hanViet": "Điểm",
           "mnemonic": "Thầy bói (占) hơ trên lửa (灬), tàn lửa rơi thành từng 'chấm' → điểm giờ = 点.",
           "strokeHint": "Viết 占 trên (卜: sổ → chấm; rồi 口), sau cùng 4 chấm lửa 灬 dưới đáy. Mẹo: quẻ bói trên, tàn lửa lấm tấm dưới."
@@ -1333,13 +1668,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "点",
               "pinyin": "diǎn",
-              "vi": "giờ; chấm điểm"
+              "vi": "giờ"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u05-numbers-n07",
+        "id": "hsk1-u05-numbers-n08",
         "chapterId": "hsk1-u05-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1369,7 +1704,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n08",
+        "id": "hsk1-u05-numbers-n09",
         "chapterId": "hsk1-u05-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1402,7 +1737,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u05-numbers-n09",
+        "id": "hsk1-u05-numbers-n10",
         "chapterId": "hsk1-u05-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1480,14 +1815,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · Câu hỏi 呢",
     "warmupNodeIds": [
-      "hsk1-u06-greetings-n01"
+      "hsk1-u06-greetings-n00"
     ],
     "bossNodeIds": [
       "hsk1-u06-greetings-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u06-greetings-n01",
+        "id": "hsk1-u06-greetings-n00",
+        "chapterId": "hsk1-u06-greetings",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "都",
+          "pinyin": "Dū",
+          "rawPinyin": "Du1",
+          "meaningVi": "đều, tất cả; thủ đô",
+          "hanViet": "Đô"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "Dū",
+            "hanzi": "都",
+            "rawPinyin": "Du1",
+            "meaningVi": "đều, tất cả; thủ đô",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "dòu",
+            "hanzi": "读",
+            "rawPinyin": "dou4",
+            "meaningVi": "đọc",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "duì",
+            "hanzi": "对",
+            "rawPinyin": "dui4",
+            "meaningVi": "đúng; đối với, đối diện",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "duō",
+            "hanzi": "多",
+            "rawPinyin": "duo1",
+            "meaningVi": "nhiều",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "都",
+              "pinyin": "Dū",
+              "vi": "đều, tất cả; thủ đô"
+            },
+            {
+              "hanzi": "读",
+              "pinyin": "dòu",
+              "vi": "đọc"
+            },
+            {
+              "hanzi": "对",
+              "pinyin": "duì",
+              "vi": "đúng; đối với, đối diện"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u06-greetings-n02",
         "chapterId": "hsk1-u06-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1512,7 +1914,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n02",
+        "id": "hsk1-u06-greetings-n03",
         "chapterId": "hsk1-u06-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1537,7 +1939,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n03",
+        "id": "hsk1-u06-greetings-n04",
         "chapterId": "hsk1-u06-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1560,7 +1962,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n04",
+        "id": "hsk1-u06-greetings-n05",
         "chapterId": "hsk1-u06-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1585,7 +1987,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n05",
+        "id": "hsk1-u06-greetings-n06",
         "chapterId": "hsk1-u06-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1593,7 +1995,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "对不起",
           "pinyin": "duì bu qǐ",
           "rawPinyin": "dui4bu5qi3",
-          "meaningVi": "Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ",
+          "meaningVi": "Tôi xin lỗi",
           "hanViet": "Đối Bất Khởi"
         },
         "explanation": {
@@ -1602,13 +2004,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "对不起",
               "pinyin": "duì bu qǐ",
-              "vi": "Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ"
+              "vi": "Tôi xin lỗi"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u06-greetings-n06",
+        "id": "hsk1-u06-greetings-n07",
         "chapterId": "hsk1-u06-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1633,7 +2035,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n07",
+        "id": "hsk1-u06-greetings-n08",
         "chapterId": "hsk1-u06-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1641,7 +2043,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "多少",
           "pinyin": "duō shǎo",
           "rawPinyin": "duo1shao3",
-          "meaningVi": "số lượng; mức độ",
+          "meaningVi": "số lượng",
           "hanViet": "Đa Thiểu"
         },
         "cloze": {
@@ -1658,7 +2060,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "duō",
           "answerRaw": "duo1",
-          "translationVi": "số lượng; mức độ"
+          "translationVi": "số lượng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: number",
@@ -1666,7 +2068,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n08",
+        "id": "hsk1-u06-greetings-n09",
         "chapterId": "hsk1-u06-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1696,7 +2098,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u06-greetings-n09",
+        "id": "hsk1-u06-greetings-n10",
         "chapterId": "hsk1-u06-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1774,14 +2176,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · 这 / 那",
     "warmupNodeIds": [
-      "hsk1-u07-family-n01"
+      "hsk1-u07-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u07-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u07-family-n01",
+        "id": "hsk1-u07-family-n00",
+        "chapterId": "hsk1-u07-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "分",
+          "pinyin": "fēn",
+          "rawPinyin": "fen1",
+          "meaningVi": "phút",
+          "hanViet": "Phân"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "fēn",
+            "hanzi": "分",
+            "rawPinyin": "fen1",
+            "meaningVi": "phút",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "fēng",
+            "hanzi": "风",
+            "rawPinyin": "feng1",
+            "meaningVi": "gió",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "gān",
+            "hanzi": "干",
+            "rawPinyin": "gan1",
+            "meaningVi": "già, cũ",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "Gāo",
+            "hanzi": "高",
+            "rawPinyin": "Gao1",
+            "meaningVi": "cao",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "分",
+              "pinyin": "fēn",
+              "vi": "phút"
+            },
+            {
+              "hanzi": "风",
+              "pinyin": "fēng",
+              "vi": "gió"
+            },
+            {
+              "hanzi": "干",
+              "pinyin": "gān",
+              "vi": "già, cũ"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u07-family-n02",
         "chapterId": "hsk1-u07-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1804,7 +2273,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u07-family-n02",
+        "id": "hsk1-u07-family-n03",
         "chapterId": "hsk1-u07-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1812,7 +2281,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "非常",
           "pinyin": "fēi cháng",
           "rawPinyin": "fei1chang2",
-          "meaningVi": "rất; thực sự",
+          "meaningVi": "rất",
           "hanViet": "Phi Thường"
         },
         "explanation": {
@@ -1821,13 +2290,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "非常",
               "pinyin": "fēi cháng",
-              "vi": "rất; thực sự"
+              "vi": "rất"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u07-family-n03",
+        "id": "hsk1-u07-family-n04",
         "chapterId": "hsk1-u07-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1835,7 +2304,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "分",
           "pinyin": "fēn",
           "rawPinyin": "fen1",
-          "meaningVi": "phút; chia ra",
+          "meaningVi": "phút",
           "hanViet": "Phân",
           "mnemonic": "Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.",
           "strokeHint": "Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới."
@@ -1846,13 +2315,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "分",
               "pinyin": "fēn",
-              "vi": "phút; chia ra"
+              "vi": "phút"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u07-family-n04",
+        "id": "hsk1-u07-family-n05",
         "chapterId": "hsk1-u07-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1877,7 +2346,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u07-family-n05",
+        "id": "hsk1-u07-family-n06",
         "chapterId": "hsk1-u07-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1885,7 +2354,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "干",
           "pinyin": "gān",
           "rawPinyin": "gan1",
-          "meaningVi": "làm; (gān) khô",
+          "meaningVi": "già, cũ",
           "hanViet": "Cán",
           "mnemonic": "Hai vạch ngang xuyên một sổ thẳng như cái cán công cụ → cầm lên mà 'làm' = 干.",
           "strokeHint": "Viết ngang trên (ngắn), ngang dưới (dài), rồi nét sổ thẳng giữa. Mẹo: cây sào hai mấu, cầm vào làm việc."
@@ -1896,13 +2365,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "干",
               "pinyin": "gān",
-              "vi": "làm; (gān) khô"
+              "vi": "già, cũ"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u07-family-n06",
+        "id": "hsk1-u07-family-n07",
         "chapterId": "hsk1-u07-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -1925,7 +2394,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u07-family-n07",
+        "id": "hsk1-u07-family-n08",
         "chapterId": "hsk1-u07-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1962,7 +2431,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u07-family-n08",
+        "id": "hsk1-u07-family-n09",
         "chapterId": "hsk1-u07-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -1992,7 +2461,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u07-family-n09",
+        "id": "hsk1-u07-family-n10",
         "chapterId": "hsk1-u07-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2047,12 +2516,12 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "非常",
               "pinyin": "fēi cháng",
-              "vi": "rất; thực sự"
+              "vi": "rất"
             },
             {
               "hanzi": "分",
               "pinyin": "fēn",
-              "vi": "phút; chia ra"
+              "vi": "phút"
             }
           ]
         }
@@ -2069,14 +2538,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · 有没有",
     "warmupNodeIds": [
-      "hsk1-u08-place-n01"
+      "hsk1-u08-place-n00"
     ],
     "bossNodeIds": [
       "hsk1-u08-place-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u08-place-n01",
+        "id": "hsk1-u08-place-n00",
+        "chapterId": "hsk1-u08-place",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "关",
+          "pinyin": "Guān",
+          "rawPinyin": "Guan1",
+          "meaningVi": "đóng (cửa); liên quan",
+          "hanViet": "Quan"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "Guān",
+            "hanzi": "关",
+            "rawPinyin": "Guan1",
+            "meaningVi": "đóng (cửa); liên quan",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "guì",
+            "hanzi": "贵",
+            "rawPinyin": "gui4",
+            "meaningVi": "đắt, mắc; quý giá",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Guó",
+            "hanzi": "国",
+            "rawPinyin": "Guo2",
+            "meaningVi": "nước, quốc gia",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "Guō",
+            "hanzi": "过",
+            "rawPinyin": "Guo1",
+            "meaningVi": "qua, vượt qua, trải qua",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "关",
+              "pinyin": "Guān",
+              "vi": "đóng (cửa); liên quan"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì",
+              "vi": "đắt, mắc; quý giá"
+            },
+            {
+              "hanzi": "国",
+              "pinyin": "Guó",
+              "vi": "nước, quốc gia"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u08-place-n02",
         "chapterId": "hsk1-u08-place",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2101,7 +2637,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n02",
+        "id": "hsk1-u08-place-n03",
         "chapterId": "hsk1-u08-place",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2124,7 +2660,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n03",
+        "id": "hsk1-u08-place-n04",
         "chapterId": "hsk1-u08-place",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2149,7 +2685,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n04",
+        "id": "hsk1-u08-place-n05",
         "chapterId": "hsk1-u08-place",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2174,7 +2710,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n05",
+        "id": "hsk1-u08-place-n06",
         "chapterId": "hsk1-u08-place",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2182,7 +2718,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "国家",
           "pinyin": "guó jiā",
           "rawPinyin": "guo2jia1",
-          "meaningVi": "quốc gia; dân tộc; nhà nước",
+          "meaningVi": "quốc gia",
           "hanViet": "Quốc Gia"
         },
         "explanation": {
@@ -2191,13 +2727,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "国家",
               "pinyin": "guó jiā",
-              "vi": "quốc gia; dân tộc; nhà nước"
+              "vi": "quốc gia"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u08-place-n06",
+        "id": "hsk1-u08-place-n07",
         "chapterId": "hsk1-u08-place",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2220,7 +2756,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n07",
+        "id": "hsk1-u08-place-n08",
         "chapterId": "hsk1-u08-place",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2250,7 +2786,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n08",
+        "id": "hsk1-u08-place-n09",
         "chapterId": "hsk1-u08-place",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2258,7 +2794,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "还",
           "pinyin": "Huán",
           "rawPinyin": "Huan2",
-          "meaningVi": "vẫn, còn; tạm được",
+          "meaningVi": "vẫn, còn",
           "hanViet": "Hoàn",
           "mnemonic": "Trên đường đi (辶), việc 'chưa' (不) xong nên 'vẫn còn' phải tiếp → 还."
         },
@@ -2272,7 +2808,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Huán",
           "answerRaw": "Huan2",
-          "translationVi": "vẫn, còn; tạm được"
+          "translationVi": "vẫn, còn"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Huan",
@@ -2280,7 +2816,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u08-place-n09",
+        "id": "hsk1-u08-place-n10",
         "chapterId": "hsk1-u08-place",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2358,14 +2894,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · 在 — ở / đang",
     "warmupNodeIds": [
-      "hsk1-u09-food-n01"
+      "hsk1-u09-food-n00"
     ],
     "bossNodeIds": [
       "hsk1-u09-food-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u09-food-n01",
+        "id": "hsk1-u09-food-n00",
+        "chapterId": "hsk1-u09-food",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "号",
+          "pinyin": "háo",
+          "rawPinyin": "hao2",
+          "meaningVi": "số hiệu",
+          "hanViet": "Hiệu"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "háo",
+            "hanzi": "号",
+            "rawPinyin": "hao2",
+            "meaningVi": "số hiệu",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "hē",
+            "hanzi": "喝",
+            "rawPinyin": "he1",
+            "meaningVi": "uống",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "hé",
+            "hanzi": "和",
+            "rawPinyin": "he2",
+            "meaningVi": "già, cũ",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "hěn",
+            "hanzi": "很",
+            "rawPinyin": "hen3",
+            "meaningVi": "rất",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "号",
+              "pinyin": "háo",
+              "vi": "số hiệu"
+            },
+            {
+              "hanzi": "喝",
+              "pinyin": "hē",
+              "vi": "uống"
+            },
+            {
+              "hanzi": "和",
+              "pinyin": "hé",
+              "vi": "già, cũ"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u09-food-n02",
         "chapterId": "hsk1-u09-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2373,7 +2976,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "号",
           "pinyin": "háo",
           "rawPinyin": "hao2",
-          "meaningVi": "số hiệu; hô gọi; ngày",
+          "meaningVi": "số hiệu",
           "hanViet": "Hiệu",
           "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.",
           "strokeHint": "Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới."
@@ -2384,13 +2987,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "号",
               "pinyin": "háo",
-              "vi": "số hiệu; hô gọi; ngày"
+              "vi": "số hiệu"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u09-food-n02",
+        "id": "hsk1-u09-food-n03",
         "chapterId": "hsk1-u09-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2415,7 +3018,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u09-food-n03",
+        "id": "hsk1-u09-food-n04",
         "chapterId": "hsk1-u09-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2423,7 +3026,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "和",
           "pinyin": "hé",
           "rawPinyin": "he2",
-          "meaningVi": "và, với; hoà thuận",
+          "meaningVi": "già, cũ",
           "hanViet": "Hoà",
           "mnemonic": "Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.",
           "strokeHint": "Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải."
@@ -2434,13 +3037,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "和",
               "pinyin": "hé",
-              "vi": "và, với; hoà thuận"
+              "vi": "già, cũ"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u09-food-n04",
+        "id": "hsk1-u09-food-n05",
         "chapterId": "hsk1-u09-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2465,7 +3068,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u09-food-n05",
+        "id": "hsk1-u09-food-n06",
         "chapterId": "hsk1-u09-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2490,7 +3093,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u09-food-n06",
+        "id": "hsk1-u09-food-n07",
         "chapterId": "hsk1-u09-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2498,7 +3101,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "后边",
           "pinyin": "hòu bian",
           "rawPinyin": "hou4bian5",
-          "meaningVi": "phía sau; đằng sau; phần cuối",
+          "meaningVi": "phía sau",
           "hanViet": "Hậu Biên"
         },
         "explanation": {
@@ -2507,13 +3110,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "后边",
               "pinyin": "hòu bian",
-              "vi": "phía sau; đằng sau; phần cuối"
+              "vi": "phía sau"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u09-food-n07",
+        "id": "hsk1-u09-food-n08",
         "chapterId": "hsk1-u09-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2546,7 +3149,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u09-food-n08",
+        "id": "hsk1-u09-food-n09",
         "chapterId": "hsk1-u09-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2554,7 +3157,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "花",
           "pinyin": "Huā",
           "rawPinyin": "Hua1",
-          "meaningVi": "hoa; tiêu xài; hoa mắt",
+          "meaningVi": "hoa",
           "hanViet": "Hoa",
           "mnemonic": "Cây cỏ (艹) trải qua biến hoá (化) bung nở → đoá 'hoa' = 花."
         },
@@ -2568,7 +3171,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "Huā",
           "answerRaw": "Hua1",
-          "translationVi": "hoa; tiêu xài; hoa mắt"
+          "translationVi": "hoa"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: surname Hua",
@@ -2576,7 +3179,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u09-food-n09",
+        "id": "hsk1-u09-food-n10",
         "chapterId": "hsk1-u09-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2614,7 +3217,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "号",
           "pinyin": "háo",
           "rawPinyin": "hao2",
-          "meaningVi": "số hiệu; hô gọi; ngày",
+          "meaningVi": "số hiệu",
           "hanViet": "Hiệu",
           "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号."
         },
@@ -2624,7 +3227,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "号",
               "pinyin": "háo",
-              "vi": "số hiệu; hô gọi; ngày"
+              "vi": "số hiệu"
             },
             {
               "hanzi": "喝",
@@ -2634,7 +3237,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "和",
               "pinyin": "hé",
-              "vi": "và, với; hoà thuận"
+              "vi": "già, cũ"
             }
           ]
         }
@@ -2651,14 +3254,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · 了 (hoàn thành)",
     "warmupNodeIds": [
-      "hsk1-u10-family-n01"
+      "hsk1-u10-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u10-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u10-family-n01",
+        "id": "hsk1-u10-family-n00",
+        "chapterId": "hsk1-u10-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "几",
+          "pinyin": "jī",
+          "rawPinyin": "ji1",
+          "meaningVi": "nhỏ",
+          "hanViet": "Kỷ"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "jī",
+            "hanzi": "几",
+            "rawPinyin": "ji1",
+            "meaningVi": "nhỏ",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "jì",
+            "hanzi": "记",
+            "rawPinyin": "ji4",
+            "meaningVi": "ghi, nhớ, ghi chép",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "jiā",
+            "hanzi": "家",
+            "rawPinyin": "jia1",
+            "meaningVi": "nhà, gia đình",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "jiān",
+            "hanzi": "间",
+            "rawPinyin": "jian1",
+            "meaningVi": "gian, phòng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "几",
+              "pinyin": "jī",
+              "vi": "nhỏ"
+            },
+            {
+              "hanzi": "记",
+              "pinyin": "jì",
+              "vi": "ghi, nhớ, ghi chép"
+            },
+            {
+              "hanzi": "家",
+              "pinyin": "jiā",
+              "vi": "nhà, gia đình"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u10-family-n02",
         "chapterId": "hsk1-u10-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2666,7 +3336,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "机场",
           "pinyin": "jī chǎng",
           "rawPinyin": "ji1chang3",
-          "meaningVi": "sân bay; phi trường",
+          "meaningVi": "sân bay",
           "hanViet": "Cơ Trường"
         },
         "explanation": {
@@ -2675,13 +3345,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "机场",
               "pinyin": "jī chǎng",
-              "vi": "sân bay; phi trường"
+              "vi": "sân bay"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u10-family-n02",
+        "id": "hsk1-u10-family-n03",
         "chapterId": "hsk1-u10-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2704,7 +3374,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u10-family-n03",
+        "id": "hsk1-u10-family-n04",
         "chapterId": "hsk1-u10-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2727,7 +3397,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u10-family-n04",
+        "id": "hsk1-u10-family-n05",
         "chapterId": "hsk1-u10-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2735,7 +3405,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "几",
           "pinyin": "jī",
           "rawPinyin": "ji1",
-          "meaningVi": "mấy, bao nhiêu",
+          "meaningVi": "nhỏ",
           "hanViet": "Kỷ",
           "mnemonic": "Hai nét như cái ghế con - hỏi 'mấy' cái → 几.",
           "strokeHint": "Viết phẩy trước, rồi gập-móc cong (横折弯钩). Đúng 2 nét. Mẹo: lưng ghế rồi chân ghế."
@@ -2746,13 +3416,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "几",
               "pinyin": "jī",
-              "vi": "mấy, bao nhiêu"
+              "vi": "nhỏ"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u10-family-n05",
+        "id": "hsk1-u10-family-n06",
         "chapterId": "hsk1-u10-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2777,7 +3447,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u10-family-n06",
+        "id": "hsk1-u10-family-n07",
         "chapterId": "hsk1-u10-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2800,7 +3470,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u10-family-n07",
+        "id": "hsk1-u10-family-n08",
         "chapterId": "hsk1-u10-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2833,7 +3503,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u10-family-n08",
+        "id": "hsk1-u10-family-n09",
         "chapterId": "hsk1-u10-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2863,7 +3533,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u10-family-n09",
+        "id": "hsk1-u10-family-n10",
         "chapterId": "hsk1-u10-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -2904,7 +3574,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "机场",
           "pinyin": "jī chǎng",
           "rawPinyin": "ji1chang3",
-          "meaningVi": "sân bay; phi trường",
+          "meaningVi": "sân bay",
           "hanViet": "Cơ Trường"
         },
         "explanation": {
@@ -2913,7 +3583,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "机场",
               "pinyin": "jī chǎng",
-              "vi": "sân bay; phi trường"
+              "vi": "sân bay"
             },
             {
               "hanzi": "机票",
@@ -2940,14 +3610,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · Câu với 是 (thì là)",
     "warmupNodeIds": [
-      "hsk1-u11-numbers-n01"
+      "hsk1-u11-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u11-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u11-numbers-n01",
+        "id": "hsk1-u11-numbers-n00",
+        "chapterId": "hsk1-u11-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "进",
+          "pinyin": "jìn",
+          "rawPinyin": "jin4",
+          "meaningVi": "vào, tiến vào",
+          "hanViet": "Tiến"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "jìn",
+            "hanzi": "进",
+            "rawPinyin": "jin4",
+            "meaningVi": "vào, tiến vào",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "jiǔ",
+            "hanzi": "九",
+            "rawPinyin": "jiu3",
+            "meaningVi": "chín, số 9",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "jiù",
+            "hanzi": "就",
+            "rawPinyin": "jiu4",
+            "meaningVi": "liền, ngay, thì",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "kāi",
+            "hanzi": "开",
+            "rawPinyin": "kai1",
+            "meaningVi": "mở, khai mở",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "进",
+              "pinyin": "jìn",
+              "vi": "vào, tiến vào"
+            },
+            {
+              "hanzi": "九",
+              "pinyin": "jiǔ",
+              "vi": "chín, số 9"
+            },
+            {
+              "hanzi": "就",
+              "pinyin": "jiù",
+              "vi": "liền, ngay, thì"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u11-numbers-n02",
         "chapterId": "hsk1-u11-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2969,7 +3706,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n02",
+        "id": "hsk1-u11-numbers-n03",
         "chapterId": "hsk1-u11-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -2992,7 +3729,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n03",
+        "id": "hsk1-u11-numbers-n04",
         "chapterId": "hsk1-u11-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3015,7 +3752,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n04",
+        "id": "hsk1-u11-numbers-n05",
         "chapterId": "hsk1-u11-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3040,7 +3777,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n05",
+        "id": "hsk1-u11-numbers-n06",
         "chapterId": "hsk1-u11-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3063,7 +3800,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n06",
+        "id": "hsk1-u11-numbers-n07",
         "chapterId": "hsk1-u11-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3086,7 +3823,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n07",
+        "id": "hsk1-u11-numbers-n08",
         "chapterId": "hsk1-u11-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3116,7 +3853,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n08",
+        "id": "hsk1-u11-numbers-n09",
         "chapterId": "hsk1-u11-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3124,7 +3861,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "就",
           "pinyin": "jiù",
           "rawPinyin": "jiu4",
-          "meaningVi": "liền, ngay, thì; thành tựu",
+          "meaningVi": "liền, ngay, thì",
           "hanViet": "Tựu",
           "mnemonic": "Dời tới kinh thành (京) cao thì lập tức (尤) nên việc → 'liền, ngay' = 就."
         },
@@ -3138,7 +3875,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jiù",
           "answerRaw": "jiu4",
-          "translationVi": "liền, ngay, thì; thành tựu"
+          "translationVi": "liền, ngay, thì"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: (after a suppositional clause) in that case; then",
@@ -3146,7 +3883,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u11-numbers-n09",
+        "id": "hsk1-u11-numbers-n10",
         "chapterId": "hsk1-u11-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3154,7 +3891,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "觉得",
           "pinyin": "jué de",
           "rawPinyin": "jue2de5",
-          "meaningVi": "nghĩ rằng ...; cảm thấy rằng ...",
+          "meaningVi": "nghĩ rằng ...",
           "hanViet": "Giác Đắc"
         },
         "cloze": {
@@ -3171,7 +3908,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "jué",
           "answerRaw": "jue2",
-          "translationVi": "nghĩ rằng ...; cảm thấy rằng ..."
+          "translationVi": "nghĩ rằng ..."
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to think that ...; to feel that ...",
@@ -3222,14 +3959,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · Câu hỏi với 吗",
     "warmupNodeIds": [
-      "hsk1-u12-family-n01"
+      "hsk1-u12-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u12-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u12-family-n01",
+        "id": "hsk1-u12-family-n00",
+        "chapterId": "hsk1-u12-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "渴",
+          "pinyin": "kě",
+          "rawPinyin": "ke3",
+          "meaningVi": "khát nước",
+          "hanViet": "Khát"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "kě",
+            "hanzi": "渴",
+            "rawPinyin": "ke3",
+            "meaningVi": "khát nước",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "kè",
+            "hanzi": "课",
+            "rawPinyin": "ke4",
+            "meaningVi": "bài học, tiết học",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "kǒu",
+            "hanzi": "口",
+            "rawPinyin": "kou3",
+            "meaningVi": "miệng",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "kuài",
+            "hanzi": "块",
+            "rawPinyin": "kuai4",
+            "meaningVi": "cục, miếng, đồng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "渴",
+              "pinyin": "kě",
+              "vi": "khát nước"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè",
+              "vi": "bài học, tiết học"
+            },
+            {
+              "hanzi": "口",
+              "pinyin": "kǒu",
+              "vi": "miệng"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u12-family-n02",
         "chapterId": "hsk1-u12-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3252,7 +4056,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u12-family-n02",
+        "id": "hsk1-u12-family-n03",
         "chapterId": "hsk1-u12-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3260,7 +4064,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "渴",
           "pinyin": "kě",
           "rawPinyin": "ke3",
-          "meaningVi": "khát nước; khao khát",
+          "meaningVi": "khát nước",
           "hanViet": "Khát",
           "mnemonic": "Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.",
           "strokeHint": "Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải."
@@ -3271,13 +4075,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "渴",
               "pinyin": "kě",
-              "vi": "khát nước; khao khát"
+              "vi": "khát nước"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u12-family-n03",
+        "id": "hsk1-u12-family-n04",
         "chapterId": "hsk1-u12-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3302,7 +4106,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u12-family-n04",
+        "id": "hsk1-u12-family-n05",
         "chapterId": "hsk1-u12-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3325,7 +4129,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u12-family-n05",
+        "id": "hsk1-u12-family-n06",
         "chapterId": "hsk1-u12-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3348,7 +4152,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u12-family-n06",
+        "id": "hsk1-u12-family-n07",
         "chapterId": "hsk1-u12-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3356,7 +4160,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "口",
           "pinyin": "kǒu",
           "rawPinyin": "kou3",
-          "meaningVi": "miệng; cửa, lối ra vào",
+          "meaningVi": "miệng",
           "hanViet": "Khẩu",
           "mnemonic": "Một ô vuông há ra - vừa là cái 'miệng', vừa là 'cửa, lối ra vào' = 口.",
           "strokeHint": "Sổ bên trái → ngang-gập (trên + phải) → ngang đáy đóng lại. Đúng 3 nét. Mẹo: dựng khung rồi đóng đáy."
@@ -3367,13 +4171,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "口",
               "pinyin": "kǒu",
-              "vi": "miệng; cửa, lối ra vào"
+              "vi": "miệng"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u12-family-n07",
+        "id": "hsk1-u12-family-n08",
         "chapterId": "hsk1-u12-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3403,7 +4207,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u12-family-n08",
+        "id": "hsk1-u12-family-n09",
         "chapterId": "hsk1-u12-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3411,7 +4215,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "快",
           "pinyin": "kuài",
           "rawPinyin": "kuai4",
-          "meaningVi": "nhanh; vui sướng",
+          "meaningVi": "nhanh",
           "hanViet": "Khoái",
           "mnemonic": "Tim (忄) đập dứt khoát (夬) → lòng phấn chấn, mọi việc trôi 'nhanh' = 快."
         },
@@ -3425,7 +4229,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "kuài",
           "answerRaw": "kuai4",
-          "translationVi": "nhanh; vui sướng"
+          "translationVi": "nhanh"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: rapid",
@@ -3433,7 +4237,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u12-family-n09",
+        "id": "hsk1-u12-family-n10",
         "chapterId": "hsk1-u12-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3485,7 +4289,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "渴",
               "pinyin": "kě",
-              "vi": "khát nước; khao khát"
+              "vi": "khát nước"
             },
             {
               "hanzi": "课",
@@ -3507,14 +4311,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · Phủ định 不",
     "warmupNodeIds": [
-      "hsk1-u13-numbers-n01"
+      "hsk1-u13-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u13-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u13-numbers-n01",
+        "id": "hsk1-u13-numbers-n00",
+        "chapterId": "hsk1-u13-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "两",
+          "pinyin": "liǎng",
+          "rawPinyin": "liang3",
+          "meaningVi": "hai",
+          "hanViet": "Lưỡng"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "liǎng",
+            "hanzi": "两",
+            "rawPinyin": "liang3",
+            "meaningVi": "hai",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "líng",
+            "hanzi": "零",
+            "rawPinyin": "ling2",
+            "meaningVi": "số không",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "liù",
+            "hanzi": "六",
+            "rawPinyin": "liu4",
+            "meaningVi": "sáu, số 6",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "Lóu",
+            "hanzi": "楼",
+            "rawPinyin": "Lou2",
+            "meaningVi": "toà nhà, lầu, tầng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "两",
+              "pinyin": "liǎng",
+              "vi": "hai"
+            },
+            {
+              "hanzi": "零",
+              "pinyin": "líng",
+              "vi": "số không"
+            },
+            {
+              "hanzi": "六",
+              "pinyin": "liù",
+              "vi": "sáu, số 6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u13-numbers-n02",
         "chapterId": "hsk1-u13-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3539,7 +4410,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n02",
+        "id": "hsk1-u13-numbers-n03",
         "chapterId": "hsk1-u13-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3547,7 +4418,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "零",
           "pinyin": "líng",
           "rawPinyin": "ling2",
-          "meaningVi": "số không; lẻ, vụn",
+          "meaningVi": "số không",
           "hanViet": "Linh",
           "mnemonic": "Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.",
           "strokeHint": "Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới."
@@ -3558,13 +4429,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "零",
               "pinyin": "líng",
-              "vi": "số không; lẻ, vụn"
+              "vi": "số không"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u13-numbers-n03",
+        "id": "hsk1-u13-numbers-n04",
         "chapterId": "hsk1-u13-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3589,7 +4460,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n04",
+        "id": "hsk1-u13-numbers-n05",
         "chapterId": "hsk1-u13-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3614,7 +4485,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n05",
+        "id": "hsk1-u13-numbers-n06",
         "chapterId": "hsk1-u13-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3637,7 +4508,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n06",
+        "id": "hsk1-u13-numbers-n07",
         "chapterId": "hsk1-u13-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3660,7 +4531,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n07",
+        "id": "hsk1-u13-numbers-n08",
         "chapterId": "hsk1-u13-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3690,7 +4561,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n08",
+        "id": "hsk1-u13-numbers-n09",
         "chapterId": "hsk1-u13-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3723,7 +4594,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u13-numbers-n09",
+        "id": "hsk1-u13-numbers-n10",
         "chapterId": "hsk1-u13-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3731,7 +4602,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "路上",
           "pinyin": "lù shang",
           "rawPinyin": "lu4shang5",
-          "meaningVi": "trên đường",
+          "meaningVi": "ở trên",
           "hanViet": "Lộ Thượng"
         },
         "cloze": {
@@ -3748,7 +4619,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "lù",
           "answerRaw": "lu4",
-          "translationVi": "trên đường"
+          "translationVi": "ở trên"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: on the road",
@@ -3779,7 +4650,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "零",
               "pinyin": "líng",
-              "vi": "số không; lẻ, vụn"
+              "vi": "số không"
             },
             {
               "hanzi": "六",
@@ -3801,14 +4672,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · 很 + tính từ",
     "warmupNodeIds": [
-      "hsk1-u14-family-n01"
+      "hsk1-u14-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u14-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u14-family-n01",
+        "id": "hsk1-u14-family-n00",
+        "chapterId": "hsk1-u14-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "rawPinyin": "mei2",
+          "meaningVi": "không có",
+          "hanViet": "Một"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "méi",
+            "hanzi": "没",
+            "rawPinyin": "mei2",
+            "meaningVi": "không có",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "mèi",
+            "hanzi": "妹",
+            "rawPinyin": "mei4",
+            "meaningVi": "em gái",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Mén",
+            "hanzi": "门",
+            "rawPinyin": "Men2",
+            "meaningVi": "cửa, cổng",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "men",
+            "hanzi": "们",
+            "rawPinyin": "men5",
+            "meaningVi": "(đuôi số nhiều)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "没",
+              "pinyin": "méi",
+              "vi": "không có"
+            },
+            {
+              "hanzi": "妹",
+              "pinyin": "mèi",
+              "vi": "em gái"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "Mén",
+              "vi": "cửa, cổng"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u14-family-n02",
         "chapterId": "hsk1-u14-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3816,7 +4754,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没",
           "pinyin": "méi",
           "rawPinyin": "mei2",
-          "meaningVi": "không có; chìm mất",
+          "meaningVi": "không có",
           "hanViet": "Một",
           "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.",
           "strokeHint": "Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất."
@@ -3827,13 +4765,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "没",
               "pinyin": "méi",
-              "vi": "không có; chìm mất"
+              "vi": "không có"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u14-family-n02",
+        "id": "hsk1-u14-family-n03",
         "chapterId": "hsk1-u14-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3856,7 +4794,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u14-family-n03",
+        "id": "hsk1-u14-family-n04",
         "chapterId": "hsk1-u14-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3864,7 +4802,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没什么",
           "pinyin": "méi shén me",
           "rawPinyin": "mei2shen2me5",
-          "meaningVi": "không sao; không có gì; đừng bận tâm",
+          "meaningVi": "không sao",
           "hanViet": "Một Thập Ma"
         },
         "explanation": {
@@ -3873,13 +4811,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "没什么",
               "pinyin": "méi shén me",
-              "vi": "không sao; không có gì; đừng bận tâm"
+              "vi": "không sao"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u14-family-n04",
+        "id": "hsk1-u14-family-n05",
         "chapterId": "hsk1-u14-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3902,7 +4840,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u14-family-n05",
+        "id": "hsk1-u14-family-n06",
         "chapterId": "hsk1-u14-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3925,7 +4863,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u14-family-n06",
+        "id": "hsk1-u14-family-n07",
         "chapterId": "hsk1-u14-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -3950,7 +4888,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u14-family-n07",
+        "id": "hsk1-u14-family-n08",
         "chapterId": "hsk1-u14-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -3982,7 +4920,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u14-family-n08",
+        "id": "hsk1-u14-family-n09",
         "chapterId": "hsk1-u14-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4012,7 +4950,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u14-family-n09",
+        "id": "hsk1-u14-family-n10",
         "chapterId": "hsk1-u14-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4053,7 +4991,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "没",
           "pinyin": "méi",
           "rawPinyin": "mei2",
-          "meaningVi": "không có; chìm mất",
+          "meaningVi": "không có",
           "hanViet": "Một",
           "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没."
         },
@@ -4063,7 +5001,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "没",
               "pinyin": "méi",
-              "vi": "không có; chìm mất"
+              "vi": "không có"
             },
             {
               "hanzi": "没关系",
@@ -4073,7 +5011,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "没什么",
               "pinyin": "méi shén me",
-              "vi": "không sao; không có gì; đừng bận tâm"
+              "vi": "không sao"
             }
           ]
         }
@@ -4090,14 +5028,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · Số + lượng từ 个",
     "warmupNodeIds": [
-      "hsk1-u15-numbers-n01"
+      "hsk1-u15-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u15-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u15-numbers-n01",
+        "id": "hsk1-u15-numbers-n00",
+        "chapterId": "hsk1-u15-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "拿",
+          "pinyin": "ná",
+          "rawPinyin": "na2",
+          "meaningVi": "già, cũ",
+          "hanViet": "Nã"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "ná",
+            "hanzi": "拿",
+            "rawPinyin": "na2",
+            "meaningVi": "già, cũ",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "nǎ",
+            "hanzi": "哪",
+            "rawPinyin": "na3",
+            "meaningVi": "nào, đâu (nghi vấn)",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Nā",
+            "hanzi": "那",
+            "rawPinyin": "Na1",
+            "meaningVi": "kia, đó",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "nǎi",
+            "hanzi": "奶",
+            "rawPinyin": "nai3",
+            "meaningVi": "sữa",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "拿",
+              "pinyin": "ná",
+              "vi": "già, cũ"
+            },
+            {
+              "hanzi": "哪",
+              "pinyin": "nǎ",
+              "vi": "nào, đâu (nghi vấn)"
+            },
+            {
+              "hanzi": "那",
+              "pinyin": "Nā",
+              "vi": "kia, đó"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u15-numbers-n02",
         "chapterId": "hsk1-u15-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4105,7 +5110,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "拿",
           "pinyin": "ná",
           "rawPinyin": "na2",
-          "meaningVi": "cầm, lấy, mang",
+          "meaningVi": "già, cũ",
           "hanViet": "Nã",
           "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.",
           "strokeHint": "Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới."
@@ -4116,13 +5121,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "拿",
               "pinyin": "ná",
-              "vi": "cầm, lấy, mang"
+              "vi": "già, cũ"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u15-numbers-n02",
+        "id": "hsk1-u15-numbers-n03",
         "chapterId": "hsk1-u15-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4147,7 +5152,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n03",
+        "id": "hsk1-u15-numbers-n04",
         "chapterId": "hsk1-u15-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4170,7 +5175,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n04",
+        "id": "hsk1-u15-numbers-n05",
         "chapterId": "hsk1-u15-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4193,7 +5198,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n05",
+        "id": "hsk1-u15-numbers-n06",
         "chapterId": "hsk1-u15-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4216,7 +5221,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n06",
+        "id": "hsk1-u15-numbers-n07",
         "chapterId": "hsk1-u15-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4241,7 +5246,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n07",
+        "id": "hsk1-u15-numbers-n08",
         "chapterId": "hsk1-u15-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4274,7 +5279,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n08",
+        "id": "hsk1-u15-numbers-n09",
         "chapterId": "hsk1-u15-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4307,7 +5312,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u15-numbers-n09",
+        "id": "hsk1-u15-numbers-n10",
         "chapterId": "hsk1-u15-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4348,7 +5353,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "拿",
           "pinyin": "ná",
           "rawPinyin": "na2",
-          "meaningVi": "cầm, lấy, mang",
+          "meaningVi": "già, cũ",
           "hanViet": "Nã",
           "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿."
         },
@@ -4358,7 +5363,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "拿",
               "pinyin": "ná",
-              "vi": "cầm, lấy, mang"
+              "vi": "già, cũ"
             },
             {
               "hanzi": "哪",
@@ -4385,14 +5390,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · Câu hỏi 呢",
     "warmupNodeIds": [
-      "hsk1-u16-family-n01"
+      "hsk1-u16-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u16-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u16-family-n01",
+        "id": "hsk1-u16-family-n00",
+        "chapterId": "hsk1-u16-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "难",
+          "pinyin": "nán",
+          "rawPinyin": "nan2",
+          "meaningVi": "khó, gian nan",
+          "hanViet": "Nan"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "nán",
+            "hanzi": "难",
+            "rawPinyin": "nan2",
+            "meaningVi": "khó, gian nan",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "ne",
+            "hanzi": "呢",
+            "rawPinyin": "ne5",
+            "meaningVi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Néng",
+            "hanzi": "能",
+            "rawPinyin": "Neng2",
+            "meaningVi": "có thể, được",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "nǐ",
+            "hanzi": "你",
+            "rawPinyin": "ni3",
+            "meaningVi": "bạn, ngươi",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "难",
+              "pinyin": "nán",
+              "vi": "khó, gian nan"
+            },
+            {
+              "hanzi": "呢",
+              "pinyin": "ne",
+              "vi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)"
+            },
+            {
+              "hanzi": "能",
+              "pinyin": "Néng",
+              "vi": "có thể, được"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u16-family-n02",
         "chapterId": "hsk1-u16-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4415,7 +5487,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n02",
+        "id": "hsk1-u16-family-n03",
         "chapterId": "hsk1-u16-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4440,7 +5512,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n03",
+        "id": "hsk1-u16-family-n04",
         "chapterId": "hsk1-u16-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4465,7 +5537,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n04",
+        "id": "hsk1-u16-family-n05",
         "chapterId": "hsk1-u16-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4473,7 +5545,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "能",
           "pinyin": "Néng",
           "rawPinyin": "Neng2",
-          "meaningVi": "có thể, được; năng lực",
+          "meaningVi": "có thể, được",
           "hanViet": "Năng",
           "mnemonic": "Con gấu khoẻ: đầu (厶), thân thịt (月), hai chân vồ (匕匕) → đầy sức nên 'có thể làm được' = 能.",
           "strokeHint": "Viết 厶 trên-trái, 月 dưới-trái, rồi hai 匕 xếp bên phải (匕 trên, 匕 dưới). Mẹo: đầu trên, mình dưới, hai chân vồ bên phải."
@@ -4484,13 +5556,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "能",
               "pinyin": "Néng",
-              "vi": "có thể, được; năng lực"
+              "vi": "có thể, được"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u16-family-n05",
+        "id": "hsk1-u16-family-n06",
         "chapterId": "hsk1-u16-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4515,7 +5587,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n06",
+        "id": "hsk1-u16-family-n07",
         "chapterId": "hsk1-u16-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4538,7 +5610,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n07",
+        "id": "hsk1-u16-family-n08",
         "chapterId": "hsk1-u16-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4568,7 +5640,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n08",
+        "id": "hsk1-u16-family-n09",
         "chapterId": "hsk1-u16-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4598,7 +5670,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u16-family-n09",
+        "id": "hsk1-u16-family-n10",
         "chapterId": "hsk1-u16-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4675,14 +5747,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · 这 / 那",
     "warmupNodeIds": [
-      "hsk1-u17-greetings-n01"
+      "hsk1-u17-greetings-n00"
     ],
     "bossNodeIds": [
       "hsk1-u17-greetings-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u17-greetings-n01",
+        "id": "hsk1-u17-greetings-n00",
+        "chapterId": "hsk1-u17-greetings",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "票",
+          "pinyin": "piào",
+          "rawPinyin": "piao4",
+          "meaningVi": "vé, phiếu",
+          "hanViet": "Phiếu"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "piào",
+            "hanzi": "票",
+            "rawPinyin": "piao4",
+            "meaningVi": "vé, phiếu",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "qī",
+            "hanzi": "七",
+            "rawPinyin": "qi1",
+            "meaningVi": "bảy, số 7",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "qǐ",
+            "hanzi": "起",
+            "rawPinyin": "qi3",
+            "meaningVi": "đứng dậy, nổi lên, khởi đầu",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "qián",
+            "hanzi": "前",
+            "rawPinyin": "qian2",
+            "meaningVi": "phía trước",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "票",
+              "pinyin": "piào",
+              "vi": "vé, phiếu"
+            },
+            {
+              "hanzi": "七",
+              "pinyin": "qī",
+              "vi": "bảy, số 7"
+            },
+            {
+              "hanzi": "起",
+              "pinyin": "qǐ",
+              "vi": "đứng dậy, nổi lên, khởi đầu"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u17-greetings-n02",
         "chapterId": "hsk1-u17-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4707,7 +5846,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n02",
+        "id": "hsk1-u17-greetings-n03",
         "chapterId": "hsk1-u17-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4732,7 +5871,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n03",
+        "id": "hsk1-u17-greetings-n04",
         "chapterId": "hsk1-u17-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4757,7 +5896,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n04",
+        "id": "hsk1-u17-greetings-n05",
         "chapterId": "hsk1-u17-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4765,7 +5904,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "起床",
           "pinyin": "qǐ chuáng",
           "rawPinyin": "qi3chuang2",
-          "meaningVi": "thức dậy; ngủ dậy",
+          "meaningVi": "thức dậy",
           "hanViet": "Khởi Sàng"
         },
         "explanation": {
@@ -4774,13 +5913,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "起床",
               "pinyin": "qǐ chuáng",
-              "vi": "thức dậy; ngủ dậy"
+              "vi": "thức dậy"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u17-greetings-n05",
+        "id": "hsk1-u17-greetings-n06",
         "chapterId": "hsk1-u17-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4803,7 +5942,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n06",
+        "id": "hsk1-u17-greetings-n07",
         "chapterId": "hsk1-u17-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4826,7 +5965,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n07",
+        "id": "hsk1-u17-greetings-n08",
         "chapterId": "hsk1-u17-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4834,7 +5973,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "前",
           "pinyin": "qián",
           "rawPinyin": "qian2",
-          "meaningVi": "phía trước; trước đây",
+          "meaningVi": "phía trước",
           "hanViet": "Tiền",
           "mnemonic": "Mũi thuyền (丷) trên thân thuyền (月) rẽ nước bằng mái chèo (刂) → lướt về phía 'trước' = 前."
         },
@@ -4848,7 +5987,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "qián",
           "answerRaw": "qian2",
-          "translationVi": "phía trước; trước đây"
+          "translationVi": "phía trước"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: front",
@@ -4856,7 +5995,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n08",
+        "id": "hsk1-u17-greetings-n09",
         "chapterId": "hsk1-u17-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4889,7 +6028,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u17-greetings-n09",
+        "id": "hsk1-u17-greetings-n10",
         "chapterId": "hsk1-u17-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -4967,14 +6106,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · 有没有",
     "warmupNodeIds": [
-      "hsk1-u18-family-n01"
+      "hsk1-u18-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u18-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u18-family-n01",
+        "id": "hsk1-u18-family-n00",
+        "chapterId": "hsk1-u18-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "rawPinyin": "re4",
+          "meaningVi": "nóng, nhiệt",
+          "hanViet": "Nhiệt"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "rè",
+            "hanzi": "热",
+            "rawPinyin": "re4",
+            "meaningVi": "nóng, nhiệt",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "rén",
+            "hanzi": "人",
+            "rawPinyin": "ren2",
+            "meaningVi": "người",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Rì",
+            "hanzi": "日",
+            "rawPinyin": "Ri4",
+            "meaningVi": "ngày",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "ròu",
+            "hanzi": "肉",
+            "rawPinyin": "rou4",
+            "meaningVi": "thịt",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "热",
+              "pinyin": "rè",
+              "vi": "nóng, nhiệt"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén",
+              "vi": "người"
+            },
+            {
+              "hanzi": "日",
+              "pinyin": "Rì",
+              "vi": "ngày"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u18-family-n02",
         "chapterId": "hsk1-u18-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -4997,7 +6203,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n02",
+        "id": "hsk1-u18-family-n03",
         "chapterId": "hsk1-u18-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5022,7 +6228,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n03",
+        "id": "hsk1-u18-family-n04",
         "chapterId": "hsk1-u18-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5047,7 +6253,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n04",
+        "id": "hsk1-u18-family-n05",
         "chapterId": "hsk1-u18-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5070,7 +6276,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n05",
+        "id": "hsk1-u18-family-n06",
         "chapterId": "hsk1-u18-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5093,7 +6299,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n06",
+        "id": "hsk1-u18-family-n07",
         "chapterId": "hsk1-u18-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5101,7 +6307,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "日",
           "pinyin": "Rì",
           "rawPinyin": "Ri4",
-          "meaningVi": "ngày; mặt trời",
+          "meaningVi": "ngày",
           "hanViet": "Nhật",
           "mnemonic": "Vòng tròn mặt trời vẽ vuông lại, thêm vạch giữa làm tâm → 'ngày' = 日.",
           "strokeHint": "Viết sổ trái → ngang-gập (trên+phải) → ngang giữa → ngang đáy. Đúng 4 nét. Mẹo: khung trước, vạch giữa, đóng đáy."
@@ -5112,13 +6318,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "日",
               "pinyin": "Rì",
-              "vi": "ngày; mặt trời"
+              "vi": "ngày"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u18-family-n07",
+        "id": "hsk1-u18-family-n08",
         "chapterId": "hsk1-u18-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5151,7 +6357,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n08",
+        "id": "hsk1-u18-family-n09",
         "chapterId": "hsk1-u18-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5181,7 +6387,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u18-family-n09",
+        "id": "hsk1-u18-family-n10",
         "chapterId": "hsk1-u18-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5255,14 +6461,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · 在 — ở / đang",
     "warmupNodeIds": [
-      "hsk1-u19-numbers-n01"
+      "hsk1-u19-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u19-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u19-numbers-n01",
+        "id": "hsk1-u19-numbers-n00",
+        "chapterId": "hsk1-u19-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "少",
+          "pinyin": "shǎo",
+          "rawPinyin": "shao3",
+          "meaningVi": "ít",
+          "hanViet": "Thiểu"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "shǎo",
+            "hanzi": "少",
+            "rawPinyin": "shao3",
+            "meaningVi": "ít",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "shí",
+            "hanzi": "十",
+            "rawPinyin": "shi2",
+            "meaningVi": "mười",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "shì",
+            "hanzi": "事",
+            "rawPinyin": "shi4",
+            "meaningVi": "việc, sự việc",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "shì",
+            "hanzi": "试",
+            "rawPinyin": "shi4",
+            "meaningVi": "thử, kiểm tra",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "少",
+              "pinyin": "shǎo",
+              "vi": "ít"
+            },
+            {
+              "hanzi": "十",
+              "pinyin": "shí",
+              "vi": "mười"
+            },
+            {
+              "hanzi": "事",
+              "pinyin": "shì",
+              "vi": "việc, sự việc"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u19-numbers-n02",
         "chapterId": "hsk1-u19-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5285,7 +6558,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n02",
+        "id": "hsk1-u19-numbers-n03",
         "chapterId": "hsk1-u19-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5308,7 +6581,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n03",
+        "id": "hsk1-u19-numbers-n04",
         "chapterId": "hsk1-u19-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5331,7 +6604,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n04",
+        "id": "hsk1-u19-numbers-n05",
         "chapterId": "hsk1-u19-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5356,7 +6629,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n05",
+        "id": "hsk1-u19-numbers-n06",
         "chapterId": "hsk1-u19-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5364,7 +6637,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "身上",
           "pinyin": "shēn shang",
           "rawPinyin": "shen1shang5",
-          "meaningVi": "trên cơ thể",
+          "meaningVi": "ở trên",
           "hanViet": "Thân Thượng"
         },
         "explanation": {
@@ -5373,13 +6646,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "身上",
               "pinyin": "shēn shang",
-              "vi": "trên cơ thể"
+              "vi": "ở trên"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u19-numbers-n06",
+        "id": "hsk1-u19-numbers-n07",
         "chapterId": "hsk1-u19-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5402,7 +6675,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n07",
+        "id": "hsk1-u19-numbers-n08",
         "chapterId": "hsk1-u19-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5435,7 +6708,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n08",
+        "id": "hsk1-u19-numbers-n09",
         "chapterId": "hsk1-u19-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5468,7 +6741,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u19-numbers-n09",
+        "id": "hsk1-u19-numbers-n10",
         "chapterId": "hsk1-u19-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5476,7 +6749,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "生气",
           "pinyin": "shēng qì",
           "rawPinyin": "sheng1qi4",
-          "meaningVi": "nổi giận; tức giận",
+          "meaningVi": "nổi giận",
           "hanViet": "Sinh Khí"
         },
         "cloze": {
@@ -5493,7 +6766,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "shēng",
           "answerRaw": "sheng1",
-          "translationVi": "nổi giận; tức giận"
+          "translationVi": "nổi giận"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: to get angry",
@@ -5545,14 +6818,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · 了 (hoàn thành)",
     "warmupNodeIds": [
-      "hsk1-u20-numbers-n01"
+      "hsk1-u20-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u20-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u20-numbers-n01",
+        "id": "hsk1-u20-numbers-n00",
+        "chapterId": "hsk1-u20-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "书",
+          "pinyin": "Shū",
+          "rawPinyin": "Shu1",
+          "meaningVi": "sách, viết",
+          "hanViet": "Thư"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "Shū",
+            "hanzi": "书",
+            "rawPinyin": "Shu1",
+            "meaningVi": "sách, viết",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "shù",
+            "hanzi": "树",
+            "rawPinyin": "shu4",
+            "meaningVi": "cây, cây cối",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "shéi",
+            "hanzi": "谁",
+            "rawPinyin": "shei2",
+            "meaningVi": "ai (nghi vấn)",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "Shuǐ",
+            "hanzi": "水",
+            "rawPinyin": "Shui3",
+            "meaningVi": "nước",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "书",
+              "pinyin": "Shū",
+              "vi": "sách, viết"
+            },
+            {
+              "hanzi": "树",
+              "pinyin": "shù",
+              "vi": "cây, cây cối"
+            },
+            {
+              "hanzi": "谁",
+              "pinyin": "shéi",
+              "vi": "ai (nghi vấn)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u20-numbers-n02",
         "chapterId": "hsk1-u20-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5575,7 +6915,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n02",
+        "id": "hsk1-u20-numbers-n03",
         "chapterId": "hsk1-u20-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5600,7 +6940,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n03",
+        "id": "hsk1-u20-numbers-n04",
         "chapterId": "hsk1-u20-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5623,7 +6963,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n04",
+        "id": "hsk1-u20-numbers-n05",
         "chapterId": "hsk1-u20-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5646,7 +6986,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n05",
+        "id": "hsk1-u20-numbers-n06",
         "chapterId": "hsk1-u20-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5654,7 +6994,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "树",
           "pinyin": "shù",
           "rawPinyin": "shu4",
-          "meaningVi": "cây, cây cối; trồng",
+          "meaningVi": "cây, cây cối",
           "hanViet": "Thụ",
           "mnemonic": "Cây gỗ (木) do bàn tay (对/寸) trồng ngay ngắn → 'cây xanh' = 树.",
           "strokeHint": "Viết 木 bên trái, rồi 又 (giữa) và 寸 (phải). Mẹo: thân cây - tay trồng - đo cho thẳng."
@@ -5665,13 +7005,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "树",
               "pinyin": "shù",
-              "vi": "cây, cây cối; trồng"
+              "vi": "cây, cây cối"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u20-numbers-n06",
+        "id": "hsk1-u20-numbers-n07",
         "chapterId": "hsk1-u20-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5696,7 +7036,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n07",
+        "id": "hsk1-u20-numbers-n08",
         "chapterId": "hsk1-u20-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5726,7 +7066,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n08",
+        "id": "hsk1-u20-numbers-n09",
         "chapterId": "hsk1-u20-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5759,7 +7099,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u20-numbers-n09",
+        "id": "hsk1-u20-numbers-n10",
         "chapterId": "hsk1-u20-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -5833,31 +7173,75 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · Câu với 是 (thì là)",
     "warmupNodeIds": [
-      "hsk1-u21-food-n01"
+      "hsk1-u21-food-n00"
     ],
     "bossNodeIds": [
       "hsk1-u21-food-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u21-food-n01",
+        "id": "hsk1-u21-food-n00",
         "chapterId": "hsk1-u21-food",
-        "type": "STRICT_PINYIN_TYPING",
-        "timeLimitMs": 12000,
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
         "prompt": {
-          "hanzi": "她们",
-          "pinyin": "tā men",
-          "rawPinyin": "ta1men5",
-          "meaningVi": "họ; các cô ấy (nữ)",
-          "hanViet": "Tha Môn"
+          "hanzi": "太",
+          "pinyin": "tài",
+          "rawPinyin": "tai4",
+          "meaningVi": "quá, rất",
+          "hanViet": "Thái"
         },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "tài",
+            "hanzi": "太",
+            "rawPinyin": "tai4",
+            "meaningVi": "quá, rất",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "tiān",
+            "hanzi": "天",
+            "rawPinyin": "tian1",
+            "meaningVi": "trời, bầu trời",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "yǐn",
+            "hanzi": "听",
+            "rawPinyin": "yin3",
+            "meaningVi": "nghe",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "wài",
+            "hanzi": "外",
+            "rawPinyin": "wai4",
+            "meaningVi": "ngoài, bên ngoài",
+            "isCorrect": false
+          }
+        ],
         "explanation": {
-          "breakdown": "Hán-Việt: Tha Môn · HSK 1: they",
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
           "examples": [
             {
-              "hanzi": "她们",
-              "pinyin": "tā men",
-              "vi": "họ; các cô ấy (nữ)"
+              "hanzi": "太",
+              "pinyin": "tài",
+              "vi": "quá, rất"
+            },
+            {
+              "hanzi": "天",
+              "pinyin": "tiān",
+              "vi": "trời, bầu trời"
+            },
+            {
+              "hanzi": "听",
+              "pinyin": "yǐn",
+              "vi": "nghe"
             }
           ]
         }
@@ -5868,21 +7252,19 @@ export const hsk1Chapters: Chapter[] = [
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
         "prompt": {
-          "hanzi": "太",
-          "pinyin": "tài",
-          "rawPinyin": "tai4",
-          "meaningVi": "quá, rất; to lớn",
-          "hanViet": "Thái",
-          "mnemonic": "Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.",
-          "strokeHint": "Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to."
+          "hanzi": "她们",
+          "pinyin": "tā men",
+          "rawPinyin": "ta1men5",
+          "meaningVi": "họ",
+          "hanViet": "Tha Môn"
         },
         "explanation": {
-          "breakdown": "Hán-Việt: Thái · Ghi nhớ: Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太. · HSK 1: highest",
+          "breakdown": "Hán-Việt: Tha Môn · HSK 1: they",
           "examples": [
             {
-              "hanzi": "太",
-              "pinyin": "tài",
-              "vi": "quá, rất; to lớn"
+              "hanzi": "她们",
+              "pinyin": "tā men",
+              "vi": "họ"
             }
           ]
         }
@@ -5893,10 +7275,35 @@ export const hsk1Chapters: Chapter[] = [
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
         "prompt": {
+          "hanzi": "太",
+          "pinyin": "tài",
+          "rawPinyin": "tai4",
+          "meaningVi": "quá, rất",
+          "hanViet": "Thái",
+          "mnemonic": "Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.",
+          "strokeHint": "Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to."
+        },
+        "explanation": {
+          "breakdown": "Hán-Việt: Thái · Ghi nhớ: Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太. · HSK 1: highest",
+          "examples": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài",
+              "vi": "quá, rất"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u21-food-n04",
+        "chapterId": "hsk1-u21-food",
+        "type": "STRICT_PINYIN_TYPING",
+        "timeLimitMs": 12000,
+        "prompt": {
           "hanzi": "天",
           "pinyin": "tiān",
           "rawPinyin": "tian1",
-          "meaningVi": "trời, bầu trời; ngày",
+          "meaningVi": "trời, bầu trời",
           "hanViet": "Thiên",
           "mnemonic": "Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.",
           "strokeHint": "Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới."
@@ -5907,13 +7314,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "天",
               "pinyin": "tiān",
-              "vi": "trời, bầu trời; ngày"
+              "vi": "trời, bầu trời"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u21-food-n04",
+        "id": "hsk1-u21-food-n05",
         "chapterId": "hsk1-u21-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5936,7 +7343,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u21-food-n05",
+        "id": "hsk1-u21-food-n06",
         "chapterId": "hsk1-u21-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5961,7 +7368,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u21-food-n06",
+        "id": "hsk1-u21-food-n07",
         "chapterId": "hsk1-u21-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -5984,7 +7391,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u21-food-n07",
+        "id": "hsk1-u21-food-n08",
         "chapterId": "hsk1-u21-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6017,7 +7424,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u21-food-n08",
+        "id": "hsk1-u21-food-n09",
         "chapterId": "hsk1-u21-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6025,7 +7432,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "听写",
           "pinyin": "tīng xiě",
           "rawPinyin": "ting1xie3",
-          "meaningVi": "viết chính tả; bài chính tả",
+          "meaningVi": "viết chính tả",
           "hanViet": "Thính Tả"
         },
         "cloze": {
@@ -6042,7 +7449,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "tīng",
           "answerRaw": "ting1",
-          "translationVi": "viết chính tả; bài chính tả"
+          "translationVi": "viết chính tả"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: (of a pupil) to write down (in a dictation exercise)",
@@ -6050,7 +7457,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u21-food-n09",
+        "id": "hsk1-u21-food-n10",
         "chapterId": "hsk1-u21-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6091,7 +7498,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "她们",
           "pinyin": "tā men",
           "rawPinyin": "ta1men5",
-          "meaningVi": "họ; các cô ấy (nữ)",
+          "meaningVi": "họ",
           "hanViet": "Tha Môn"
         },
         "explanation": {
@@ -6100,17 +7507,17 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "她们",
               "pinyin": "tā men",
-              "vi": "họ; các cô ấy (nữ)"
+              "vi": "họ"
             },
             {
               "hanzi": "太",
               "pinyin": "tài",
-              "vi": "quá, rất; to lớn"
+              "vi": "quá, rất"
             },
             {
               "hanzi": "天",
               "pinyin": "tiān",
-              "vi": "trời, bầu trời; ngày"
+              "vi": "trời, bầu trời"
             }
           ]
         }
@@ -6127,14 +7534,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · Câu hỏi với 吗",
     "warmupNodeIds": [
-      "hsk1-u22-numbers-n01"
+      "hsk1-u22-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u22-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u22-numbers-n01",
+        "id": "hsk1-u22-numbers-n00",
+        "chapterId": "hsk1-u22-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "忘",
+          "pinyin": "wàng",
+          "rawPinyin": "wang4",
+          "meaningVi": "quên",
+          "hanViet": "Vong"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "wàng",
+            "hanzi": "忘",
+            "rawPinyin": "wang4",
+            "meaningVi": "quên",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "wèn",
+            "hanzi": "问",
+            "rawPinyin": "wen4",
+            "meaningVi": "hỏi, hỏi han",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "wǒ",
+            "hanzi": "我",
+            "rawPinyin": "wo3",
+            "meaningVi": "tôi",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "wǔ",
+            "hanzi": "五",
+            "rawPinyin": "wu3",
+            "meaningVi": "năm, số 5",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "忘",
+              "pinyin": "wàng",
+              "vi": "quên"
+            },
+            {
+              "hanzi": "问",
+              "pinyin": "wèn",
+              "vi": "hỏi, hỏi han"
+            },
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ",
+              "vi": "tôi"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u22-numbers-n02",
         "chapterId": "hsk1-u22-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6157,7 +7631,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n02",
+        "id": "hsk1-u22-numbers-n03",
         "chapterId": "hsk1-u22-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6180,7 +7654,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n03",
+        "id": "hsk1-u22-numbers-n04",
         "chapterId": "hsk1-u22-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6205,7 +7679,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n04",
+        "id": "hsk1-u22-numbers-n05",
         "chapterId": "hsk1-u22-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6228,7 +7702,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n05",
+        "id": "hsk1-u22-numbers-n06",
         "chapterId": "hsk1-u22-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6253,7 +7727,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n06",
+        "id": "hsk1-u22-numbers-n07",
         "chapterId": "hsk1-u22-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6278,7 +7752,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n07",
+        "id": "hsk1-u22-numbers-n08",
         "chapterId": "hsk1-u22-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6286,7 +7760,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "我们",
           "pinyin": "wǒ men",
           "rawPinyin": "wo3men5",
-          "meaningVi": "chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi",
+          "meaningVi": "chúng tôi",
           "hanViet": "Ngã Môn"
         },
         "cloze": {
@@ -6303,7 +7777,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "wǒ",
           "answerRaw": "wo3",
-          "translationVi": "chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi"
+          "translationVi": "chúng tôi"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: we",
@@ -6311,7 +7785,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n08",
+        "id": "hsk1-u22-numbers-n09",
         "chapterId": "hsk1-u22-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6341,7 +7815,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u22-numbers-n09",
+        "id": "hsk1-u22-numbers-n10",
         "chapterId": "hsk1-u22-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6418,14 +7892,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · Phủ định 不",
     "warmupNodeIds": [
-      "hsk1-u23-food-n01"
+      "hsk1-u23-food-n00"
     ],
     "bossNodeIds": [
       "hsk1-u23-food-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u23-food-n01",
+        "id": "hsk1-u23-food-n00",
+        "chapterId": "hsk1-u23-food",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "先",
+          "pinyin": "xiān",
+          "rawPinyin": "xian1",
+          "meaningVi": "trước, đầu tiên",
+          "hanViet": "Tiên"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "xiān",
+            "hanzi": "先",
+            "rawPinyin": "xian1",
+            "meaningVi": "trước, đầu tiên",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "xiǎng",
+            "hanzi": "想",
+            "rawPinyin": "xiang3",
+            "meaningVi": "muốn, nghĩ, nhớ",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "xiǎo",
+            "hanzi": "小",
+            "rawPinyin": "xiao3",
+            "meaningVi": "nhỏ",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "xiào",
+            "hanzi": "笑",
+            "rawPinyin": "xiao4",
+            "meaningVi": "già, cũ",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "先",
+              "pinyin": "xiān",
+              "vi": "trước, đầu tiên"
+            },
+            {
+              "hanzi": "想",
+              "pinyin": "xiǎng",
+              "vi": "muốn, nghĩ, nhớ"
+            },
+            {
+              "hanzi": "小",
+              "pinyin": "xiǎo",
+              "vi": "nhỏ"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u23-food-n02",
         "chapterId": "hsk1-u23-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6448,7 +7989,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n02",
+        "id": "hsk1-u23-food-n03",
         "chapterId": "hsk1-u23-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6471,7 +8012,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n03",
+        "id": "hsk1-u23-food-n04",
         "chapterId": "hsk1-u23-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6494,7 +8035,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n04",
+        "id": "hsk1-u23-food-n05",
         "chapterId": "hsk1-u23-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6517,7 +8058,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n05",
+        "id": "hsk1-u23-food-n06",
         "chapterId": "hsk1-u23-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6542,7 +8083,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n06",
+        "id": "hsk1-u23-food-n07",
         "chapterId": "hsk1-u23-food",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6565,7 +8106,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n07",
+        "id": "hsk1-u23-food-n08",
         "chapterId": "hsk1-u23-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6598,7 +8139,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n08",
+        "id": "hsk1-u23-food-n09",
         "chapterId": "hsk1-u23-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6628,7 +8169,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u23-food-n09",
+        "id": "hsk1-u23-food-n10",
         "chapterId": "hsk1-u23-food",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6636,7 +8177,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "小",
           "pinyin": "xiǎo",
           "rawPinyin": "xiao3",
-          "meaningVi": "nhỏ, bé",
+          "meaningVi": "nhỏ",
           "hanViet": "Tiểu",
           "mnemonic": "Một nét móc ở giữa, hai chấm tí xíu hai bên → vật 'nhỏ bé' = 小."
         },
@@ -6650,7 +8191,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "xiǎo",
           "answerRaw": "xiao3",
-          "translationVi": "nhỏ, bé"
+          "translationVi": "nhỏ"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: small",
@@ -6702,14 +8243,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · 很 + tính từ",
     "warmupNodeIds": [
-      "hsk1-u24-numbers-n01"
+      "hsk1-u24-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u24-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u24-numbers-n01",
+        "id": "hsk1-u24-numbers-n00",
+        "chapterId": "hsk1-u24-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "新",
+          "pinyin": "Xīn",
+          "rawPinyin": "Xin1",
+          "meaningVi": "mới, mới mẻ",
+          "hanViet": "Tân"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "Xīn",
+            "hanzi": "新",
+            "rawPinyin": "Xin1",
+            "meaningVi": "mới, mới mẻ",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "háng",
+            "hanzi": "行",
+            "rawPinyin": "hang2",
+            "meaningVi": "đi, được; thực hành",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "xué",
+            "hanzi": "学",
+            "rawPinyin": "xue2",
+            "meaningVi": "học",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "yāo",
+            "hanzi": "要",
+            "rawPinyin": "yao1",
+            "meaningVi": "cần, muốn",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "新",
+              "pinyin": "Xīn",
+              "vi": "mới, mới mẻ"
+            },
+            {
+              "hanzi": "行",
+              "pinyin": "háng",
+              "vi": "đi, được; thực hành"
+            },
+            {
+              "hanzi": "学",
+              "pinyin": "xué",
+              "vi": "học"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u24-numbers-n02",
         "chapterId": "hsk1-u24-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6734,7 +8342,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n02",
+        "id": "hsk1-u24-numbers-n03",
         "chapterId": "hsk1-u24-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6742,7 +8350,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "新年",
           "pinyin": "xīn nián",
           "rawPinyin": "xin1nian2",
-          "meaningVi": "Năm mới",
+          "meaningVi": "mới",
           "hanViet": "Tân Niên"
         },
         "explanation": {
@@ -6751,13 +8359,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "新年",
               "pinyin": "xīn nián",
-              "vi": "Năm mới"
+              "vi": "mới"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u24-numbers-n03",
+        "id": "hsk1-u24-numbers-n04",
         "chapterId": "hsk1-u24-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6780,7 +8388,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n04",
+        "id": "hsk1-u24-numbers-n05",
         "chapterId": "hsk1-u24-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6803,7 +8411,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n05",
+        "id": "hsk1-u24-numbers-n06",
         "chapterId": "hsk1-u24-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6826,7 +8434,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n06",
+        "id": "hsk1-u24-numbers-n07",
         "chapterId": "hsk1-u24-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -6851,7 +8459,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n07",
+        "id": "hsk1-u24-numbers-n08",
         "chapterId": "hsk1-u24-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6884,7 +8492,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n08",
+        "id": "hsk1-u24-numbers-n09",
         "chapterId": "hsk1-u24-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6914,7 +8522,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u24-numbers-n09",
+        "id": "hsk1-u24-numbers-n10",
         "chapterId": "hsk1-u24-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -6970,7 +8578,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "新年",
               "pinyin": "xīn nián",
-              "vi": "Năm mới"
+              "vi": "mới"
             },
             {
               "hanzi": "星期",
@@ -6992,14 +8600,76 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "bamboo",
     "description": "18 từ · Số + lượng từ 个",
     "warmupNodeIds": [
-      "hsk1-u25-numbers-n01"
+      "hsk1-u25-numbers-n00"
     ],
     "bossNodeIds": [
       "hsk1-u25-numbers-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u25-numbers-n01",
+        "id": "hsk1-u25-numbers-n00",
+        "chapterId": "hsk1-u25-numbers",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "用",
+          "pinyin": "yòng",
+          "rawPinyin": "yong4",
+          "meaningVi": "dùng",
+          "hanViet": "Dụng"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "yòng",
+            "hanzi": "用",
+            "rawPinyin": "yong4",
+            "meaningVi": "dùng",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "yǒu",
+            "hanzi": "有",
+            "rawPinyin": "you3",
+            "meaningVi": "có, sở hữu",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "yòng",
+            "hanzi": "用",
+            "rawPinyin": "yong4",
+            "meaningVi": "dùng",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "yòng",
+            "hanzi": "用",
+            "rawPinyin": "yong4",
+            "meaningVi": "dùng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "用",
+              "pinyin": "yòng",
+              "vi": "dùng"
+            },
+            {
+              "hanzi": "有",
+              "pinyin": "yǒu",
+              "vi": "có, sở hữu"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u25-numbers-n02",
         "chapterId": "hsk1-u25-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7022,7 +8692,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u25-numbers-n02",
+        "id": "hsk1-u25-numbers-n03",
         "chapterId": "hsk1-u25-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7030,7 +8700,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一点儿",
           "pinyin": "yī diǎn r",
           "rawPinyin": "yi1dian3r5",
-          "meaningVi": "biến thể er hoá của 一點|一点[yi1 dian3]",
+          "meaningVi": "biến thể er hoá của 一點",
           "hanViet": "Nhất Điểm Nhi"
         },
         "explanation": {
@@ -7039,13 +8709,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "一点儿",
               "pinyin": "yī diǎn r",
-              "vi": "biến thể er hoá của 一點|一点[yi1 dian3]"
+              "vi": "biến thể er hoá của 一點"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u25-numbers-n03",
+        "id": "hsk1-u25-numbers-n04",
         "chapterId": "hsk1-u25-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7068,7 +8738,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u25-numbers-n04",
+        "id": "hsk1-u25-numbers-n05",
         "chapterId": "hsk1-u25-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7076,7 +8746,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "一块儿",
           "pinyin": "yī kuài r",
           "rawPinyin": "yi1kuai4r5",
-          "meaningVi": "biến thể er hoá của 一塊|一块[yi1 kuai4]",
+          "meaningVi": "biến thể er hoá của 一塊",
           "hanViet": "Nhất Khối Nhi"
         },
         "explanation": {
@@ -7085,13 +8755,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "一块儿",
               "pinyin": "yī kuài r",
-              "vi": "biến thể er hoá của 一塊|一块[yi1 kuai4]"
+              "vi": "biến thể er hoá của 一塊"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u25-numbers-n05",
+        "id": "hsk1-u25-numbers-n06",
         "chapterId": "hsk1-u25-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7114,7 +8784,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u25-numbers-n06",
+        "id": "hsk1-u25-numbers-n07",
         "chapterId": "hsk1-u25-numbers",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7137,7 +8807,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u25-numbers-n07",
+        "id": "hsk1-u25-numbers-n08",
         "chapterId": "hsk1-u25-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7170,7 +8840,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u25-numbers-n08",
+        "id": "hsk1-u25-numbers-n09",
         "chapterId": "hsk1-u25-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7203,7 +8873,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u25-numbers-n09",
+        "id": "hsk1-u25-numbers-n10",
         "chapterId": "hsk1-u25-numbers",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7258,7 +8928,7 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "一点儿",
               "pinyin": "yī diǎn r",
-              "vi": "biến thể er hoá của 一點|一点[yi1 dian3]"
+              "vi": "biến thể er hoá của 一點"
             },
             {
               "hanzi": "一会儿",
@@ -7280,14 +8950,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "library",
     "description": "18 từ · Câu hỏi 呢",
     "warmupNodeIds": [
-      "hsk1-u26-greetings-n01"
+      "hsk1-u26-greetings-n00"
     ],
     "bossNodeIds": [
       "hsk1-u26-greetings-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u26-greetings-n01",
+        "id": "hsk1-u26-greetings-n00",
+        "chapterId": "hsk1-u26-greetings",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "右",
+          "pinyin": "yòu",
+          "rawPinyin": "you4",
+          "meaningVi": "bên phải, phía phải",
+          "hanViet": "Hữu"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "yòu",
+            "hanzi": "右",
+            "rawPinyin": "you4",
+            "meaningVi": "bên phải, phía phải",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "yǔ",
+            "hanzi": "雨",
+            "rawPinyin": "yu3",
+            "meaningVi": "mưa",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "Yuán",
+            "hanzi": "元",
+            "rawPinyin": "Yuan2",
+            "meaningVi": "đồng tiền; khởi đầu, gốc",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "yuǎn",
+            "hanzi": "远",
+            "rawPinyin": "yuan3",
+            "meaningVi": "xa, xa xôi",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "右",
+              "pinyin": "yòu",
+              "vi": "bên phải, phía phải"
+            },
+            {
+              "hanzi": "雨",
+              "pinyin": "yǔ",
+              "vi": "mưa"
+            },
+            {
+              "hanzi": "元",
+              "pinyin": "Yuán",
+              "vi": "đồng tiền; khởi đầu, gốc"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u26-greetings-n02",
         "chapterId": "hsk1-u26-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7310,7 +9047,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n02",
+        "id": "hsk1-u26-greetings-n03",
         "chapterId": "hsk1-u26-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7333,7 +9070,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n03",
+        "id": "hsk1-u26-greetings-n04",
         "chapterId": "hsk1-u26-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7358,7 +9095,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n04",
+        "id": "hsk1-u26-greetings-n05",
         "chapterId": "hsk1-u26-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7381,7 +9118,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n05",
+        "id": "hsk1-u26-greetings-n06",
         "chapterId": "hsk1-u26-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7406,7 +9143,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n06",
+        "id": "hsk1-u26-greetings-n07",
         "chapterId": "hsk1-u26-greetings",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7431,7 +9168,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n07",
+        "id": "hsk1-u26-greetings-n08",
         "chapterId": "hsk1-u26-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7461,7 +9198,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n08",
+        "id": "hsk1-u26-greetings-n09",
         "chapterId": "hsk1-u26-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7469,7 +9206,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "月",
           "pinyin": "yuè",
           "rawPinyin": "yue4",
-          "meaningVi": "trăng; tháng",
+          "meaningVi": "trăng",
           "hanViet": "Nguyệt",
           "mnemonic": "Khung cong như lưỡi liềm, hai vạch trong là bóng → vầng 'trăng' = 月."
         },
@@ -7483,7 +9220,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "yuè",
           "answerRaw": "yue4",
-          "translationVi": "trăng; tháng"
+          "translationVi": "trăng"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: moon",
@@ -7491,7 +9228,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u26-greetings-n09",
+        "id": "hsk1-u26-greetings-n10",
         "chapterId": "hsk1-u26-greetings",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7565,14 +9302,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "mountain",
     "description": "18 từ · 这 / 那",
     "warmupNodeIds": [
-      "hsk1-u27-time-n01"
+      "hsk1-u27-time-n00"
     ],
     "bossNodeIds": [
       "hsk1-u27-time-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u27-time-n01",
+        "id": "hsk1-u27-time-n00",
+        "chapterId": "hsk1-u27-time",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "这",
+          "pinyin": "zhè",
+          "rawPinyin": "zhe4",
+          "meaningVi": "này, cái này",
+          "hanViet": "Giá"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "zhè",
+            "hanzi": "这",
+            "rawPinyin": "zhe4",
+            "meaningVi": "này, cái này",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "zhāo",
+            "hanzi": "着",
+            "rawPinyin": "zhao1",
+            "meaningVi": "dính, chạm tới",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "zhēn",
+            "hanzi": "真",
+            "rawPinyin": "zhen1",
+            "meaningVi": "thật, chân thật",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "zhēng",
+            "hanzi": "正",
+            "rawPinyin": "zheng1",
+            "meaningVi": "ngay thẳng, chính, đúng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè",
+              "vi": "này, cái này"
+            },
+            {
+              "hanzi": "着",
+              "pinyin": "zhāo",
+              "vi": "dính, chạm tới"
+            },
+            {
+              "hanzi": "真",
+              "pinyin": "zhēn",
+              "vi": "thật, chân thật"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u27-time-n02",
         "chapterId": "hsk1-u27-time",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7595,7 +9399,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n02",
+        "id": "hsk1-u27-time-n03",
         "chapterId": "hsk1-u27-time",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7620,7 +9424,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n03",
+        "id": "hsk1-u27-time-n04",
         "chapterId": "hsk1-u27-time",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7643,7 +9447,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n04",
+        "id": "hsk1-u27-time-n05",
         "chapterId": "hsk1-u27-time",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7666,7 +9470,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n05",
+        "id": "hsk1-u27-time-n06",
         "chapterId": "hsk1-u27-time",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7674,7 +9478,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "这里",
           "pinyin": "zhè lǐ",
           "rawPinyin": "zhe4li3",
-          "meaningVi": "biến thể của 這裡|这里[zhe4 li3]",
+          "meaningVi": "biến thể của 這裡",
           "hanViet": "Giá Lý"
         },
         "explanation": {
@@ -7683,13 +9487,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "这里",
               "pinyin": "zhè lǐ",
-              "vi": "biến thể của 這裡|这里[zhe4 li3]"
+              "vi": "biến thể của 這裡"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u27-time-n06",
+        "id": "hsk1-u27-time-n07",
         "chapterId": "hsk1-u27-time",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7712,7 +9516,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n07",
+        "id": "hsk1-u27-time-n08",
         "chapterId": "hsk1-u27-time",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7720,7 +9524,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "着",
           "pinyin": "zhāo",
           "rawPinyin": "zhao1",
-          "meaningVi": "dính, chạm tới; (trợ từ tiếp diễn)",
+          "meaningVi": "dính, chạm tới",
           "hanViet": "Trước",
           "mnemonic": "Con dê (⺶) đứng ngay trước mắt (目) - chạm tới, 'dính' vào tầm nhìn = 着."
         },
@@ -7734,7 +9538,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zhāo",
           "answerRaw": "zhao1",
-          "translationVi": "dính, chạm tới; (trợ từ tiếp diễn)"
+          "translationVi": "dính, chạm tới"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: (chess) move",
@@ -7742,7 +9546,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n08",
+        "id": "hsk1-u27-time-n09",
         "chapterId": "hsk1-u27-time",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7772,7 +9576,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u27-time-n09",
+        "id": "hsk1-u27-time-n10",
         "chapterId": "hsk1-u27-time",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -7780,7 +9584,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "真的",
           "pinyin": "zhēn de",
           "rawPinyin": "zhen1de",
-          "meaningVi": "thực sự; thật sự; quả thật",
+          "meaningVi": "thực sự",
           "hanViet": "Chân Đích"
         },
         "cloze": {
@@ -7797,7 +9601,7 @@ export const hsk1Chapters: Chapter[] = [
           "blankIndex": 0,
           "answerMarked": "zhēn",
           "answerRaw": "zhen1",
-          "translationVi": "thực sự; thật sự; quả thật"
+          "translationVi": "thực sự"
         },
         "explanation": {
           "breakdown": "Điền âm tiết đầu: really, truly, indeed",
@@ -7849,14 +9653,81 @@ export const hsk1Chapters: Chapter[] = [
     "theme": "city",
     "description": "18 từ · 有没有",
     "warmupNodeIds": [
-      "hsk1-u28-family-n01"
+      "hsk1-u28-family-n00"
     ],
     "bossNodeIds": [
       "hsk1-u28-family-boss"
     ],
     "nodes": [
       {
-        "id": "hsk1-u28-family-n01",
+        "id": "hsk1-u28-family-n00",
+        "chapterId": "hsk1-u28-family",
+        "type": "AUDIO_MINIMAL_PAIR",
+        "timeLimitMs": 4000,
+        "prompt": {
+          "hanzi": "重",
+          "pinyin": "chóng",
+          "rawPinyin": "chong2",
+          "meaningVi": "nặng, hệ trọng",
+          "hanViet": "Trọng"
+        },
+        "options": [
+          {
+            "keyBinding": "1",
+            "label": "chóng",
+            "hanzi": "重",
+            "rawPinyin": "chong2",
+            "meaningVi": "nặng, hệ trọng",
+            "isCorrect": true
+          },
+          {
+            "keyBinding": "2",
+            "label": "zhù",
+            "hanzi": "住",
+            "rawPinyin": "zhu4",
+            "meaningVi": "ở, cư trú",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "3",
+            "label": "zì",
+            "hanzi": "字",
+            "rawPinyin": "zi4",
+            "meaningVi": "chữ, văn tự",
+            "isCorrect": false
+          },
+          {
+            "keyBinding": "4",
+            "label": "zǐ",
+            "hanzi": "子",
+            "rawPinyin": "zi3",
+            "meaningVi": "(hậu tố danh từ)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": {
+          "breakdown": "Nghe phân biệt từ vựng đơn trong đơn.",
+          "examples": [
+            {
+              "hanzi": "重",
+              "pinyin": "chóng",
+              "vi": "nặng, hệ trọng"
+            },
+            {
+              "hanzi": "住",
+              "pinyin": "zhù",
+              "vi": "ở, cư trú"
+            },
+            {
+              "hanzi": "字",
+              "pinyin": "zì",
+              "vi": "chữ, văn tự"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hsk1-u28-family-n02",
         "chapterId": "hsk1-u28-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7879,7 +9750,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n02",
+        "id": "hsk1-u28-family-n03",
         "chapterId": "hsk1-u28-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7902,7 +9773,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n03",
+        "id": "hsk1-u28-family-n04",
         "chapterId": "hsk1-u28-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7927,7 +9798,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n04",
+        "id": "hsk1-u28-family-n05",
         "chapterId": "hsk1-u28-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7935,7 +9806,7 @@ export const hsk1Chapters: Chapter[] = [
           "hanzi": "重要",
           "pinyin": "zhòng yào",
           "rawPinyin": "zhong4yao4",
-          "meaningVi": "quan trọng; đáng kể; chính yếu",
+          "meaningVi": "quan trọng",
           "hanViet": "Trọng Yếu"
         },
         "explanation": {
@@ -7944,13 +9815,13 @@ export const hsk1Chapters: Chapter[] = [
             {
               "hanzi": "重要",
               "pinyin": "zhòng yào",
-              "vi": "quan trọng; đáng kể; chính yếu"
+              "vi": "quan trọng"
             }
           ]
         }
       },
       {
-        "id": "hsk1-u28-family-n05",
+        "id": "hsk1-u28-family-n06",
         "chapterId": "hsk1-u28-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7975,7 +9846,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n06",
+        "id": "hsk1-u28-family-n07",
         "chapterId": "hsk1-u28-family",
         "type": "STRICT_PINYIN_TYPING",
         "timeLimitMs": 12000,
@@ -7998,7 +9869,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n07",
+        "id": "hsk1-u28-family-n08",
         "chapterId": "hsk1-u28-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -8031,7 +9902,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n08",
+        "id": "hsk1-u28-family-n09",
         "chapterId": "hsk1-u28-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -8061,7 +9932,7 @@ export const hsk1Chapters: Chapter[] = [
         }
       },
       {
-        "id": "hsk1-u28-family-n09",
+        "id": "hsk1-u28-family-n10",
         "chapterId": "hsk1-u28-family",
         "type": "CLOZE_CONTEXT_TYPING",
         "timeLimitMs": 14000,
@@ -8232,7 +10103,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u01-numbers-vocab"
         ],
-        "body": "· 爱 ài (Ái) — yêu, yêu thương; thích\n· 爱好 ài hào (Ái Hảo) — thích; đam mê; lấy làm thú vui; say mê\n· 八 bā (Bát) — tám, số 8\n· 爸 bà (Ba) — bố, ba\n· 爸爸 bà ba — cha; ba\n· 吧 bā (Ba) — trợ từ ngữ khí (nhé, đi)\n· 白 Bái (Bạch) — trắng; rõ ràng\n· 白天 bái tiān (Bạch Thiên) — ban ngày\n· 百 Bǎi (Bách) — trăm\n· 班 Bān (Ban) — tổ, lớp; ca làm\n· 半 bàn (Bán) — nửa, một nửa\n· 半年 bàn nián (Bán Niên) — nửa năm\n· 半天 bàn tiān (Bán Thiên) — nửa ngày\n· 帮 bāng (Bang) — giúp; nhóm, bang hội\n· 帮忙 bāng máng (Bang Mang) — giúp\n· 包 Bāo (Bao) — túi, cặp; bao bọc\n· 包子 bāo zi (Bao Tử) — bánh bao (bánh hấp có nhân)\n· 杯 bēi (Bôi) — cái chén, cái cốc"
+        "body": "· 爱 ài (Ái) — yêu, yêu thương\n· 爱好 ài hào (Ái Hảo) — thích\n· 八 bā (Bát) — tám, số 8\n· 爸 bà (Ba) — bố, ba\n· 爸爸 bà ba — cha\n· 吧 bā (Ba) — trợ từ ngữ khí (nhé, đi)\n· 白 Bái (Bạch) — trắng\n· 白天 bái tiān (Bạch Thiên) — ban ngày\n· 百 Bǎi (Bách) — trăm\n· 班 Bān (Ban) — tổ, lớp\n· 半 bàn (Bán) — nửa, một nửa\n· 半年 bàn nián (Bán Niên) — nửa năm\n· 半天 bàn tiān (Bán Thiên) — nửa ngày\n· 帮 bāng (Bang) — già, cũ\n· 帮忙 bāng máng (Bang Mang) — giúp\n· 包 Bāo (Bao) — túi, cặp\n· 包子 bāo zi (Bao Tử) — bánh bao (bánh hấp có nhân)\n· 杯 bēi (Bôi) — cái chén, cái cốc"
       },
       {
         "id": "hsk1-u01-numbers-s-grammar",
@@ -8256,7 +10127,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u01-numbers-w-爱",
         "title": "爱",
-        "body": "Hán-Việt: Ái\nyêu, yêu thương; thích\n💡 Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.\nNét: Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới.",
+        "body": "Hán-Việt: Ái\nyêu, yêu thương\n💡 Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.\nNét: Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u01-numbers-vocab",
           "hsk-pinyin-ready"
@@ -8266,21 +10137,21 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanViet": "Ái",
         "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱.",
         "strokeHint": "Viết 爫 trên (ba nét chụp), rồi 冖 (khăn che), rồi 友 dưới (一-phẩy → 又). Mẹo: tay che trên, bạn được ôm dưới.",
-        "meaningVi": "yêu, yêu thương; thích"
+        "meaningVi": "yêu, yêu thương"
       },
       {
         "id": "hsk1-u01-numbers-w-爱好",
         "title": "爱好",
-        "body": "Hán-Việt: Ái Hảo\nthích; đam mê; lấy làm thú vui; say mê",
+        "body": "Hán-Việt: Ái Hảo\nthích\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "爱好",
         "pinyin": "ài hào",
         "hanViet": "Ái Hảo",
-        "meaningVi": "thích; đam mê; lấy làm thú vui; say mê"
+        "meaningVi": "thích"
       },
       {
         "id": "hsk1-u01-numbers-w-八",
         "title": "八",
-        "body": "Hán-Việt: Bát\ntám, số 8\n💡 Một phẩy một mác tách rời hai phía → con số 'tám' = 八.\nNét: Viết phẩy (nghiêng trái) → mác (nghiêng phải). Đúng 2 nét, không chạm nhau. Mẹo: hai nét xoè ra như cánh.",
+        "body": "Hán-Việt: Bát\ntám, số 8\n💡 Một phẩy một mác tách rời hai phía → con số 'tám' = 八.\nNét: Viết phẩy (nghiêng trái) → mác (nghiêng phải). Đúng 2 nét, không chạm nhau. Mẹo: hai nét xoè ra như cánh.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "八",
         "pinyin": "bā",
         "hanViet": "Bát",
@@ -8300,7 +10171,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u02-family-vocab"
         ],
-        "body": "· 杯子 bēi zi (Bôi Tử) — cốc\n· 北 běi (Bắc) — hướng Bắc\n· 北边 běi biān (Bắc Biên) — phía bắc\n· 北京 Běi jīng (Bắc kinh) — Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa\n· 本 běn (Bản) — gốc; quyển (sách)\n· 本子 běn zi (Bản Tử) — sách\n· 比 Bǐ (Tỉ) — so sánh, so với\n· 别 Bié (Biệt) — khác; chia tách; chớ, đừng\n· 别的 bié de (Biệt Đích) — khác\n· 别人 bié ren (Biệt Nhân) — người khác; những người khác\n· 病 bìng (Bệnh) — bệnh, ốm đau\n· 病人 bìng rén (Bệnh Nhân) — người bệnh\n· 不 bù (Bất) — không (phủ định)\n· 不大 bù dà (Bất Đại) — không quá\n· 不对 bù duì (Bất Đối) — không chính xác\n· 不客气 bù kè qi (Bất Khách Khí) — không có chi\n· 不用 bù yòng (Bất Dụng) — không cần\n· 菜 cài (Thái) — rau; món ăn"
+        "body": "· 杯子 bēi zi (Bôi Tử) — cốc\n· 北 běi (Bắc) — hướng Bắc\n· 北边 běi biān (Bắc Biên) — phía bắc\n· 北京 Běi jīng (Bắc kinh) — Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa\n· 本 běn (Bản) — gốc\n· 本子 běn zi (Bản Tử) — sách\n· 比 Bǐ (Tỉ) — so sánh, so với\n· 别 Bié (Biệt) — khác\n· 别的 bié de (Biệt Đích) — khác\n· 别人 bié ren (Biệt Nhân) — người khác\n· 病 bìng (Bệnh) — bệnh, ốm đau\n· 病人 bìng rén (Bệnh Nhân) — người bệnh\n· 不 bù (Bất) — không (phủ định)\n· 不大 bù dà (Bất Đại) — không quá\n· 不对 bù duì (Bất Đối) — không chính xác\n· 不客气 bù kè qi (Bất Khách Khí) — không có chi\n· 不用 bù yòng (Bất Dụng) — cần\n· 菜 cài (Thái) — rau"
       },
       {
         "id": "hsk1-u02-family-s-grammar",
@@ -8324,7 +10195,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u02-family-w-杯子",
         "title": "杯子",
-        "body": "Hán-Việt: Bôi Tử\ncốc",
+        "body": "Hán-Việt: Bôi Tử\ncốc\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u02-family-vocab",
           "hsk-pinyin-ready"
@@ -8337,7 +10208,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u02-family-w-北",
         "title": "北",
-        "body": "Hán-Việt: Bắc\nhướng Bắc\n💡 Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北.\nNét: Viết bên trái trước (ngang → sổ → hất), rồi bên phải (phẩy → sổ-cong-móc). Mẹo: hai người tựa lưng nhau.",
+        "body": "Hán-Việt: Bắc\nhướng Bắc\n💡 Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北.\nNét: Viết bên trái trước (ngang → sổ → hất), rồi bên phải (phẩy → sổ-cong-móc). Mẹo: hai người tựa lưng nhau.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "北",
         "pinyin": "běi",
         "hanViet": "Bắc",
@@ -8348,7 +10219,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u02-family-w-北边",
         "title": "北边",
-        "body": "Hán-Việt: Bắc Biên\nphía bắc",
+        "body": "Hán-Việt: Bắc Biên\nphía bắc\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "北边",
         "pinyin": "běi biān",
         "hanViet": "Bắc Biên",
@@ -8366,7 +10237,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u03-family-vocab"
         ],
-        "body": "· 茶 chá (Trà) — trà, chè\n· 差 chā (Sai) — kém, thiếu; sai lệch\n· 常 Cháng (Thường) — thường, hay; bình thường\n· 常常 cháng cháng — thường xuyên\n· 唱 chàng (Xướng) — hát, xướng lên\n· 唱歌 chàng gē (Xướng Ca) — hát một bài hát\n· 车 Chē (Xa) — xe, xe cộ\n· 车票 chē piào (Xa Phiếu) — vé (xe buýt hoặc tàu hỏa)\n· 车上 chē shàng (Xa Thượng) — trên xe\n· 车站 chē zhàn (Xa Trạm) — ga tàu\n· 吃 chī (Ngật) — ăn\n· 吃饭 chī fàn (Ngật Phạn) — dùng bữa\n· 出 chū (Xuất) — ra, đi ra\n· 出来 chū lái (Xuất Lai) — đi ra\n· 出去 chū qù (Xuất Khứ) — đi ra ngoài\n· 穿 chuān (Xuyên) — mặc, xỏ vào; xuyên qua\n· 床 chuáng (Sàng) — cái giường\n· 次 cì (Thứ) — lần, lượt; thứ tự"
+        "body": "· 茶 chá (Trà) — trà, chè\n· 差 chā (Sai) — kém, thiếu\n· 常 Cháng (Thường) — thường, hay\n· 常常 cháng cháng — thường xuyên\n· 唱 chàng (Xướng) — hát, xướng lên\n· 唱歌 chàng gē (Xướng Ca) — hát một bài hát\n· 车 Chē (Xa) — xe, xe cộ\n· 车票 chē piào (Xa Phiếu) — vé (xe buýt hoặc tàu hỏa)\n· 车上 chē shàng (Xa Thượng) — xe ô tô\n· 车站 chē zhàn (Xa Trạm) — ga tàu\n· 吃 chī (Ngật) — ăn\n· 吃饭 chī fàn (Ngật Phạn) — dùng bữa\n· 出 chū (Xuất) — ra, đi ra\n· 出来 chū lái (Xuất Lai) — đi ra\n· 出去 chū qù (Xuất Khứ) — đi ra ngoài\n· 穿 chuān (Xuyên) — mặc, xỏ vào\n· 床 chuáng (Sàng) — cái giường\n· 次 cì (Thứ) — lần, lượt"
       },
       {
         "id": "hsk1-u03-family-s-grammar",
@@ -8390,7 +10261,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u03-family-w-茶",
         "title": "茶",
-        "body": "Hán-Việt: Trà\ntrà, chè\n💡 Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶.\nNét: Viết 艹 trên cùng, rồi 人 (phẩy → mác) che, rồi 木 đáy. Mẹo: lá trên, người giữa, gốc cây dưới.",
+        "body": "Hán-Việt: Trà\ntrà, chè\n💡 Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶.\nNét: Viết 艹 trên cùng, rồi 人 (phẩy → mác) che, rồi 木 đáy. Mẹo: lá trên, người giữa, gốc cây dưới.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u03-family-vocab",
           "hsk-pinyin-ready"
@@ -8405,24 +10276,24 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u03-family-w-差",
         "title": "差",
-        "body": "Hán-Việt: Sai\nkém, thiếu; sai lệch\n💡 Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.\nNét: Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới.",
+        "body": "Hán-Việt: Sai\nkém, thiếu\n💡 Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.\nNét: Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "差",
         "pinyin": "chā",
         "hanViet": "Sai",
         "mnemonic": "Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差.",
         "strokeHint": "Viết 丷 hai chấm trên → các ngang và phẩy buông xuống trái → 工 ở đáy. Mẹo: sừng trên, thân nghiêng, thước dưới.",
-        "meaningVi": "kém, thiếu; sai lệch"
+        "meaningVi": "kém, thiếu"
       },
       {
         "id": "hsk1-u03-family-w-常",
         "title": "常",
-        "body": "Hán-Việt: Thường\nthường, hay; bình thường\n💡 Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.\nNét: Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới.",
+        "body": "Hán-Việt: Thường\nthường, hay\n💡 Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.\nNét: Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "常",
         "pinyin": "Cháng",
         "hanViet": "Thường",
         "mnemonic": "Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常.",
         "strokeHint": "Viết ⺌ trên (chấm → phẩy → chấm), rồi 冖 và 口, cuối cùng 巾 dưới đáy. Mẹo: nhỏ trên, mái che giữa, khăn buông dưới.",
-        "meaningVi": "thường, hay; bình thường"
+        "meaningVi": "thường, hay"
       }
     ]
   },
@@ -8436,7 +10307,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u04-numbers-vocab"
         ],
-        "body": "· 从 cóng (Tòng) — từ; theo, đi theo\n· 错 Cuò (Thác) — sai, nhầm lẫn\n· 打 dá (Đả) — đánh, làm, gọi (điện)\n· 打车 dǎ chē (Đả Xa) — bắt taxi (trong thành phố)\n· 打电话 dǎ diàn huà (Đả Điện Thoại) — gọi điện thoại\n· 打开 dǎ kāi (Đả Khai) — mở\n· 打球 dǎ qiú (Đả Cầu) — chơi bóng\n· 大 dà (Đại) — to, lớn\n· 大学 Dà xué (Đại Học) — Đại học, một trong Tứ thư 四書|四书[Si4 shu1] của Nho giáo\n· 大学生 dà xué shēng (Đại Học Sinh) — sinh viên đại học\n· 到 dào (Đáo) — đến, tới\n· 地 de (Địa) — đất, mặt đất; nơi\n· 地点 dì diǎn (Địa Điểm) — nơi\n· 地方 dì fāng (Địa Phương) — khu vực\n· 地上 dì shang (Địa Thượng) — trên mặt đất\n· 地图 dì tú (Địa Đồ) — bản đồ\n· 的 de (Đích) — của; trợ từ định ngữ\n· 得到 dé dào (Đắc Đáo) — được; đạt được; nhận được"
+        "body": "· 从 cóng (Tòng) — từ\n· 错 Cuò (Thác) — sai, nhầm lẫn\n· 打 dá (Đả) — đánh, làm, gọi (điện)\n· 打车 dǎ chē (Đả Xa) — bắt taxi (trong thành phố)\n· 打电话 dǎ diàn huà (Đả Điện Thoại) — gọi điện thoại\n· 打开 dǎ kāi (Đả Khai) — mở\n· 打球 dǎ qiú (Đả Cầu) — chơi bóng\n· 大 dà (Đại) — to, lớn\n· 大学 Dà xué (Đại Học) — Đại học, một trong Tứ thư\n· 大学生 dà xué shēng (Đại Học Sinh) — sinh viên đại học\n· 到 dào (Đáo) — đến, tới\n· 地 de (Địa) — đất, mặt đất; nơi\n· 地点 dì diǎn (Địa Điểm) — nơi\n· 地方 dì fāng (Địa Phương) — khu vực\n· 地上 dì shang (Địa Thượng) — ở trên\n· 地图 dì tú (Địa Đồ) — bản đồ\n· 的 de (Đích) — của\n· 得到 dé dào (Đắc Đáo) — được; đạt được; nhận được"
       },
       {
         "id": "hsk1-u04-numbers-s-grammar",
@@ -8460,7 +10331,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u04-numbers-w-从",
         "title": "从",
-        "body": "Hán-Việt: Tòng\ntừ; theo, đi theo\n💡 Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.\nNét: Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau.",
+        "body": "Hán-Việt: Tòng\ntừ\n💡 Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.\nNét: Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u04-numbers-vocab",
           "hsk-pinyin-ready"
@@ -8470,12 +10341,12 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanViet": "Tòng",
         "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从.",
         "strokeHint": "Viết 人 bên trái nhỏ (phẩy → mác ngắn), rồi 人 bên phải (phẩy → mác). Mẹo: hai người xếp hàng, kẻ trước người sau.",
-        "meaningVi": "từ; theo, đi theo"
+        "meaningVi": "từ"
       },
       {
         "id": "hsk1-u04-numbers-w-错",
         "title": "错",
-        "body": "Hán-Việt: Thác\nsai, nhầm lẫn\n💡 Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错.\nNét: Viết 钅 bên trái trước (5 nét), rồi 昔 bên phải (廿 trên: ngang → sổ → sổ → ngang, rồi 日 dưới). Mẹo: kim loại bên trái, ngày xưa bên phải.",
+        "body": "Hán-Việt: Thác\nsai, nhầm lẫn\n💡 Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错.\nNét: Viết 钅 bên trái trước (5 nét), rồi 昔 bên phải (廿 trên: ngang → sổ → sổ → ngang, rồi 日 dưới). Mẹo: kim loại bên trái, ngày xưa bên phải.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "错",
         "pinyin": "Cuò",
         "hanViet": "Thác",
@@ -8506,7 +10377,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u05-numbers-vocab"
         ],
-        "body": "· 等 děng (Đẳng) — đợi, chờ; hạng, bằng nhau\n· 弟 dì (Đệ) — em trai, em\n· 弟弟 dì di — em trai\n· 第 dì (Đệ) — thứ (đánh số thứ tự)\n· 第二 dì èr (Đệ Nhị) — thứ hai\n· 点 diǎn (Điểm) — giờ; chấm điểm\n· 电 diàn (Điện) — điện; điện lực\n· 电话 diàn huà (Điện Thoại) — điện thoại\n· 电脑 diàn nǎo (Điện Não) — máy tính\n· 电视 diàn shì (Điện Thị) — truyền hình; TV\n· 电视机 diàn shì jī (Điện Thị Cơ) — máy thu hình\n· 电影 diàn yǐng (Điện Ảnh) — phim; điện ảnh\n· 电影院 diàn yǐng yuàn (Điện Ảnh Viện) — rạp chiếu phim; rạp phim\n· 东 Dōng (Đông) — phía đông\n· 东边 dōng bian (Đông Biên) — hướng đông\n· 东西 dōng xī (Đông Tây) — đông và tây\n· 动 dòng (Động) — chuyển động, làm; cử động\n· 动作 dòng zuò (Động Tác) — chuyển động; cử động; hành động (LT:個|个[ge4])"
+        "body": "· 等 děng (Đẳng) — đợi, chờ; hạng, bằng nhau\n· 弟 dì (Đệ) — em trai, em\n· 弟弟 dì di — em trai\n· 第 dì (Đệ) — thứ (đánh số thứ tự)\n· 第二 dì èr (Đệ Nhị) — thứ hai\n· 点 diǎn (Điểm) — giờ\n· 电 diàn (Điện) — điện; điện lực\n· 电话 diàn huà (Điện Thoại) — điện thoại\n· 电脑 diàn nǎo (Điện Não) — máy tính\n· 电视 diàn shì (Điện Thị) — truyền hình\n· 电视机 diàn shì jī (Điện Thị Cơ) — máy thu hình\n· 电影 diàn yǐng (Điện Ảnh) — phim\n· 电影院 diàn yǐng yuàn (Điện Ảnh Viện) — rạp chiếu phim\n· 东 Dōng (Đông) — phía đông\n· 东边 dōng bian (Đông Biên) — hướng đông\n· 东西 dōng xī (Đông Tây) — đông và tây\n· 动 dòng (Động) — chuyển động, làm\n· 动作 dòng zuò (Động Tác) — chuyển động"
       },
       {
         "id": "hsk1-u05-numbers-s-grammar",
@@ -8545,7 +10416,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u05-numbers-w-弟",
         "title": "弟",
-        "body": "Hán-Việt: Đệ\nem trai, em\n💡 Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟.\nNét: Viết hai chấm rẽ trên (chấm trái → chấm phải), rồi thân giữa, phần 弓 và nét sổ-móc xuyên cuối. Mẹo: dây cuốn cung từ trên xuống.",
+        "body": "Hán-Việt: Đệ\nem trai, em\n💡 Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟.\nNét: Viết hai chấm rẽ trên (chấm trái → chấm phải), rồi thân giữa, phần 弓 và nét sổ-móc xuyên cuối. Mẹo: dây cuốn cung từ trên xuống.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "弟",
         "pinyin": "dì",
         "hanViet": "Đệ",
@@ -8556,7 +10427,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u05-numbers-w-弟弟",
         "title": "弟弟",
-        "body": "em trai",
+        "body": "em trai\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "弟弟",
         "pinyin": "dì di",
         "meaningVi": "em trai"
@@ -8573,7 +10444,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u06-greetings-vocab"
         ],
-        "body": "· 都 Dū (Đô) — đều, tất cả; thủ đô\n· 读 dòu (Độc) — đọc\n· 读书 dú shū (Độc Thư) — đọc sách\n· 对 duì (Đối) — đúng; đối với, đối diện\n· 对不起 duì bu qǐ (Đối Bất Khởi) — Tôi xin lỗi; xin thứ lỗi; tôi xin tha thứ\n· 多 duō (Đa) — nhiều\n· 多少 duō shǎo (Đa Thiểu) — số lượng; mức độ\n· 饿 è (Ngạ) — đói, đói bụng\n· 儿子 ér zi (Nhi Tử) — con trai\n· 二 èr (Nhị) — hai, số 2\n· 饭 fàn (Phạn) — cơm, bữa cơm\n· 饭店 fàn diàn (Phạn Điếm) — nhà hàng\n· 房间 fáng jiān (Phòng Gian) — phòng\n· 房子 fáng zi (Phòng Tử) — nhà\n· 放 fàng (Phóng) — đặt để; thả; phát ra\n· 放假 fàng jià (Phóng Giá) — nghỉ lễ hoặc kỳ nghỉ\n· 放学 fàng xué (Phóng Học) — tan học\n· 飞 fēi (Phi) — bay"
+        "body": "· 都 Dū (Đô) — đều, tất cả; thủ đô\n· 读 dòu (Độc) — đọc\n· 读书 dú shū (Độc Thư) — đọc sách\n· 对 duì (Đối) — đúng; đối với, đối diện\n· 对不起 duì bu qǐ (Đối Bất Khởi) — Tôi xin lỗi\n· 多 duō (Đa) — nhiều\n· 多少 duō shǎo (Đa Thiểu) — số lượng\n· 饿 è (Ngạ) — đói, đói bụng\n· 儿子 ér zi (Nhi Tử) — con trai\n· 二 èr (Nhị) — hai, số 2\n· 饭 fàn (Phạn) — cơm, bữa cơm\n· 饭店 fàn diàn (Phạn Điếm) — nhà hàng\n· 房间 fáng jiān (Phòng Gian) — phòng\n· 房子 fáng zi (Phòng Tử) — nhà\n· 放 fàng (Phóng) — đặt để; thả; phát ra\n· 放假 fàng jià (Phóng Giá) — nghỉ lễ hoặc kỳ nghỉ\n· 放学 fàng xué (Phóng Học) — tan học\n· 飞 fēi (Phi) — bay"
       },
       {
         "id": "hsk1-u06-greetings-s-grammar",
@@ -8641,7 +10512,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u07-family-vocab"
         ],
-        "body": "· 飞机 fēi jī (Phi Cơ) — máy bay\n· 非常 fēi cháng (Phi Thường) — rất; thực sự\n· 分 fēn (Phân) — phút; chia ra\n· 风 fēng (Phong) — gió\n· 干 gān (Cán) — làm; (gān) khô\n· 干净 gān jìng (Cán Tịnh) — sạch\n· 干什么 gàn shén me (Cán Thập Ma) — bạn đang làm gì?\n· 高 Gāo (Cao) — cao\n· 高兴 gāo xìng (Cao Hứng) — vui\n· 告诉 gào sù (Cáo Tố) — khởi kiện; nộp đơn khiếu nại\n· 哥 gē (Ca) — anh trai\n· 哥哥 gē ge — anh trai\n· 歌 gē (Ca) — bài hát, ca khúc\n· 个 gě (Cá) — cái, chiếc (lượng từ)\n· 给 gěi (Cấp) — cho, đưa cho\n· 跟 gēn (Cân) — gót chân; theo, cùng với\n· 工人 gōng rén (Công Nhân) — công nhân\n· 工作 gōng zuò (Công Tác) — làm việc"
+        "body": "· 飞机 fēi jī (Phi Cơ) — máy bay\n· 非常 fēi cháng (Phi Thường) — rất\n· 分 fēn (Phân) — phút\n· 风 fēng (Phong) — gió\n· 干 gān (Cán) — già, cũ\n· 干净 gān jìng (Cán Tịnh) — sạch\n· 干什么 gàn shén me (Cán Thập Ma) — bạn đang làm gì?\n· 高 Gāo (Cao) — cao\n· 高兴 gāo xìng (Cao Hứng) — vui\n· 告诉 gào sù (Cáo Tố) — khởi kiện\n· 哥 gē (Ca) — anh trai\n· 哥哥 gē ge — anh trai\n· 歌 gē (Ca) — bài hát, ca khúc\n· 个 gě (Cá) — cái, chiếc (lượng từ)\n· 给 gěi (Cấp) — cho, đưa cho\n· 跟 gēn (Cân) — gót chân\n· 工人 gōng rén (Công Nhân) — công nhân\n· 工作 gōng zuò (Công Tác) — làm việc"
       },
       {
         "id": "hsk1-u07-family-s-grammar",
@@ -8665,7 +10536,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u07-family-w-飞机",
         "title": "飞机",
-        "body": "Hán-Việt: Phi Cơ\nmáy bay",
+        "body": "Hán-Việt: Phi Cơ\nmáy bay\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u07-family-vocab",
           "hsk-pinyin-ready"
@@ -8678,22 +10549,22 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u07-family-w-非常",
         "title": "非常",
-        "body": "Hán-Việt: Phi Thường\nrất; thực sự",
+        "body": "Hán-Việt: Phi Thường\nrất\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "非常",
         "pinyin": "fēi cháng",
         "hanViet": "Phi Thường",
-        "meaningVi": "rất; thực sự"
+        "meaningVi": "rất"
       },
       {
         "id": "hsk1-u07-family-w-分",
         "title": "分",
-        "body": "Hán-Việt: Phân\nphút; chia ra\n💡 Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.\nNét: Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới.",
+        "body": "Hán-Việt: Phân\nphút\n💡 Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.\nNét: Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "分",
         "pinyin": "fēn",
         "hanViet": "Phân",
         "mnemonic": "Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分.",
         "strokeHint": "Viết 八 trên (phẩy → mác tẽ ra), rồi 刀 dưới (gập-móc → phẩy). Mẹo: tẽ đôi ở trên, dao chém ở dưới.",
-        "meaningVi": "phút; chia ra"
+        "meaningVi": "phút"
       }
     ]
   },
@@ -8707,7 +10578,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u08-place-vocab"
         ],
-        "body": "· 关 Guān (Quan) — đóng (cửa); liên quan\n· 关上 guān shàng (Quan Thượng) — đóng (cửa)\n· 贵 guì (Quý) — đắt, mắc; quý giá\n· 国 Guó (Quốc) — nước, quốc gia\n· 国家 guó jiā (Quốc Gia) — quốc gia; dân tộc; nhà nước\n· 国外 guó wài (Quốc Ngoại) — ở nước ngoài\n· 过 Guō (Quá) — qua, vượt qua, trải qua\n· 还 Huán (Hoàn) — vẫn, còn; tạm được\n· 还是 hái shi (Hoàn Thị) — vẫn (như trước)\n· 还有 hái yǒu (Hoàn Hữu) — vẫn còn; còn có\n· 孩子 hái zi (Hài Tử) — trẻ em\n· 汉语 Hàn yǔ (Hán Ngữ) — Ngôn ngữ tiếng Trung\n· 汉字 hàn zì (Hán Tự) — chữ Hán\n· 好 hǎo (Hảo) — tốt, đẹp, hay\n· 好吃 hǎo chī (Hảo Ngật) — ngon; ngon miệng\n· 好看 hǎo kàn (Hảo Khán) — ưa nhìn\n· 好听 hǎo tīng (Hảo Thính) — nghe hay\n· 好玩儿 hǎo wán r (Hảo Ngoạn Nhi) — biến thể er hoá của 好玩[hao3 wan2]"
+        "body": "· 关 Guān (Quan) — đóng (cửa); liên quan\n· 关上 guān shàng (Quan Thượng) — đóng (cửa)\n· 贵 guì (Quý) — đắt, mắc; quý giá\n· 国 Guó (Quốc) — nước, quốc gia\n· 国家 guó jiā (Quốc Gia) — quốc gia\n· 国外 guó wài (Quốc Ngoại) — ở nước ngoài\n· 过 Guō (Quá) — qua, vượt qua, trải qua\n· 还 Huán (Hoàn) — vẫn, còn\n· 还是 hái shi (Hoàn Thị) — vẫn (như trước)\n· 还有 hái yǒu (Hoàn Hữu) — vẫn còn\n· 孩子 hái zi (Hài Tử) — trẻ em\n· 汉语 Hàn yǔ (Hán Ngữ) — Ngôn ngữ tiếng Trung\n· 汉字 hàn zì (Hán Tự) — chữ Hán\n· 好 hǎo (Hảo) — tốt\n· 好吃 hǎo chī (Hảo Ngật) — ngon\n· 好看 hǎo kàn (Hảo Khán) — ưa nhìn\n· 好听 hǎo tīng (Hảo Thính) — nghe hay\n· 好玩儿 hǎo wán r (Hảo Ngoạn Nhi) — biến thể er hoá của 好玩[hao3 wan2]"
       },
       {
         "id": "hsk1-u08-place-s-grammar",
@@ -8775,7 +10646,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u09-food-vocab"
         ],
-        "body": "· 号 háo (Hiệu) — số hiệu; hô gọi; ngày\n· 喝 hē (Hát) — uống\n· 和 hé (Hoà) — và, với; hoà thuận\n· 很 hěn (Ngận) — rất\n· 后 Hòu (Hậu) — sau, phía sau\n· 后边 hòu bian (Hậu Biên) — phía sau; đằng sau; phần cuối\n· 后天 hòu tiān (Hậu Thiên) — ngày mốt\n· 花 Huā (Hoa) — hoa; tiêu xài; hoa mắt\n· 话 huà (Thoại) — lời nói, câu nói\n· 坏 huài (Hoại) — hỏng, xấu, hư\n· 回 huí (Hồi) — quay lại, trở về\n· 回答 huí dá (Hồi Đáp) — trả lời; đáp\n· 回到 huí dào (Hồi Đáo) — trở về\n· 回家 huí jiā (Hồi Gia) — trở về nhà\n· 回来 huí lai (Hồi Lai) — trở về; quay lại\n· 回去 huí qu (Hồi Khứ) — trở về\n· 会 huì (Hội) — biết; họp; chốc lát\n· 火车 huǒ chē (Hoả Xa) — tàu hỏa"
+        "body": "· 号 háo (Hiệu) — số hiệu\n· 喝 hē (Hát) — uống\n· 和 hé (Hoà) — già, cũ\n· 很 hěn (Ngận) — rất\n· 后 Hòu (Hậu) — sau, phía sau\n· 后边 hòu bian (Hậu Biên) — phía sau\n· 后天 hòu tiān (Hậu Thiên) — ngày mốt\n· 花 Huā (Hoa) — hoa\n· 话 huà (Thoại) — lời nói, câu nói\n· 坏 huài (Hoại) — xấu, tệ\n· 回 huí (Hồi) — quay lại, trở về\n· 回答 huí dá (Hồi Đáp) — trả lời\n· 回到 huí dào (Hồi Đáo) — trở về\n· 回家 huí jiā (Hồi Gia) — trở về nhà\n· 回来 huí lai (Hồi Lai) — trở về\n· 回去 huí qu (Hồi Khứ) — trở về\n· 会 huì (Hội) — có thể\n· 火车 huǒ chē (Hoả Xa) — tàu hỏa"
       },
       {
         "id": "hsk1-u09-food-s-grammar",
@@ -8799,7 +10670,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u09-food-w-号",
         "title": "号",
-        "body": "Hán-Việt: Hiệu\nsố hiệu; hô gọi; ngày\n💡 Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.\nNét: Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới.",
+        "body": "Hán-Việt: Hiệu\nsố hiệu\n💡 Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.\nNét: Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u09-food-vocab",
           "hsk-pinyin-ready"
@@ -8809,12 +10680,12 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanViet": "Hiệu",
         "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号.",
         "strokeHint": "Viết 口 trên (3 nét), rồi 丂 dưới (ngang → gập-móc kéo ngang dài). Mẹo: miệng hô trên, tiếng ngân dưới.",
-        "meaningVi": "số hiệu; hô gọi; ngày"
+        "meaningVi": "số hiệu"
       },
       {
         "id": "hsk1-u09-food-w-喝",
         "title": "喝",
-        "body": "Hán-Việt: Hát\nuống\n💡 Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝.\nNét: Viết 口 bên trái trước (3 nét), rồi 曷 bên phải (日 trên + phần dưới). Mẹo: miệng nhỏ bên trái, ngụm to bên phải.",
+        "body": "Hán-Việt: Hát\nuống\n💡 Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝.\nNét: Viết 口 bên trái trước (3 nét), rồi 曷 bên phải (日 trên + phần dưới). Mẹo: miệng nhỏ bên trái, ngụm to bên phải.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "喝",
         "pinyin": "hē",
         "hanViet": "Hát",
@@ -8825,13 +10696,13 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u09-food-w-和",
         "title": "和",
-        "body": "Hán-Việt: Hoà\nvà, với; hoà thuận\n💡 Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.\nNét: Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải.",
+        "body": "Hán-Việt: Hoà\ngià, cũ\n💡 Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.\nNét: Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "和",
         "pinyin": "hé",
         "hanViet": "Hoà",
         "mnemonic": "Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和.",
         "strokeHint": "Viết 禾 bên trái (phẩy → ngang → sổ → phẩy → mác), rồi 口 bên phải. Mẹo: lúa bên trái, miệng bên phải.",
-        "meaningVi": "và, với; hoà thuận"
+        "meaningVi": "già, cũ"
       }
     ]
   },
@@ -8845,7 +10716,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u10-family-vocab"
         ],
-        "body": "· 机场 jī chǎng (Cơ Trường) — sân bay; phi trường\n· 机票 jī piào (Cơ Phiếu) — vé máy bay\n· 鸡蛋 jī dàn (Kê Đản) — trứng (gà)\n· 几 jī (Kỷ) — mấy, bao nhiêu\n· 记 jì (Ký) — ghi, nhớ, ghi chép\n· 记得 jì de (Ký Đắc) — nhớ\n· 记住 jì zhu (Ký Trú) — nhớ\n· 家 jiā (Gia) — nhà, gia đình\n· 家里 jiā lǐ (Gia Lý) — nhà\n· 家人 jiā rén (Gia Nhân) — thành viên gia đình\n· 间 jiān (Gian) — gian, phòng; khoảng giữa\n· 见 jiàn (Kiến) — thấy, gặp\n· 见面 jiàn miàn (Kiến Diện) — gặp mặt; gặp nhau\n· 叫 jiào (Khiếu) — gọi, kêu\n· 教 Jiào (Giáo) — dạy, giảng dạy\n· 教学楼 jiào xué lóu (Giáo Học Lâu) — tòa nhà trường học; tòa nhà học thuật\n· 介绍 jiè shào (Giới Thiệu) — giới thiệu (ai với ai)\n· 姐 jiě (Tỉ) — chị, chị gái"
+        "body": "· 机场 jī chǎng (Cơ Trường) — sân bay\n· 机票 jī piào (Cơ Phiếu) — vé máy bay\n· 鸡蛋 jī dàn (Kê Đản) — trứng (gà)\n· 几 jī (Kỷ) — nhỏ\n· 记 jì (Ký) — ghi, nhớ, ghi chép\n· 记得 jì de (Ký Đắc) — nhớ\n· 记住 jì zhu (Ký Trú) — nhớ\n· 家 jiā (Gia) — nhà, gia đình\n· 家里 jiā lǐ (Gia Lý) — nhà\n· 家人 jiā rén (Gia Nhân) — thành viên gia đình\n· 间 jiān (Gian) — gian, phòng\n· 见 jiàn (Kiến) — thấy, gặp\n· 见面 jiàn miàn (Kiến Diện) — gặp mặt\n· 叫 jiào (Khiếu) — gọi, kêu\n· 教 Jiào (Giáo) — dạy, giảng dạy\n· 教学楼 jiào xué lóu (Giáo Học Lâu) — tòa nhà trường học\n· 介绍 jiè shào (Giới Thiệu) — giới thiệu (ai với ai)\n· 姐 jiě (Tỉ) — chị, chị gái"
       },
       {
         "id": "hsk1-u10-family-s-grammar",
@@ -8869,7 +10740,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u10-family-w-机场",
         "title": "机场",
-        "body": "Hán-Việt: Cơ Trường\nsân bay; phi trường",
+        "body": "Hán-Việt: Cơ Trường\nsân bay\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u10-family-vocab",
           "hsk-pinyin-ready"
@@ -8877,12 +10748,12 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanzi": "机场",
         "pinyin": "jī chǎng",
         "hanViet": "Cơ Trường",
-        "meaningVi": "sân bay; phi trường"
+        "meaningVi": "sân bay"
       },
       {
         "id": "hsk1-u10-family-w-机票",
         "title": "机票",
-        "body": "Hán-Việt: Cơ Phiếu\nvé máy bay",
+        "body": "Hán-Việt: Cơ Phiếu\nvé máy bay\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "机票",
         "pinyin": "jī piào",
         "hanViet": "Cơ Phiếu",
@@ -8891,7 +10762,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u10-family-w-鸡蛋",
         "title": "鸡蛋",
-        "body": "Hán-Việt: Kê Đản\ntrứng (gà)",
+        "body": "Hán-Việt: Kê Đản\ntrứng (gà)\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "鸡蛋",
         "pinyin": "jī dàn",
         "hanViet": "Kê Đản",
@@ -8909,7 +10780,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u11-numbers-vocab"
         ],
-        "body": "· 姐姐 jiě jie — chị gái\n· 今年 jīn nián (Kim Niên) — năm nay\n· 今天 jīn tiān (Kim Thiên) — hôm nay\n· 进 jìn (Tiến) — vào, tiến vào\n· 进来 jìn lái (Tiến Lai) — đến\n· 进去 jìn qù (Tiến Khứ) — đi vào\n· 九 jiǔ (Cửu) — chín, số 9\n· 就 jiù (Tựu) — liền, ngay, thì; thành tựu\n· 觉得 jué de (Giác Đắc) — nghĩ rằng ...; cảm thấy rằng ...\n· 开 kāi (Khai) — mở, khai mở; lái xe\n· 开车 kāi chē (Khai Xa) — lái xe\n· 开会 kāi huì (Khai Hội) — tổ chức cuộc họp\n· 开玩笑 kāi wán xiào (Khai Ngoạn Tiếu) — đùa giỡn; chế nhạo; nói đùa\n· 看 kān (Khán) — nhìn, xem, coi\n· 看病 kàn bìng (Khán Bệnh) — đi khám bệnh\n· 看到 kàn dào (Khán Đáo) — nhìn thấy\n· 看见 kàn jiàn (Khán Kiến) — nhìn thấy\n· 考 kǎo (Khảo) — thi, khảo sát; kiểm tra"
+        "body": "· 姐姐 jiě jie — chị gái\n· 今年 jīn nián (Kim Niên) — năm nay\n· 今天 jīn tiān (Kim Thiên) — hôm nay\n· 进 jìn (Tiến) — vào, tiến vào\n· 进来 jìn lái (Tiến Lai) — đến\n· 进去 jìn qù (Tiến Khứ) — đi vào\n· 九 jiǔ (Cửu) — chín, số 9\n· 就 jiù (Tựu) — liền, ngay, thì\n· 觉得 jué de (Giác Đắc) — nghĩ rằng ...\n· 开 kāi (Khai) — mở, khai mở\n· 开车 kāi chē (Khai Xa) — lái xe\n· 开会 kāi huì (Khai Hội) — tổ chức cuộc họp\n· 开玩笑 kāi wán xiào (Khai Ngoạn Tiếu) — đùa giỡn; chế nhạo; nói đùa\n· 看 kān (Khán) — nhìn, xem, coi\n· 看病 kàn bìng (Khán Bệnh) — đi khám bệnh\n· 看到 kàn dào (Khán Đáo) — nhìn thấy\n· 看见 kàn jiàn (Khán Kiến) — nhìn thấy\n· 考 kǎo (Khảo) — thi, khảo sát"
       },
       {
         "id": "hsk1-u11-numbers-s-grammar",
@@ -8933,7 +10804,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u11-numbers-w-姐姐",
         "title": "姐姐",
-        "body": "chị gái",
+        "body": "chị gái\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u11-numbers-vocab",
           "hsk-pinyin-ready"
@@ -8945,7 +10816,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u11-numbers-w-今年",
         "title": "今年",
-        "body": "Hán-Việt: Kim Niên\nnăm nay",
+        "body": "Hán-Việt: Kim Niên\nnăm nay\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "今年",
         "pinyin": "jīn nián",
         "hanViet": "Kim Niên",
@@ -8954,7 +10825,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u11-numbers-w-今天",
         "title": "今天",
-        "body": "Hán-Việt: Kim Thiên\nhôm nay",
+        "body": "Hán-Việt: Kim Thiên\nhôm nay\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "今天",
         "pinyin": "jīn tiān",
         "hanViet": "Kim Thiên",
@@ -8972,7 +10843,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u12-family-vocab"
         ],
-        "body": "· 考试 kǎo shì (Khảo Thí) — dự thi\n· 渴 kě (Khát) — khát nước; khao khát\n· 课 kè (Khoá) — bài học, tiết học\n· 课本 kè běn (Khoá Bản) — sách giáo khoa\n· 课文 kè wén (Khoá Văn) — bài đọc\n· 口 kǒu (Khẩu) — miệng; cửa, lối ra vào\n· 块 kuài (Khối) — cục, miếng, đồng\n· 快 kuài (Khoái) — nhanh; vui sướng\n· 来 lái (Lai) — đến, tới\n· 来到 lái dào (Lai Đáo) — đến; tới\n· 老 lǎo (Lão) — già, lớn tuổi; kính ngữ\n· 老人 lǎo rén (Lão Nhân) — ông già hoặc bà già\n· 老师 lǎo shī (Lão Sư) — giáo viên\n· 了 le (Liễu) — thông suốt, xong; (trợ từ: le)\n· 累 lěi (Luỹ) — chồng chất, tích dồn (lěi); mệt (lèi)\n· 冷 Lěng (Lãnh) — lạnh, rét\n· 里 lǐ (Lý) — bên trong; làng, dặm\n· 里边 lǐ bian (Lý Biên) — bên trong"
+        "body": "· 考试 kǎo shì (Khảo Thí) — dự thi\n· 渴 kě (Khát) — khát nước\n· 课 kè (Khoá) — bài học, tiết học\n· 课本 kè běn (Khoá Bản) — sách giáo khoa\n· 课文 kè wén (Khoá Văn) — bài đọc\n· 口 kǒu (Khẩu) — miệng\n· 块 kuài (Khối) — cục, miếng, đồng\n· 快 kuài (Khoái) — nhanh\n· 来 lái (Lai) — đến, tới\n· 来到 lái dào (Lai Đáo) — đến; tới\n· 老 lǎo (Lão) — già, lớn tuổi\n· 老人 lǎo rén (Lão Nhân) — ông già hoặc bà già\n· 老师 lǎo shī (Lão Sư) — giáo viên\n· 了 le (Liễu) — thông suốt, xong\n· 累 lěi (Luỹ) — chồng chất, tích dồn (lěi)\n· 冷 Lěng (Lãnh) — lạnh, rét\n· 里 lǐ (Lý) — bên trong\n· 里边 lǐ bian (Lý Biên) — bên trong"
       },
       {
         "id": "hsk1-u12-family-s-grammar",
@@ -8996,7 +10867,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u12-family-w-考试",
         "title": "考试",
-        "body": "Hán-Việt: Khảo Thí\ndự thi",
+        "body": "Hán-Việt: Khảo Thí\ndự thi\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u12-family-vocab",
           "hsk-pinyin-ready"
@@ -9009,18 +10880,18 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u12-family-w-渴",
         "title": "渴",
-        "body": "Hán-Việt: Khát\nkhát nước; khao khát\n💡 Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.\nNét: Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải.",
+        "body": "Hán-Việt: Khát\nkhát nước\n💡 Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.\nNét: Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "渴",
         "pinyin": "kě",
         "hanViet": "Khát",
         "mnemonic": "Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴.",
         "strokeHint": "Viết 氵 bên trái (3 chấm), rồi 曷 bên phải (日 trên phần dưới). Mẹo: thiếu nước bên trái, miệng kêu khô bên phải.",
-        "meaningVi": "khát nước; khao khát"
+        "meaningVi": "khát nước"
       },
       {
         "id": "hsk1-u12-family-w-课",
         "title": "课",
-        "body": "Hán-Việt: Khoá\nbài học, tiết học\n💡 Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课.\nNét: Viết 讠 bên trái (chấm → gập → ngang), rồi 果 bên phải (sổ → ngang-gập → ngang → ngang → sổ → phẩy → mác). Mẹo: lời nói trước, trái quả tri thức sau.",
+        "body": "Hán-Việt: Khoá\nbài học, tiết học\n💡 Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课.\nNét: Viết 讠 bên trái (chấm → gập → ngang), rồi 果 bên phải (sổ → ngang-gập → ngang → ngang → sổ → phẩy → mác). Mẹo: lời nói trước, trái quả tri thức sau.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "课",
         "pinyin": "kè",
         "hanViet": "Khoá",
@@ -9040,7 +10911,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u13-numbers-vocab"
         ],
-        "body": "· 两 liǎng (Lưỡng) — hai\n· 零 líng (Linh) — số không; lẻ, vụn\n· 六 liù (Lục) — sáu, số 6\n· 楼 Lóu (Lâu) — toà nhà, lầu, tầng\n· 楼上 lóu shàng (Lâu Thượng) — tầng trên\n· 楼下 lóu xià (Lâu Hạ) — tầng dưới\n· 路 Lù (Lộ) — đường, con đường, lối đi\n· 路口 lù kǒu (Lộ Khẩu) — giao lộ\n· 路上 lù shang (Lộ Thượng) — trên đường\n· 妈 mā (Ma) — mẹ\n· 妈妈 mā ma — mẹ\n· 马路 mǎ lù (Mã Lộ) — đường phố\n· 马上 mǎ shàng (Mã Thượng) — ngay lập tức\n· 吗 má (Mạ) — trợ từ nghi vấn\n· 买 mǎi (Mãi) — mua\n· 慢 màn (Mạn) — chậm, chậm chạp\n· 忙 máng (Mang) — bận, bận rộn\n· 毛 Máo (mao) — họ [Mao2]"
+        "body": "· 两 liǎng (Lưỡng) — hai\n· 零 líng (Linh) — số không\n· 六 liù (Lục) — sáu, số 6\n· 楼 Lóu (Lâu) — toà nhà, lầu, tầng\n· 楼上 lóu shàng (Lâu Thượng) — tầng trên\n· 楼下 lóu xià (Lâu Hạ) — tầng dưới\n· 路 Lù (Lộ) — đường, con đường, lối đi\n· 路口 lù kǒu (Lộ Khẩu) — giao lộ\n· 路上 lù shang (Lộ Thượng) — ở trên\n· 妈 mā (Ma) — mẹ\n· 妈妈 mā ma — mẹ\n· 马路 mǎ lù (Mã Lộ) — đường phố\n· 马上 mǎ shàng (Mã Thượng) — ngay lập tức\n· 吗 má (Mạ) — trợ từ nghi vấn\n· 买 mǎi (Mãi) — mua\n· 慢 màn (Mạn) — chậm, chậm chạp\n· 忙 máng (Mang) — bận, bận rộn\n· 毛 Máo (mao) — họ [Mao2]"
       },
       {
         "id": "hsk1-u13-numbers-s-grammar",
@@ -9064,7 +10935,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u13-numbers-w-两",
         "title": "两",
-        "body": "Hán-Việt: Lưỡng\nhai\n💡 Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百).\nNét: Ngang trên, sổ trái, ngang-gập-móc, rồi hai chữ 人 nhỏ bên trong.",
+        "body": "Hán-Việt: Lưỡng\nhai\n💡 Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百).\nNét: Ngang trên, sổ trái, ngang-gập-móc, rồi hai chữ 人 nhỏ bên trong.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u13-numbers-vocab",
           "hsk-pinyin-ready"
@@ -9079,18 +10950,18 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u13-numbers-w-零",
         "title": "零",
-        "body": "Hán-Việt: Linh\nsố không; lẻ, vụn\n💡 Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.\nNét: Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới.",
+        "body": "Hán-Việt: Linh\nsố không\n💡 Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.\nNét: Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "零",
         "pinyin": "líng",
         "hanViet": "Linh",
         "mnemonic": "Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'.",
         "strokeHint": "Viết bộ Vũ 雨 trên trước, rồi 令 xuống dưới.",
-        "meaningVi": "số không; lẻ, vụn"
+        "meaningVi": "số không"
       },
       {
         "id": "hsk1-u13-numbers-w-六",
         "title": "六",
-        "body": "Hán-Việt: Lục\nsáu, số 6\n💡 Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六.\nNét: Viết chấm trên → ngang, rồi phẩy (trái) → chấm (phải). Đúng 4 nét. Mẹo: chấm nóc, ngang mái, hai chân dạng ra.",
+        "body": "Hán-Việt: Lục\nsáu, số 6\n💡 Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六.\nNét: Viết chấm trên → ngang, rồi phẩy (trái) → chấm (phải). Đúng 4 nét. Mẹo: chấm nóc, ngang mái, hai chân dạng ra.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "六",
         "pinyin": "liù",
         "hanViet": "Lục",
@@ -9110,7 +10981,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u14-family-vocab"
         ],
-        "body": "· 没 méi (Một) — không có; chìm mất\n· 没关系 méi guān xi (Một Quan Hệ) — không sao đâu\n· 没什么 méi shén me (Một Thập Ma) — không sao; không có gì; đừng bận tâm\n· 没事儿 méi shì r (Một Sự Nhi) — có thời gian rảnh\n· 没有 méi yǒu (Một Hữu) — không có\n· 妹 mèi (Muội) — em gái\n· 妹妹 mèi mei — em gái\n· 门 Mén (Môn) — cửa, cổng\n· 门口 mén kǒu (Môn Khẩu) — cửa ra vào\n· 门票 mén piào (Môn Phiếu) — vé (xem kịch, rạp chiếu phim, v.v.)\n· 们 men (Môn) — (đuôi số nhiều)\n· 米饭 mǐ fàn (Mễ Phạn) — đã nấu\n· 面包 miàn bāo (Diện Bao) — bánh mì\n· 面条儿 miàn tiáo r (Diện Điều Nhi) — biến thể er hoá của 麵條|面条[mian4 tiao2]\n· 名字 míng zi (Danh Tự) — tên (của người hoặc vật)\n· 明白 míng bai (Minh Bạch) — rõ ràng\n· 明年 míng nián (Minh Niên) — năm sau\n· 明天 míng tiān (Minh Thiên) — ngày mai"
+        "body": "· 没 méi (Một) — không có\n· 没关系 méi guān xi (Một Quan Hệ) — không sao đâu\n· 没什么 méi shén me (Một Thập Ma) — không sao\n· 没事儿 méi shì r (Một Sự Nhi) — có thời gian rảnh\n· 没有 méi yǒu (Một Hữu) — không có\n· 妹 mèi (Muội) — em gái\n· 妹妹 mèi mei — em gái\n· 门 Mén (Môn) — cửa, cổng\n· 门口 mén kǒu (Môn Khẩu) — cửa ra vào\n· 门票 mén piào (Môn Phiếu) — vé (xem kịch, rạp chiếu phim, v.v.)\n· 们 men (Môn) — (đuôi số nhiều)\n· 米饭 mǐ fàn (Mễ Phạn) — đã nấu\n· 面包 miàn bāo (Diện Bao) — bánh mì\n· 面条儿 miàn tiáo r (Diện Điều Nhi) — biến thể er hoá của 麵條\n· 名字 míng zi (Danh Tự) — tên (của người hoặc vật)\n· 明白 míng bai (Minh Bạch) — rõ ràng\n· 明年 míng nián (Minh Niên) — năm sau\n· 明天 míng tiān (Minh Thiên) — ngày mai"
       },
       {
         "id": "hsk1-u14-family-s-grammar",
@@ -9134,7 +11005,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u14-family-w-没",
         "title": "没",
-        "body": "Hán-Việt: Một\nkhông có; chìm mất\n💡 Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.\nNét: Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất.",
+        "body": "Hán-Việt: Một\nkhông có\n💡 Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.\nNét: Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u14-family-vocab",
           "hsk-pinyin-ready"
@@ -9144,12 +11015,12 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanViet": "Một",
         "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没.",
         "strokeHint": "Viết 3 chấm nước 氵 bên trái (trên xuống), rồi 殳 bên phải (gập-cong → chấm → ngang-gập → phẩy → mác). Mẹo: thả xuống nước là mất.",
-        "meaningVi": "không có; chìm mất"
+        "meaningVi": "không có"
       },
       {
         "id": "hsk1-u14-family-w-没关系",
         "title": "没关系",
-        "body": "Hán-Việt: Một Quan Hệ\nkhông sao đâu",
+        "body": "Hán-Việt: Một Quan Hệ\nkhông sao đâu\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "没关系",
         "pinyin": "méi guān xi",
         "hanViet": "Một Quan Hệ",
@@ -9158,11 +11029,11 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u14-family-w-没什么",
         "title": "没什么",
-        "body": "Hán-Việt: Một Thập Ma\nkhông sao; không có gì; đừng bận tâm",
+        "body": "Hán-Việt: Một Thập Ma\nkhông sao\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "没什么",
         "pinyin": "méi shén me",
         "hanViet": "Một Thập Ma",
-        "meaningVi": "không sao; không có gì; đừng bận tâm"
+        "meaningVi": "không sao"
       }
     ]
   },
@@ -9176,7 +11047,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u15-numbers-vocab"
         ],
-        "body": "· 拿 ná (Nã) — cầm, lấy, mang\n· 哪 nǎ (Na) — nào, đâu (nghi vấn)\n· 哪儿 nǎ r (Na Nhi) — ở đâu?\n· 哪里 nǎ lǐ (Na Lý) — ở đâu?\n· 哪些 nǎ xiē (Na Ta) — những cái nào?\n· 那 Nā (Na) — kia, đó\n· 那边 nà bian (Na Biên) — đằng kia\n· 那儿 nà r (Na Nhi) — ở đó\n· 那里 nà li (Na Lý) — ở đó; nơi đó\n· 那些 nà xiē (Na Ta) — những cái đó\n· 奶 nǎi (Nãi) — sữa; bà\n· 奶奶 nǎi nai — bà (bà nội)\n· 男 nán (Nam) — nam giới, con trai\n· 男孩儿 nán hái r (Nam Hài Nhi) — biến thể er hoá của 男孩[nan2 hai2]\n· 男朋友 nán péng you (Nam Bằng Hữu) — bạn trai\n· 男人 nán rén (Nam Nhân) — một người đàn ông\n· 男生 nán shēng (Nam Sinh) — nam sinh\n· 南 Nán (Nam) — hướng Nam"
+        "body": "· 拿 ná (Nã) — già, cũ\n· 哪 nǎ (Na) — nào, đâu (nghi vấn)\n· 哪儿 nǎ r (Na Nhi) — ở đâu?\n· 哪里 nǎ lǐ (Na Lý) — ở đâu?\n· 哪些 nǎ xiē (Na Ta) — những cái nào?\n· 那 Nā (Na) — kia, đó\n· 那边 nà bian (Na Biên) — đằng kia\n· 那儿 nà r (Na Nhi) — ở đó\n· 那里 nà li (Na Lý) — ở đó; nơi đó\n· 那些 nà xiē (Na Ta) — những cái đó\n· 奶 nǎi (Nãi) — sữa\n· 奶奶 nǎi nai — bà (bà nội)\n· 男 nán (Nam) — nam giới, con trai\n· 男孩儿 nán hái r (Nam Hài Nhi) — biến thể er hoá của 男孩[nan2 hai2]\n· 男朋友 nán péng you (Nam Bằng Hữu) — bạn trai\n· 男人 nán rén (Nam Nhân) — một người đàn ông\n· 男生 nán shēng (Nam Sinh) — nam sinh\n· 南 Nán (Nam) — hướng Nam"
       },
       {
         "id": "hsk1-u15-numbers-s-grammar",
@@ -9200,7 +11071,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u15-numbers-w-拿",
         "title": "拿",
-        "body": "Hán-Việt: Nã\ncầm, lấy, mang\n💡 Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.\nNét: Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới.",
+        "body": "Hán-Việt: Nã\ngià, cũ\n💡 Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.\nNét: Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u15-numbers-vocab",
           "hsk-pinyin-ready"
@@ -9210,12 +11081,12 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanViet": "Nã",
         "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿.",
         "strokeHint": "Viết 合 trên trước (人 chụp → 一 → 口), rồi 手 dưới (ngang → ngang → ngang → sổ-móc). Mẹo: khép tay trên, đặt bàn tay dưới.",
-        "meaningVi": "cầm, lấy, mang"
+        "meaningVi": "già, cũ"
       },
       {
         "id": "hsk1-u15-numbers-w-哪",
         "title": "哪",
-        "body": "Hán-Việt: Na\nnào, đâu (nghi vấn)\n💡 Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪.\nNét: Viết 口 bên trái trước (3 nét), rồi 那 bên phải (phần 冄 → tai phải 阝). Mẹo: miệng hỏi về cái 'kia'.",
+        "body": "Hán-Việt: Na\nnào, đâu (nghi vấn)\n💡 Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪.\nNét: Viết 口 bên trái trước (3 nét), rồi 那 bên phải (phần 冄 → tai phải 阝). Mẹo: miệng hỏi về cái 'kia'.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "哪",
         "pinyin": "nǎ",
         "hanViet": "Na",
@@ -9244,7 +11115,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u16-family-vocab"
         ],
-        "body": "· 南边 nán bian (Nam Biên) — phía nam\n· 难 nán (Nan) — khó, gian nan\n· 呢 ne (Ni) — trợ từ ngữ khí (hỏi lại / tiếp diễn)\n· 能 Néng (Năng) — có thể, được; năng lực\n· 你 nǐ (Nễ) — bạn, ngươi\n· 你们 nǐ men (Nễ Môn) — các bạn (số nhiều)\n· 年 Nián (Niên) — năm\n· 您 nín (Nâm) — ngài (bạn - kính ngữ)\n· 牛奶 niú nǎi (Ngưu Nãi) — sữa bò\n· 女 nǚ (Nữ) — nữ, phụ nữ, con gái\n· 女儿 nǚ ér (Nữ Nhi) — con gái\n· 女孩儿 nǚ hái r (Nữ Hài Nhi) — biến thể er hoá của 女孩[nu:3 hai2]\n· 女朋友 nǚ péng you (Nữ Bằng Hữu) — bạn gái\n· 女人 nǚ rén (Nữ Nhân) — phụ nữ\n· 女生 nǚ shēng (Nữ Sinh) — nữ sinh\n· 旁边 páng biān (Bàng Biên) — bên; nơi liền kề\n· 跑 páo (Bào) — chạy\n· 朋友 péng you (Bằng Hữu) — bạn"
+        "body": "· 南边 nán bian (Nam Biên) — phía nam\n· 难 nán (Nan) — khó, gian nan\n· 呢 ne (Ni) — trợ từ ngữ khí (hỏi lại / tiếp diễn)\n· 能 Néng (Năng) — có thể, được\n· 你 nǐ (Nễ) — bạn, ngươi\n· 你们 nǐ men (Nễ Môn) — các bạn (số nhiều)\n· 年 Nián (Niên) — năm\n· 您 nín (Nâm) — ngài (bạn - kính ngữ)\n· 牛奶 niú nǎi (Ngưu Nãi) — sữa bò\n· 女 nǚ (Nữ) — nữ, phụ nữ, con gái\n· 女儿 nǚ ér (Nữ Nhi) — con gái\n· 女孩儿 nǚ hái r (Nữ Hài Nhi) — biến thể er hoá của 女孩[nu:3 hai2]\n· 女朋友 nǚ péng you (Nữ Bằng Hữu) — bạn gái\n· 女人 nǚ rén (Nữ Nhân) — phụ nữ\n· 女生 nǚ shēng (Nữ Sinh) — nữ sinh\n· 旁边 páng biān (Bàng Biên) — bên\n· 跑 páo (Bào) — chạy\n· 朋友 péng you (Bằng Hữu) — bạn"
       },
       {
         "id": "hsk1-u16-family-s-grammar",
@@ -9268,7 +11139,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u16-family-w-南边",
         "title": "南边",
-        "body": "Hán-Việt: Nam Biên\nphía nam",
+        "body": "Hán-Việt: Nam Biên\nphía nam\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u16-family-vocab",
           "hsk-pinyin-ready"
@@ -9281,7 +11152,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u16-family-w-难",
         "title": "难",
-        "body": "Hán-Việt: Nan\nkhó, gian nan\n💡 Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难.\nNét: Viết 又 bên trái (phẩy-gập → mác), rồi 隹 bên phải (phẩy → sổ → bốn ngang chen sổ). Mẹo: tay bên trái chộp con chim bên phải.",
+        "body": "Hán-Việt: Nan\nkhó, gian nan\n💡 Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难.\nNét: Viết 又 bên trái (phẩy-gập → mác), rồi 隹 bên phải (phẩy → sổ → bốn ngang chen sổ). Mẹo: tay bên trái chộp con chim bên phải.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "难",
         "pinyin": "nán",
         "hanViet": "Nan",
@@ -9292,7 +11163,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u16-family-w-呢",
         "title": "呢",
-        "body": "Hán-Việt: Ni\ntrợ từ ngữ khí (hỏi lại / tiếp diễn)\n💡 Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢.\nNét: Viết 口 bên trái trước (3 nét), rồi 尼 bên phải (尸: phẩy → sổ → ngang-gập-móc; rồi 匕: phẩy → sổ-cong-móc). Mẹo: miệng nói nhẹ, ni cô ngồi bên.",
+        "body": "Hán-Việt: Ni\ntrợ từ ngữ khí (hỏi lại / tiếp diễn)\n💡 Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢.\nNét: Viết 口 bên trái trước (3 nét), rồi 尼 bên phải (尸: phẩy → sổ → ngang-gập-móc; rồi 匕: phẩy → sổ-cong-móc). Mẹo: miệng nói nhẹ, ni cô ngồi bên.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "呢",
         "pinyin": "ne",
         "hanViet": "Ni",
@@ -9312,7 +11183,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u17-greetings-vocab"
         ],
-        "body": "· 票 piào (Phiếu) — vé, phiếu\n· 七 qī (Thất) — bảy, số 7\n· 起 qǐ (Khởi) — đứng dậy, nổi lên, khởi đầu\n· 起床 qǐ chuáng (Khởi Sàng) — thức dậy; ngủ dậy\n· 起来 qǐ lai (Khởi Lai) — đứng lên; thức dậy\n· 汽车 qì chē (Khí Xa) — xe hơi\n· 前 qián (Tiền) — phía trước; trước đây\n· 前边 qián bian (Tiền Biên) — phía trước\n· 前天 qián tiān (Tiền Thiên) — ngày hôm kia\n· 钱 Qián (Tiền) — tiền\n· 钱包 qián bāo (Tiền Bao) — ví\n· 请 qǐng (Thỉnh) — mời, xin (lịch sự)\n· 请假 qǐng jià (Thỉnh Giá) — xin nghỉ phép\n· 请进 qǐng jìn (Thỉnh Tiến) — \"mời vào\"\n· 请问 qǐng wèn (Thỉnh Vấn) — xin lỗi, cho tôi hỏi...?\n· 请坐 qǐng zuò (Thỉnh Toạ) — xin mời ngồi\n· 球 qiú (Cầu) — quả bóng; quả cầu\n· 去 qù (Khứ) — đi, đi đến"
+        "body": "· 票 piào (Phiếu) — vé, phiếu\n· 七 qī (Thất) — bảy, số 7\n· 起 qǐ (Khởi) — đứng dậy, nổi lên, khởi đầu\n· 起床 qǐ chuáng (Khởi Sàng) — thức dậy\n· 起来 qǐ lai (Khởi Lai) — đứng lên; thức dậy\n· 汽车 qì chē (Khí Xa) — xe hơi\n· 前 qián (Tiền) — phía trước\n· 前边 qián bian (Tiền Biên) — phía trước\n· 前天 qián tiān (Tiền Thiên) — ngày hôm kia\n· 钱 Qián (Tiền) — tiền\n· 钱包 qián bāo (Tiền Bao) — ví\n· 请 qǐng (Thỉnh) — mời, xin (lịch sự)\n· 请假 qǐng jià (Thỉnh Giá) — xin nghỉ phép\n· 请进 qǐng jìn (Thỉnh Tiến) — \"mời vào\"\n· 请问 qǐng wèn (Thỉnh Vấn) — xin lỗi, cho tôi hỏi...?\n· 请坐 qǐng zuò (Thỉnh Toạ) — xin mời ngồi\n· 球 qiú (Cầu) — quả bóng\n· 去 qù (Khứ) — đi, đi đến"
       },
       {
         "id": "hsk1-u17-greetings-s-grammar",
@@ -9336,7 +11207,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u17-greetings-w-票",
         "title": "票",
-        "body": "Hán-Việt: Phiếu\nvé, phiếu\n💡 Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票.\nNét: Viết phần trên 覀 (ngang → sổ → sổ → ngang...) trước, rồi 示 dưới (ngang → ngang → sổ-móc → chấm trái → chấm phải). Mẹo: bìa trên, bàn bày dưới.",
+        "body": "Hán-Việt: Phiếu\nvé, phiếu\n💡 Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票.\nNét: Viết phần trên 覀 (ngang → sổ → sổ → ngang...) trước, rồi 示 dưới (ngang → ngang → sổ-móc → chấm trái → chấm phải). Mẹo: bìa trên, bàn bày dưới.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u17-greetings-vocab",
           "hsk-pinyin-ready"
@@ -9351,7 +11222,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u17-greetings-w-七",
         "title": "七",
-        "body": "Hán-Việt: Thất\nbảy, số 7\n💡 Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七.\nNét: Viết ngang → sổ-gập-móc (cắt chéo qua ngang rồi hất lên). Đúng 2 nét. Mẹo: gạch ngang, móc câu xiên qua.",
+        "body": "Hán-Việt: Thất\nbảy, số 7\n💡 Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七.\nNét: Viết ngang → sổ-gập-móc (cắt chéo qua ngang rồi hất lên). Đúng 2 nét. Mẹo: gạch ngang, móc câu xiên qua.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "七",
         "pinyin": "qī",
         "hanViet": "Thất",
@@ -9382,7 +11253,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u18-family-vocab"
         ],
-        "body": "· 去年 qù nián (Khứ Niên) — năm ngoái\n· 热 rè (Nhiệt) — nóng, nhiệt\n· 人 rén (Nhân) — người\n· 认识 rèn shi (Nhận Thức) — biết\n· 认真 rèn zhēn (Nhận Chân) — tận tâm\n· 日 Rì (Nhật) — ngày; mặt trời\n· 日期 rì qī (Nhật Kỳ) — ngày tháng\n· 肉 ròu (Nhục) — thịt\n· 三 Sān (Tam) — ba (số 3)\n· 山 Shān (Sơn) — núi\n· 商场 shāng chǎng (Thương Trường) — trung tâm mua sắm\n· 商店 shāng diàn (Thương Điếm) — cửa hàng; tiệm\n· 上 shǎng (Thượng) — trên; lên\n· 上班 shàng bān (Thượng Ban) — đi làm\n· 上边 shàng bian (Thượng Biên) — phía trên\n· 上车 shàng chē (Thượng Xa) — lên (xe buýt, tàu, ô tô, v.v.)\n· 上次 shàng cì (Thượng Thứ) — lần trước\n· 上课 shàng kè (Thượng Khoá) — đi học"
+        "body": "· 去年 qù nián (Khứ Niên) — năm ngoái\n· 热 rè (Nhiệt) — nóng, nhiệt\n· 人 rén (Nhân) — người\n· 认识 rèn shi (Nhận Thức) — biết\n· 认真 rèn zhēn (Nhận Chân) — tận tâm\n· 日 Rì (Nhật) — ngày\n· 日期 rì qī (Nhật Kỳ) — ngày tháng\n· 肉 ròu (Nhục) — thịt\n· 三 Sān (Tam) — ba (số 3)\n· 山 Shān (Sơn) — núi\n· 商场 shāng chǎng (Thương Trường) — trung tâm mua sắm\n· 商店 shāng diàn (Thương Điếm) — cửa hàng\n· 上 shǎng (Thượng) — trên\n· 上班 shàng bān (Thượng Ban) — đi làm\n· 上边 shàng bian (Thượng Biên) — phía trên\n· 上车 shàng chē (Thượng Xa) — lên (xe buýt, tàu, ô tô, v.v.)\n· 上次 shàng cì (Thượng Thứ) — lần trước\n· 上课 shàng kè (Thượng Khoá) — đi học"
       },
       {
         "id": "hsk1-u18-family-s-grammar",
@@ -9406,7 +11277,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u18-family-w-去年",
         "title": "去年",
-        "body": "Hán-Việt: Khứ Niên\nnăm ngoái",
+        "body": "Hán-Việt: Khứ Niên\nnăm ngoái\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u18-family-vocab",
           "hsk-pinyin-ready"
@@ -9419,7 +11290,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u18-family-w-热",
         "title": "热",
-        "body": "Hán-Việt: Nhiệt\nnóng, nhiệt\n💡 Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热.\nNét: Phần trên viết 执 (cầm nắm), rồi bốn chấm lửa (灬) bên dưới, viết từ trái sang phải.",
+        "body": "Hán-Việt: Nhiệt\nnóng, nhiệt\n💡 Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热.\nNét: Phần trên viết 执 (cầm nắm), rồi bốn chấm lửa (灬) bên dưới, viết từ trái sang phải.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "热",
         "pinyin": "rè",
         "hanViet": "Nhiệt",
@@ -9430,7 +11301,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u18-family-w-人",
         "title": "人",
-        "body": "Hán-Việt: Nhân\nngười\n💡 Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人.\nNét: Viết phẩy (nghiêng trái) trước, rồi mác (nghiêng phải) sau. Đúng 2 nét. Mẹo: chân trái trước, chân phải sau.",
+        "body": "Hán-Việt: Nhân\nngười\n💡 Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人.\nNét: Viết phẩy (nghiêng trái) trước, rồi mác (nghiêng phải) sau. Đúng 2 nét. Mẹo: chân trái trước, chân phải sau.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "人",
         "pinyin": "rén",
         "hanViet": "Nhân",
@@ -9450,7 +11321,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u19-numbers-vocab"
         ],
-        "body": "· 上网 shàng wǎng (Thượng Võng) — lên mạng\n· 上午 shàng wǔ (Thượng Ngọ) — buổi sáng\n· 上学 shàng xué (Thượng Học) — đi học\n· 少 shǎo (Thiểu) — ít\n· 身上 shēn shang (Thân Thượng) — trên cơ thể\n· 身体 shēn tǐ (Thân Thể) — cơ thể\n· 什么 shén me (Thập Ma) — gì?\n· 生病 shēng bìng (Sinh Bệnh) — bị ốm\n· 生气 shēng qì (Sinh Khí) — nổi giận; tức giận\n· 生日 shēng rì (Sinh Nhật) — sinh nhật\n· 十 shí (Thập) — mười; trọn vẹn\n· 时候 shí hou (Thời Hậu) — thời gian\n· 时间 shí jiān (Thời Gian) — thời gian\n· 事 shì (Sự) — việc, sự việc\n· 试 shì (Thí) — thử, kiểm tra\n· 是 shì (Thị) — là, đúng, phải\n· 是不是 shì bù shì (Thị Bất Thị) — có phải hay không\n· 手 shǒu (Thủ) — tay, bàn tay"
+        "body": "· 上网 shàng wǎng (Thượng Võng) — lên mạng\n· 上午 shàng wǔ (Thượng Ngọ) — buổi sáng\n· 上学 shàng xué (Thượng Học) — đi học\n· 少 shǎo (Thiểu) — ít\n· 身上 shēn shang (Thân Thượng) — ở trên\n· 身体 shēn tǐ (Thân Thể) — cơ thể\n· 什么 shén me (Thập Ma) — gì?\n· 生病 shēng bìng (Sinh Bệnh) — bị ốm\n· 生气 shēng qì (Sinh Khí) — nổi giận\n· 生日 shēng rì (Sinh Nhật) — sinh nhật\n· 十 shí (Thập) — mười\n· 时候 shí hou (Thời Hậu) — thời gian\n· 时间 shí jiān (Thời Gian) — thời gian\n· 事 shì (Sự) — việc, sự việc\n· 试 shì (Thí) — thử, kiểm tra\n· 是 shì (Thị) — là, đúng, phải\n· 是不是 shì bù shì (Thị Bất Thị) — có phải hay không\n· 手 shǒu (Thủ) — tay, bàn tay"
       },
       {
         "id": "hsk1-u19-numbers-s-grammar",
@@ -9474,7 +11345,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u19-numbers-w-上网",
         "title": "上网",
-        "body": "Hán-Việt: Thượng Võng\nlên mạng",
+        "body": "Hán-Việt: Thượng Võng\nlên mạng\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u19-numbers-vocab",
           "hsk-pinyin-ready"
@@ -9487,7 +11358,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u19-numbers-w-上午",
         "title": "上午",
-        "body": "Hán-Việt: Thượng Ngọ\nbuổi sáng",
+        "body": "Hán-Việt: Thượng Ngọ\nbuổi sáng\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "上午",
         "pinyin": "shàng wǔ",
         "hanViet": "Thượng Ngọ",
@@ -9514,7 +11385,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u20-numbers-vocab"
         ],
-        "body": "· 手机 shǒu jī (Thủ Cơ) — điện thoại di động\n· 书 Shū (Thư) — sách, viết\n· 书包 shū bāo (Thư Bao) — cặp sách\n· 书店 shū diàn (Thư Điếm) — nhà sách\n· 树 shù (Thụ) — cây, cây cối; trồng\n· 谁 shéi (Thuỳ) — ai (nghi vấn)\n· 水 Shuǐ (Thuỷ) — nước\n· 水果 shuǐ guǒ (Thuỷ Quả) — trái cây\n· 睡 shuì (Thuỵ) — ngủ\n· 睡觉 shuì jiào (Thuỵ Giác) — đi ngủ\n· 说 shuì (Thuyết) — nói, nói chuyện\n· 说话 shuō huà (Thuyết Thoại) — nói\n· 四 sì (Tứ) — bốn, số 4\n· 送 sòng (Tống) — giao, tặng, tiễn\n· 岁 suì (Tuế) — tuổi, năm tuổi\n· 他 tā (Tha) — anh ấy; cái khác\n· 他们 tā men (Tha Môn) — họ; bọn họ\n· 她 tā (Tha) — cô ấy (ngôi thứ ba, nữ)"
+        "body": "· 手机 shǒu jī (Thủ Cơ) — điện thoại di động\n· 书 Shū (Thư) — sách, viết\n· 书包 shū bāo (Thư Bao) — cặp sách\n· 书店 shū diàn (Thư Điếm) — nhà sách\n· 树 shù (Thụ) — cây, cây cối\n· 谁 shéi (Thuỳ) — ai (nghi vấn)\n· 水 Shuǐ (Thuỷ) — nước\n· 水果 shuǐ guǒ (Thuỷ Quả) — trái cây\n· 睡 shuì (Thuỵ) — ngủ\n· 睡觉 shuì jiào (Thuỵ Giác) — đi ngủ\n· 说 shuì (Thuyết) — nói, nói chuyện\n· 说话 shuō huà (Thuyết Thoại) — nói\n· 四 sì (Tứ) — bốn, số 4\n· 送 sòng (Tống) — giao, tặng, tiễn\n· 岁 suì (Tuế) — tuổi, năm tuổi\n· 他 tā (Tha) — anh ấy\n· 他们 tā men (Tha Môn) — họ\n· 她 tā (Tha) — cô ấy (ngôi thứ ba, nữ)"
       },
       {
         "id": "hsk1-u20-numbers-s-grammar",
@@ -9551,7 +11422,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u20-numbers-w-书",
         "title": "书",
-        "body": "Hán-Việt: Thư\nsách, viết\n💡 Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书.\nNét: Viết ngang-gập-móc, rồi nét sổ xuyên, nét ngang, cuối là chấm. Đúng 4 nét. Mẹo: bút lia, một chấm.",
+        "body": "Hán-Việt: Thư\nsách, viết\n💡 Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书.\nNét: Viết ngang-gập-móc, rồi nét sổ xuyên, nét ngang, cuối là chấm. Đúng 4 nét. Mẹo: bút lia, một chấm.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "书",
         "pinyin": "Shū",
         "hanViet": "Thư",
@@ -9562,7 +11433,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u20-numbers-w-书包",
         "title": "书包",
-        "body": "Hán-Việt: Thư Bao\ncặp sách",
+        "body": "Hán-Việt: Thư Bao\ncặp sách\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "书包",
         "pinyin": "shū bāo",
         "hanViet": "Thư Bao",
@@ -9580,7 +11451,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u21-food-vocab"
         ],
-        "body": "· 她们 tā men (Tha Môn) — họ; các cô ấy (nữ)\n· 太 tài (Thái) — quá, rất; to lớn\n· 天 tiān (Thiên) — trời, bầu trời; ngày\n· 天气 tiān qì (Thiên Khí) — thời tiết\n· 听 yǐn (Thính) — nghe\n· 听到 tīng dào (Thính Đáo) — nghe thấy\n· 听见 tīng jiàn (Thính Kiến) — nghe thấy\n· 听写 tīng xiě (Thính Tả) — viết chính tả; bài chính tả\n· 同学 tóng xué (Đồng Học) — học cùng trường\n· 图书馆 tú shū guǎn (Đồ Thư Quán) — thư viện\n· 外 wài (Ngoại) — ngoài, bên ngoài\n· 外边 wài bian (Ngoại Biên) — bên ngoài\n· 外国 wài guó (Ngoại Quốc) — nước ngoài\n· 外语 wài yǔ (Ngoại Ngữ) — ngôn ngữ nước ngoài\n· 玩儿 wán r (Ngoạn Nhi) — chơi\n· 晚 wǎn (Vãn) — muộn, tối; buổi tối\n· 晚饭 wǎn fàn (Vãn Phạn) — bữa tối\n· 晚上 wǎn shang (Vãn Thượng) — buổi tối"
+        "body": "· 她们 tā men (Tha Môn) — họ\n· 太 tài (Thái) — quá, rất\n· 天 tiān (Thiên) — trời, bầu trời\n· 天气 tiān qì (Thiên Khí) — thời tiết\n· 听 yǐn (Thính) — nghe\n· 听到 tīng dào (Thính Đáo) — nghe thấy\n· 听见 tīng jiàn (Thính Kiến) — nghe thấy\n· 听写 tīng xiě (Thính Tả) — viết chính tả\n· 同学 tóng xué (Đồng Học) — học cùng trường\n· 图书馆 tú shū guǎn (Đồ Thư Quán) — thư viện\n· 外 wài (Ngoại) — ngoài, bên ngoài\n· 外边 wài bian (Ngoại Biên) — bên ngoài\n· 外国 wài guó (Ngoại Quốc) — nước ngoài\n· 外语 wài yǔ (Ngoại Ngữ) — ngôn ngữ nước ngoài\n· 玩儿 wán r (Ngoạn Nhi) — chơi\n· 晚 wǎn (Vãn) — muộn, tối\n· 晚饭 wǎn fàn (Vãn Phạn) — bữa tối\n· 晚上 wǎn shang (Vãn Thượng) — buổi tối"
       },
       {
         "id": "hsk1-u21-food-s-grammar",
@@ -9604,7 +11475,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u21-food-w-她们",
         "title": "她们",
-        "body": "Hán-Việt: Tha Môn\nhọ; các cô ấy (nữ)",
+        "body": "Hán-Việt: Tha Môn\nhọ\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u21-food-vocab",
           "hsk-pinyin-ready"
@@ -9612,29 +11483,29 @@ export const hsk1Lessons: ChapterLesson[] = [
         "hanzi": "她们",
         "pinyin": "tā men",
         "hanViet": "Tha Môn",
-        "meaningVi": "họ; các cô ấy (nữ)"
+        "meaningVi": "họ"
       },
       {
         "id": "hsk1-u21-food-w-太",
         "title": "太",
-        "body": "Hán-Việt: Thái\nquá, rất; to lớn\n💡 Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.\nNét: Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to.",
+        "body": "Hán-Việt: Thái\nquá, rất\n💡 Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.\nNét: Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "太",
         "pinyin": "tài",
         "hanViet": "Thái",
         "mnemonic": "Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太.",
         "strokeHint": "Viết 大 trước (ngang → phẩy → mác), rồi thêm chấm (丶) dưới phần phẩy-mác. Mẹo: to rồi, chấm thêm cho quá to.",
-        "meaningVi": "quá, rất; to lớn"
+        "meaningVi": "quá, rất"
       },
       {
         "id": "hsk1-u21-food-w-天",
         "title": "天",
-        "body": "Hán-Việt: Thiên\ntrời, bầu trời; ngày\n💡 Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.\nNét: Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới.",
+        "body": "Hán-Việt: Thiên\ntrời, bầu trời\n💡 Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.\nNét: Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "天",
         "pinyin": "tiān",
         "hanViet": "Thiên",
         "mnemonic": "Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.",
         "strokeHint": "Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới.",
-        "meaningVi": "trời, bầu trời; ngày"
+        "meaningVi": "trời, bầu trời"
       }
     ]
   },
@@ -9648,7 +11519,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u22-numbers-vocab"
         ],
-        "body": "· 网上 wǎng shàng (Võng Thượng) — trực tuyến\n· 网友 wǎng yǒu (Võng Hữu) — bạn online\n· 忘 wàng (Vong) — quên\n· 忘记 wàng jì (Vong Ký) — quên\n· 问 wèn (Vấn) — hỏi, hỏi han\n· 我 wǒ (Ngã) — tôi\n· 我们 wǒ men (Ngã Môn) — chúng tôi; chúng ta; bản thân chúng ta; của chúng tôi\n· 五 wǔ (Ngũ) — năm, số 5\n· 午饭 wǔ fàn (Ngọ Phạn) — bữa trưa\n· 洗 xǐ (Tẩy) — rửa, giặt, tắm rửa\n· 洗手间 xǐ shǒu jiān (Tẩy Thủ Gian) — nhà vệ sinh\n· 喜欢 xǐ huan (Hỉ Hoan) — thích; ưa thích\n· 西 Xī (Tây) — phía tây\n· 西边 xī biān (Tây Biên) — phía tây\n· 下 xià (Hạ) — dưới, xuống\n· 下班 xià bān (Hạ Ban) — tan làm\n· 下边 xià bian (Hạ Biên) — ở dưới\n· 下车 xià chē (Hạ Xa) — xuống (xe buýt, tàu, ô tô,...)"
+        "body": "· 网上 wǎng shàng (Võng Thượng) — trực tuyến\n· 网友 wǎng yǒu (Võng Hữu) — bạn online\n· 忘 wàng (Vong) — quên\n· 忘记 wàng jì (Vong Ký) — quên\n· 问 wèn (Vấn) — hỏi, hỏi han\n· 我 wǒ (Ngã) — tôi\n· 我们 wǒ men (Ngã Môn) — chúng tôi\n· 五 wǔ (Ngũ) — năm, số 5\n· 午饭 wǔ fàn (Ngọ Phạn) — bữa trưa\n· 洗 xǐ (Tẩy) — rửa, giặt, tắm rửa\n· 洗手间 xǐ shǒu jiān (Tẩy Thủ Gian) — nhà vệ sinh\n· 喜欢 xǐ huan (Hỉ Hoan) — thích\n· 西 Xī (Tây) — phía tây\n· 西边 xī biān (Tây Biên) — phía tây\n· 下 xià (Hạ) — dưới, xuống\n· 下班 xià bān (Hạ Ban) — tan làm\n· 下边 xià bian (Hạ Biên) — ở dưới\n· 下车 xià chē (Hạ Xa) — xuống (xe buýt, tàu, ô tô,...)"
       },
       {
         "id": "hsk1-u22-numbers-s-grammar",
@@ -9672,7 +11543,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u22-numbers-w-网上",
         "title": "网上",
-        "body": "Hán-Việt: Võng Thượng\ntrực tuyến",
+        "body": "Hán-Việt: Võng Thượng\ntrực tuyến\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u22-numbers-vocab",
           "hsk-pinyin-ready"
@@ -9685,7 +11556,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u22-numbers-w-网友",
         "title": "网友",
-        "body": "Hán-Việt: Võng Hữu\nbạn online",
+        "body": "Hán-Việt: Võng Hữu\nbạn online\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "网友",
         "pinyin": "wǎng yǒu",
         "hanViet": "Võng Hữu",
@@ -9694,7 +11565,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u22-numbers-w-忘",
         "title": "忘",
-        "body": "Hán-Việt: Vong\nquên\n💡 Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘.\nNét: Viết 亡 trên trước (chấm → ngang → nét gập), rồi 心 dưới (nét móc → ba chấm). Mẹo: mất trên, lòng dưới.",
+        "body": "Hán-Việt: Vong\nquên\n💡 Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘.\nNét: Viết 亡 trên trước (chấm → ngang → nét gập), rồi 心 dưới (nét móc → ba chấm). Mẹo: mất trên, lòng dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "忘",
         "pinyin": "wàng",
         "hanViet": "Vong",
@@ -9714,7 +11585,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u23-food-vocab"
         ],
-        "body": "· 下次 xià cì (Hạ Thứ) — lần tới\n· 下课 xià kè (Hạ Khoá) — tan học\n· 下午 xià wǔ (Hạ Ngọ) — buổi chiều\n· 下雨 xià yǔ (Hạ Vũ) — trời mưa\n· 先 xiān (Tiên) — trước, đầu tiên\n· 先生 xiān sheng (Tiên Sinh) — giáo viên\n· 现在 xiàn zài (Hiện Tại) — bây giờ\n· 想 xiǎng (Tưởng) — muốn, nghĩ, nhớ\n· 小 xiǎo (Tiểu) — nhỏ, bé\n· 小孩儿 xiǎo hái r (Tiểu Hài Nhi) — biến thể er hoá của 小孩[xiao3 hai2]\n· 小姐 xiǎo jie (Tiểu Tỉ) — cô gái\n· 小朋友 xiǎo péng yǒu (Tiểu Bằng Hữu) — trẻ em\n· 小时 xiǎo shí (Tiểu Thời) — giờ\n· 小学 xiǎo xué (Tiểu Học) — trường tiểu học; trường cấp một\n· 小学生 xiǎo xué shēng (Tiểu Học Sinh) — học sinh tiểu học\n· 笑 xiào (Tiếu) — cười\n· 写 xiě (Tả) — viết\n· 谢谢 xiè xie — cảm ơn"
+        "body": "· 下次 xià cì (Hạ Thứ) — lần tới\n· 下课 xià kè (Hạ Khoá) — tan học\n· 下午 xià wǔ (Hạ Ngọ) — buổi chiều\n· 下雨 xià yǔ (Hạ Vũ) — trời mưa\n· 先 xiān (Tiên) — trước, đầu tiên\n· 先生 xiān sheng (Tiên Sinh) — giáo viên\n· 现在 xiàn zài (Hiện Tại) — bây giờ\n· 想 xiǎng (Tưởng) — muốn, nghĩ, nhớ\n· 小 xiǎo (Tiểu) — nhỏ\n· 小孩儿 xiǎo hái r (Tiểu Hài Nhi) — biến thể er hoá của 小孩[xiao3 hai2]\n· 小姐 xiǎo jie (Tiểu Tỉ) — cô gái\n· 小朋友 xiǎo péng yǒu (Tiểu Bằng Hữu) — trẻ em\n· 小时 xiǎo shí (Tiểu Thời) — giờ\n· 小学 xiǎo xué (Tiểu Học) — trường tiểu học\n· 小学生 xiǎo xué shēng (Tiểu Học Sinh) — học sinh tiểu học\n· 笑 xiào (Tiếu) — già, cũ\n· 写 xiě (Tả) — viết\n· 谢谢 xiè xie — cảm ơn"
       },
       {
         "id": "hsk1-u23-food-s-grammar",
@@ -9738,7 +11609,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u23-food-w-下次",
         "title": "下次",
-        "body": "Hán-Việt: Hạ Thứ\nlần tới",
+        "body": "Hán-Việt: Hạ Thứ\nlần tới\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u23-food-vocab",
           "hsk-pinyin-ready"
@@ -9751,7 +11622,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u23-food-w-下课",
         "title": "下课",
-        "body": "Hán-Việt: Hạ Khoá\ntan học",
+        "body": "Hán-Việt: Hạ Khoá\ntan học\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "下课",
         "pinyin": "xià kè",
         "hanViet": "Hạ Khoá",
@@ -9760,7 +11631,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u23-food-w-下午",
         "title": "下午",
-        "body": "Hán-Việt: Hạ Ngọ\nbuổi chiều",
+        "body": "Hán-Việt: Hạ Ngọ\nbuổi chiều\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "下午",
         "pinyin": "xià wǔ",
         "hanViet": "Hạ Ngọ",
@@ -9778,7 +11649,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u24-numbers-vocab"
         ],
-        "body": "· 新 Xīn (Tân) — mới, mới mẻ\n· 新年 xīn nián (Tân Niên) — Năm mới\n· 星期 xīng qī (Tinh Kỳ) — tuần\n· 星期日 Xīng qī rì (Tinh Kỳ Nhật) — chủ nhật\n· 星期天 Xīng qī tiān (Tinh Kỳ Thiên) — Chủ Nhật\n· 行 háng (Hành) — đi, được; thực hành\n· 休息 xiū xi (Hưu Tức) — nghỉ\n· 学 xué (Học) — học\n· 学生 xué sheng (Học Sinh) — học sinh\n· 学习 xué xí (Học Tập) — học\n· 学校 xué xiào (Học Hiệu) — trường học\n· 学院 xué yuàn (Học Viện) — trường cao đẳng\n· 要 yāo (Yếu) — cần, muốn; quan trọng\n· 也 Yě (Dã) — cũng\n· 页 xié — đầu\n· 爷爷 yé ye — ông nội\n· 一 yī (Nhất) — một, số một\n· 一半 yī bàn (Nhất Bán) — một nửa"
+        "body": "· 新 Xīn (Tân) — mới, mới mẻ\n· 新年 xīn nián (Tân Niên) — mới\n· 星期 xīng qī (Tinh Kỳ) — tuần\n· 星期日 Xīng qī rì (Tinh Kỳ Nhật) — chủ nhật\n· 星期天 Xīng qī tiān (Tinh Kỳ Thiên) — Chủ Nhật\n· 行 háng (Hành) — đi, được; thực hành\n· 休息 xiū xi (Hưu Tức) — nghỉ\n· 学 xué (Học) — học\n· 学生 xué sheng (Học Sinh) — học sinh\n· 学习 xué xí (Học Tập) — học\n· 学校 xué xiào (Học Hiệu) — trường học\n· 学院 xué yuàn (Học Viện) — trường cao đẳng\n· 要 yāo (Yếu) — cần, muốn\n· 也 Yě (Dã) — cũng\n· 页 xié — đầu\n· 爷爷 yé ye — ông nội\n· 一 yī (Nhất) — một, số một\n· 一半 yī bàn (Nhất Bán) — một nửa"
       },
       {
         "id": "hsk1-u24-numbers-s-grammar",
@@ -9802,7 +11673,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u24-numbers-w-新",
         "title": "新",
-        "body": "Hán-Việt: Tân\nmới, mới mẻ\n💡 Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新.\nNét: Viết phần trái 立 trên 木 (gồm 亲) trước, rồi 斤 bên phải. Mẹo: cây mới đốn bên trái, rìu bên phải.",
+        "body": "Hán-Việt: Tân\nmới, mới mẻ\n💡 Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新.\nNét: Viết phần trái 立 trên 木 (gồm 亲) trước, rồi 斤 bên phải. Mẹo: cây mới đốn bên trái, rìu bên phải.\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u24-numbers-vocab",
           "hsk-pinyin-ready"
@@ -9817,16 +11688,16 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u24-numbers-w-新年",
         "title": "新年",
-        "body": "Hán-Việt: Tân Niên\nNăm mới",
+        "body": "Hán-Việt: Tân Niên\nmới\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "新年",
         "pinyin": "xīn nián",
         "hanViet": "Tân Niên",
-        "meaningVi": "Năm mới"
+        "meaningVi": "mới"
       },
       {
         "id": "hsk1-u24-numbers-w-星期",
         "title": "星期",
-        "body": "Hán-Việt: Tinh Kỳ\ntuần",
+        "body": "Hán-Việt: Tinh Kỳ\ntuần\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "星期",
         "pinyin": "xīng qī",
         "hanViet": "Tinh Kỳ",
@@ -9844,7 +11715,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u25-numbers-vocab"
         ],
-        "body": "· 一边 yī biān (Nhất Biên) — một bên\n· 一点儿 yī diǎn r (Nhất Điểm Nhi) — biến thể er hoá của 一點|一点[yi1 dian3]\n· 一会儿 yī huì r (Nhất Hội Nhi) — một lúc\n· 一块儿 yī kuài r (Nhất Khối Nhi) — biến thể er hoá của 一塊|一块[yi1 kuai4]\n· 一起 yī qǐ (Nhất Khởi) — ở cùng một nơi\n· 一下儿 yī xià r (Nhất Hạ Nhi) — biến thể er hoá của 一下[yi1 xia4]\n· 一些 yī xiē (Nhất Ta) — một số\n· 一样 yī yàng (Nhất Dạng) — giống\n· 衣服 yī fu (Y Phục) — quần áo\n· 医生 yī shēng (Y Sinh) — bác sĩ\n· 医院 yī yuàn (Y Viện) — bệnh viện\n· 用 yòng (Dụng) — dùng; cần\n· 有 yǒu (Hữu) — có, sở hữu\n· 有的 yǒu de (Hữu Đích) — một số (người...)\n· 有名 yǒu míng (Hữu Danh) — nổi tiếng\n· 有时 yǒu shí (Hữu Thời) — đôi khi\n· 有时候 yǒu shí hou (Hữu Thời Hậu) — đôi khi\n· 有些 yǒu xiē (Hữu Ta) — một số"
+        "body": "· 一边 yī biān (Nhất Biên) — một bên\n· 一点儿 yī diǎn r (Nhất Điểm Nhi) — biến thể er hoá của 一點\n· 一会儿 yī huì r (Nhất Hội Nhi) — một lúc\n· 一块儿 yī kuài r (Nhất Khối Nhi) — biến thể er hoá của 一塊\n· 一起 yī qǐ (Nhất Khởi) — ở cùng một nơi\n· 一下儿 yī xià r (Nhất Hạ Nhi) — biến thể er hoá của 一下[yi1 xia4]\n· 一些 yī xiē (Nhất Ta) — một số\n· 一样 yī yàng (Nhất Dạng) — giống\n· 衣服 yī fu (Y Phục) — quần áo\n· 医生 yī shēng (Y Sinh) — bác sĩ\n· 医院 yī yuàn (Y Viện) — bệnh viện\n· 用 yòng (Dụng) — dùng\n· 有 yǒu (Hữu) — có, sở hữu\n· 有的 yǒu de (Hữu Đích) — một số (người...)\n· 有名 yǒu míng (Hữu Danh) — nổi tiếng\n· 有时 yǒu shí (Hữu Thời) — đôi khi\n· 有时候 yǒu shí hou (Hữu Thời Hậu) — đôi khi\n· 有些 yǒu xiē (Hữu Ta) — một số"
       },
       {
         "id": "hsk1-u25-numbers-s-grammar",
@@ -9868,7 +11739,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u25-numbers-w-一边",
         "title": "一边",
-        "body": "Hán-Việt: Nhất Biên\nmột bên",
+        "body": "Hán-Việt: Nhất Biên\nmột bên\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u25-numbers-vocab",
           "hsk-pinyin-ready"
@@ -9881,16 +11752,16 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u25-numbers-w-一点儿",
         "title": "一点儿",
-        "body": "Hán-Việt: Nhất Điểm Nhi\nbiến thể er hoá của 一點|一点[yi1 dian3]",
+        "body": "Hán-Việt: Nhất Điểm Nhi\nbiến thể er hoá của 一點\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "一点儿",
         "pinyin": "yī diǎn r",
         "hanViet": "Nhất Điểm Nhi",
-        "meaningVi": "biến thể er hoá của 一點|一点[yi1 dian3]"
+        "meaningVi": "biến thể er hoá của 一點"
       },
       {
         "id": "hsk1-u25-numbers-w-一会儿",
         "title": "一会儿",
-        "body": "Hán-Việt: Nhất Hội Nhi\nmột lúc",
+        "body": "Hán-Việt: Nhất Hội Nhi\nmột lúc\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "一会儿",
         "pinyin": "yī huì r",
         "hanViet": "Nhất Hội Nhi",
@@ -9908,7 +11779,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u26-greetings-vocab"
         ],
-        "body": "· 有一些 yǒu yī xiē (Hữu Nhất Ta) — một chút\n· 有用 yǒu yòng (Hữu Dụng) — hữu ích\n· 右 yòu (Hữu) — bên phải, phía phải\n· 右边 yòu bian (Hữu Biên) — bên phải\n· 雨 yǔ (Vũ) — mưa\n· 元 Yuán (Nguyên) — đồng tiền; khởi đầu, gốc\n· 远 yuǎn (Viễn) — xa, xa xôi\n· 月 yuè (Nguyệt) — trăng; tháng\n· 再 zài (Tái) — lại, lần nữa\n· 再见 zài jiàn (Tái Kiến) — tạm biệt\n· 在 zài (Tại) — ở, tại; đang\n· 在家 zài jiā (Tại Gia) — ở nhà\n· 早 zǎo (Tảo) — sớm, buổi sáng\n· 早饭 zǎo fàn (Tảo Phạn) — bữa sáng\n· 早上 zǎo shang (Tảo Thượng) — buổi sáng sớm\n· 怎么 zěn me (Chẩm Ma) — như thế nào?\n· 站 zhàn (Trạm) — đứng; trạm, bến\n· 找 zhǎo (Trảo) — tìm, tìm kiếm"
+        "body": "· 有一些 yǒu yī xiē (Hữu Nhất Ta) — một chút\n· 有用 yǒu yòng (Hữu Dụng) — hữu ích\n· 右 yòu (Hữu) — bên phải, phía phải\n· 右边 yòu bian (Hữu Biên) — bên phải\n· 雨 yǔ (Vũ) — mưa\n· 元 Yuán (Nguyên) — đồng tiền; khởi đầu, gốc\n· 远 yuǎn (Viễn) — xa, xa xôi\n· 月 yuè (Nguyệt) — trăng\n· 再 zài (Tái) — lại, lần nữa\n· 再见 zài jiàn (Tái Kiến) — tạm biệt\n· 在 zài (Tại) — ở, tại; đang\n· 在家 zài jiā (Tại Gia) — ở nhà\n· 早 zǎo (Tảo) — sớm, buổi sáng\n· 早饭 zǎo fàn (Tảo Phạn) — bữa sáng\n· 早上 zǎo shang (Tảo Thượng) — buổi sáng sớm\n· 怎么 zěn me (Chẩm Ma) — như thế nào?\n· 站 zhàn (Trạm) — đứng; trạm, bến\n· 找 zhǎo (Trảo) — tìm, tìm kiếm"
       },
       {
         "id": "hsk1-u26-greetings-s-grammar",
@@ -9932,7 +11803,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u26-greetings-w-有一些",
         "title": "有一些",
-        "body": "Hán-Việt: Hữu Nhất Ta\nmột chút",
+        "body": "Hán-Việt: Hữu Nhất Ta\nmột chút\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u26-greetings-vocab",
           "hsk-pinyin-ready"
@@ -9945,7 +11816,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u26-greetings-w-有用",
         "title": "有用",
-        "body": "Hán-Việt: Hữu Dụng\nhữu ích",
+        "body": "Hán-Việt: Hữu Dụng\nhữu ích\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "有用",
         "pinyin": "yǒu yòng",
         "hanViet": "Hữu Dụng",
@@ -9954,7 +11825,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u26-greetings-w-右",
         "title": "右",
-        "body": "Hán-Việt: Hữu\nbên phải, phía phải\n💡 Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右.\nNét: Viết ngang → phẩy (tay) trước, rồi 口 dưới. Mẹo: tay đưa lên, miệng đón dưới.",
+        "body": "Hán-Việt: Hữu\nbên phải, phía phải\n💡 Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右.\nNét: Viết ngang → phẩy (tay) trước, rồi 口 dưới. Mẹo: tay đưa lên, miệng đón dưới.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "右",
         "pinyin": "yòu",
         "hanViet": "Hữu",
@@ -9974,7 +11845,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u27-time-vocab"
         ],
-        "body": "· 找到 zhǎo dào (Trảo Đáo) — tìm thấy\n· 这 zhè (Giá) — này, cái này\n· 这边 zhè biān (Giá Biên) — bên này\n· 这儿 zhè r (Giá Nhi) — ở đây\n· 这里 zhè lǐ (Giá Lý) — biến thể của 這裡|这里[zhe4 li3]\n· 这些 zhè xiē (Giá Ta) — những... này\n· 着 zhāo (Trước) — dính, chạm tới; (trợ từ tiếp diễn)\n· 真 zhēn (Chân) — thật, chân thật\n· 真的 zhēn de (Chân Đích) — thực sự; thật sự; quả thật\n· 正 zhēng (Chính) — ngay thẳng, chính, đúng\n· 正在 zhèng zài (Chính Tại) — đang ở (thời điểm đó)\n· 知道 zhī dào (Tri Đạo) — biết; nhận thức được\n· 知识 zhī shi (Tri Thức) — kiến thức\n· 中 Zhōng (Trung) — giữa, trung tâm; trung học\n· 中国 Zhōng guó (Trung Quốc) — Trung Quốc\n· 中间 zhōng jiān (Trung Gian) — ở giữa; bên trong\n· 中文 Zhōng wén (Trung Văn) — ngôn ngữ Trung Quốc\n· 中午 zhōng wǔ (Trung Ngọ) — buổi trưa"
+        "body": "· 找到 zhǎo dào (Trảo Đáo) — tìm thấy\n· 这 zhè (Giá) — này, cái này\n· 这边 zhè biān (Giá Biên) — bên này\n· 这儿 zhè r (Giá Nhi) — ở đây\n· 这里 zhè lǐ (Giá Lý) — biến thể của 這裡\n· 这些 zhè xiē (Giá Ta) — những... này\n· 着 zhāo (Trước) — dính, chạm tới\n· 真 zhēn (Chân) — thật, chân thật\n· 真的 zhēn de (Chân Đích) — thực sự\n· 正 zhēng (Chính) — ngay thẳng, chính, đúng\n· 正在 zhèng zài (Chính Tại) — đang ở (thời điểm đó)\n· 知道 zhī dào (Tri Đạo) — biết\n· 知识 zhī shi (Tri Thức) — kiến thức\n· 中 Zhōng (Trung) — giữa, trung tâm\n· 中国 Zhōng guó (Trung Quốc) — Trung Quốc\n· 中间 zhōng jiān (Trung Gian) — ở giữa\n· 中文 Zhōng wén (Trung Văn) — ngôn ngữ Trung Quốc\n· 中午 zhōng wǔ (Trung Ngọ) — buổi trưa"
       },
       {
         "id": "hsk1-u27-time-s-grammar",
@@ -9998,7 +11869,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u27-time-w-找到",
         "title": "找到",
-        "body": "Hán-Việt: Trảo Đáo\ntìm thấy",
+        "body": "Hán-Việt: Trảo Đáo\ntìm thấy\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u27-time-vocab",
           "hsk-pinyin-ready"
@@ -10011,7 +11882,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u27-time-w-这",
         "title": "这",
-        "body": "Hán-Việt: Giá\nnày, cái này\n💡 Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这.\nNét: Viết 文 trước (chấm → ngang → phẩy → mác), rồi bộ 辶 bao dưới-trái (chấm → gập → mác kéo ngang). Mẹo: viết chữ trước, đường đi bọc sau.",
+        "body": "Hán-Việt: Giá\nnày, cái này\n💡 Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这.\nNét: Viết 文 trước (chấm → ngang → phẩy → mác), rồi bộ 辶 bao dưới-trái (chấm → gập → mác kéo ngang). Mẹo: viết chữ trước, đường đi bọc sau.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "这",
         "pinyin": "zhè",
         "hanViet": "Giá",
@@ -10022,7 +11893,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u27-time-w-这边",
         "title": "这边",
-        "body": "Hán-Việt: Giá Biên\nbên này",
+        "body": "Hán-Việt: Giá Biên\nbên này\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "这边",
         "pinyin": "zhè biān",
         "hanViet": "Giá Biên",
@@ -10040,7 +11911,7 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u28-family-vocab"
         ],
-        "body": "· 中学 zhōng xué (Trung Học) — trường trung học\n· 中学生 zhōng xué shēng (Trung Học Sinh) — học sinh trung học\n· 重 chóng (Trọng) — nặng, hệ trọng\n· 重要 zhòng yào (Trọng Yếu) — quan trọng; đáng kể; chính yếu\n· 住 zhù (Trú) — ở, cư trú\n· 准备 zhǔn bèi (Chuẩn Bị) — sự chuẩn bị\n· 桌子 zhuō zi (Trác Tử) — bàn\n· 字 zì (Tự) — chữ, văn tự\n· 子 zǐ (Tử) — (hậu tố danh từ)\n· 走 zǒu (Tẩu) — đi, đi bộ, bước đi\n· 走路 zǒu lù (Tẩu Lộ) — đi bộ\n· 最 zuì (Tối) — nhất, cực nhất\n· 最好 zuì hǎo (Tối Hảo) — tốt nhất\n· 最后 zuì hòu (Tối Hậu) — cuối cùng\n· 昨天 zuó tiān (Tạc Thiên) — hôm qua\n· 左 Zuǒ (Tả) — bên trái\n· 左边 zuǒ bian (Tả Biên) — bên trái\n· 坐 Zuò (Toạ) — ngồi"
+        "body": "· 中学 zhōng xué (Trung Học) — trường trung học\n· 中学生 zhōng xué shēng (Trung Học Sinh) — học sinh trung học\n· 重 chóng (Trọng) — nặng, hệ trọng\n· 重要 zhòng yào (Trọng Yếu) — quan trọng\n· 住 zhù (Trú) — ở, cư trú\n· 准备 zhǔn bèi (Chuẩn Bị) — sự chuẩn bị\n· 桌子 zhuō zi (Trác Tử) — bàn\n· 字 zì (Tự) — chữ, văn tự\n· 子 zǐ (Tử) — (hậu tố danh từ)\n· 走 zǒu (Tẩu) — đi, đi bộ, bước đi\n· 走路 zǒu lù (Tẩu Lộ) — đi bộ\n· 最 zuì (Tối) — nhất, cực nhất\n· 最好 zuì hǎo (Tối Hảo) — tốt nhất\n· 最后 zuì hòu (Tối Hậu) — cuối cùng\n· 昨天 zuó tiān (Tạc Thiên) — hôm qua\n· 左 Zuǒ (Tả) — bên trái\n· 左边 zuǒ bian (Tả Biên) — bên trái\n· 坐 Zuò (Toạ) — ngồi"
       },
       {
         "id": "hsk1-u28-family-s-grammar",
@@ -10064,7 +11935,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u28-family-w-中学",
         "title": "中学",
-        "body": "Hán-Việt: Trung Học\ntrường trung học",
+        "body": "Hán-Việt: Trung Học\ntrường trung học\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u28-family-vocab",
           "hsk-pinyin-ready"
@@ -10077,7 +11948,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u28-family-w-中学生",
         "title": "中学生",
-        "body": "Hán-Việt: Trung Học Sinh\nhọc sinh trung học",
+        "body": "Hán-Việt: Trung Học Sinh\nhọc sinh trung học\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "中学生",
         "pinyin": "zhōng xué shēng",
         "hanViet": "Trung Học Sinh",
@@ -10086,7 +11957,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u28-family-w-重",
         "title": "重",
-        "body": "Hán-Việt: Trọng\nnặng, hệ trọng\n💡 Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重.\nNét: Viết phẩy trên, rồi thân giữa nhiều ngang, cuối là ngang dài đáy. Mẹo: nghìn dặm chồng lên thành nặng.",
+        "body": "Hán-Việt: Trọng\nnặng, hệ trọng\n💡 Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重.\nNét: Viết phẩy trên, rồi thân giữa nhiều ngang, cuối là ngang dài đáy. Mẹo: nghìn dặm chồng lên thành nặng.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "重",
         "pinyin": "chóng",
         "hanViet": "Trọng",
@@ -10130,7 +12001,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u29-unit-29-w-坐下",
         "title": "坐下",
-        "body": "Hán-Việt: Toạ Hạ\nngồi xuống",
+        "body": "Hán-Việt: Toạ Hạ\nngồi xuống\n⚠ Lap duyệt (agent-draft).",
         "teachesConcepts": [
           "hsk1-u29-unit-29-vocab",
           "hsk-pinyin-ready"
@@ -10143,7 +12014,7 @@ export const hsk1Lessons: ChapterLesson[] = [
       {
         "id": "hsk1-u29-unit-29-w-做",
         "title": "做",
-        "body": "Hán-Việt: Tố\nlàm, chế biến\n💡 Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做.\nNét: Viết 亻 bên trái, rồi 古 ở giữa (十 → 口), rồi 攵 bên phải. Mẹo: người + đồ cũ + tay gõ → ra sản phẩm.",
+        "body": "Hán-Việt: Tố\nlàm, chế biến\n💡 Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做.\nNét: Viết 亻 bên trái, rồi 古 ở giữa (十 → 口), rồi 攵 bên phải. Mẹo: người + đồ cũ + tay gõ → ra sản phẩm.\n⚠ Lap duyệt (agent-draft).",
         "hanzi": "做",
         "pinyin": "zuò",
         "hanViet": "Tố",
@@ -10157,7 +12028,7 @@ export const hsk1Lessons: ChapterLesson[] = [
 
 export const hsk1NodeOrder: Record<string, string[]> = {
   "hsk1-u01-numbers": [
-    "hsk1-u01-numbers-n01",
+    "hsk1-u01-numbers-n00",
     "hsk1-u01-numbers-n02",
     "hsk1-u01-numbers-n03",
     "hsk1-u01-numbers-n04",
@@ -10166,10 +12037,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u01-numbers-n07",
     "hsk1-u01-numbers-n08",
     "hsk1-u01-numbers-n09",
+    "hsk1-u01-numbers-n10",
     "hsk1-u01-numbers-boss"
   ],
   "hsk1-u02-family": [
-    "hsk1-u02-family-n01",
+    "hsk1-u02-family-n00",
     "hsk1-u02-family-n02",
     "hsk1-u02-family-n03",
     "hsk1-u02-family-n04",
@@ -10178,10 +12050,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u02-family-n07",
     "hsk1-u02-family-n08",
     "hsk1-u02-family-n09",
+    "hsk1-u02-family-n10",
     "hsk1-u02-family-boss"
   ],
   "hsk1-u03-family": [
-    "hsk1-u03-family-n01",
+    "hsk1-u03-family-n00",
     "hsk1-u03-family-n02",
     "hsk1-u03-family-n03",
     "hsk1-u03-family-n04",
@@ -10190,10 +12063,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u03-family-n07",
     "hsk1-u03-family-n08",
     "hsk1-u03-family-n09",
+    "hsk1-u03-family-n10",
     "hsk1-u03-family-boss"
   ],
   "hsk1-u04-numbers": [
-    "hsk1-u04-numbers-n01",
+    "hsk1-u04-numbers-n00",
     "hsk1-u04-numbers-n02",
     "hsk1-u04-numbers-n03",
     "hsk1-u04-numbers-n04",
@@ -10202,10 +12076,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u04-numbers-n07",
     "hsk1-u04-numbers-n08",
     "hsk1-u04-numbers-n09",
+    "hsk1-u04-numbers-n10",
     "hsk1-u04-numbers-boss"
   ],
   "hsk1-u05-numbers": [
-    "hsk1-u05-numbers-n01",
+    "hsk1-u05-numbers-n00",
     "hsk1-u05-numbers-n02",
     "hsk1-u05-numbers-n03",
     "hsk1-u05-numbers-n04",
@@ -10214,10 +12089,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u05-numbers-n07",
     "hsk1-u05-numbers-n08",
     "hsk1-u05-numbers-n09",
+    "hsk1-u05-numbers-n10",
     "hsk1-u05-numbers-boss"
   ],
   "hsk1-u06-greetings": [
-    "hsk1-u06-greetings-n01",
+    "hsk1-u06-greetings-n00",
     "hsk1-u06-greetings-n02",
     "hsk1-u06-greetings-n03",
     "hsk1-u06-greetings-n04",
@@ -10226,10 +12102,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u06-greetings-n07",
     "hsk1-u06-greetings-n08",
     "hsk1-u06-greetings-n09",
+    "hsk1-u06-greetings-n10",
     "hsk1-u06-greetings-boss"
   ],
   "hsk1-u07-family": [
-    "hsk1-u07-family-n01",
+    "hsk1-u07-family-n00",
     "hsk1-u07-family-n02",
     "hsk1-u07-family-n03",
     "hsk1-u07-family-n04",
@@ -10238,10 +12115,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u07-family-n07",
     "hsk1-u07-family-n08",
     "hsk1-u07-family-n09",
+    "hsk1-u07-family-n10",
     "hsk1-u07-family-boss"
   ],
   "hsk1-u08-place": [
-    "hsk1-u08-place-n01",
+    "hsk1-u08-place-n00",
     "hsk1-u08-place-n02",
     "hsk1-u08-place-n03",
     "hsk1-u08-place-n04",
@@ -10250,10 +12128,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u08-place-n07",
     "hsk1-u08-place-n08",
     "hsk1-u08-place-n09",
+    "hsk1-u08-place-n10",
     "hsk1-u08-place-boss"
   ],
   "hsk1-u09-food": [
-    "hsk1-u09-food-n01",
+    "hsk1-u09-food-n00",
     "hsk1-u09-food-n02",
     "hsk1-u09-food-n03",
     "hsk1-u09-food-n04",
@@ -10262,10 +12141,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u09-food-n07",
     "hsk1-u09-food-n08",
     "hsk1-u09-food-n09",
+    "hsk1-u09-food-n10",
     "hsk1-u09-food-boss"
   ],
   "hsk1-u10-family": [
-    "hsk1-u10-family-n01",
+    "hsk1-u10-family-n00",
     "hsk1-u10-family-n02",
     "hsk1-u10-family-n03",
     "hsk1-u10-family-n04",
@@ -10274,10 +12154,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u10-family-n07",
     "hsk1-u10-family-n08",
     "hsk1-u10-family-n09",
+    "hsk1-u10-family-n10",
     "hsk1-u10-family-boss"
   ],
   "hsk1-u11-numbers": [
-    "hsk1-u11-numbers-n01",
+    "hsk1-u11-numbers-n00",
     "hsk1-u11-numbers-n02",
     "hsk1-u11-numbers-n03",
     "hsk1-u11-numbers-n04",
@@ -10286,10 +12167,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u11-numbers-n07",
     "hsk1-u11-numbers-n08",
     "hsk1-u11-numbers-n09",
+    "hsk1-u11-numbers-n10",
     "hsk1-u11-numbers-boss"
   ],
   "hsk1-u12-family": [
-    "hsk1-u12-family-n01",
+    "hsk1-u12-family-n00",
     "hsk1-u12-family-n02",
     "hsk1-u12-family-n03",
     "hsk1-u12-family-n04",
@@ -10298,10 +12180,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u12-family-n07",
     "hsk1-u12-family-n08",
     "hsk1-u12-family-n09",
+    "hsk1-u12-family-n10",
     "hsk1-u12-family-boss"
   ],
   "hsk1-u13-numbers": [
-    "hsk1-u13-numbers-n01",
+    "hsk1-u13-numbers-n00",
     "hsk1-u13-numbers-n02",
     "hsk1-u13-numbers-n03",
     "hsk1-u13-numbers-n04",
@@ -10310,10 +12193,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u13-numbers-n07",
     "hsk1-u13-numbers-n08",
     "hsk1-u13-numbers-n09",
+    "hsk1-u13-numbers-n10",
     "hsk1-u13-numbers-boss"
   ],
   "hsk1-u14-family": [
-    "hsk1-u14-family-n01",
+    "hsk1-u14-family-n00",
     "hsk1-u14-family-n02",
     "hsk1-u14-family-n03",
     "hsk1-u14-family-n04",
@@ -10322,10 +12206,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u14-family-n07",
     "hsk1-u14-family-n08",
     "hsk1-u14-family-n09",
+    "hsk1-u14-family-n10",
     "hsk1-u14-family-boss"
   ],
   "hsk1-u15-numbers": [
-    "hsk1-u15-numbers-n01",
+    "hsk1-u15-numbers-n00",
     "hsk1-u15-numbers-n02",
     "hsk1-u15-numbers-n03",
     "hsk1-u15-numbers-n04",
@@ -10334,10 +12219,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u15-numbers-n07",
     "hsk1-u15-numbers-n08",
     "hsk1-u15-numbers-n09",
+    "hsk1-u15-numbers-n10",
     "hsk1-u15-numbers-boss"
   ],
   "hsk1-u16-family": [
-    "hsk1-u16-family-n01",
+    "hsk1-u16-family-n00",
     "hsk1-u16-family-n02",
     "hsk1-u16-family-n03",
     "hsk1-u16-family-n04",
@@ -10346,10 +12232,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u16-family-n07",
     "hsk1-u16-family-n08",
     "hsk1-u16-family-n09",
+    "hsk1-u16-family-n10",
     "hsk1-u16-family-boss"
   ],
   "hsk1-u17-greetings": [
-    "hsk1-u17-greetings-n01",
+    "hsk1-u17-greetings-n00",
     "hsk1-u17-greetings-n02",
     "hsk1-u17-greetings-n03",
     "hsk1-u17-greetings-n04",
@@ -10358,10 +12245,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u17-greetings-n07",
     "hsk1-u17-greetings-n08",
     "hsk1-u17-greetings-n09",
+    "hsk1-u17-greetings-n10",
     "hsk1-u17-greetings-boss"
   ],
   "hsk1-u18-family": [
-    "hsk1-u18-family-n01",
+    "hsk1-u18-family-n00",
     "hsk1-u18-family-n02",
     "hsk1-u18-family-n03",
     "hsk1-u18-family-n04",
@@ -10370,10 +12258,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u18-family-n07",
     "hsk1-u18-family-n08",
     "hsk1-u18-family-n09",
+    "hsk1-u18-family-n10",
     "hsk1-u18-family-boss"
   ],
   "hsk1-u19-numbers": [
-    "hsk1-u19-numbers-n01",
+    "hsk1-u19-numbers-n00",
     "hsk1-u19-numbers-n02",
     "hsk1-u19-numbers-n03",
     "hsk1-u19-numbers-n04",
@@ -10382,10 +12271,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u19-numbers-n07",
     "hsk1-u19-numbers-n08",
     "hsk1-u19-numbers-n09",
+    "hsk1-u19-numbers-n10",
     "hsk1-u19-numbers-boss"
   ],
   "hsk1-u20-numbers": [
-    "hsk1-u20-numbers-n01",
+    "hsk1-u20-numbers-n00",
     "hsk1-u20-numbers-n02",
     "hsk1-u20-numbers-n03",
     "hsk1-u20-numbers-n04",
@@ -10394,10 +12284,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u20-numbers-n07",
     "hsk1-u20-numbers-n08",
     "hsk1-u20-numbers-n09",
+    "hsk1-u20-numbers-n10",
     "hsk1-u20-numbers-boss"
   ],
   "hsk1-u21-food": [
-    "hsk1-u21-food-n01",
+    "hsk1-u21-food-n00",
     "hsk1-u21-food-n02",
     "hsk1-u21-food-n03",
     "hsk1-u21-food-n04",
@@ -10406,10 +12297,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u21-food-n07",
     "hsk1-u21-food-n08",
     "hsk1-u21-food-n09",
+    "hsk1-u21-food-n10",
     "hsk1-u21-food-boss"
   ],
   "hsk1-u22-numbers": [
-    "hsk1-u22-numbers-n01",
+    "hsk1-u22-numbers-n00",
     "hsk1-u22-numbers-n02",
     "hsk1-u22-numbers-n03",
     "hsk1-u22-numbers-n04",
@@ -10418,10 +12310,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u22-numbers-n07",
     "hsk1-u22-numbers-n08",
     "hsk1-u22-numbers-n09",
+    "hsk1-u22-numbers-n10",
     "hsk1-u22-numbers-boss"
   ],
   "hsk1-u23-food": [
-    "hsk1-u23-food-n01",
+    "hsk1-u23-food-n00",
     "hsk1-u23-food-n02",
     "hsk1-u23-food-n03",
     "hsk1-u23-food-n04",
@@ -10430,10 +12323,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u23-food-n07",
     "hsk1-u23-food-n08",
     "hsk1-u23-food-n09",
+    "hsk1-u23-food-n10",
     "hsk1-u23-food-boss"
   ],
   "hsk1-u24-numbers": [
-    "hsk1-u24-numbers-n01",
+    "hsk1-u24-numbers-n00",
     "hsk1-u24-numbers-n02",
     "hsk1-u24-numbers-n03",
     "hsk1-u24-numbers-n04",
@@ -10442,10 +12336,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u24-numbers-n07",
     "hsk1-u24-numbers-n08",
     "hsk1-u24-numbers-n09",
+    "hsk1-u24-numbers-n10",
     "hsk1-u24-numbers-boss"
   ],
   "hsk1-u25-numbers": [
-    "hsk1-u25-numbers-n01",
+    "hsk1-u25-numbers-n00",
     "hsk1-u25-numbers-n02",
     "hsk1-u25-numbers-n03",
     "hsk1-u25-numbers-n04",
@@ -10454,10 +12349,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u25-numbers-n07",
     "hsk1-u25-numbers-n08",
     "hsk1-u25-numbers-n09",
+    "hsk1-u25-numbers-n10",
     "hsk1-u25-numbers-boss"
   ],
   "hsk1-u26-greetings": [
-    "hsk1-u26-greetings-n01",
+    "hsk1-u26-greetings-n00",
     "hsk1-u26-greetings-n02",
     "hsk1-u26-greetings-n03",
     "hsk1-u26-greetings-n04",
@@ -10466,10 +12362,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u26-greetings-n07",
     "hsk1-u26-greetings-n08",
     "hsk1-u26-greetings-n09",
+    "hsk1-u26-greetings-n10",
     "hsk1-u26-greetings-boss"
   ],
   "hsk1-u27-time": [
-    "hsk1-u27-time-n01",
+    "hsk1-u27-time-n00",
     "hsk1-u27-time-n02",
     "hsk1-u27-time-n03",
     "hsk1-u27-time-n04",
@@ -10478,10 +12375,11 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u27-time-n07",
     "hsk1-u27-time-n08",
     "hsk1-u27-time-n09",
+    "hsk1-u27-time-n10",
     "hsk1-u27-time-boss"
   ],
   "hsk1-u28-family": [
-    "hsk1-u28-family-n01",
+    "hsk1-u28-family-n00",
     "hsk1-u28-family-n02",
     "hsk1-u28-family-n03",
     "hsk1-u28-family-n04",
@@ -10490,6 +12388,7 @@ export const hsk1NodeOrder: Record<string, string[]> = {
     "hsk1-u28-family-n07",
     "hsk1-u28-family-n08",
     "hsk1-u28-family-n09",
+    "hsk1-u28-family-n10",
     "hsk1-u28-family-boss"
   ],
   "hsk1-u29-unit-29": [
@@ -10500,7 +12399,7 @@ export const hsk1NodeOrder: Record<string, string[]> = {
 }
 
 export const hsk1NodeRequires: Record<string, string[]> = {
-  "hsk1-u01-numbers-n01": [
+  "hsk1-u01-numbers-n00": [
     "hsk1-u01-numbers-vocab",
     "hsk1-u01-numbers-grammar",
     "hsk-pinyin-ready"
@@ -10545,12 +12444,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u01-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u01-numbers-n10": [
+    "hsk1-u01-numbers-vocab",
+    "hsk1-u01-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u01-numbers-boss": [
     "hsk1-u01-numbers-vocab",
     "hsk1-u01-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u02-family-n01": [
+  "hsk1-u02-family-n00": [
     "hsk1-u02-family-vocab",
     "hsk1-u02-family-grammar",
     "hsk-pinyin-ready"
@@ -10595,12 +12499,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u02-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u02-family-n10": [
+    "hsk1-u02-family-vocab",
+    "hsk1-u02-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u02-family-boss": [
     "hsk1-u02-family-vocab",
     "hsk1-u02-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u03-family-n01": [
+  "hsk1-u03-family-n00": [
     "hsk1-u03-family-vocab",
     "hsk1-u03-family-grammar",
     "hsk-pinyin-ready"
@@ -10645,12 +12554,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u03-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u03-family-n10": [
+    "hsk1-u03-family-vocab",
+    "hsk1-u03-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u03-family-boss": [
     "hsk1-u03-family-vocab",
     "hsk1-u03-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u04-numbers-n01": [
+  "hsk1-u04-numbers-n00": [
     "hsk1-u04-numbers-vocab",
     "hsk1-u04-numbers-grammar",
     "hsk-pinyin-ready"
@@ -10695,12 +12609,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u04-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u04-numbers-n10": [
+    "hsk1-u04-numbers-vocab",
+    "hsk1-u04-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u04-numbers-boss": [
     "hsk1-u04-numbers-vocab",
     "hsk1-u04-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u05-numbers-n01": [
+  "hsk1-u05-numbers-n00": [
     "hsk1-u05-numbers-vocab",
     "hsk1-u05-numbers-grammar",
     "hsk-pinyin-ready"
@@ -10745,12 +12664,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u05-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u05-numbers-n10": [
+    "hsk1-u05-numbers-vocab",
+    "hsk1-u05-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u05-numbers-boss": [
     "hsk1-u05-numbers-vocab",
     "hsk1-u05-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u06-greetings-n01": [
+  "hsk1-u06-greetings-n00": [
     "hsk1-u06-greetings-vocab",
     "hsk1-u06-greetings-grammar",
     "hsk-pinyin-ready"
@@ -10795,12 +12719,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u06-greetings-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u06-greetings-n10": [
+    "hsk1-u06-greetings-vocab",
+    "hsk1-u06-greetings-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u06-greetings-boss": [
     "hsk1-u06-greetings-vocab",
     "hsk1-u06-greetings-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u07-family-n01": [
+  "hsk1-u07-family-n00": [
     "hsk1-u07-family-vocab",
     "hsk1-u07-family-grammar",
     "hsk-pinyin-ready"
@@ -10845,12 +12774,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u07-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u07-family-n10": [
+    "hsk1-u07-family-vocab",
+    "hsk1-u07-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u07-family-boss": [
     "hsk1-u07-family-vocab",
     "hsk1-u07-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u08-place-n01": [
+  "hsk1-u08-place-n00": [
     "hsk1-u08-place-vocab",
     "hsk1-u08-place-grammar",
     "hsk-pinyin-ready"
@@ -10895,12 +12829,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u08-place-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u08-place-n10": [
+    "hsk1-u08-place-vocab",
+    "hsk1-u08-place-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u08-place-boss": [
     "hsk1-u08-place-vocab",
     "hsk1-u08-place-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u09-food-n01": [
+  "hsk1-u09-food-n00": [
     "hsk1-u09-food-vocab",
     "hsk1-u09-food-grammar",
     "hsk-pinyin-ready"
@@ -10945,12 +12884,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u09-food-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u09-food-n10": [
+    "hsk1-u09-food-vocab",
+    "hsk1-u09-food-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u09-food-boss": [
     "hsk1-u09-food-vocab",
     "hsk1-u09-food-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u10-family-n01": [
+  "hsk1-u10-family-n00": [
     "hsk1-u10-family-vocab",
     "hsk1-u10-family-grammar",
     "hsk-pinyin-ready"
@@ -10995,12 +12939,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u10-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u10-family-n10": [
+    "hsk1-u10-family-vocab",
+    "hsk1-u10-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u10-family-boss": [
     "hsk1-u10-family-vocab",
     "hsk1-u10-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u11-numbers-n01": [
+  "hsk1-u11-numbers-n00": [
     "hsk1-u11-numbers-vocab",
     "hsk1-u11-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11045,12 +12994,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u11-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u11-numbers-n10": [
+    "hsk1-u11-numbers-vocab",
+    "hsk1-u11-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u11-numbers-boss": [
     "hsk1-u11-numbers-vocab",
     "hsk1-u11-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u12-family-n01": [
+  "hsk1-u12-family-n00": [
     "hsk1-u12-family-vocab",
     "hsk1-u12-family-grammar",
     "hsk-pinyin-ready"
@@ -11095,12 +13049,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u12-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u12-family-n10": [
+    "hsk1-u12-family-vocab",
+    "hsk1-u12-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u12-family-boss": [
     "hsk1-u12-family-vocab",
     "hsk1-u12-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u13-numbers-n01": [
+  "hsk1-u13-numbers-n00": [
     "hsk1-u13-numbers-vocab",
     "hsk1-u13-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11145,12 +13104,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u13-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u13-numbers-n10": [
+    "hsk1-u13-numbers-vocab",
+    "hsk1-u13-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u13-numbers-boss": [
     "hsk1-u13-numbers-vocab",
     "hsk1-u13-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u14-family-n01": [
+  "hsk1-u14-family-n00": [
     "hsk1-u14-family-vocab",
     "hsk1-u14-family-grammar",
     "hsk-pinyin-ready"
@@ -11195,12 +13159,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u14-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u14-family-n10": [
+    "hsk1-u14-family-vocab",
+    "hsk1-u14-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u14-family-boss": [
     "hsk1-u14-family-vocab",
     "hsk1-u14-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u15-numbers-n01": [
+  "hsk1-u15-numbers-n00": [
     "hsk1-u15-numbers-vocab",
     "hsk1-u15-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11245,12 +13214,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u15-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u15-numbers-n10": [
+    "hsk1-u15-numbers-vocab",
+    "hsk1-u15-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u15-numbers-boss": [
     "hsk1-u15-numbers-vocab",
     "hsk1-u15-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u16-family-n01": [
+  "hsk1-u16-family-n00": [
     "hsk1-u16-family-vocab",
     "hsk1-u16-family-grammar",
     "hsk-pinyin-ready"
@@ -11295,12 +13269,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u16-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u16-family-n10": [
+    "hsk1-u16-family-vocab",
+    "hsk1-u16-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u16-family-boss": [
     "hsk1-u16-family-vocab",
     "hsk1-u16-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u17-greetings-n01": [
+  "hsk1-u17-greetings-n00": [
     "hsk1-u17-greetings-vocab",
     "hsk1-u17-greetings-grammar",
     "hsk-pinyin-ready"
@@ -11345,12 +13324,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u17-greetings-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u17-greetings-n10": [
+    "hsk1-u17-greetings-vocab",
+    "hsk1-u17-greetings-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u17-greetings-boss": [
     "hsk1-u17-greetings-vocab",
     "hsk1-u17-greetings-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u18-family-n01": [
+  "hsk1-u18-family-n00": [
     "hsk1-u18-family-vocab",
     "hsk1-u18-family-grammar",
     "hsk-pinyin-ready"
@@ -11395,12 +13379,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u18-family-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u18-family-n10": [
+    "hsk1-u18-family-vocab",
+    "hsk1-u18-family-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u18-family-boss": [
     "hsk1-u18-family-vocab",
     "hsk1-u18-family-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u19-numbers-n01": [
+  "hsk1-u19-numbers-n00": [
     "hsk1-u19-numbers-vocab",
     "hsk1-u19-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11445,12 +13434,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u19-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u19-numbers-n10": [
+    "hsk1-u19-numbers-vocab",
+    "hsk1-u19-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u19-numbers-boss": [
     "hsk1-u19-numbers-vocab",
     "hsk1-u19-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u20-numbers-n01": [
+  "hsk1-u20-numbers-n00": [
     "hsk1-u20-numbers-vocab",
     "hsk1-u20-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11495,12 +13489,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u20-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u20-numbers-n10": [
+    "hsk1-u20-numbers-vocab",
+    "hsk1-u20-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u20-numbers-boss": [
     "hsk1-u20-numbers-vocab",
     "hsk1-u20-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u21-food-n01": [
+  "hsk1-u21-food-n00": [
     "hsk1-u21-food-vocab",
     "hsk1-u21-food-grammar",
     "hsk-pinyin-ready"
@@ -11545,12 +13544,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u21-food-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u21-food-n10": [
+    "hsk1-u21-food-vocab",
+    "hsk1-u21-food-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u21-food-boss": [
     "hsk1-u21-food-vocab",
     "hsk1-u21-food-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u22-numbers-n01": [
+  "hsk1-u22-numbers-n00": [
     "hsk1-u22-numbers-vocab",
     "hsk1-u22-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11595,12 +13599,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u22-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u22-numbers-n10": [
+    "hsk1-u22-numbers-vocab",
+    "hsk1-u22-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u22-numbers-boss": [
     "hsk1-u22-numbers-vocab",
     "hsk1-u22-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u23-food-n01": [
+  "hsk1-u23-food-n00": [
     "hsk1-u23-food-vocab",
     "hsk1-u23-food-grammar",
     "hsk-pinyin-ready"
@@ -11645,12 +13654,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u23-food-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u23-food-n10": [
+    "hsk1-u23-food-vocab",
+    "hsk1-u23-food-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u23-food-boss": [
     "hsk1-u23-food-vocab",
     "hsk1-u23-food-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u24-numbers-n01": [
+  "hsk1-u24-numbers-n00": [
     "hsk1-u24-numbers-vocab",
     "hsk1-u24-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11695,12 +13709,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u24-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u24-numbers-n10": [
+    "hsk1-u24-numbers-vocab",
+    "hsk1-u24-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u24-numbers-boss": [
     "hsk1-u24-numbers-vocab",
     "hsk1-u24-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u25-numbers-n01": [
+  "hsk1-u25-numbers-n00": [
     "hsk1-u25-numbers-vocab",
     "hsk1-u25-numbers-grammar",
     "hsk-pinyin-ready"
@@ -11745,12 +13764,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u25-numbers-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u25-numbers-n10": [
+    "hsk1-u25-numbers-vocab",
+    "hsk1-u25-numbers-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u25-numbers-boss": [
     "hsk1-u25-numbers-vocab",
     "hsk1-u25-numbers-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u26-greetings-n01": [
+  "hsk1-u26-greetings-n00": [
     "hsk1-u26-greetings-vocab",
     "hsk1-u26-greetings-grammar",
     "hsk-pinyin-ready"
@@ -11795,12 +13819,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u26-greetings-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u26-greetings-n10": [
+    "hsk1-u26-greetings-vocab",
+    "hsk1-u26-greetings-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u26-greetings-boss": [
     "hsk1-u26-greetings-vocab",
     "hsk1-u26-greetings-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u27-time-n01": [
+  "hsk1-u27-time-n00": [
     "hsk1-u27-time-vocab",
     "hsk1-u27-time-grammar",
     "hsk-pinyin-ready"
@@ -11845,12 +13874,17 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk1-u27-time-grammar",
     "hsk-pinyin-ready"
   ],
+  "hsk1-u27-time-n10": [
+    "hsk1-u27-time-vocab",
+    "hsk1-u27-time-grammar",
+    "hsk-pinyin-ready"
+  ],
   "hsk1-u27-time-boss": [
     "hsk1-u27-time-vocab",
     "hsk1-u27-time-grammar",
     "hsk-pinyin-ready"
   ],
-  "hsk1-u28-family-n01": [
+  "hsk1-u28-family-n00": [
     "hsk1-u28-family-vocab",
     "hsk1-u28-family-grammar",
     "hsk-pinyin-ready"
@@ -11891,6 +13925,11 @@ export const hsk1NodeRequires: Record<string, string[]> = {
     "hsk-pinyin-ready"
   ],
   "hsk1-u28-family-n09": [
+    "hsk1-u28-family-vocab",
+    "hsk1-u28-family-grammar",
+    "hsk-pinyin-ready"
+  ],
+  "hsk1-u28-family-n10": [
     "hsk1-u28-family-vocab",
     "hsk1-u28-family-grammar",
     "hsk-pinyin-ready"

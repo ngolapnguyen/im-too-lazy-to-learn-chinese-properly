@@ -114,6 +114,66 @@ function makeTypingNode(chapterId: string, idx: number, w: HskWordRecord) {
   }
 }
 
+function makeListenPickNode(
+  chapterId: string,
+  idx: number,
+  target: HskWordRecord,
+  foils: HskWordRecord[],
+) {
+  const rawT = target.rawPinyin.replace(/\s+/g, '')
+  const opts = [
+    {
+      keyBinding: '1',
+      label: target.pinyin,
+      hanzi: target.hanzi,
+      rawPinyin: rawT,
+      meaningVi: vnGloss(target),
+      isCorrect: true,
+    },
+    ...foils.slice(0, 3).map((f, i) => ({
+      keyBinding: `${i + 2}` as '2' | '3' | '4',
+      label: f.pinyin,
+      hanzi: f.hanzi,
+      rawPinyin: f.rawPinyin.replace(/\s+/g, ''),
+      meaningVi: vnGloss(f),
+      isCorrect: false,
+    })),
+  ]
+  while (opts.length < 4) {
+    const f = foils[opts.length - 1] ?? target
+    opts.push({
+      keyBinding: `${opts.length + 1}` as '2' | '3' | '4',
+      label: f.pinyin,
+      hanzi: f.hanzi,
+      rawPinyin: f.rawPinyin.replace(/\s+/g, ''),
+      meaningVi: vnGloss(f),
+      isCorrect: false,
+    })
+  }
+  return {
+    id: `${chapterId}-n${String(idx).padStart(2, '0')}`,
+    chapterId,
+    type: 'AUDIO_MINIMAL_PAIR' as const,
+    timeLimitMs: 4000,
+    prompt: {
+      hanzi: target.hanzi,
+      pinyin: target.pinyin,
+      rawPinyin: rawT,
+      meaningVi: vnGloss(target),
+      hanViet: target.showHanViet ? target.hanViet : undefined,
+    },
+    options: opts,
+    explanation: {
+      breakdown: `Nghe phân biệt từ vựng đơn trong đơn.`,
+      examples: [
+        { hanzi: target.hanzi, pinyin: target.pinyin, vi: vnGloss(target) },
+        ...foils.slice(0, 2).map((f) => ({ hanzi: f.hanzi, pinyin: f.pinyin, vi: vnGloss(f) })),
+      ],
+    },
+    _meta: { sourceHanzi: target.hanzi },
+  }
+}
+
 function makeClozeNode(chapterId: string, idx: number, w: HskWordRecord) {
   const parts = w.pinyin.split(/\s+/).map((py, i) => ({
     hanzi: w.hanzi[i] ?? w.hanzi,
@@ -240,11 +300,27 @@ async function main() {
     const grammarConcept = `${chapterId}-grammar`
 
     const pick = u.words
+    const singles = pick.filter((w) => [...w.hanzi].length === 1)
     const typing = pick.slice(0, Math.min(6, pick.length))
     const cloze = pick.slice(6, Math.min(9, pick.length))
+    const listen =
+      singles.length >= 2
+        ? [
+            makeListenPickNode(
+              chapterId,
+              0,
+              singles[0]!,
+              singles.slice(1, 4).length
+                ? singles.slice(1, 4)
+                : pick.filter((w) => w.hanzi !== singles[0]!.hanzi).slice(0, 3),
+            ),
+          ]
+        : []
+    const nodeOffset = listen.length
     const nodes = [
-      ...typing.map((w, i) => makeTypingNode(chapterId, i + 1, w)),
-      ...cloze.map((w, i) => makeClozeNode(chapterId, typing.length + i + 1, w)),
+      ...listen,
+      ...typing.map((w, i) => makeTypingNode(chapterId, nodeOffset + i + 1, w)),
+      ...cloze.map((w, i) => makeClozeNode(chapterId, nodeOffset + typing.length + i + 1, w)),
       makeBoss(chapterId, pick[0] ?? pick[0]!, pick),
     ]
 

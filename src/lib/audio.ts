@@ -1,5 +1,5 @@
 import pinyinMap from './pinyinSpeakHanzi.json'
-import manifest from '../data/audioManifest.json'
+import { getAudioManifest } from './audioManifestLoader'
 import { makeAudioEntryId } from './audioId'
 import { useSettingsStore } from '../store/settingsStore'
 
@@ -10,7 +10,9 @@ type Manifest = {
   byHanziRaw: VoiceMap | { female: VoiceMap; male: VoiceMap }
 }
 
-const m = manifest as Manifest
+function m(): Manifest {
+  return getAudioManifest() as Manifest
+}
 
 const audioBase = (import.meta.env.VITE_AUDIO_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
@@ -75,10 +77,11 @@ export function resolveAudioUrl(opts: {
     (opts.label ? labelToSpeak(opts.label) : labelToSpeak(opts.pinyin ?? opts.rawPinyin ?? ''))
   if (!speak) return undefined
   const id = makeAudioEntryId(speak, opts.rawPinyin ?? opts.pinyin)
-  const byHanzi = voiceMap(m.byHanziRaw)
-  const bySpeak = voiceMap(m.bySpeakText)
+  const man = m()
+  const byHanzi = voiceMap(man.byHanziRaw)
+  const bySpeak = voiceMap(man.bySpeakText)
   const maleId = `${id}__male`
-  const files = m.files
+  const files = man.files
   const pick =
     (activeVoice() === 'male' ? files[maleId] : undefined) ??
     files[id] ??

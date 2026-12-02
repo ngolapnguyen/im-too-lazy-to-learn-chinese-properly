@@ -111,8 +111,9 @@ export function AudioMinimalPairNode({
               binding={o.keyBinding}
               keyStyle={keyStyle}
               state={rowState(o.keyBinding, o.isCorrect)}
-              mainText={o.hanzi ? `${o.hanzi} ${o.label}` : o.label}
-              subText={o.meaningVi ?? toneSubText(o.label)}
+              mainText={o.hanzi ?? o.label}
+              pinyinText={o.hanzi ? o.label : undefined}
+              subText={nodeResolved ? (o.meaningVi ?? toneSubText(o.label)) : toneSubText(o.label)}
               hanzi={!!o.hanzi}
               tone={toneColors ? tone : undefined}
               pressed={rowState(o.keyBinding, o.isCorrect) === 'selected'}

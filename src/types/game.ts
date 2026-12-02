@@ -119,5 +119,6 @@ export type GameScreen =
   | 'boss'
   | 'chapter-clear'
   | 'chapter-results'
+  | 'review-boss'
 
 export type ShortcutMode = 'typing' | 'quick_pick' | 'radical' | 'grid' | 'menu'

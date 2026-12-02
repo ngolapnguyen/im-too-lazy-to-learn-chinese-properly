@@ -50,6 +50,50 @@ export async function dueWordReviews(limit = 20): Promise<WordReviewCard[]> {
   return reviewDb.words.where('due').belowOrEqual(now).limit(limit).toArray()
 }
 
+export async function dueReviewCount(): Promise<number> {
+  if (!idbOk) return 0
+  const now = Date.now()
+  return reviewDb.words.where('due').belowOrEqual(now).count()
+}
+
+export function gradeReviewCard(
+  card: WordReviewCard,
+  good: boolean,
+  elapsedSec?: number,
+): WordReviewCard | null {
+  const now = new Date()
+  const rating =
+    good && elapsedSec !== undefined && elapsedSec < 4
+      ? Rating.Easy
+      : good
+        ? Rating.Good
+        : Rating.Again
+  const scheduled = f.next(card.card, now, rating)
+  const nextCard = 'card' in scheduled ? scheduled.card : scheduled
+  if (!nextCard) return null
+  return { ...card, card: nextCard, due: nextCard.due.getTime() }
+}
+
+export async function persistGradedCard(row: WordReviewCard): Promise<void> {
+  if (!idbOk) return
+  await reviewDb.words.put(row)
+}
+
+export async function dumpReviewCards(): Promise<WordReviewCard[]> {
+  if (!idbOk) return []
+  return reviewDb.words.toArray()
+}
+
+export async function importReviewCards(rows: WordReviewCard[]): Promise<void> {
+  if (!idbOk) return
+  await reviewDb.words.bulkPut(rows)
+}
+
+export async function clearReviewCards(): Promise<void> {
+  if (!idbOk) return
+  await reviewDb.words.clear()
+}
+
 export async function seedFromHanzi(hanzi: string, chapterId: string): Promise<void> {
   if (!idbOk) return
   const row = await reviewDb.words.get(hanzi)

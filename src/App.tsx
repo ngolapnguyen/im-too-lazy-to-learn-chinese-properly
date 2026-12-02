@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { defaultFirstChapterId, isFreshLearner } from './lib/freshStart'
+import { loadProgress } from './lib/storage'
+import { requestDurableStorage } from './lib/playerSave'
 import { assembleFullCatalog, loadHsk1Curriculum } from './data/chapters'
 import { registerHsk1Lessons } from './data/lessons'
 import { useGameStore } from './store/gameStore'
@@ -22,20 +24,28 @@ export default function App() {
   const fontSize = useSettingsStore((s) => s.fontSize)
 
   useEffect(() => {
+    void requestDurableStorage()
     void loadHsk1Curriculum().then(({ chapters, lessons }) => {
       registerHsk1Lessons(lessons)
       useGameStore.setState({ chapters: assembleFullCatalog(chapters) })
     })
-    hydrate()
     hydrateSettings()
+    hydrate()
     const settings = useSettingsStore.getState()
+    const progress = loadProgress()
     if (!settings.tutorialComplete) {
       setScreen('tutorial')
       return
     }
-    if (isFreshLearner(settings)) {
+    if (isFreshLearner(settings, progress)) {
       const ch = defaultFirstChapterId()
       useGameStore.getState().enterLesson(ch)
+      return
+    }
+    const intro = defaultFirstChapterId()
+    const slide = settings.lessonSlideProgress[intro] ?? 0
+    if (!settings.lessonsSeen[intro] && slide > 0) {
+      useGameStore.getState().enterLesson(intro)
     }
   }, [hydrate, hydrateSettings, setScreen])
 
@@ -68,6 +78,7 @@ export default function App() {
       return <SettingsScreen />
     case 'playing':
     case 'boss':
+    case 'review-boss':
       return <GameScreen />
     case 'chapter-results':
       return <ChapterResultsScreen />

@@ -27,6 +27,7 @@ export function AnswerRow({
   keyStyle,
   state,
   mainText,
+  pinyinText,
   subText,
   hanzi = false,
   tone,
@@ -41,6 +42,7 @@ export function AnswerRow({
   keyStyle: KeyStyle
   state: AnswerRowState
   mainText: string
+  pinyinText?: string
   subText?: string
   hanzi?: boolean
   tone?: 1 | 2 | 3 | 4 | 5
@@ -76,6 +78,11 @@ export function AnswerRow({
           <span className={`a-text ${hanzi ? 'hz' : ''}`} lang={hanzi ? 'zh-Hans' : 'zh-Latn-pinyin'}>
             {mainText}
           </span>
+          {pinyinText ? (
+            <span className="a-pinyin" lang="zh-Latn-pinyin">
+              {pinyinText}
+            </span>
+          ) : null}
           {subText ? <span className="a-sub">{subText}</span> : null}
         </span>
         {stateMeta ? (

@@ -16,14 +16,21 @@ import { useVoiceGenderShortcut, voiceGenderLabel } from '../hooks/useVoiceGende
 import { HskLexiconRow } from '../ds/HskLexiconRow'
 import { StrokeOrder } from '../components/StrokeOrder'
 import { LessonMinimalPairSection } from '../components/LessonMinimalPairSection'
+import { LessonRadicalDeck } from '../components/LessonRadicalDeck'
 import { hydrateLessonDrills } from '../lib/lessonDrills'
 import type { VoiceGender } from '../types/settings'
 
 export function LessonScreen() {
   const chapterId = useGameStore((s) => s.selectedChapterId)
   const lesson = chapterId ? getLesson(chapterId) : undefined
-  const [idx, setIdx] = useState(0)
+  const lessonSlideProgress = useSettingsStore((s) => s.lessonSlideProgress)
+  const resumeIdx =
+    chapterId && lessonSlideProgress[chapterId] != null && lessonSlideProgress[chapterId] >= 0
+      ? lessonSlideProgress[chapterId]!
+      : 0
+  const [idx, setIdx] = useState(resumeIdx)
   const [warmupDone, setWarmupDone] = useState<Record<string, boolean>>({})
+  const [radicalDeckDone, setRadicalDeckDone] = useState<Record<string, boolean>>({})
   const finishLessonAndStart = useGameStore((s) => s.finishLessonAndStart)
   const setScreen = useGameStore((s) => s.setScreen)
   const markLessonSlideProgress = useSettingsStore((s) => s.markLessonSlideProgress)
@@ -36,9 +43,14 @@ export function LessonScreen() {
   useVoiceGenderShortcut(true)
 
   useEffect(() => {
-    setIdx(0)
+    const saved =
+      chapterId && lessonSlideProgress[chapterId] != null && lessonSlideProgress[chapterId] >= 0
+        ? lessonSlideProgress[chapterId]!
+        : 0
+    setIdx(saved)
     setWarmupDone({})
-  }, [chapterId])
+    setRadicalDeckDone({})
+  }, [chapterId, lessonSlideProgress])
 
   useEffect(() => {
     if (chapterId) markLessonSlideProgress(chapterId, idx)
@@ -57,7 +69,9 @@ export function LessonScreen() {
         }
         return
       }
-      const canAdvance = !slide.warmup || warmupDone[slide.warmup.id]
+      const deckOk = !slide.radicalDeck || radicalDeckDone[slide.radicalDeck.id]
+      const canAdvance = (!slide.warmup || warmupDone[slide.warmup.id]) && deckOk
+      if (slide.radicalDeck && !deckOk) return
       if (e.key === 'Enter' || e.key === 'ArrowRight') {
         e.preventDefault()
         if (!lesson || !canAdvance) return
@@ -86,7 +100,7 @@ export function LessonScreen() {
   const chTitle = lesson.title
 
   return (
-    <div className="screen">
+    <div className="screen is-fluid">
       <header className="hud">
         <div className="wrap wide hud-in">
           <div className="hud-meta">
@@ -223,6 +237,17 @@ export function LessonScreen() {
               </>
             ) : null}
 
+            {slide.radicalDeck ? (
+              <section className="panel flat">
+                <LessonRadicalDeck
+                  deck={slide.radicalDeck}
+                  onComplete={() =>
+                    setRadicalDeckDone((r) => ({ ...r, [slide.radicalDeck!.id]: true }))
+                  }
+                />
+              </section>
+            ) : null}
+
             {pairDrills?.length ? (
               <section className="panel">
                 <LessonMinimalPairSection drills={pairDrills} />
@@ -328,9 +353,13 @@ export function LessonScreen() {
           </DsButton>
           <DsButton
             variant="primary"
-            disabled={!!(slide.warmup && !warmupDone[slide.warmup.id])}
+            disabled={
+              !!(slide.warmup && !warmupDone[slide.warmup.id]) ||
+              !!(slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id])
+            }
             onClick={() => {
               if (slide.warmup && !warmupDone[slide.warmup.id]) return
+              if (slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id]) return
               if (idx < lesson.slides.length - 1) setIdx((i) => i + 1)
               else finishLessonAndStart()
             }}

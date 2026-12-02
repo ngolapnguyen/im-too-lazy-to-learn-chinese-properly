@@ -13,19 +13,20 @@ import '@fontsource/pixelify-sans/400.css'
 import '@fontsource/pixelify-sans/500.css'
 import './styles/ds.css'
 import './index.css'
-import App from './App.tsx'
-import { useGameStore } from './store/gameStore'
+import { preloadAudioManifest } from './lib/audioManifestLoader'
+import { preloadStrokesBundle } from './lib/hanziStrokesData'
+import { loadHskLexiconMap } from './lib/hskWordLexicon'
 
-if (
-  import.meta.env.DEV ||
-  import.meta.env.VITE_SCREENSHOT_MODE === '1' ||
-  import.meta.env.VITE_E2E === '1'
-) {
-  ;(window as unknown as { __game?: typeof useGameStore }).__game = useGameStore
+async function boot() {
+  await Promise.all([preloadAudioManifest(), preloadStrokesBundle(), loadHskLexiconMap()])
+
+  const [{ default: App }] = await Promise.all([import('./App')])
+
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+void boot()

@@ -190,7 +190,7 @@ export function GameScreen() {
   const progressDone = Math.min(nodeIndex, progressTotal - 1)
 
   return (
-    <div className="screen">
+    <div className="screen is-fluid">
       <GameHud
         timePct={timePct}
         timeLimitMs={limitMs}

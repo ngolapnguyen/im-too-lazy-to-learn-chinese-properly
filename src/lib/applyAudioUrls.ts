@@ -1,7 +1,9 @@
 import type { Chapter, PuzzleNode } from '../types/game'
 import { audioUrlIsPlayable, labelToSpeakText, resolveAudioUrl } from './resolveAudioUrl'
+import { enrichMinimalPairNode } from './enrichMinimalPairOptions'
 
 function patchNode(node: PuzzleNode): PuzzleNode {
+  node = enrichMinimalPairNode(node)
   const p = { ...node.prompt }
   if (!audioUrlIsPlayable(p.audioUrl)) {
     p.audioUrl = resolveAudioUrl({

@@ -53,7 +53,8 @@ export function LessonMinimalPairSection({ drills }: { drills: LessonMinimalPair
                   binding={o.keyBinding}
                   keyStyle={keyStyle}
                   state={showHint && o.isCorrect ? 'correct' : 'default'}
-                  mainText={o.hanzi ? `${o.hanzi} ${o.label}` : o.label}
+                  mainText={o.hanzi ?? o.label}
+                  pinyinText={o.hanzi ? o.label : undefined}
                   subText={o.meaningVi ?? toneSubText(o.label)}
                   tone={toneColors ? tone : undefined}
                   hanzi={!!o.hanzi}

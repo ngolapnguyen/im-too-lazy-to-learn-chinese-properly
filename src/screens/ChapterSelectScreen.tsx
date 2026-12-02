@@ -114,7 +114,7 @@ export function ChapterSelectScreen() {
   const path = mapPathPoints(mapNodes)
 
   return (
-    <div className="screen">
+    <div className="screen is-fluid">
       <header className="hud">
         <div className="wrap wide hud-in">
           <div className="hud-meta">
