@@ -12,7 +12,7 @@ import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 import { FocusInput } from '../FocusInput'
 import { ScrollTalisman } from '../../art/ScrollTalisman'
-import { SpeakButton } from '../ui/SpeakButton'
+import { SpeakerButton } from '../../ds/SpeakerButton'
 
 export function StrictPinyinTypingNode({
   node,
@@ -78,13 +78,13 @@ export function StrictPinyinTypingNode({
       {node.prompt.hanzi ? (
         <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={nodeResolved ? node.prompt.pinyin : '???'}>
           <div className="flex justify-center mt-2">
-            <SpeakButton
+            <SpeakerButton
               hanzi={node.prompt.hanzi}
               pinyin={node.prompt.pinyin}
               rawPinyin={node.prompt.rawPinyin}
               audioUrl={node.prompt.audioUrl}
-              speakLabel="Nghe"
-              hotkeyHint="R"
+              label={node.prompt.pinyin}
+              size="sm"
             />
           </div>
         </ScrollTalisman>

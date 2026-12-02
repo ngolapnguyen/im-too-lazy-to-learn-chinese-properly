@@ -1,0 +1,1 @@
+Source of truth for UI. Open mockups/index.html (needs internet for Tailwind CDN and Google Fonts). Implement the app UI to match DESIGN.md; tokens.css + tailwind.theme.extend.cjs are ready to drop in.

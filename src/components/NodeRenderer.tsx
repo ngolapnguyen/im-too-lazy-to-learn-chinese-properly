@@ -3,6 +3,7 @@ import { AudioMinimalPairNode } from './nodes/AudioMinimalPairNode'
 import { StrictPinyinTypingNode } from './nodes/StrictPinyinTypingNode'
 import { RadicalCraftingNode } from './nodes/RadicalCraftingNode'
 import { VisualDiscriminationNode } from './nodes/VisualDiscriminationNode'
+import { StubNode } from './nodes/StubNode'
 
 export function NodeRenderer({
   node,
@@ -22,11 +23,11 @@ export function NodeRenderer({
       return <RadicalCraftingNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
     case 'VISUAL_DISCRIMINATION':
       return <VisualDiscriminationNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
+    case 'TONE_SPEAKING_CHECK':
+    case 'CLOZE_CONTEXT_TYPING':
+    case 'TOKEN_REORDER':
+      return <StubNode node={node} />
     default:
-      return (
-        <div className="p-6 pixel-panel m-6 text-[var(--pixel-danger)]">
-          Loại nút chưa có trong Phase 1: {node.type}
-        </div>
-      )
+      return <StubNode node={node} />
   }
 }

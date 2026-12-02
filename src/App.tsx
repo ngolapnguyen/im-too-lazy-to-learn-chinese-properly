@@ -15,9 +15,8 @@ export default function App() {
   const hydrateSettings = useSettingsStore((s) => s.hydrate)
   const setScreen = useGameStore((s) => s.setScreen)
 
-  const crt = useSettingsStore((s) => s.crtScanlines)
-  const reduceMotion = useSettingsStore((s) => s.reduceMotion)
-  const fontScale = useSettingsStore((s) => s.fontScale)
+  const reducedMotion = useSettingsStore((s) => s.reducedMotion)
+  const fontSize = useSettingsStore((s) => s.fontSize)
 
   useEffect(() => {
     hydrate()
@@ -26,20 +25,20 @@ export default function App() {
   }, [hydrate, hydrateSettings, setScreen])
 
   useEffect(() => {
-    document.body.classList.toggle('crt-on', crt)
-    document.body.classList.toggle('reduce-effects', reduceMotion)
-    document.documentElement.dataset.fontScale = fontScale
-  }, [crt, reduceMotion, fontScale])
+    document.documentElement.dataset.fs = fontSize
+    document.documentElement.dataset.motion = reducedMotion ? 'reduced' : 'full'
+  }, [fontSize, reducedMotion])
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     const apply = () => {
-      document.documentElement.classList.toggle('reduce-effects', mq.matches || reduceMotion)
+      const reduced = mq.matches || useSettingsStore.getState().reducedMotion
+      document.documentElement.dataset.motion = reduced ? 'reduced' : 'full'
     }
     apply()
     mq.addEventListener('change', apply)
     return () => mq.removeEventListener('change', apply)
-  }, [reduceMotion])
+  }, [reducedMotion])
 
   switch (screen) {
     case 'menu':

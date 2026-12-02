@@ -4,6 +4,10 @@ import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
 import { sfxError, sfxSuccess, sfxKeyClick } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
+import { useSettingsStore } from '../../store/settingsStore'
+import { AnswerGrid } from '../../ds/AnswerGrid'
+import { AnswerRow } from '../../ds/AnswerRow'
+import { SpeakerButton } from '../../ds/SpeakerButton'
 
 export function RadicalCraftingNode({
   node,
@@ -16,11 +20,12 @@ export function RadicalCraftingNode({
 }) {
   void _timeLimitSec
   const [picked, setPicked] = useState<string[]>([])
+  const [usedKeys, setUsedKeys] = useState<string[]>([])
   const nodeResolved = useGameStore((s) => s.nodeResolved)
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
   const onSuccess = useGameStore((s) => s.onNodeSuccess)
   const onFail = useGameStore((s) => s.onNodeFail)
-  const setMessage = useGameStore((s) => s.setMessage)
+  const keyStyle = useSettingsStore((s) => s.keyStyle)
 
   const seq = node.radicalSequence ?? []
   const keyMap = node.radicalKeyMap ?? {}
@@ -28,64 +33,69 @@ export function RadicalCraftingNode({
   useEffect(() => {
     setShortcutMode('radical')
     setPicked([])
-    setMessage(null)
+    setUsedKeys([])
     return () => setShortcutMode('menu')
-  }, [node.id, setShortcutMode, setMessage])
+  }, [node.id, setShortcutMode])
 
   const onKey = (key: string) => {
     if (nodeResolved) return
     const radical = Object.entries(keyMap).find(([, k]) => k === key)?.[0]
     if (!radical) return
+    if (usedKeys.includes(key)) return
 
     const idx = picked.length
     const expected = seq[idx]
     if (radical !== expected) {
       sfxError()
       void playCorrectAnswerForNode(node)
-      onFail(node, 'radical_wrong', `Sai bộ thủ. Cần: ${expected} · [Enter] tiếp`)
+      onFail(node, 'radical_wrong')
       setPicked([])
+      setUsedKeys([])
       return
     }
 
     sfxKeyClick()
     const next = [...picked, radical]
+    setUsedKeys((u) => [...u, key])
     setPicked(next)
     if (next.length === seq.length) {
       sfxSuccess()
       onSuccess()
-      setMessage(`Ghép xong: ${node.prompt.hanzi} · [Enter] tiếp`)
     }
   }
 
   useKeyboardController(
     'radical',
-    {
-      onQuickPick: onKey,
-    },
+    { onQuickPick: onKey },
     { answerLocked: nodeResolved || paused },
   )
 
   const bindings = Object.entries(keyMap)
 
   return (
-    <div className="p-6 m-4 pixel-panel">
-      <p className="text-[var(--muted)] mb-2">BỘ THỦ · Ghép theo thứ tự cấu trúc</p>
-      <p className="text-xl mb-1">{node.prompt.meaningVi}</p>
-      <p className="text-sm mb-4">Pinyin: {node.prompt.pinyin}</p>
-      <p className="text-4xl mb-4 opacity-30">{node.prompt.hanzi ? '▢' : '?'}</p>
-      <div className="flex gap-2 text-3xl mb-4 min-h-12">
-        {picked.map((r, i) => (
-          <span key={`${r}-${i}`}>{r}</span>
-        ))}
+    <div className="stack">
+      <div className="panel">
+        <p className="t-h3">{node.prompt.meaningVi}</p>
+        <p className="t-pinyin">{node.prompt.pinyin}</p>
+        <div className="row" style={{ marginTop: '0.75rem' }}>
+          <span className="t-hanzi-xl hanzi">{picked.join('') || '？'}</span>
+          <SpeakerButton hanzi={node.prompt.hanzi} pinyin={node.prompt.pinyin} rawPinyin={node.prompt.rawPinyin} />
+        </div>
       </div>
-      <div className="grid grid-cols-4 gap-2 max-w-lg">
+      <AnswerGrid variant="grid" data-testid="answer-area">
         {bindings.map(([rad, key]) => (
-          <div key={rad} className="border border-[var(--border)] p-2 flex justify-between">
-            <span className="text-2xl">{rad}</span>
-            <span className="text-[var(--accent)]">[{key.toUpperCase()}]</span>
-          </div>
+          <AnswerRow
+            key={rad}
+            binding={key}
+            keyStyle={keyStyle}
+            state={usedKeys.includes(key) ? 'locked' : 'default'}
+            mainText={rad}
+            hanzi
+            disabled={nodeResolved || paused || usedKeys.includes(key)}
+            onSelect={() => onKey(key)}
+          />
         ))}
-      </div>
+      </AnswerGrid>
     </div>
   )
 }

@@ -21,7 +21,7 @@ describe('gameLogic', () => {
   it('easy mode lengthens timer to at least 10s', () => {
     const ms = getEffectiveTimeLimitMs(
       timedNode,
-      { ...DEFAULT_SETTINGS, difficulty: 'easy', timeMultiplier: 3.5, timerEnabled: true, practiceMode: false },
+      { ...DEFAULT_SETTINGS, difficulty: 'easy', timeMultiplier: 3.5, timerOn: true, practiceMode: false },
       false,
     )
     expect(ms).toBeGreaterThanOrEqual(10_000)
@@ -29,13 +29,13 @@ describe('gameLogic', () => {
 
   it('practice mode disables timer', () => {
     expect(
-      getEffectiveTimeLimitMs(timedNode, { ...DEFAULT_SETTINGS, practiceMode: true, timerEnabled: true }, false),
+      getEffectiveTimeLimitMs(timedNode, { ...DEFAULT_SETTINGS, practiceMode: true, timerOn: true }, false),
     ).toBeUndefined()
   })
 
   it('timer off disables limit', () => {
     expect(
-      getEffectiveTimeLimitMs(timedNode, { ...DEFAULT_SETTINGS, timerEnabled: false, practiceMode: false }, false),
+      getEffectiveTimeLimitMs(timedNode, { ...DEFAULT_SETTINGS, timerOn: false, practiceMode: false }, false),
     ).toBeUndefined()
   })
 
@@ -43,7 +43,7 @@ describe('gameLogic', () => {
     expect(
       getEffectiveTimeLimitMs(
         timedNode,
-        { ...DEFAULT_SETTINGS, difficulty: 'hard', timeMultiplier: 1, timerEnabled: true, practiceMode: false },
+        { ...DEFAULT_SETTINGS, difficulty: 'hard', timeMultiplier: 1, timerOn: true, practiceMode: false },
         false,
       ),
     ).toBe(3000)
@@ -52,12 +52,12 @@ describe('gameLogic', () => {
   it('boss is stricter than normal at same preset', () => {
     const normal = getEffectiveTimeLimitMs(
       timedNode,
-      { ...DEFAULT_SETTINGS, difficulty: 'medium', timeMultiplier: 2, timerEnabled: true, practiceMode: false },
+      { ...DEFAULT_SETTINGS, difficulty: 'medium', timeMultiplier: 2, timerOn: true, practiceMode: false },
       false,
     )
     const boss = getEffectiveTimeLimitMs(
       timedNode,
-      { ...DEFAULT_SETTINGS, difficulty: 'medium', timeMultiplier: 2, timerEnabled: true, practiceMode: false },
+      { ...DEFAULT_SETTINGS, difficulty: 'medium', timeMultiplier: 2, timerOn: true, practiceMode: false },
       true,
     )
     expect(boss!).toBeLessThan(normal!)

@@ -4,31 +4,39 @@ import { playNodeAudio, playOptionAudio } from '../../lib/audio'
 import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
 import { sfxError, sfxSuccess } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
-import { useKeyboardController } from '../../hooks/useKeyboardController'
-import { ScrollTalisman } from '../../art/ScrollTalisman'
-import { SpeakButton } from '../ui/SpeakButton'
+import { useSettingsStore } from '../../store/settingsStore'
+import { AnswerGrid } from '../../ds/AnswerGrid'
+import { AnswerRow } from '../../ds/AnswerRow'
+import { SpeakerButton } from '../../ds/SpeakerButton'
+import { DsButton } from '../../ds/Button'
+import { toneFromPinyin, toneSubText } from '../../lib/toneVi'
+import { useQuickPickAnswers } from '../../hooks/useQuickPickAnswers'
 
 export function AudioMinimalPairNode({
   node,
-  timeLimitSec,
   paused = false,
 }: {
   node: PuzzleNode
   timeLimitSec?: number
   paused?: boolean
 }) {
-  const [flash, setFlash] = useState(false)
+  const [lastPick, setLastPick] = useState<string | null>(null)
   const nodeResolved = useGameStore((s) => s.nodeResolved)
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
   const onSuccess = useGameStore((s) => s.onNodeSuccess)
   const onFail = useGameStore((s) => s.onNodeFail)
+  const keyStyle = useSettingsStore((s) => s.keyStyle)
+  const toneColors = useSettingsStore((s) => s.toneColors)
+  const selectSubmits = useSettingsStore((s) => s.selectSubmits)
 
-  const replay = async () => {
+  const replay = async (slow?: boolean) => {
+    const rate = slow ? 0.75 : undefined
     await playNodeAudio({
       audioUrl: node.prompt.audioUrl,
       hanzi: node.prompt.hanzi,
       pinyin: node.prompt.pinyin,
       rawPinyin: node.prompt.rawPinyin,
+      playbackRate: rate,
     })
   }
 
@@ -37,8 +45,9 @@ export function AudioMinimalPairNode({
     return () => setShortcutMode('menu')
   }, [node.id, setShortcutMode])
 
-  const pick = async (binding: string) => {
+  const submit = async (binding: string) => {
     if (nodeResolved) return
+    setLastPick(binding)
     const opt = node.options?.find((o) => o.keyBinding === binding)
     if (!opt) return
     if (opt.isCorrect) {
@@ -46,8 +55,6 @@ export function AudioMinimalPairNode({
       onSuccess()
     } else {
       sfxError()
-      setFlash(true)
-      setTimeout(() => setFlash(false), 200)
       const correct = node.options?.find((o) => o.isCorrect)
       if (correct) {
         await playCorrectAnswerForNode(node)
@@ -57,85 +64,70 @@ export function AudioMinimalPairNode({
     }
   }
 
-  useKeyboardController(
-    'quick_pick',
-    {
-      onQuickPick: (k) => void pick(k),
-      onReplay: () => void replay(),
-      onConfirm: () => {},
-    },
-    { answerLocked: nodeResolved || paused },
-  )
-
-  const sec = timeLimitSec ?? (node.timeLimitMs! / 1000)
+  const { pick, rowState } = useQuickPickAnswers({
+    node,
+    nodeResolved,
+    paused,
+    onSubmit: (b) => void submit(b),
+    onReplay: (slow) => void replay(slow),
+    lastPickBinding: lastPick,
+  })
 
   return (
-    <div
-      className={`p-6 m-4 pixel-plaque ${flash ? 'feedback-bad bg-[#3a1520]' : ''}`}
-      role="group"
-      aria-label="Cặp âm"
-    >
-      <p className="font-ui text-xs text-[var(--mist)] mb-2">♪ CẶP ÂM</p>
-      {node.prompt.hanzi ? (
-        <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={node.prompt.pinyin}>
-          <div className="flex justify-center mt-2">
-            <SpeakButton
-              hanzi={node.prompt.hanzi}
-              pinyin={node.prompt.pinyin}
-              rawPinyin={node.prompt.rawPinyin}
-              audioUrl={node.prompt.audioUrl}
-              speakLabel="Nghe"
-              hotkeyHint="R"
+    <div className="stack" data-testid="quiz-body">
+      <div className="panel">
+        <p className="t-h3">Bạn nghe thấy âm nào?</p>
+        <div className="row" style={{ marginTop: '1rem', flexWrap: 'wrap' }}>
+          <SpeakerButton
+            size="lg"
+            hanzi={node.prompt.hanzi}
+            pinyin={node.prompt.pinyin}
+            rawPinyin={node.prompt.rawPinyin}
+            audioUrl={node.prompt.audioUrl}
+            label={node.prompt.pinyin}
+          />
+          <DsButton variant="secondary" onClick={() => void replay(false)} keyHint="R">
+            Nghe lại
+          </DsButton>
+          <DsButton variant="ghost" onClick={() => void replay(true)} keyHint="Shift+R">
+            Nghe chậm
+          </DsButton>
+        </div>
+        {node.prompt.meaningVi ? (
+          <p className="t-small faint" style={{ marginTop: '0.75rem' }}>
+            Gợi ý: {node.prompt.meaningVi}
+          </p>
+        ) : null}
+      </div>
+
+      <AnswerGrid data-testid="answer-area">
+        {node.options?.map((o) => {
+          const tone = toneFromPinyin(o.label)
+          return (
+            <AnswerRow
+              key={o.keyBinding}
+              binding={o.keyBinding}
+              keyStyle={keyStyle}
+              state={rowState(o.keyBinding, o.isCorrect)}
+              mainText={o.label}
+              subText={toneSubText(o.label)}
+              tone={toneColors ? tone : undefined}
+              pressed={rowState(o.keyBinding, o.isCorrect) === 'selected'}
+              disabled={nodeResolved || paused}
+              onSelect={() => pick(o.keyBinding)}
+              speaker={{
+                label: o.label,
+                audioUrl: o.audioUrl,
+                locked: !nodeResolved,
+              }}
             />
-          </div>
-        </ScrollTalisman>
+          )
+        })}
+      </AnswerGrid>
+
+      {!selectSubmits && !nodeResolved ? (
+        <p className="t-small faint">Chọn 1–4 (H J K L), rồi Enter để nộp.</p>
       ) : null}
-      <p className="font-body text-base mb-2">
-        Nghe và bấm <span className="font-pinyin">1–4</span> hoặc <span className="font-pinyin">H J K L</span>
-        {timeLimitSec ? ` — ${sec}s (theo độ khó)` : ' — không giới hạn'}
-      </p>
-      <p className="font-body text-sm text-[var(--mist)] mb-4">Gợi ý: {node.prompt.meaningVi}</p>
-      <OptionsGrid options={node.options} disabled={nodeResolved || paused} onPick={(k) => void pick(k)} />
-    </div>
-  )
-}
-
-function OptionsGrid({
-  options,
-  onPick,
-  disabled,
-}: {
-  options: PuzzleNode['options']
-  onPick: (key: string) => void
-  disabled: boolean
-}) {
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-lg" role="listbox" aria-label="Đáp án">
-      {options?.map((o) => (
-        <button
-          type="button"
-          key={o.keyBinding}
-          disabled={disabled}
-          className="answer-option-slot"
-          onClick={() => onPick(o.keyBinding)}
-          aria-label={`Đáp án ${o.label}, phím ${o.keyBinding}`}
-        >
-          <span className="font-ui text-[var(--gold)] min-w-[2.5rem]">[{o.keyBinding}]</span>
-          <span className="font-pinyin text-base">{o.label}</span>
-          <span
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-            role="presentation"
-          >
-            <SpeakButton
-              label={o.label}
-              audioUrl={o.audioUrl}
-              speakLabel="Nghe"
-              className="!min-w-8 !min-h-8"
-            />
-          </span>
-        </button>
-      ))}
     </div>
   )
 }

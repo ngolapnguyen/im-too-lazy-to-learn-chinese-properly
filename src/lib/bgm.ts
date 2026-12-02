@@ -10,8 +10,8 @@ function getCtx(): AudioContext {
 }
 
 function masterMuted(): boolean {
-  const { soundMuted, bgmEnabled } = useSettingsStore.getState()
-  return soundMuted || !bgmEnabled
+  const { soundMuted } = useSettingsStore.getState()
+  return soundMuted
 }
 
 /** Simple 4-bar chiptune loop (Web Audio, no assets). */
@@ -27,7 +27,7 @@ export function startBgm(): void {
     const g = ac.createGain()
     osc.type = 'square'
     osc.frequency.value = notes[step % notes.length]!
-    const vol = useSettingsStore.getState().soundVolume * 0.04
+    const vol = useSettingsStore.getState().voiceVolume * 0.04
     g.gain.value = vol
     osc.connect(g)
     g.connect(ac.destination)

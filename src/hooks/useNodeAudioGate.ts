@@ -10,7 +10,7 @@ import { useSettingsStore } from '../store/settingsStore'
 export function useNodeAudioGate(node: PuzzleNode | null, paused: boolean, nodeResolved: boolean) {
   const startTimer = useGameStore((s) => s.startTimer)
   const clearTimer = useGameStore((s) => s.clearTimer)
-  const autoReplay = useSettingsStore((s) => s.autoReplayAudio)
+  const autoReplay = useSettingsStore((s) => s.autoPlay)
   const gateRef = useRef(0)
 
   useEffect(() => {

@@ -47,8 +47,13 @@ export function resolveAudioUrl(opts: {
 }
 
 function volumeScale(): number {
-  const { soundMuted, soundVolume } = useSettingsStore.getState()
-  return soundMuted ? 0 : soundVolume
+  const { soundMuted, voiceVolume } = useSettingsStore.getState()
+  return soundMuted ? 0 : voiceVolume
+}
+
+function playbackRateScale(override?: number): number {
+  const { voiceRate } = useSettingsStore.getState()
+  return override ?? voiceRate ?? 1
 }
 
 function getOrCreateAudio(url: string): HTMLAudioElement {
@@ -147,14 +152,17 @@ export async function playNodeAudio(opts: {
   pinyin?: string
   rawPinyin?: string
   label?: string
+  playbackRate?: number
 }): Promise<AudioPlayResult> {
   const url = resolveAudioUrl(opts)
   const vol = volumeScale()
+  const rate = playbackRateScale(opts.playbackRate)
 
   if (url && typeof window !== 'undefined') {
     try {
       const audio = getOrCreateAudio(url)
       audio.volume = vol
+      audio.playbackRate = rate
       audio.currentTime = 0
       await audio.play()
       return { usedFallback: false }
@@ -171,8 +179,9 @@ export async function playNodeAudio(opts: {
 export async function playOptionAudio(
   audioUrl: string | undefined,
   label: string,
+  opts?: { playbackRate?: number },
 ): Promise<AudioPlayResult> {
-  return playNodeAudio({ audioUrl, label, pinyin: label })
+  return playNodeAudio({ audioUrl, label, pinyin: label, playbackRate: opts?.playbackRate })
 }
 
 export function speakLabelVi(label: string): string {

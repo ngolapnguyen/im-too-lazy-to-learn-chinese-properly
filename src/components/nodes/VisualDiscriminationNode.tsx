@@ -4,25 +4,26 @@ import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
 import { sfxError, sfxSuccess } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
-
-const GRID_ORDER = ['q', 'w', 'e', 'a', 's', 'd', 'z', 'x', 'c'] as const
+import { useSettingsStore } from '../../store/settingsStore'
+import { AnswerGrid } from '../../ds/AnswerGrid'
+import { AnswerRow } from '../../ds/AnswerRow'
 
 export function VisualDiscriminationNode({
   node,
-  timeLimitSec,
+  timeLimitSec: _timeLimitSec,
   paused = false,
 }: {
   node: PuzzleNode
   timeLimitSec?: number
   paused?: boolean
 }) {
-  void timeLimitSec
-  const [flash, setFlash] = useState(false)
+  void _timeLimitSec
+  const [lastPick, setLastPick] = useState<string | null>(null)
   const nodeResolved = useGameStore((s) => s.nodeResolved)
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
   const onSuccess = useGameStore((s) => s.onNodeSuccess)
   const onFail = useGameStore((s) => s.onNodeFail)
-  const setMessage = useGameStore((s) => s.setMessage)
+  const keyStyle = useSettingsStore((s) => s.keyStyle)
 
   useEffect(() => {
     setShortcutMode('grid')
@@ -31,16 +32,14 @@ export function VisualDiscriminationNode({
 
   const pick = (key: string) => {
     if (nodeResolved) return
+    setLastPick(key)
     const opt = node.options?.find((o) => o.keyBinding === key)
     if (!opt) return
     if (opt.isCorrect) {
       sfxSuccess()
       onSuccess()
-      setMessage('Đúng ô! [Enter] tiếp')
     } else {
       sfxError()
-      setFlash(true)
-      setTimeout(() => setFlash(false), 200)
       void playCorrectAnswerForNode(node)
       onFail(node, 'visual')
     }
@@ -48,32 +47,34 @@ export function VisualDiscriminationNode({
 
   useKeyboardController(
     'grid',
-    {
-      onQuickPick: pick,
-    },
+    { onQuickPick: pick },
     { answerLocked: nodeResolved || paused },
   )
 
-  const byKey = Object.fromEntries((node.options ?? []).map((o) => [o.keyBinding, o]))
+  const rowState = (binding: string, isCorrect?: boolean) => {
+    if (!nodeResolved) return 'default' as const
+    if (isCorrect) return 'correct' as const
+    if (lastPick === binding) return 'wrong' as const
+    return 'dim' as const
+  }
 
   return (
-    <div className={`p-6 m-4 pixel-panel ${flash ? 'bg-[#3a1520]' : ''}`}>
-      <p className="text-[var(--muted)] mb-2">NHẬN DIỆN · Lưới 3×3</p>
-      <p className="text-xl mb-6">{node.prompt.meaningVi}</p>
-      <div className="inline-grid grid-cols-3 gap-2">
-        {GRID_ORDER.map((k) => {
-          const o = byKey[k]
-          return (
-            <div
-              key={k}
-              className="w-24 h-24 border border-[var(--border)] flex flex-col items-center justify-center text-4xl"
-            >
-              <span>{o?.label ?? '·'}</span>
-              <span className="text-xs text-[var(--accent)] mt-1">[{k.toUpperCase()}]</span>
-            </div>
-          )
-        })}
-      </div>
+    <div className="stack">
+      <p className="t-h3">{node.prompt.meaningVi}</p>
+      <AnswerGrid variant="grid" data-testid="answer-area">
+        {node.options?.map((o) => (
+          <AnswerRow
+            key={o.keyBinding}
+            binding={o.keyBinding}
+            keyStyle={keyStyle}
+            state={rowState(o.keyBinding, o.isCorrect)}
+            mainText={o.label}
+            hanzi
+            disabled={nodeResolved || paused}
+            onSelect={() => pick(o.keyBinding)}
+          />
+        ))}
+      </AnswerGrid>
     </div>
   )
 }

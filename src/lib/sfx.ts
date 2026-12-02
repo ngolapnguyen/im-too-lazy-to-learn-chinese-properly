@@ -8,9 +8,9 @@ function getCtx(): AudioContext {
 }
 
 function masterGain(base: number): number {
-  const { soundMuted, soundVolume } = useSettingsStore.getState()
+  const { soundMuted, voiceVolume } = useSettingsStore.getState()
   if (soundMuted) return 0
-  return base * soundVolume
+  return base * voiceVolume
 }
 
 function beep(freq: number, duration: number, type: OscillatorType, gain = 0.08, squareDuty = 0.5): void {

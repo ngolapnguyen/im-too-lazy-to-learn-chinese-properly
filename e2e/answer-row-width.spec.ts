@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test'
+
+async function openAudioQuiz(page: import('@playwright/test').Page) {
+  await page.goto('/')
+  await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
+  await page.evaluate(() => {
+    const game = (window as unknown as { __game: { getState: () => unknown; setState: (p: unknown) => void } }).__game
+    const settingsRaw = localStorage.getItem('chinese-puzzle-settings-v2')
+    const settings = settingsRaw
+      ? JSON.parse(settingsRaw)
+      : { tutorialComplete: true, autoPlay: false, timerOn: false }
+    localStorage.setItem('chinese-puzzle-settings-v2', JSON.stringify({ ...settings, tutorialComplete: true, autoPlay: false, timerOn: false }))
+    game.setState({
+      screen: 'playing',
+      selectedChapterId: 'ch1-zh-z-tones',
+      nodeIndex: 0,
+      hp: 8,
+      bossHp: 5,
+      nodeResolved: false,
+      paused: false,
+      lastMessage: null,
+      timerStartedAt: null,
+    })
+  })
+  await page.waitForSelector('[data-testid="answer-row"]')
+}
+
+test('answer row spans full content column width', async ({ page }) => {
+  await openAudioQuiz(page)
+  const column = page.locator('[data-testid="content-column"]')
+  const area = page.locator('[data-testid="answer-area"]')
+  const row = page.locator('[data-testid="answer-row"]').first()
+  const width = (el: Element) => el.getBoundingClientRect().width
+  const columnW = await column.evaluate(width)
+  const areaW = await area.evaluate(width)
+  const rowW = await row.evaluate(width)
+  expect(Math.abs(rowW - areaW)).toBeLessThan(2)
+  expect(Math.abs(areaW - columnW)).toBeLessThan(2)
+})

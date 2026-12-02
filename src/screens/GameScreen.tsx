@@ -1,26 +1,21 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useGameStore } from '../store/gameStore'
-import { Hud } from '../components/Hud'
 import { NodeRenderer } from '../components/NodeRenderer'
 import { ExplanationPanel } from '../components/ExplanationPanel'
-import { AnswerReveal } from '../components/AnswerReveal'
 import { useTimer } from '../hooks/useTimer'
 import { getEffectiveTimeLimitMs } from '../lib/gameLogic'
 import { playCorrectAnswerForNode } from '../lib/nodeResolution'
 import { sfxError } from '../lib/sfx'
 import { useSettingsStore } from '../store/settingsStore'
-import { SuccessBurstWatcher } from '../components/effects/PixelBurst'
-import { AppChrome } from '../components/layout/AppChrome'
 import { PauseOverlay } from '../components/PauseOverlay'
-import { useGameplayCursor } from '../hooks/useGameplayCursor'
-import { AcademyShell } from '../components/layout/AcademyShell'
-import { themeForChapter } from '../art/SceneBackground'
 import { nodeSegment, segmentLabel } from '../lib/chapterFlow'
-import { DiscipleSprite } from '../art/sprites/DiscipleSprite'
-import { BossArenaSprite } from '../art/sprites/BossArenaSprite'
 import { useNodeAudioGate } from '../hooks/useNodeAudioGate'
 import { getAudioFallbackHint } from '../lib/audio'
-import { shouldReduceMotion } from '../lib/motion'
+import { GameHud } from '../ds/GameHud'
+import { FeedbackDock } from '../ds/FeedbackDock'
+import { DsButton } from '../ds/Button'
+import { BossArenaSprite } from '../art/sprites/BossArenaSprite'
+import { DiscipleSprite } from '../art/sprites/DiscipleSprite'
 
 export function GameScreen() {
   const node = useGameStore((s) => s.currentNode())
@@ -40,9 +35,9 @@ export function GameScreen() {
   const openPause = useGameStore((s) => s.openPause)
   const resumeFromPause = useGameStore((s) => s.resumeFromPause)
   const resetCurrentNode = useGameStore((s) => s.resetCurrentNode)
+  const setScreen = useGameStore((s) => s.setScreen)
   const settings = useSettingsStore()
   const expiredOnce = useRef(false)
-  const gameplayRootRef = useRef<HTMLDivElement>(null)
 
   const segment = node && ch ? nodeSegment(ch, node) : 'challenge'
   const isWarmup = segment === 'warmup'
@@ -54,7 +49,7 @@ export function GameScreen() {
           {
             difficulty: settings.difficulty,
             timeMultiplier: settings.timeMultiplier,
-            timerEnabled: settings.timerEnabled,
+            timerOn: settings.timerOn,
             practiceMode: settings.practiceMode,
           },
           isBoss,
@@ -62,11 +57,7 @@ export function GameScreen() {
         )
       : undefined
 
-  const gameplayActive = !nodeResolved && !paused && !!node
-
   useNodeAudioGate(node, paused, nodeResolved)
-
-  useGameplayCursor(gameplayActive && !!limitMs, gameplayRootRef)
 
   useEffect(() => {
     expiredOnce.current = false
@@ -91,6 +82,16 @@ export function GameScreen() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (paused) {
+        if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault()
+          useGameStore.getState().closePause()
+          setScreen('chapter-select')
+        }
+        if (e.key === 's' || e.key === 'S') {
+          e.preventDefault()
+          useGameStore.getState().closePause()
+          setScreen('settings')
+        }
         if (e.key === 'Enter') {
           e.preventDefault()
           resumeFromPause()
@@ -102,7 +103,6 @@ export function GameScreen() {
         return
       }
       if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
-        if ((e.target as HTMLElement).closest('[data-ui-chrome]')) return
         e.preventDefault()
         openPause()
         return
@@ -118,95 +118,79 @@ export function GameScreen() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paused, nodeResolved, advanceNode, openPause, resumeFromPause, resetCurrentNode])
+  }, [paused, nodeResolved, advanceNode, openPause, resumeFromPause, resetCurrentNode, setScreen])
 
   if (!node || !ch) {
-    return <div className="p-8 pixel-plaque m-6">Không tìm thấy ải.</div>
+    return (
+      <div className="screen">
+        <div className="wrap panel m-6">Không tìm thấy ải.</div>
+      </div>
+    )
   }
 
-  const showReveal =
-    nodeResolved &&
-    settings.showPinyinAfterMistake &&
-    lastMessage !== null &&
-    !lastMessage.startsWith('Chính xác')
-
-  const bossVariant = ch.theme === 'library' ? 'master' : 'beast'
-  const screenShake = useGameStore((s) => s.screenShake)
-  const shakeClass =
-    screenShake && !shouldReduceMotion() ? 'screen-shake' : ''
   const isSuccess = lastMessage?.startsWith('Chính xác')
   const isFail =
     lastMessage && !isSuccess && (lastMessage.includes('Sai') || lastMessage.includes('Hết giờ'))
+  const bossVariant = ch.theme === 'library' ? 'master' : 'beast'
+  const dockKind = nodeResolved ? (isSuccess ? 'ok' : isFail ? 'bad' : 'info') : 'neutral'
 
   return (
-    <AcademyShell theme={themeForChapter(selectedChapterId)}>
-      <AppChrome
-        config={{
-          pause: true,
-          settings: true,
-          back: { label: 'Bản đồ', onClick: () => useGameStore.getState().setScreen('chapter-select') },
-        }}
+    <div className="screen">
+      <GameHud
+        timePct={timePct}
+        timeLimitMs={limitMs}
+        paused={paused}
+        title={ch.title}
+        subtitle={segmentLabel(segment)}
       />
-      <Hud timePct={timePct} timeLimitMs={limitMs} />
-      <div className="px-4 py-2 text-center text-xs text-[var(--gold)] uppercase tracking-widest">
-        {segmentLabel(segment)}
-      </div>
+
       {isBoss ? (
-        <CombatArena
-          bossState={combatFx.boss}
-          playerPose={combatFx.player}
-          variant={bossVariant}
-        />
-      ) : null}
-      <div
-        ref={gameplayRootRef}
-        className={`flex-1 overflow-auto relative gameplay-root ${shakeClass} ${isFail ? 'feedback-bad' : ''} ${isSuccess ? 'feedback-ok' : ''}`}
-      >
-        <div className="flex justify-around items-end px-4 py-2 max-w-lg mx-auto">
-          {!isBoss ? (
+        <div className="wrap" style={{ paddingTop: '0.75rem' }}>
+          <div
+            className="panel"
+            style={{ minHeight: '11rem', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}
+          >
             <DiscipleSprite pose={combatFx.player === 'hit' ? 'hit' : combatFx.player === 'celebrate' ? 'celebrate' : 'idle'} />
-          ) : null}
+            <BossArenaSprite state={combatFx.boss} variant={bossVariant} />
+          </div>
+        </div>
+      ) : null}
+
+      <main
+        className="wrap stack"
+        style={{ flex: 1, paddingTop: '1rem', paddingBottom: '1rem' }}
+        data-testid="content-column"
+      >
+        <div className="node-head row" style={{ justifyContent: 'space-between' }}>
+          <span className="chip sky">{node.type.replace(/_/g, ' ')}</span>
+          <span className="t-cap faint">{node.id}</span>
         </div>
         <NodeRenderer node={node} timeLimitSec={limitMs ? Math.round(limitMs / 1000) : undefined} paused={paused} />
-        {showReveal ? <AnswerReveal node={node} /> : null}
         {getAudioFallbackHint() ? (
-          <p className="px-6 text-xs text-[var(--lantern)] font-body mb-1" role="status">
+          <p className="t-small" style={{ color: 'var(--gold)' }} role="status">
             {getAudioFallbackHint()}
           </p>
         ) : null}
-        {lastMessage ? (
-          <div
-            className={`px-6 pb-2 pixel-plaque mx-4 mb-2 text-sm font-body border-4 ${
-              isSuccess ? 'border-[var(--jade)]' : isFail ? 'border-[var(--vermilion)]' : 'border-[var(--gold)]'
-            }`}
-            role="status"
-            aria-live="polite"
-          >
-            <span aria-hidden>{isSuccess ? '✓ ' : isFail ? '✕ ' : ''}</span>
-            {lastMessage}
-          </div>
-        ) : null}
-        <SuccessBurstWatcher />
-      </div>
+      </main>
+
+      <FeedbackDock
+        kind={dockKind}
+        title={nodeResolved && lastMessage ? lastMessage.replace(/\s*\[.*$/g, '') : undefined}
+        detail={nodeResolved ? 'R nghe lại · Tab giải thích · Enter tiếp' : undefined}
+        primaryAction={
+          nodeResolved
+            ? { label: 'Tiếp tục', onClick: () => advanceNode(), keyHint: 'Enter' }
+            : undefined
+        }
+        secondaryActions={
+          <DsButton variant="ghost" onClick={() => openPause()} keyHint="Esc">
+            Tạm dừng
+          </DsButton>
+        }
+      />
+
       <ExplanationPanel node={node} open={explanationOpen} />
       <PauseOverlay />
-    </AcademyShell>
-  )
-}
-
-function CombatArena({
-  bossState,
-  playerPose,
-  variant,
-}: {
-  bossState: 'idle' | 'hit' | 'attack' | 'defeat'
-  playerPose: 'idle' | 'hit' | 'celebrate'
-  variant: 'beast' | 'master'
-}) {
-  return (
-    <div className="flex items-center justify-between px-8 py-3 border-y-4 border-[var(--vermilion-dark)] bg-[#1a1030]/80">
-      <DiscipleSprite pose={playerPose} />
-      <BossArenaSprite state={bossState} variant={variant} />
     </div>
   )
 }

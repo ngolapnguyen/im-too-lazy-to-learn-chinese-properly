@@ -6,7 +6,7 @@ import { isKeyAllowedWhenAnswerLocked } from '../lib/gameLogic'
 
 export interface KeyboardControllerHandlers {
   onConfirm?: () => void
-  onReplay?: () => void
+  onReplay?: (slow?: boolean) => void
   onQuickPick?: (key: string) => void
   onReset?: () => void
   onSpaceDown?: () => void
@@ -53,7 +53,7 @@ export function useKeyboardController(
           }
           if (rawKey === 'r' || rawKey === 'R') {
             e.preventDefault()
-            handlers.onReplay?.()
+            handlers.onReplay?.(e.shiftKey)
             return
           }
         }
@@ -78,7 +78,7 @@ export function useKeyboardController(
       if (key === 'r' || key === 'R') {
         if (mode === 'typing' && typingActive) return
         e.preventDefault()
-        handlers.onReplay?.()
+        handlers.onReplay?.(e.shiftKey)
         return
       }
 

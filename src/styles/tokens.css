@@ -1,0 +1,27 @@
+/* Hán Võ Quán design tokens — drop into src/styles/tokens.css */
+@font-face{font-family:'Pixel Digits';font-weight:400 700;font-style:normal;src:local('IBM Plex Mono Bold'),url(/fonts/IBMPlexMono-Bold-digits.woff2) format('woff2');unicode-range:U+0025,U+002B,U+002F,U+0030-0039} /* Pixelify's 5 and 8 look alike -> digits come from Plex Mono */
+:root{
+  --bg-0:#0D0A14; --bg-1:#15101F; --bg-2:#1E1830; --bg-3:#2B2347;
+  --line:#4A3F78;          /* decorative dividers only (2.0:1) */
+  --edge:#7E70B8;          /* interactive borders (>=3.4:1 on bg-3, 4.35 on bg-1) */
+  --t-1:#F6F0E4; --t-2:#C9C0DD; --t-3:#A298BE;
+  --red:#FF6A4D; --gold:#F6C445; --jade:#43E0A0; --rose:#FF7A93; --sky:#62CCFF;
+  --ok-bg:#0F2F25; --bad-bg:#3A1322; --sel-bg:#33270E; --info-bg:#10283A;
+  --ink:#1A0A06;           /* text on bright fills */
+  --tone-1:#62CCFF; --tone-2:#43E0A0; --tone-3:#F6C445; --tone-4:#FF6A4D; --tone-5:#C9C0DD;
+  --focus:#FFFFFF; --focus-2:#62CCFF;
+
+  --font-pixel:'Pixel Digits','Pixelify Sans','Noto Sans SC',monospace;
+  --font-body:'Be Vietnam Pro','Noto Sans SC',system-ui,sans-serif;
+  --font-hanzi:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,monospace;
+
+  --fs-root:17px;          /* M. S=15px, L=19px via html[data-fs] */
+  --bw:3px; --bw-thin:2px;
+  --sh-1:0 4px 0 0 #07050C; --sh-2:0 6px 0 0 #07050C; --sh-in:inset 0 2px 0 0 rgba(255,255,255,.07);
+  --r:0px; --r-sm:2px;
+  --w-content:960px; --w-wide:1120px;
+  --ease-pop:cubic-bezier(.2,.9,.25,1.2); --ease-out:cubic-bezier(.2,.8,.2,1);
+  --d-1:80ms; --d-2:140ms; --d-3:220ms; --d-4:360ms; --d-5:600ms;
+}
+html[data-fs=s]{--fs-root:15px} html[data-fs=l]{--fs-root:19px}

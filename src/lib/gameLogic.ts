@@ -18,11 +18,11 @@ const BOSS_TIME_FACTOR = 0.85
 
 export function getEffectiveTimeLimitMs(
   node: PuzzleNode,
-  settings: Pick<GameSettings, 'timerEnabled' | 'timeMultiplier' | 'difficulty' | 'practiceMode'>,
+  settings: Pick<GameSettings, 'timerOn' | 'timeMultiplier' | 'difficulty' | 'practiceMode'>,
   isBoss: boolean,
   isWarmup = false,
 ): number | undefined {
-  if (isWarmup || !settings.timerEnabled || settings.practiceMode) return undefined
+  if (isWarmup || !settings.timerOn || settings.practiceMode) return undefined
   if (!node.timeLimitMs) return undefined
 
   const mult = settings.timeMultiplier || PRESET_MULTIPLIER[settings.difficulty]

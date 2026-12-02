@@ -3,10 +3,6 @@ import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
 import { startBgm, stopBgm } from '../lib/bgm'
-import { AppChrome } from '../components/layout/AppChrome'
-import { PixelButton } from '../components/ui/PixelButton'
-import { AcademyShell } from '../components/layout/AcademyShell'
-
 export function MenuScreen() {
   const menuIndex = useGameStore((s) => s.menuIndex)
   const setScreen = useGameStore((s) => s.setScreen)
@@ -16,9 +12,30 @@ export function MenuScreen() {
   const patch = useSettingsStore((s) => s.patch)
 
   const items = [
-    { label: 'Chơi', sub: 'Vào ải — có HP & thời gian', action: () => { patch({ practiceMode: false }); setScreen('chapter-select') } },
-    { label: 'Luyện tập', sub: 'Không trừ HP — ôn thả', action: () => { patch({ practiceMode: true }); setScreen('chapter-select') } },
-    { label: 'Cài đặt', sub: 'Độ khó, âm thanh, CRT', action: () => setScreen('settings') },
+    {
+      label: 'Chơi',
+      sub: 'Vào bản đồ — có HP và thời gian',
+      key: 'Enter',
+      action: () => {
+        patch({ practiceMode: false })
+        setScreen('chapter-select')
+      },
+    },
+    {
+      label: 'Luyện tập',
+      sub: 'Không trừ HP · tắt đồng hồ',
+      key: '',
+      action: () => {
+        patch({ practiceMode: true })
+        setScreen('chapter-select')
+      },
+    },
+    {
+      label: 'Cài đặt',
+      sub: 'Độ khó, phím, âm thanh',
+      key: 'S',
+      action: () => setScreen('settings'),
+    },
   ]
 
   useEffect(() => {
@@ -29,6 +46,10 @@ export function MenuScreen() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 's' || e.key === 'S') {
+        e.preventDefault()
+        setScreen('settings')
+      }
       if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
         e.preventDefault()
         sfxMenuMove()
@@ -49,43 +70,46 @@ export function MenuScreen() {
   }, [menuIndex, menuDown, setScreen, patch])
 
   return (
-    <AcademyShell theme="menu">
-      <AppChrome config={{ settings: true }} />
-      <div className="flex flex-col items-center justify-center p-8 flex-1">
-        <MenuTitle />
-        <p className="font-body text-sm text-[var(--mist)] max-w-md text-center mb-8">
-          Võ lâm học viện — tân đệ đi ải học Hán ngữ. Phím + chuột đều dùng được.
-        </p>
-        <ul className="w-full max-w-md space-y-2">
-          {items.map((item, i) => (
-            <li key={item.label}>
-              <PixelButton
-                className="w-full flex flex-col items-start gap-1 h-auto py-3"
-                active={i === menuIndex}
-                onClick={() => {
-                  setMenuIndex(i)
-                  item.action()
-                }}
-              >
-                <span className="text-lg">{item.label}</span>
-                <span className="text-xs text-[var(--mist)] font-body font-normal">{item.sub}</span>
-              </PixelButton>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-xs text-[var(--mist)]">[J/K] · [Enter] · click</p>
-      </div>
-    </AcademyShell>
-  )
-}
+    <div className="screen title">
+      <main className="wrap wide stack" style={{ flex: 1, justifyContent: 'center', padding: '2rem 1.5rem' }}>
+        <div className="stack" style={{ alignItems: 'center', textAlign: 'center', gap: '0.5rem' }}>
+          <h1 className="t-display px">Hán Võ Quán</h1>
+          <p className="t-h2" style={{ color: 'var(--red)', letterSpacing: '0.35em' }} lang="zh-Hans">
+            汉武馆
+          </p>
+          <p className="t-lead faint">Võ lâm học viện — học Hán qua ải. Chuột & bàn phím đều dùng được.</p>
+        </div>
 
-function MenuTitle() {
-  return (
-    <div className="mb-6 text-center">
-      <h1 className="text-4xl text-[var(--gold)] drop-shadow-[4px_4px_0_#000] animate-[boss-idle_3s_steps(2)_infinite] font-ui">
-        武 侠 学 院
-      </h1>
-      <p className="text-[var(--jade)] text-sm mt-2 tracking-[0.3em]">HỌC VIỆN VÕ LÂM</p>
+        <div className="panel menu" style={{ width: '100%', maxWidth: '27rem', margin: '1.5rem auto 0' }}>
+          <ul className="menu stack" style={{ listStyle: 'none' }}>
+            {items.map((item, i) => (
+              <li key={item.label}>
+                <button
+                  type="button"
+                  className={`menu-it ${i === menuIndex ? 'is-current' : ''}`}
+                  onClick={() => {
+                    setMenuIndex(i)
+                    item.action()
+                  }}
+                  onMouseEnter={() => setMenuIndex(i)}
+                >
+                  <span>
+                    <b>{item.label}</b>
+                    <span className="sub">{item.sub}</span>
+                  </span>
+                  {item.key ? <kbd className="key inline">{item.key}</kbd> : null}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+
+      <footer className="dock">
+        <div className="wrap dock-in">
+          <p className="t-small faint">Phím ↑↓ hoặc J/K · Enter chọn · S cài đặt</p>
+        </div>
+      </footer>
     </div>
   )
 }
