@@ -1,4 +1,4 @@
-export type SceneTheme = 'bamboo' | 'library' | 'mountain' | 'menu'
+export type SceneTheme = 'bamboo' | 'library' | 'mountain' | 'city' | 'menu'
 
 const themes: Record<SceneTheme, { sky: string; back: string; front: string }> = {
   menu: {
@@ -20,6 +20,11 @@ const themes: Record<SceneTheme, { sky: string; back: string; front: string }> =
     sky: 'linear-gradient(180deg, #243055 0%, #0c0f1f 60%)',
     back: '#1a2840',
     front: '#2f3d6b',
+  },
+  city: {
+    sky: 'linear-gradient(180deg, #2a1a3a 0%, #12101f 70%)',
+    back: '#3d2a55',
+    front: '#5a4078',
   },
 }
 
@@ -94,6 +99,6 @@ export function themeForChapter(
 ): SceneTheme {
   if (!chapterId) return fallback
   if (chapterId.includes('ch1')) return 'bamboo'
-  if (chapterId.includes('ch2')) return 'library'
+  if (chapterId.includes('ch2')) return 'city'
   return 'mountain'
 }

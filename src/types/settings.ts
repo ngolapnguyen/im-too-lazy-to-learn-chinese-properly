@@ -16,6 +16,8 @@ export interface GameSettings {
   lessonsSeen: Record<string, boolean>
   bgmEnabled: boolean
   crtScanlines: boolean
+  reduceMotion: boolean
+  fontScale: 'sm' | 'md' | 'lg'
 }
 
 export const DEFAULT_SETTINGS: GameSettings = {
@@ -33,4 +35,6 @@ export const DEFAULT_SETTINGS: GameSettings = {
   lessonsSeen: {},
   bgmEnabled: true,
   crtScanlines: false,
+  reduceMotion: false,
+  fontScale: 'md',
 }

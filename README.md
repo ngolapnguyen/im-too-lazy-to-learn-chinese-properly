@@ -40,6 +40,14 @@ npm run build
 | **1–4** / **H J K L** | Đáp nhanh |
 | Gõ + **Enter** | Pinyin chặt (`v` → ü) |
 
+## Typography & accessibility
+
+- **Pixelify Sans** — chỉ menu, HUD, nút pixel, tiêu đề ngắn.
+- **Be Vietnam Pro** — thân bài tiếng Việt (≥17px, line-height 1.65).
+- **IBM Plex Mono** — pinyin và số thanh (tabular figures, tránh nhầm `5` / `S`).
+- **Noto Sans SC** — chữ Hán.
+- Cài đặt: **cỡ chữ S/M/L**, **giảm hiệu ứng** (cùng `prefers-reduced-motion`), **âm lượng**, tương phản AA, focus ring, `aria-live` phản hồi đúng/sai (icon + viền, không chỉ màu).
+
 ## Nghệ thuật & credits
 
 - Bảng màu ~16 màu (`src/art/academy.css`): indigo, đỏ trạch, vàng giấy, ngọc bích…
@@ -67,6 +75,12 @@ npm run generate-audio   # thu thập catalog + gọi Edge-TTS + manifest
 - **Kiểm tra contour** (tuỳ chọn): `pip install librosa && python3 scripts/verify-tone-pitch.py`
 
 **Yêu cầu máy dev để generate:** Python 3, `pip install edge-tts`, `ffmpeg`, mạng tới dịch vụ Microsoft Edge TTS (đã kiểm tra OK trên cloud agent).
+
+**Ảnh minh họa (dev):** `node scripts/capture-screenshots.mjs` (cần dev server + Playwright).
+
+## Luồng trong ải
+
+Bài học → **Khởi động** (không trừ HP trên các node warmup) → **Thử thách** → **Boss** (HP boss) → **Kết ải** (sao, độ chính xác, ôn lại).
 
 ## Deploy (Netlify)
 

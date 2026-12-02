@@ -5,6 +5,7 @@ import { loadProgress, saveProgress } from '../lib/storage'
 import { chapters } from '../data/chapters'
 import { useSettingsStore } from './settingsStore'
 import { computeStars, nodeSegment } from '../lib/chapterFlow'
+import { shouldReduceMotion } from '../lib/motion'
 import type { BossState } from '../art/sprites/BossArenaSprite'
 
 export interface GameState {
@@ -209,7 +210,9 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ explanationOpen: !explanationOpen })
   },
   setMessage: (lastMessage) => set({ lastMessage }),
-  triggerShake: () => set({ screenShake: Date.now() }),
+  triggerShake: () => {
+    if (!shouldReduceMotion()) set({ screenShake: Date.now() })
+  },
   startTimer: () => set({ timerStartedAt: Date.now() }),
   clearTimer: () => set({ timerStartedAt: null }),
 
@@ -401,7 +404,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       screen === 'chapter-select'
         ? get().chapters.length - 1
         : screen === 'settings'
-          ? 9
+          ? 12
           : screen === 'menu'
             ? 2
             : 1

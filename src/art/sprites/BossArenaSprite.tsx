@@ -13,8 +13,15 @@ export function BossArenaSprite({
   variant?: 'beast' | 'master'
 }) {
   const c = variants[variant]
-  const bob = state === 'idle' || state === 'hit' ? 'boss-idle' : state === 'attack' ? 'boss-attack' : ''
-  const opacity = state === 'defeat' ? 0.35 : 1
+  const bob =
+    state === 'defeat'
+      ? 'boss-defeat'
+      : state === 'idle' || state === 'hit'
+        ? 'boss-idle'
+        : state === 'attack'
+          ? 'boss-attack'
+          : ''
+  const opacity = state === 'defeat' ? 0.4 : 1
 
   return (
     <div className={`relative ${bob}`} style={{ opacity }}>

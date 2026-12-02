@@ -20,6 +20,7 @@ import { DiscipleSprite } from '../art/sprites/DiscipleSprite'
 import { BossArenaSprite } from '../art/sprites/BossArenaSprite'
 import { useNodeAudioGate } from '../hooks/useNodeAudioGate'
 import { getAudioFallbackHint } from '../lib/audio'
+import { shouldReduceMotion } from '../lib/motion'
 
 export function GameScreen() {
   const node = useGameStore((s) => s.currentNode())
@@ -130,6 +131,12 @@ export function GameScreen() {
     !lastMessage.startsWith('Chính xác')
 
   const bossVariant = ch.theme === 'library' ? 'master' : 'beast'
+  const screenShake = useGameStore((s) => s.screenShake)
+  const shakeClass =
+    screenShake && !shouldReduceMotion() ? 'screen-shake' : ''
+  const isSuccess = lastMessage?.startsWith('Chính xác')
+  const isFail =
+    lastMessage && !isSuccess && (lastMessage.includes('Sai') || lastMessage.includes('Hết giờ'))
 
   return (
     <AcademyShell theme={themeForChapter(selectedChapterId)}>
@@ -153,7 +160,7 @@ export function GameScreen() {
       ) : null}
       <div
         ref={gameplayRootRef}
-        className={`flex-1 overflow-auto relative gameplay-root ${nodeResolved && lastMessage?.includes('Hết giờ') ? '' : ''}`}
+        className={`flex-1 overflow-auto relative gameplay-root ${shakeClass} ${isFail ? 'feedback-bad' : ''} ${isSuccess ? 'feedback-ok' : ''}`}
       >
         <div className="flex justify-around items-end px-4 py-2 max-w-lg mx-auto">
           {!isBoss ? (
@@ -169,10 +176,13 @@ export function GameScreen() {
         ) : null}
         {lastMessage ? (
           <div
-            className="px-6 pb-2 pixel-plaque border-[var(--gold)] mx-4 mb-2 text-sm font-body"
+            className={`px-6 pb-2 pixel-plaque mx-4 mb-2 text-sm font-body border-4 ${
+              isSuccess ? 'border-[var(--jade)]' : isFail ? 'border-[var(--vermilion)]' : 'border-[var(--gold)]'
+            }`}
             role="status"
             aria-live="polite"
           >
+            <span aria-hidden>{isSuccess ? '✓ ' : isFail ? '✕ ' : ''}</span>
             {lastMessage}
           </div>
         ) : null}

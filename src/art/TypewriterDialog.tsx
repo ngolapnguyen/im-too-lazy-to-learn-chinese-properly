@@ -1,33 +1,54 @@
 import { useEffect, useState } from 'react'
 import { TeacherSprite } from './sprites/TeacherSprite'
+import { shouldReduceMotion } from '../lib/motion'
 
-export function TypewriterDialog({ title, text, onComplete }: { title: string; text: string; onComplete?: () => void }) {
+export function TypewriterDialog({
+  slideTitle,
+  npcLine,
+  body,
+}: {
+  slideTitle: string
+  npcLine?: string
+  body: string
+}) {
   const [shown, setShown] = useState('')
-  const [done, setDone] = useState(false)
+  const reduce = shouldReduceMotion()
 
   useEffect(() => {
+    if (reduce) {
+      setShown(body)
+      return
+    }
     setShown('')
-    setDone(false)
     let i = 0
     const id = window.setInterval(() => {
       i += 1
-      setShown(text.slice(0, i))
-      if (i >= text.length) {
-        window.clearInterval(id)
-        setDone(true)
-        onComplete?.()
-      }
-    }, 18)
+      setShown(body.slice(0, i))
+      if (i >= body.length) window.clearInterval(id)
+    }, 14)
     return () => window.clearInterval(id)
-  }, [text, onComplete])
+  }, [body, reduce])
 
   return (
-    <div className="teacher-dialog p-4 flex gap-4 items-start font-body">
+    <div
+      className="teacher-dialog p-4 flex gap-4 items-start"
+      role="region"
+      aria-label="Sư phụ giảng"
+    >
       <TeacherSprite />
       <div className="flex-1 min-w-0">
-        <p className="text-[var(--gold)] text-sm mb-2 font-ui uppercase tracking-wide">{title}</p>
-        <p className={`text-sm leading-relaxed text-[var(--paper)] ${done ? '' : 'typewriter-cursor'}`}>{shown}</p>
+        <h2 className="text-[var(--gold)] text-base mb-1 font-ui">{slideTitle}</h2>
+        {npcLine ? (
+          <p className="font-ui text-xs text-[var(--jade)] mb-2 uppercase tracking-wide">{npcLine}</p>
+        ) : null}
+        <MotionBody shown={shown} reduce={reduce} />
       </div>
     </div>
+  )
+}
+
+function MotionBody({ shown, reduce }: { shown: string; reduce: boolean }) {
+  return (
+    <div className={`prose-lesson text-[var(--paper)] ${reduce ? '' : 'typewriter-cursor'}`}>{shown}</div>
   )
 }

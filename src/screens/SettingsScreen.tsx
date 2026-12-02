@@ -7,7 +7,6 @@ import { AppChrome } from '../components/layout/AppChrome'
 import { AcademyShell } from '../components/layout/AcademyShell'
 import { PixelButton } from '../components/ui/PixelButton'
 
-
 const ROWS = [
   'difficulty',
   'practiceMode',
@@ -15,9 +14,12 @@ const ROWS = [
   'timeMultiplier',
   'autoReplayAudio',
   'showPinyinAfterMistake',
+  'soundVolume',
   'soundMuted',
   'bgmEnabled',
   'crtScanlines',
+  'reduceMotion',
+  'fontScale',
   'back',
 ] as const
 
@@ -26,6 +28,8 @@ const DIFF_LABEL: Record<DifficultyPreset, string> = {
   medium: 'Vừa',
   hard: 'Khó',
 }
+
+const FONT_LABEL = { sm: 'S', md: 'M', lg: 'L' } as const
 
 export function SettingsScreen() {
   const menuIndex = useGameStore((s) => s.menuIndex)
@@ -46,7 +50,16 @@ export function SettingsScreen() {
     else if (row === 'soundMuted') patch({ soundMuted: !settings.soundMuted })
     else if (row === 'bgmEnabled') patch({ bgmEnabled: !settings.bgmEnabled })
     else if (row === 'crtScanlines') patch({ crtScanlines: !settings.crtScanlines })
-    else if (row === 'difficulty') {
+    else if (row === 'reduceMotion') patch({ reduceMotion: !settings.reduceMotion })
+    else if (row === 'fontScale') {
+      const order = ['sm', 'md', 'lg'] as const
+      const i = order.indexOf(settings.fontScale)
+      patch({ fontScale: order[(i + 1) % order.length]! })
+    } else if (row === 'soundVolume') {
+      const order = [0.25, 0.5, 0.75, 0.85, 1]
+      const i = order.indexOf(settings.soundVolume)
+      patch({ soundVolume: order[(i + 1) % order.length]! })
+    } else if (row === 'difficulty') {
       const order: DifficultyPreset[] = ['easy', 'medium', 'hard']
       const i = order.indexOf(settings.difficulty)
       setDifficulty(order[(i + 1) % order.length]!)
@@ -90,38 +103,42 @@ export function SettingsScreen() {
       label: 'Hiện đáp án sau sai',
       value: onOff(settings.showPinyinAfterMistake),
     },
+    { row: 'soundVolume', label: 'Âm lượng', value: `${Math.round(settings.soundVolume * 100)}%` },
     { row: 'soundMuted', label: 'Tắt tiếng', value: onOff(settings.soundMuted) },
     { row: 'bgmEnabled', label: 'Nhạc 8-bit', value: onOff(settings.bgmEnabled) },
     { row: 'crtScanlines', label: 'CRT scanlines', value: onOff(settings.crtScanlines) },
+    { row: 'reduceMotion', label: 'Giảm hiệu ứng', value: onOff(settings.reduceMotion) },
+    { row: 'fontScale', label: 'Cỡ chữ', value: FONT_LABEL[settings.fontScale] },
     { row: 'back', label: 'Quay lại menu', value: '' },
   ]
 
   return (
     <AcademyShell theme="menu">
-    <div className="min-h-full flex flex-col">
-      <AppChrome config={{ back: { label: 'Menu', onClick: () => setScreen('menu') } }} />
-      <div className="p-8 max-w-lg mx-auto w-full flex-1">
-        <h2 className="text-xl text-[var(--pixel-gold)] mb-6">⚙ Cài đặt</h2>
-        <ul className="space-y-2">
-          {labels.map((item, i) => (
-            <li key={item.row}>
-              <PixelButton
-                className="w-full flex justify-between"
-                active={menuIndex === i}
-                onClick={() => {
-                  setMenuIndex(i)
-                  activate(item.row)
-                }}
-              >
-                <span>{item.label}</span>
-                <span className="text-[var(--pixel-accent)]">{item.value}</span>
-              </PixelButton>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-[var(--pixel-muted)] mt-6">[J/K] · [Enter] · click</p>
+      <div className="min-h-full flex flex-col">
+        <AppChrome config={{ back: { label: 'Menu', onClick: () => setScreen('menu') } }} />
+        <div className="p-8 max-w-lg mx-auto w-full flex-1">
+          <h2 className="text-xl text-[var(--gold)] mb-6 font-ui">Cài đặt</h2>
+          <ul className="space-y-2" role="listbox" aria-label="Tùy chọn cài đặt">
+            {labels.map((item, i) => (
+              <li key={item.row}>
+                <PixelButton
+                  className="w-full flex justify-between font-ui"
+                  active={menuIndex === i}
+                  aria-selected={menuIndex === i}
+                  onClick={() => {
+                    setMenuIndex(i)
+                    activate(item.row)
+                  }}
+                >
+                  <span>{item.label}</span>
+                  <span className="text-[var(--jade)] font-pinyin">{item.value}</span>
+                </PixelButton>
+              </li>
+            ))}
+          </ul>
+          <p className="font-body text-xs text-[var(--mist)] mt-6">[J/K] · [Enter] · click</p>
+        </div>
       </div>
-    </div>
     </AcademyShell>
   )
 }

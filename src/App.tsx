@@ -16,6 +16,8 @@ export default function App() {
   const setScreen = useGameStore((s) => s.setScreen)
 
   const crt = useSettingsStore((s) => s.crtScanlines)
+  const reduceMotion = useSettingsStore((s) => s.reduceMotion)
+  const fontScale = useSettingsStore((s) => s.fontScale)
 
   useEffect(() => {
     hydrate()
@@ -25,7 +27,19 @@ export default function App() {
 
   useEffect(() => {
     document.body.classList.toggle('crt-on', crt)
-  }, [crt])
+    document.body.classList.toggle('reduce-effects', reduceMotion)
+    document.documentElement.dataset.fontScale = fontScale
+  }, [crt, reduceMotion, fontScale])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const apply = () => {
+      document.documentElement.classList.toggle('reduce-effects', mq.matches || reduceMotion)
+    }
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [reduceMotion])
 
   switch (screen) {
     case 'menu':

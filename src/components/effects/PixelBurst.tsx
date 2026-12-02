@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useGameStore } from '../../store/gameStore'
+import { shouldReduceMotion } from '../../lib/motion'
 
 export function PixelBurst({ active }: { active: boolean }) {
   const particles = Array.from({ length: 12 }, (_, i) => i)
@@ -32,6 +33,6 @@ export function PixelBurst({ active }: { active: boolean }) {
 
 export function SuccessBurstWatcher() {
   const lastMessage = useGameStore((s) => s.lastMessage)
-  const show = lastMessage?.startsWith('Chính xác') ?? false
+  const show = (lastMessage?.startsWith('Chính xác') ?? false) && !shouldReduceMotion()
   return <PixelBurst active={show} />
 }

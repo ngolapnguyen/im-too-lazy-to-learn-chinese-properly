@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { tutorialSlides } from '../data/lessons'
-import { playNodeAudio } from '../lib/audio'
-import { sfxMenuMove } from '../lib/sfx'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
+import { sfxMenuMove } from '../lib/sfx'
 import { AppChrome } from '../components/layout/AppChrome'
 import { PixelButton } from '../components/ui/PixelButton'
+import { AcademyShell } from '../components/layout/AcademyShell'
+import { TypewriterDialog } from '../art/TypewriterDialog'
+import { PronunciationRow } from '../components/ui/PronunciationRow'
 
 export function TutorialScreen() {
   const [idx, setIdx] = useState(0)
@@ -30,9 +32,6 @@ export function TutorialScreen() {
         sfxMenuMove()
         setIdx((i) => Math.max(0, i - 1))
       }
-      if (e.key === 'r' || e.key === 'R') {
-        if (slide.hanzi) void playNodeAudio({ hanzi: slide.hanzi, pinyin: slide.pinyin })
-      }
       if (e.key === 'Escape') {
         completeTutorial()
         setScreen('menu')
@@ -40,53 +39,40 @@ export function TutorialScreen() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [idx, setScreen, completeTutorial, slide])
+  }, [idx, setScreen, completeTutorial])
 
   return (
-    <div className="min-h-full flex flex-col game-bg">
+    <AcademyShell theme="menu">
       <AppChrome config={{ menu: true, settings: true }} />
-      <TutorialWrap>
-      <TutorialPanel>
-        <p className="text-[var(--pixel-muted)] text-xs mb-2">
+      <main className="flex flex-col items-center justify-center p-8 flex-1 max-w-xl mx-auto w-full">
+        <p className="font-ui text-xs text-[var(--mist)] mb-2 w-full">
           HƯỚNG DẪN {idx + 1}/{tutorialSlides.length}
         </p>
-        <h2 className="text-xl mb-4 text-[var(--pixel-gold)]">{slide.title}</h2>
-        <p className="leading-relaxed whitespace-pre-wrap mb-4">{slide.body}</p>
-        {slide.hanzi ? (
-          <p className="font-hanzi text-2xl mb-2">
-            {slide.hanzi} <span className="text-base">{slide.pinyin}</span>
+        <TypewriterDialog slideTitle={slide.title} body={slide.body} />
+        <div className="pixel-plaque w-full p-6 mt-4">
+          {slide.hanzi ? (
+            <PronunciationRow hanzi={slide.hanzi} pinyin={slide.pinyin ?? ''} />
+          ) : null}
+          <p className="font-body text-xs text-[var(--mist)] mt-6">
+            [Enter] tiếp · [H] lùi · [Esc] bỏ qua
           </p>
-        ) : null}
-        <p className="text-xs text-[var(--pixel-muted)] mt-6">
-          [Enter] / [L] tiếp · [H] lùi · [R] nghe ví dụ · [Esc] bỏ qua
-        </p>
-        <div className="flex gap-2 mt-4 flex-wrap">
-          <PixelButton onClick={() => setIdx((i) => Math.max(0, i - 1))}>← Trước</PixelButton>
-          <PixelButton
-            variant="accent"
-            onClick={() => {
-              if (idx < tutorialSlides.length - 1) setIdx((i) => i + 1)
-              else {
-                completeTutorial()
-                setScreen('menu')
-              }
-            }}
-          >
-            Tiếp →
-          </PixelButton>
+          <div className="flex gap-2 mt-4 flex-wrap">
+            <PixelButton onClick={() => setIdx((i) => Math.max(0, i - 1))}>← Trước</PixelButton>
+            <PixelButton
+              variant="accent"
+              onClick={() => {
+                if (idx < tutorialSlides.length - 1) setIdx((i) => i + 1)
+                else {
+                  completeTutorial()
+                  setScreen('menu')
+                }
+              }}
+            >
+              Tiếp →
+            </PixelButton>
+          </div>
         </div>
-      </TutorialPanel>
-      </TutorialWrap>
-    </div>
+      </main>
+    </AcademyShell>
   )
-}
-
-function TutorialWrap({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col items-center justify-center p-8 flex-1">{children}</div>
-  )
-}
-
-function TutorialPanel({ children }: { children: React.ReactNode }) {
-  return <div className="pixel-panel max-w-xl w-full p-6">{children}</div>
 }

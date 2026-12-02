@@ -5,6 +5,8 @@ import { playCorrectAnswerForNode } from '../../lib/nodeResolution'
 import { sfxError, sfxSuccess } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
+import { ScrollTalisman } from '../../art/ScrollTalisman'
+import { SpeakButton } from '../ui/SpeakButton'
 
 export function AudioMinimalPairNode({
   node,
@@ -20,11 +22,13 @@ export function AudioMinimalPairNode({
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
   const onSuccess = useGameStore((s) => s.onNodeSuccess)
   const onFail = useGameStore((s) => s.onNodeFail)
+
   const replay = async () => {
     await playNodeAudio({
       audioUrl: node.prompt.audioUrl,
       hanzi: node.prompt.hanzi,
       pinyin: node.prompt.pinyin,
+      rawPinyin: node.prompt.rawPinyin,
     })
   }
 
@@ -66,21 +70,54 @@ export function AudioMinimalPairNode({
   const sec = timeLimitSec ?? (node.timeLimitMs! / 1000)
 
   return (
-    <div className={`p-6 m-4 pixel-panel ${flash ? 'bg-[#3a1520]' : ''}`}>
-      <p className="text-[var(--pixel-muted)] text-xs mb-2">♪ CẶP ÂM</p>
-      <p className="text-base mb-4">
-        Nghe và bấm [1-4] / [H-J-K-L]
+    <div
+      className={`p-6 m-4 pixel-plaque ${flash ? 'feedback-bad bg-[#3a1520]' : ''}`}
+      role="group"
+      aria-label="Cặp âm"
+    >
+      <p className="font-ui text-xs text-[var(--mist)] mb-2">♪ CẶP ÂM</p>
+      {node.prompt.hanzi ? (
+        <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={node.prompt.pinyin}>
+          <div className="flex justify-center mt-2">
+            <SpeakButton
+              hanzi={node.prompt.hanzi}
+              pinyin={node.prompt.pinyin}
+              rawPinyin={node.prompt.rawPinyin}
+              audioUrl={node.prompt.audioUrl}
+              speakLabel="Nghe"
+              hotkeyHint="R"
+            />
+          </div>
+        </ScrollTalisman>
+      ) : null}
+      <p className="font-body text-base mb-2">
+        Nghe và bấm <span className="font-pinyin">1–4</span> hoặc <span className="font-pinyin">H J K L</span>
         {timeLimitSec ? ` — ${sec}s` : ' — không giới hạn'}
       </p>
-      <p className="text-sm text-[var(--pixel-muted)] mb-6">Gợi ý: {node.prompt.meaningVi}</p>
-      <div className="grid grid-cols-2 gap-2 max-w-md">
-        {node.options?.map((o) => (
-          <div key={o.keyBinding} className="pixel-btn flex justify-between text-sm py-2">
-            <span className="text-[var(--pixel-gold)]">[{o.keyBinding}]</span>
-            <span>{o.label}</span>
-          </div>
-        ))}
-      </div>
+      <p className="font-body text-sm text-[var(--mist)] mb-4">Gợi ý: {node.prompt.meaningVi}</p>
+      <OptionsGrid options={node.options} />
+    </div>
+  )
+}
+
+function OptionsGrid({ options }: { options: PuzzleNode['options'] }) {
+  return (
+    <div className="grid grid-cols-2 gap-2 max-w-md">
+      {options?.map((o) => (
+        <div
+          key={o.keyBinding}
+          className="pixel-plaque flex justify-between items-center text-sm py-2 px-2 gap-2"
+        >
+          <span className="font-ui text-[var(--gold)]">[{o.keyBinding}]</span>
+          <span className="font-pinyin flex-1 text-center">{o.label}</span>
+          <SpeakButton
+            label={o.label}
+            audioUrl={o.audioUrl}
+            speakLabel="Nghe"
+            className="!min-w-8 !min-h-8"
+          />
+        </div>
+      ))}
     </div>
   )
 }

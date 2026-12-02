@@ -12,6 +12,7 @@ import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 import { FocusInput } from '../FocusInput'
 import { ScrollTalisman } from '../../art/ScrollTalisman'
+import { SpeakButton } from '../ui/SpeakButton'
 
 export function StrictPinyinTypingNode({
   node,
@@ -75,14 +76,25 @@ export function StrictPinyinTypingNode({
   return (
     <div className="p-6 m-4 pixel-plaque">
       {node.prompt.hanzi ? (
-        <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={nodeResolved ? node.prompt.pinyin : '???'} />
+        <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={nodeResolved ? node.prompt.pinyin : '???'}>
+          <div className="flex justify-center mt-2">
+            <SpeakButton
+              hanzi={node.prompt.hanzi}
+              pinyin={node.prompt.pinyin}
+              rawPinyin={node.prompt.rawPinyin}
+              audioUrl={node.prompt.audioUrl}
+              speakLabel="Nghe"
+              hotkeyHint="R"
+            />
+          </div>
+        </ScrollTalisman>
       ) : null}
-      <p className="text-[var(--muted)] mb-2">GÕ PINYIN · Không tự sửa</p>
-      <p className="text-base mb-2">
-        Gõ pinyin + số thanh, [Enter] xác nhận
+      <p className="font-ui text-[var(--muted)] mb-2 text-sm">GÕ PINYIN · Không tự sửa</p>
+      <p className="font-body text-base mb-2">
+        Gõ pinyin + số thanh, <span className="font-pinyin">Enter</span> xác nhận
         {timeLimitSec ? ` · ${timeLimitSec}s` : ''}
       </p>
-      <p className="text-sm text-[var(--muted)] mb-4">Nghĩa: {node.prompt.meaningVi}</p>
+      <p className="font-body text-sm text-[var(--muted)] mb-4">Nghĩa: {node.prompt.meaningVi}</p>
       {lastMessage && (
         <div className="mb-4 border border-[var(--danger)] text-[var(--danger)] px-3 py-2 text-sm">
           {lastMessage}
@@ -104,8 +116,12 @@ export function StrictPinyinTypingNode({
         }}
         placeholder="vd: ni3 hao3"
       />
-      <p className="mt-2 text-[var(--accent)] min-h-6">Xem trước: {live || '—'}</p>
-      <p className="mt-4 text-sm text-[var(--muted)]">v → ü · [R] nghe lại · Giữ [Space] push-to-talk (sắp có)</p>
+      <p className="mt-2 text-[var(--accent)] min-h-6 font-pinyin">
+        Xem trước: {live || '—'}
+      </p>
+      <p className="mt-4 font-body text-sm text-[var(--muted)]">
+        <span className="font-pinyin">v</span> → ü · [R] nghe lại
+      </p>
     </div>
   )
 }

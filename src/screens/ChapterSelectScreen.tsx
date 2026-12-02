@@ -77,18 +77,35 @@ export function ChapterSelectScreen() {
         <p className="text-xs text-[var(--mist)] font-body mb-6">
           {practiceMode ? 'Chế độ luyện · không mất HP' : 'Chế độ chính'}
         </p>
-        <svg width="360" height="120" className="mb-4" aria-hidden>
-          <path d="M 60 60 H 180 L 220 60 H 300" className="map-path-line" fill="none" />
-          {chapters.map((ch, i) => (
-            <circle
-              key={ch.id}
-              cx={60 + i * 120}
-              cy={60}
-              r={8}
-              fill={isChapterUnlocked(ch, completed) ? 'var(--gold)' : 'var(--indigo-light)'}
-            />
-          ))}
+        <svg
+          width="360"
+          height="140"
+          className="mb-4 max-w-full"
+          role="img"
+          aria-label="Đường ải nối các chương"
+        >
+          <path
+            d="M 48 90 Q 120 40 180 70 T 312 50"
+            className="map-path-line"
+            fill="none"
+          />
+          {chapters.map((ch, i) => {
+            const x = 48 + i * 132
+            const y = i === 0 ? 90 : i === 1 ? 55 : 70
+            return (
+              <circle
+                key={ch.id}
+                cx={x}
+                cy={y}
+                r={10}
+                fill={isChapterUnlocked(ch, completed) ? 'var(--gold)' : 'var(--indigo-light)'}
+              />
+            )
+          })}
         </svg>
+        <ol className="font-body text-xs text-[var(--mist)] mb-2 list-none flex gap-4">
+          <li>Bài học → Khởi động → Thử thách → Boss</li>
+        </ol>
         <div className="flex gap-12 items-end flex-wrap justify-center">
           {chapters.map((ch, i) => {
             const locked = !isChapterUnlocked(ch, completed)
