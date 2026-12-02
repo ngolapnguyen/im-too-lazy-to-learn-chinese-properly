@@ -16,6 +16,23 @@ npm test    # Vitest — pinyinParser
 npm run build
 ```
 
+## Deploy to Netlify
+
+Repo đã có `netlify.toml` — import GitHub trên [Netlify](https://app.netlify.com) (**Add new site → Import an existing project**) và deploy, không cần chỉnh build/publish thủ công.
+
+| Setting | Giá trị (tự động từ `netlify.toml`) |
+|---------|-------------------------------------|
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node | **20** (`.nvmrc` + `NODE_VERSION`) |
+| SPA | `/*` → `/index.html` (status 200) |
+
+**Tài nguyên tĩnh:** Vite copy toàn bộ `public/` (gồm `public/audio/`) sang root site → URL MP3 dạng `/audio/ten-file.mp3` trong `chapters.ts`.
+
+**HTTPS:** Netlify bật HTTPS mặc định — cần cho **Web Speech API** (TTS trong trình duyệt) và sau này **microphone** (push-to-talk / pitchy). Trên `http://localhost` vẫn chạy được TTS trong dev; mic yêu cầu secure context (HTTPS hoặc localhost).
+
+Branch deploy: bật continuous deploy cho `master` hoặc branch bạn merge PR.
+
 ## Cách chơi (tóm tắt)
 
 1. Menu → **Enter** → chọn chương **J/K** hoặc **↑/↓** → **Enter**.
@@ -45,7 +62,7 @@ npm run build
 
 ## Audio
 
-Trên mỗi nút, nếu có `prompt.audioUrl` / `options[].audioUrl`, app phát file MP3 trong `public/` (vd. `public/audio/ch1-zhi1.mp3`).
+Trên mỗi nút, nếu có `prompt.audioUrl` / `options[].audioUrl`, app phát file MP3 trong `public/` (vd. `public/audio/ch1-zhi1.mp3` → URL production `/audio/ch1-zhi1.mp3`).
 
 Nếu không có file → **Web Speech API** (`zh-CN`). Có thể tạo MP3 bằng Edge-TTS (hoặc script sau) và đặt cùng đường dẫn JSON.
 

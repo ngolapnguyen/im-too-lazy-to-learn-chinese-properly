@@ -1,0 +1,14 @@
+# Netlify: import repo, no extra UI settings required.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--no-fund"
+
+# SPA (Vite client app — all routes serve index.html)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
