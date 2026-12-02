@@ -11,8 +11,9 @@ import { sfxError, sfxSuccess, sfxKeyClick } from '../../lib/sfx'
 import { useGameStore } from '../../store/gameStore'
 import { useKeyboardController } from '../../hooks/useKeyboardController'
 import { FocusInput } from '../FocusInput'
-import { ScrollTalisman } from '../../art/ScrollTalisman'
 import { SpeakerButton } from '../../ds/SpeakerButton'
+import { ToneGlyph } from '../../ds/ToneGlyph'
+import { PinyinSlots } from './PinyinSlots'
 
 export function StrictPinyinTypingNode({
   node,
@@ -30,6 +31,7 @@ export function StrictPinyinTypingNode({
   const onFail = useGameStore((s) => s.onNodeFail)
   const setMessage = useGameStore((s) => s.setMessage)
   const lastMessage = useGameStore((s) => s.lastMessage)
+
   const replay = async () => {
     await playNodeAudio({
       audioUrl: node.prompt.audioUrl,
@@ -74,32 +76,37 @@ export function StrictPinyinTypingNode({
   const live = renderMarkedPinyin(value)
 
   return (
-    <div className="p-6 m-4 pixel-plaque">
-      {node.prompt.hanzi ? (
-        <ScrollTalisman hanzi={node.prompt.hanzi} pinyin={nodeResolved ? node.prompt.pinyin : '???'}>
-          <div className="flex justify-center mt-2">
+    <div className="stack" data-testid="quiz-body">
+      <section className="panel prompt-row">
+        {node.prompt.hanzi ? (
+          <div className="hanzi t-hanzi-xl" style={{ minWidth: '8rem', textAlign: 'center' }}>
+            {node.prompt.hanzi}
+          </div>
+        ) : null}
+        <div className="stack" style={{ gap: '.4rem', flex: 1 }}>
+          <div className="t-cap faint">Gõ pinyin kèm số thanh</div>
+          <div className="t-h2">{node.prompt.meaningVi}</div>
+          <div className="row" style={{ gap: '.75rem', marginTop: '.4rem' }}>
             <SpeakerButton
+              size="lg"
               hanzi={node.prompt.hanzi}
               pinyin={node.prompt.pinyin}
               rawPinyin={node.prompt.rawPinyin}
               audioUrl={node.prompt.audioUrl}
               label={node.prompt.pinyin}
-              size="sm"
             />
+            <MotionHint timeLimitSec={timeLimitSec} />
           </div>
-        </ScrollTalisman>
-      ) : null}
-      <p className="font-ui text-[var(--muted)] mb-2 text-sm">GÕ PINYIN · Không tự sửa</p>
-      <p className="font-body text-base mb-2">
-        Gõ pinyin + số thanh, <span className="font-pinyin">Enter</span> xác nhận
-        {timeLimitSec ? ` · ${timeLimitSec}s (theo độ khó)` : ''}
-      </p>
-      <p className="font-body text-sm text-[var(--muted)] mb-4">Nghĩa: {node.prompt.meaningVi}</p>
-      {lastMessage && (
-        <div className="mb-4 border border-[var(--danger)] text-[var(--danger)] px-3 py-2 text-sm">
-          {lastMessage}
         </div>
-      )}
+        <div className="callout sky t-small" style={{ maxWidth: '15rem', width: '100%' }}>
+          <b>Mẹo gõ</b>
+          <br />
+          Thanh: 1–5 (5 = nhẹ)
+          <br />
+          v → ü
+        </div>
+      </section>
+
       <FocusInput
         focusLock={!nodeResolved && !paused}
         value={value}
@@ -114,14 +121,50 @@ export function StrictPinyinTypingNode({
             submit()
           }
         }}
-        placeholder="vd: ni3 hao3"
+        className="sr"
+        aria-label="Gõ pinyin"
       />
-      <p className="mt-2 text-[var(--accent)] min-h-6 font-pinyin">
-        Xem trước: {live || '—'}
+
+      <PinyinSlots inputValue={value} />
+
+      <div className="preview">
+        <div className="row" style={{ gap: '1rem' }}>
+          <span className="t-cap faint">Xem trước</span>
+          <span className="pv">{live || '—'}</span>
+        </div>
+        <div className="t-small muted">Gõ thanh điệu để hoàn tất</div>
+      </div>
+
+      <div className="panel inset" style={{ padding: '.75rem 1rem' }}>
+        <div className="t-cap">Bảng thanh nhanh · nhấn số trên bàn phím</div>
+        <div className="tone-strip">
+          {([1, 2, 3, 4, 5] as const).map((t) => (
+            <div key={t}>
+              <kbd className="key sm">{t}</kbd>
+              <ToneGlyph tone={t} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {lastMessage ? (
+        <div className="fb bad">
+          <span className="fb-t">{lastMessage}</span>
+        </div>
+      ) : null}
+
+      <p className="t-small faint">
+        <span className="mono">v</span> → ü · [R] nghe lại
       </p>
-      <p className="mt-4 font-body text-sm text-[var(--muted)]">
-        <span className="font-pinyin">v</span> → ü · [R] nghe lại
-      </p>
+    </div>
+  )
+}
+
+function MotionHint({ timeLimitSec }: { timeLimitSec?: number }) {
+  return (
+    <div className="t-small muted">
+      Nghe mẫu rồi gõ.
+      {timeLimitSec ? ` · ${timeLimitSec}s` : ''}
     </div>
   )
 }

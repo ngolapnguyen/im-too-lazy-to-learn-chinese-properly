@@ -334,6 +334,16 @@ button,input{font:inherit;color:inherit}
 .diff dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.875rem;color:var(--t-2)} .diff dd{color:var(--t-1);font-weight:700;text-align:right}
 .diff .pick{position:absolute;right:.75rem;top:.75rem;display:none;color:var(--gold);font-weight:700;font-size:.8125rem;align-items:center;gap:.3rem}
 .diff.sel .pick{display:inline-flex}
+.diff.is-on{background:var(--sel-bg);border-color:var(--gold);box-shadow:0 4px 0 0 #07050C,inset 0 6px 0 0 var(--gold)}
+.diff.is-on .pick{display:inline-flex}
+.seg-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:.85rem 0;border:0;border-bottom:var(--bw-thin) solid var(--line);background:transparent;cursor:pointer;text-align:left;color:inherit}
+.seg-row:last-child{border-bottom:0}
+.seg-row .seg.on{min-width:3.25rem;min-height:2.25rem;padding:0 .75rem;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--ink);border:var(--bw-thin) solid var(--edge);font-weight:700;font-size:.8125rem}
+.answers .ans.compact{min-height:3.25rem}
+.answers .ans.compact .ans-btn{padding-top:.25rem;padding-bottom:.25rem}
+.answers .ans.compact .a-text.hz{font-size:1.25rem}
+.answers .ans.compact .a-text{font-size:1.125rem}
+.scrim-fixed{position:fixed;inset:0}
 
 /* ---------- map ---------- */
 .mapnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:pointer;width:7rem}

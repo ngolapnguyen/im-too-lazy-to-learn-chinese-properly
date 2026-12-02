@@ -1,8 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
 import { startBgm, stopBgm } from '../lib/bgm'
+import { SceneBackdrop } from '../art/SceneBackdrop'
+import { PixelArt } from '../art/pixel/PixelArt'
+import { MenuIcon } from '../ds/MenuIcons'
+import { loadProgress } from '../lib/storage'
+import { chapters } from '../data/chapters'
+
 export function MenuScreen() {
   const menuIndex = useGameStore((s) => s.menuIndex)
   const setScreen = useGameStore((s) => s.setScreen)
@@ -10,31 +16,65 @@ export function MenuScreen() {
   const setMenuIndex = (i: number) => useGameStore.setState({ menuIndex: i })
   const setShortcutMode = useGameStore((s) => s.setShortcutMode)
   const patch = useSettingsStore((s) => s.patch)
+  const resumeFromSave = useGameStore((s) => s.resumeFromSave)
+  const restartChapterFromScratch = useGameStore((s) => s.restartChapterFromScratch)
+  const reviewCount = useGameStore((s) => s.reviewQueue.length)
+
+  const continueSub = useMemo(() => {
+    const p = loadProgress()
+    if (!p?.chapterId) return 'Chưa có tiến độ lưu'
+    const ch = chapters.find((c) => c.id === p.chapterId)
+    const node = ch?.nodes[p.nodeIndex]
+    const label = node?.type?.replace(/_/g, ' ').toLowerCase() ?? `Node ${p.nodeIndex + 1}`
+    return `${ch?.title ?? p.chapterId} · ${label}`
+  }, [])
 
   const items = [
     {
-      label: 'Chơi',
-      sub: 'Vào bản đồ — có HP và thời gian',
+      icon: 'play',
+      label: 'Tiếp tục',
+      sub: continueSub,
       key: 'Enter',
+      disabled: !loadProgress()?.chapterId,
       action: () => {
+        if (resumeFromSave()) return
         patch({ practiceMode: false })
         setScreen('chapter-select')
       },
     },
     {
-      label: 'Luyện tập',
-      sub: 'Không trừ HP · tắt đồng hồ',
+      icon: 'sword',
+      label: 'Chơi từ đầu',
+      sub: 'Xoá tiến độ chương hiện tại',
       key: '',
+      action: () => {
+        const p = loadProgress()
+        restartChapterFromScratch(p?.chapterId)
+      },
+    },
+    {
+      icon: 'redo',
+      label: 'Ôn tập hôm nay',
+      sub: `${reviewCount || 0} thẻ trong hàng đợi · không HP`,
+      key: 'R',
       action: () => {
         patch({ practiceMode: true })
         setScreen('chapter-select')
       },
     },
     {
+      icon: 'gear',
       label: 'Cài đặt',
-      sub: 'Độ khó, phím, âm thanh',
+      sub: 'Độ khó, chữ, âm thanh',
       key: 'S',
       action: () => setScreen('settings'),
+    },
+    {
+      icon: 'keyboard',
+      label: 'Phím tắt',
+      sub: 'Xem bảng điều khiển',
+      key: '?',
+      action: () => setScreen('tutorial'),
     },
   ]
 
@@ -50,6 +90,15 @@ export function MenuScreen() {
         e.preventDefault()
         setScreen('settings')
       }
+      if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault()
+        patch({ practiceMode: true })
+        setScreen('chapter-select')
+      }
+      if (e.key === '?' || e.key === '/') {
+        e.preventDefault()
+        setScreen('tutorial')
+      }
       if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
         e.preventDefault()
         sfxMenuMove()
@@ -62,52 +111,108 @@ export function MenuScreen() {
       }
       if (e.key === 'Enter') {
         e.preventDefault()
-        items[menuIndex]?.action()
+        const item = items[menuIndex]
+        if (item && !item.disabled) item.action()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [menuIndex, menuDown, setScreen, patch])
+  }, [menuIndex, menuDown, setScreen, patch, items])
 
   return (
-    <div className="screen title">
-      <main className="wrap wide stack" style={{ flex: 1, justifyContent: 'center', padding: '2rem 1.5rem' }}>
-        <div className="stack" style={{ alignItems: 'center', textAlign: 'center', gap: '0.5rem' }}>
-          <h1 className="t-display px">Hán Võ Quán</h1>
-          <p className="t-h2" style={{ color: 'var(--red)', letterSpacing: '0.35em' }} lang="zh-Hans">
-            汉武馆
+    <div className="screen pos-rel" style={{ overflow: 'hidden' }}>
+      <div className="title-scene">
+        <SceneBackdrop width={320} height={200} moon pagoda />
+        <div className="glow" />
+      </div>
+
+      <div
+        className="wrap wide pos-rel"
+        style={{
+          zIndex: 2,
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '1.25rem',
+          paddingTop: '1.5rem',
+          paddingBottom: '1rem',
+        }}
+      >
+        <div style={{ textAlign: 'center' }}>
+          <div className="px" style={{ fontSize: '1.0625rem', color: 'var(--gold)', letterSpacing: '0.3em', marginBottom: '0.35rem' }}>
+            学 中 文 · 不 留 情
+          </div>
+          <h1 className="t-display" style={{ textShadow: '0 5px 0 #07050C' }}>
+            Hán Võ Quán
+          </h1>
+          <div className="hanzi" style={{ fontSize: '1.5rem', color: 'var(--red)', marginTop: '0.3rem', fontWeight: 700, letterSpacing: '0.4em' }}>
+            汉 武 馆
+          </div>
+          <p className="t-lead muted" style={{ marginTop: '0.6rem' }}>
+            Học tiếng Trung bằng bàn phím. Sai là mất máu — nhưng sư phụ luôn giải thích.
           </p>
-          <p className="t-lead faint">Võ lâm học viện — học Hán qua ải. Chuột & bàn phím đều dùng được.</p>
         </div>
 
-        <div className="panel menu" style={{ width: '100%', maxWidth: '27rem', margin: '1.5rem auto 0' }}>
-          <ul className="menu stack" style={{ listStyle: 'none' }}>
-            {items.map((item, i) => (
-              <li key={item.label}>
-                <button
-                  type="button"
-                  className={`menu-it ${i === menuIndex ? 'is-current' : ''}`}
-                  onClick={() => {
-                    setMenuIndex(i)
-                    item.action()
-                  }}
-                  onMouseEnter={() => setMenuIndex(i)}
-                >
-                  <span>
-                    <b>{item.label}</b>
-                    <span className="sub">{item.sub}</span>
-                  </span>
-                  {item.key ? <kbd className="key inline">{item.key}</kbd> : null}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </main>
+        <nav
+          className="stack"
+          style={{
+            width: '100%',
+            maxWidth: '27rem',
+            gap: '0.7rem',
+            background: 'rgba(13,10,20,.82)',
+            padding: '1rem',
+            border: 'var(--bw) solid var(--edge)',
+          }}
+          aria-label="Menu chính"
+        >
+          {items.map((item, i) => (
+            <button
+              key={item.label}
+              type="button"
+              className={`menu-item ${i === menuIndex ? 'is-cur' : ''} ${item.disabled ? 'is-locked' : ''}`}
+              disabled={item.disabled}
+              onClick={() => {
+                setMenuIndex(i)
+                if (!item.disabled) item.action()
+              }}
+              onMouseEnter={() => setMenuIndex(i)}
+            >
+              <MenuIcon name={item.icon} />
+              <span className="grow">
+                <span style={{ display: 'block' }}>{item.label}</span>
+                <small>{item.sub}</small>
+              </span>
+              {item.key ? <kbd className="key wide">{item.key}</kbd> : null}
+            </button>
+          ))}
+        </nav>
+      </div>
 
-      <footer className="dock">
-        <div className="wrap dock-in">
-          <p className="t-small faint">Phím ↑↓ hoặc J/K · Enter chọn · S cài đặt</p>
+      <div className="pos-rel hide-tab" style={{ zIndex: 2, position: 'absolute', left: '9%', bottom: '4.6rem', width: '5.5rem' }}>
+        <PixelArt name="master" />
+      </div>
+      <div className="pos-rel hide-tab" style={{ zIndex: 2, position: 'absolute', right: '9%', bottom: '4.6rem', width: '5rem' }}>
+        <PixelArt name="player" />
+      </div>
+
+      <footer className="pos-rel" style={{ zIndex: 3, background: 'var(--bg-1)', borderTop: 'var(--bw) solid var(--line)' }}>
+        <div className="wrap wide" style={{ minHeight: '3.25rem', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+          <div className="hints">
+            <span>
+              <kbd className="key inline">↑ ↓</kbd>chọn
+            </span>
+            <span>
+              <kbd className="key inline">Enter</kbd>xác nhận
+            </span>
+            <span>
+              <kbd className="key inline">Esc</kbd>quay lại
+            </span>
+            <span className="faint">Chuột &amp; cảm ứng dùng được ở mọi nơi</span>
+          </div>
+          <div style={{ flex: 1 }} />
+          <span className="t-small faint">v0.3 · dữ liệu lưu trên máy bạn</span>
         </div>
       </footer>
     </div>

@@ -3,7 +3,10 @@ import { AudioMinimalPairNode } from './nodes/AudioMinimalPairNode'
 import { StrictPinyinTypingNode } from './nodes/StrictPinyinTypingNode'
 import { RadicalCraftingNode } from './nodes/RadicalCraftingNode'
 import { VisualDiscriminationNode } from './nodes/VisualDiscriminationNode'
-import { StubNode } from './nodes/StubNode'
+import { ToneSpeakingNode } from './nodes/ToneSpeakingNode'
+import { ClozeContextNode } from './nodes/ClozeContextNode'
+import { TokenReorderNode } from './nodes/TokenReorderNode'
+import { SyntaxBugHuntNode } from './nodes/SyntaxBugHuntNode'
 
 export function NodeRenderer({
   node,
@@ -24,10 +27,20 @@ export function NodeRenderer({
     case 'VISUAL_DISCRIMINATION':
       return <VisualDiscriminationNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
     case 'TONE_SPEAKING_CHECK':
+      return <ToneSpeakingNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
     case 'CLOZE_CONTEXT_TYPING':
+      return <ClozeContextNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
     case 'TOKEN_REORDER':
-      return <StubNode node={node} />
-    default:
-      return <StubNode node={node} />
+      return <TokenReorderNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
+    case 'SYNTAX_BUG_HUNT':
+      return <SyntaxBugHuntNode node={node} timeLimitSec={timeLimitSec} paused={paused} />
+    default: {
+      const _exhaustive: never = node.type
+      return (
+        <div className="panel">
+          <p className="t-body">Loại câu chưa hỗ trợ: {String(_exhaustive)}</p>
+        </div>
+      )
+    }
   }
 }

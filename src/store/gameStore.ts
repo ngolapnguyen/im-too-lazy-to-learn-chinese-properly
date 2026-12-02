@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { Chapter, GameScreen, PuzzleNode, ReviewItem, ShortcutMode } from '../types/game'
 import { failMessageVi } from '../lib/gameLogic'
-import { loadProgress, saveProgress } from '../lib/storage'
+import { defaultProgress, loadProgress, saveProgress } from '../lib/storage'
 import { chapters } from '../data/chapters'
 import { useSettingsStore } from './settingsStore'
 import { computeStars, nodeSegment } from '../lib/chapterFlow'
@@ -39,6 +39,9 @@ export interface GameState {
   masterySeed: Record<string, number>
   selectChapter: (id: string) => void
   startChapter: () => void
+  startChapterAt: (nodeIndex: number) => void
+  resumeFromSave: () => boolean
+  restartChapterFromScratch: (chapterId?: string) => void
   enterLesson: (chapterId: string) => void
   finishLessonAndStart: () => void
   setScreen: (s: GameScreen) => void
@@ -147,15 +150,18 @@ export const useGameStore = create<GameState>((set, get) => ({
     get().startChapter()
   },
 
-  startChapter: () => {
+  startChapterAt: (nodeIndex) => {
     const id = get().selectedChapterId
     if (!id) return
     const settings = useSettingsStore.getState()
     const ch = chapters.find((c) => c.id === id)
-  const firstBossIdx = ch?.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id)) ?? -1
+    if (!ch) return
+    const idx = Math.max(0, Math.min(nodeIndex, ch.nodes.length - 1))
+    const bossStart = ch.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id))
+    const atBoss = bossStart !== -1 && idx >= bossStart
     set({
-      screen: 'playing',
-      nodeIndex: 0,
+      screen: atBoss ? 'boss' : 'playing',
+      nodeIndex: idx,
       hp: settings.hp,
       combo: 0,
       bossHp: settings.bossHp,
@@ -164,7 +170,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       explanationUnlocked: false,
       nodeResolved: false,
       lastMessage: null,
-      timerStartedAt: null,
+      timerStartedAt: Date.now(),
       timerCarryMs: 0,
       paused: false,
       sessionAttempts: 0,
@@ -173,8 +179,60 @@ export const useGameStore = create<GameState>((set, get) => ({
       startSessionHp: settings.hp,
       combatFx: { boss: 'idle', player: 'idle' },
     })
-    void firstBossIdx
     get().persist()
+  },
+
+  startChapter: () => {
+    get().startChapterAt(0)
+  },
+
+  resumeFromSave: () => {
+    const p = loadProgress()
+    if (!p?.chapterId) return false
+    const ch = chapters.find((c) => c.id === p.chapterId)
+    if (!ch || p.nodeIndex < 0 || p.nodeIndex >= ch.nodes.length) return false
+    const settings = useSettingsStore.getState()
+    const bossStart = ch.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id))
+    const atBoss = bossStart !== -1 && p.nodeIndex >= bossStart
+    set({
+      selectedChapterId: p.chapterId,
+      screen: atBoss ? 'boss' : 'playing',
+      nodeIndex: p.nodeIndex,
+      hp: p.hp,
+      combo: p.combo,
+      bossHp: p.bossHp ?? settings.bossHp,
+      bossRetries: p.bossRetries ?? 0,
+      nodeResolved: false,
+      explanationOpen: false,
+      explanationUnlocked: false,
+      lastMessage: null,
+      timerStartedAt: Date.now(),
+      timerCarryMs: 0,
+      paused: false,
+      sessionAttempts: 0,
+      sessionSuccesses: 0,
+      sessionMissed: [],
+      startSessionHp: p.hp,
+      combatFx: { boss: 'idle', player: 'idle' },
+    })
+    return true
+  },
+
+  restartChapterFromScratch: (chapterId) => {
+    const id = chapterId ?? get().selectedChapterId ?? chapters[0]?.id
+    if (!id) return
+    set({ selectedChapterId: id })
+    saveProgress({
+      ...defaultProgress(),
+      chapterId: id,
+      nodeIndex: 0,
+      hp: useSettingsStore.getState().hp,
+      bossHp: useSettingsStore.getState().bossHp,
+      completedChapters: get().completedChapters,
+      chapterStars: get().chapterStars,
+      reviewQueue: get().reviewQueue,
+    })
+    get().startChapterAt(0)
   },
 
   openPause: () => {
@@ -409,7 +467,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         : screen === 'settings'
           ? 12
           : screen === 'menu'
-            ? 2
+            ? 4
             : 1
     set((s) => ({
       menuIndex: Math.max(0, Math.min(max, s.menuIndex + dir)),

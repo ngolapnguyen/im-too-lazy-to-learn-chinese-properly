@@ -6,6 +6,7 @@ export type NodeType =
   | 'TONE_SPEAKING_CHECK'
   | 'CLOZE_CONTEXT_TYPING'
   | 'TOKEN_REORDER'
+  | 'SYNTAX_BUG_HUNT'
 
 export interface PuzzleNode {
   id: string
@@ -28,6 +29,27 @@ export interface PuzzleNode {
   }[]
   radicalSequence?: string[]
   radicalKeyMap?: Record<string, string>
+  toneSpeaking?: { tone: 1 | 2 | 3 | 4; maxAttempts?: number }
+  cloze?: {
+    parts: { hanzi: string; pinyin: string }[]
+    blankIndex: number
+    answerMarked: string
+    answerRaw: string
+    translationVi: string
+    contextAudio?: string
+  }
+  tokens?: {
+    translationVi: string
+    slots: number
+    bank: { id: string; key: string; hanzi: string; pinyin: string }[]
+    solution: string[]
+  }
+  syntax?: {
+    translationVi: string
+    tiles: { key: string; hanzi: string; pinyin: string; isBug?: boolean }[]
+    ruleVi: string
+    fixVi: string
+  }
   explanation: {
     breakdown: string
     examples: { hanzi: string; pinyin: string; vi: string }[]

@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { getLesson } from '../data/lessons'
 import type { LessonWarmup } from '../data/lessons'
+import { toneChartExamples } from '../data/toneExamples'
 import { sfxMenuMove, sfxSuccess } from '../lib/sfx'
 import { useGameStore } from '../store/gameStore'
-import { AppChrome } from '../components/layout/AppChrome'
-import { PixelButton } from '../components/ui/PixelButton'
-import { AcademyShell } from '../components/layout/AcademyShell'
-import { themeForChapter } from '../art/SceneBackground'
-import { TypewriterDialog } from '../art/TypewriterDialog'
-import { ScrollTalisman } from '../art/ScrollTalisman'
 import { ToneChart } from '../art/diagrams/ToneChart'
 import { RadicalComposition } from '../art/diagrams/RadicalComposition'
-import { PronunciationRow } from '../components/ui/PronunciationRow'
+import { themeForChapter } from '../art/SceneBackground'
+import { PixelArt } from '../art/pixel/PixelArt'
+import { DsButton } from '../ds/Button'
+import { SpeakerButton } from '../ds/SpeakerButton'
+import { ToneGlyph } from '../ds/ToneGlyph'
+import { IconCheck } from '../ds/icons'
+
 export function LessonScreen() {
   const chapterId = useGameStore((s) => s.selectedChapterId)
   const lesson = chapterId ? getLesson(chapterId) : undefined
@@ -53,11 +54,6 @@ export function LessonScreen() {
         sfxMenuMove()
         setIdx((i) => Math.max(0, i - 1))
       }
-      if (e.key === 'r' || e.key === 'R') {
-        if (slide.hanzi) {
-          document.querySelector<HTMLButtonElement>('.lesson-pronunciation .speak-btn')?.click()
-        }
-      }
       if (e.key === 'Escape') setScreen('chapter-select')
     }
     window.addEventListener('keydown', onKey)
@@ -65,92 +61,165 @@ export function LessonScreen() {
   }, [slide, idx, lesson, finishLessonAndStart, setScreen, warmupDone])
 
   if (!lesson || !slide) {
-    return <div className="p-8 font-body">Không có bài học.</div>
+    return <div className="wrap panel" style={{ margin: '2rem auto' }}>Không có bài học.</div>
   }
 
+  const chTitle = lesson.title
+
   return (
-    <AcademyShell theme={themeForChapter(chapterId)}>
-      <AppChrome
-        config={{
-          back: { label: 'Bản đồ', onClick: () => setScreen('chapter-select') },
-          settings: true,
-        }}
-      />
-      <main className="p-6 max-w-2xl mx-auto w-full flex-1" aria-labelledby="lesson-heading">
-        <h1 id="lesson-heading" className="sr-only">
-          {lesson.title}
-        </h1>
-        <TypewriterDialog slideTitle={slide.title} npcLine={lesson.title} body={slide.body} />
-        <div className="pixel-plaque p-4 mt-4">
-          {slide.showToneChart ? <ToneChart /> : null}
-          {slide.radicalCompose ? (
-            <RadicalComposition {...slide.radicalCompose} caption={slide.radicalCompose.caption} />
-          ) : null}
-          {slide.hanzi ? (
-            <div className="lesson-pronunciation mt-4">
-              <ScrollTalisman hanzi={slide.hanzi} pinyin={slide.pinyin}>
-                <PronunciationRow hanzi={slide.hanzi} pinyin={slide.pinyin ?? ''} meaningVi="Nghe mẫu" />
-              </ScrollTalisman>
-            </div>
-          ) : null}
-          {slide.id === 'ch1-s4' ? (
-            <ul className="mt-4 space-y-2 font-body text-sm">
-              <li className="flex flex-wrap items-center gap-2">
-                <PronunciationRow hanzi="吃" pinyin="chī" meaningVi="ăn" compact />
-              </li>
-              <li className="flex flex-wrap items-center gap-2">
-                <PronunciationRow hanzi="词" pinyin="cí" meaningVi="từ" compact />
-              </li>
-              <li className="flex flex-wrap items-center gap-2">
-                <PronunciationRow hanzi="是" pinyin="shì" meaningVi="là" compact />
-              </li>
-              <li className="flex flex-wrap items-center gap-2">
-                <PronunciationRow hanzi="四" pinyin="sì" meaningVi="bốn" compact />
-              </li>
-            </ul>
-          ) : null}
-          {slide.warmup ? (
-            <WarmupBlock warmup={slide.warmup} done={!!warmupDone[slide.warmup.id]} />
-          ) : null}
-          <p className="font-body text-sm text-[var(--mist)] mt-4" aria-live="polite">
-            Trang {idx + 1}/{lesson.slides.length}
-          </p>
-          <div className="flex gap-2 mt-4 flex-wrap" role="navigation" aria-label="Điều hướng bài học">
-            <PixelButton onClick={() => setIdx((i) => Math.max(0, i - 1))}>← Trước [H]</PixelButton>
-            <PixelButton
-              variant="accent"
-              onClick={() => {
-                if (idx < lesson.slides.length - 1) setIdx((i) => i + 1)
-                else finishLessonAndStart()
-              }}
-            >
-              {idx < lesson.slides.length - 1 ? 'Trang sau [Enter]' : 'Vào ải →'}
-            </PixelButton>
+    <div className="screen">
+      <header className="hud">
+        <div className="wrap wide hud-in">
+          <div className="hud-meta">
+            <b>{lesson.title}</b>
+            <span>{chTitle}</span>
           </div>
-          <p className="font-body text-xs text-[var(--mist)] mt-3">
-            [Enter] tiếp · [H] lùi · [R] nghe mẫu · [1–5] nghe thanh (trang thanh điệu) · [Esc] bản đồ
-          </p>
+          <div className="grow" />
+          <DsButton variant="ghost" onClick={() => setScreen('chapter-select')}>
+            Bản đồ
+          </DsButton>
+        </div>
+      </header>
+
+      <main className="wrap wide" style={{ paddingTop: '1.5rem', paddingBottom: '2rem', flex: 1 }}>
+        <div className="two-col">
+          <nav className="stepper" aria-label="Các bước bài học">
+            {lesson.slides.map((s, i) => {
+              const done = i < idx
+              const cur = i === idx
+              return (
+                <div key={s.id} className={`step ${done ? 'done' : ''} ${cur ? 'cur' : ''}`}>
+                  <span className="n">{done ? <IconCheck /> : i + 1}</span>
+                  {s.title}
+                </div>
+              )
+            })}
+          </nav>
+
+          <div className="stack" style={{ gap: '1rem' }}>
+            <div className="npc">
+              <PixelArt name="master" className="sprite" />
+              <div className="bubble">
+                <div className="who">Sư phụ Lý</div>
+                <div className="t-body">
+                  <strong className="t-h3" style={{ display: 'block', marginBottom: '0.35rem' }}>
+                    {slide.title}
+                  </strong>
+                  {slide.body}
+                </div>
+              </div>
+            </motion.div>
+
+            {slide.showToneChart ? (
+              <section className="panel">
+                <ToneChart focusIndex={idx === 1 ? 3 : undefined} />
+                <table className="tbl lesson" style={{ marginTop: '1rem' }}>
+                  <thead>
+                    <tr>
+                      <th>Thanh</th>
+                      <th>Pinyin</th>
+                      <th>Đường</th>
+                      <th>Hán</th>
+                      <th>Nghĩa</th>
+                      <th>Ghi chú</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {toneChartExamples.map((row) => (
+                      <tr key={row.num}>
+                        <td>
+                          <span className={`tone-tag t${row.num}`}>{row.num}</span>
+                        </td>
+                        <td>
+                          <span className="t-pinyin">{row.pinyin}</span>
+                        </td>
+                        <td>
+                          <ToneGlyph tone={Number(row.num) as 1 | 2 | 3 | 4 | 5} />
+                        </td>
+                        <td className="hanzi" style={{ fontSize: '1.75rem' }}>
+                          {row.hanzi}
+                        </td>
+                        <td>{row.meaningVi}</td>
+                        <td className="muted t-small">{row.label}</td>
+                        <td style={{ textAlign: 'right' }}>
+                          <SpeakerButton label={row.pinyin} hanzi={row.hanzi} rawPinyin={row.rawPinyin} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            ) : null}
+
+            {slide.radicalCompose ? (
+              <section className="panel">
+                <RadicalComposition {...slide.radicalCompose} caption={slide.radicalCompose.caption} />
+              </section>
+            ) : null}
+
+            {slide.hanzi ? (
+              <section className="panel inset row" style={{ gap: '1rem', flexWrap: 'wrap' }}>
+                <span className="t-hanzi-m hanzi">{slide.hanzi}</span>
+                <span className="t-pinyin">{slide.pinyin}</span>
+                <SpeakerButton label={slide.pinyin ?? slide.hanzi} hanzi={slide.hanzi} pinyin={slide.pinyin} />
+              </section>
+            ) : null}
+
+            {slide.warmup ? <WarmupBlock warmup={slide.warmup} done={!!warmupDone[slide.warmup.id]} /> : null}
+          </motion>
         </div>
       </main>
-    </AcademyShell>
+
+      <footer className="dock">
+        <div className="wrap wide dock-in">
+          <div className="hints">
+            <span>
+              <kbd className="key inline">H</kbd>lùi
+            </span>
+            <span>
+              <kbd className="key inline">Enter</kbd>tiếp
+            </span>
+            <span>
+              <kbd className="key inline">Esc</kbd>bản đồ
+            </span>
+          </div>
+          <div style={{ flex: 1 }} />
+          <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} keyHint="H">
+            Quay lại
+          </DsButton>
+          <DsButton
+            variant="primary"
+            onClick={() => {
+              if (idx < lesson.slides.length - 1) setIdx((i) => i + 1)
+              else finishLessonAndStart()
+            }}
+            keyHint="Enter"
+          >
+            {idx < lesson.slides.length - 1 ? 'Tiếp' : 'Vào ải'}
+          </DsButton>
+        </div>
+      </footer>
+    </div>
   )
+}
+
+/** Avoid shadowing HTML motion element */
+function motion(props: React.PropsWithChildren<{ className?: string; style?: React.CSSProperties }>) {
+  return <motion.div {...props}>{props.children}</motion.div>
+}
+motion.div = function Div(props: React.PropsWithChildren<{ className?: string; style?: React.CSSProperties }>) {
+  return <div className={props.className} style={props.style}>{props.children}</div>
 }
 
 function WarmupBlock({ warmup, done }: { warmup: LessonWarmup; done: boolean }) {
   return (
-    <div
-      className="mt-4 border-4 border-dashed border-[var(--jade)] p-3 font-body text-base"
-      role="status"
-      aria-live="polite"
-    >
-      <p className="text-[var(--jade)] mb-1 font-ui text-sm">Khởi động — không HP</p>
+    <div className="callout jade t-body" role="status" aria-live="polite">
+      <p className="t-cap" style={{ color: 'var(--jade)', marginBottom: '0.35rem' }}>
+        Khởi động — không HP
+      </p>
       <p>{warmup.prompt}</p>
-      {done ? (
-        <p className="text-[var(--gold)] mt-2">
-          <span aria-hidden>✓ </span>
-          {warmup.success}
-        </p>
-      ) : null}
+      {done ? <p style={{ color: 'var(--gold)', marginTop: '0.5rem' }}>✓ {warmup.success}</p> : null}
     </div>
   )
 }

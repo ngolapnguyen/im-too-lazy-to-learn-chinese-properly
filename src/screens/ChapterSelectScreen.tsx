@@ -1,11 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
-import { AppChrome } from '../components/layout/AppChrome'
-import { PixelButton } from '../components/ui/PixelButton'
-import { AcademyShell } from '../components/layout/AcademyShell'
+import { DsButton } from '../ds/Button'
 import { isChapterUnlocked } from '../lib/chapterFlow'
+import { SceneBackdrop } from '../art/SceneBackdrop'
+import { chapterMapNodes, mapPathPoints, type ChapterMapNode } from '../lib/chapterMap'
+import { loadProgress } from '../lib/storage'
+import { MenuIcon } from '../ds/MenuIcons'
+import { IconLock } from '../ds/icons'
+import { PixelStar } from '../art/pixel/PixelArt'
 
 export function ChapterSelectScreen() {
   const chapters = useGameStore((s) => s.chapters)
@@ -14,34 +18,64 @@ export function ChapterSelectScreen() {
   const setMenuIndex = (i: number) => useGameStore.setState({ menuIndex: i })
   const selectChapter = useGameStore((s) => s.selectChapter)
   const enterLesson = useGameStore((s) => s.enterLesson)
-  const startChapter = useGameStore((s) => s.startChapter)
+  const startChapterAt = useGameStore((s) => s.startChapterAt)
   const setScreen = useGameStore((s) => s.setScreen)
   const completed = useGameStore((s) => s.completedChapters)
   const chapterStars = useGameStore((s) => s.chapterStars)
   const lessonsSeen = useSettingsStore((s) => s.lessonsSeen)
   const practiceMode = useSettingsStore((s) => s.practiceMode)
+  const reviewCount = useGameStore((s) => s.reviewQueue.length)
+
+  const [mapFocus, setMapFocus] = useState(0)
+
+  const ch = chapters[menuIndex]
+
+  const progress = loadProgress()
+  const progressNodeIndex =
+    progress && progress.chapterId === ch?.id
+      ? progress.nodeIndex
+      : ch && completed.includes(ch.id)
+        ? ch.nodes.length
+        : 0
+
+  const mapNodes = useMemo(() => {
+    if (!ch) return []
+    return chapterMapNodes(ch, {
+      lessonDone: !!lessonsSeen[ch.id],
+      progressNodeIndex,
+      focusIndex: mapFocus,
+      chapterCompleted: completed.includes(ch.id),
+    })
+  }, [ch, lessonsSeen, progressNodeIndex, mapFocus, completed])
+
+  const focusedNode = mapNodes[mapFocus]
 
   const pickChapter = (i: number) => {
-    const ch = chapters[i]
-    if (!ch || !isChapterUnlocked(ch, completed)) return
+    const c = chapters[i]
+    if (!c || !isChapterUnlocked(c, completed)) return
     setMenuIndex(i)
+    selectChapter(c.id)
+    setMapFocus(0)
+  }
+
+  const runMapAction = (node: ChapterMapNode) => {
+    if (!ch) return
+    if (node.action === 'lesson') {
+      enterLesson(ch.id)
+      return
+    }
     selectChapter(ch.id)
-  }
-
-  const goLesson = (i: number) => {
-    pickChapter(i)
-    const ch = chapters[i]
-    if (ch) enterLesson(ch.id)
-  }
-
-  const goPlay = (i: number) => {
-    pickChapter(i)
-    const ch = chapters[i]
-    if (ch) startChapter()
+    startChapterAt(node.nodeIndex ?? 0)
   }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key >= '1' && e.key <= '5') {
+        e.preventDefault()
+        sfxMenuMove()
+        setMapFocus(Number(e.key) - 1)
+        return
+      }
       if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
         e.preventDefault()
         sfxMenuMove()
@@ -52,101 +86,240 @@ export function ChapterSelectScreen() {
         sfxMenuMove()
         menuDown(-1)
       }
-      if (e.key === 'Escape') setScreen('menu')
-      if (e.key === 'Enter') {
+      if (e.key === 'ArrowLeft' || e.key === 'h' || e.key === 'H') {
         e.preventDefault()
-        goLesson(menuIndex)
+        setMapFocus((f) => Math.max(0, f - 1))
       }
-      if (e.key === 'l' || e.key === 'L') goLesson(menuIndex)
-      if (e.key === 'p' || e.key === 'P') goPlay(menuIndex)
+      if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L') {
+        e.preventDefault()
+        setMapFocus((f) => Math.min(mapNodes.length - 1, f + 1))
+      }
+      if (e.key === 'Escape') setScreen('menu')
+      if (e.key === 'Enter' && focusedNode?.unlocked !== false) {
+        e.preventDefault()
+        runMapAction(focusedNode!)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [menuIndex, menuDown, chapters, setScreen])
+  }, [menuIndex, menuDown, chapters, setScreen, mapNodes, focusedNode])
+
+  if (!ch) return null
+
+  const stars = chapterStars[ch.id] ?? 0
+  const path = mapPathPoints(mapNodes)
 
   return (
-    <AcademyShell theme="mountain">
-      <AppChrome
-        config={{
-          back: { label: 'Menu', onClick: () => setScreen('menu') },
-          settings: true,
-        }}
-      />
-      <div className="p-8 flex flex-col items-center flex-1">
-        <h2 className="text-xl text-[var(--gold)] mb-2 font-ui">Bản đồ ải</h2>
-        <p className="text-xs text-[var(--mist)] font-body mb-6">
-          {practiceMode ? 'Chế độ luyện · không mất HP' : 'Chế độ chính'}
-        </p>
-        <svg
-          width="360"
-          height="140"
-          className="mb-4 max-w-full"
-          role="img"
-          aria-label="Đường ải nối các chương"
-        >
-          <path
-            d="M 48 90 Q 120 40 180 70 T 312 50"
-            className="map-path-line"
-            fill="none"
-          />
-          {chapters.map((ch, i) => {
-            const x = 48 + i * 132
-            const y = i === 0 ? 90 : i === 1 ? 55 : 70
-            return (
-              <circle
-                key={ch.id}
-                cx={x}
-                cy={y}
-                r={10}
-                fill={isChapterUnlocked(ch, completed) ? 'var(--gold)' : 'var(--indigo-light)'}
-              />
-            )
-          })}
-        </svg>
-        <ol className="font-body text-xs text-[var(--mist)] mb-2 list-none flex gap-4">
-          <li>Bài học → Khởi động → Thử thách → Boss</li>
-        </ol>
-        <div className="flex gap-12 items-end flex-wrap justify-center">
-          {chapters.map((ch, i) => {
-            const locked = !isChapterUnlocked(ch, completed)
-            const stars = chapterStars[ch.id] ?? 0
+    <div className="screen">
+      <header className="hud">
+        <div className="wrap wide hud-in">
+          <div className="hud-meta">
+            <b>Bản đồ</b>
+            <span>{ch.title}</span>
+          </div>
+          <div className="grow" />
+          <DsButton variant="ghost" onClick={() => setScreen('menu')}>
+            Menu
+          </DsButton>
+          <DsButton variant="ghost" onClick={() => setScreen('settings')}>
+            Cài đặt
+          </DsButton>
+        </div>
+      </header>
+
+      <main className="wrap wide" style={{ paddingTop: '1.25rem', paddingBottom: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div className="row" style={{ gap: '0.6rem', flexWrap: 'wrap' }}>
+          {chapters.map((c, i) => {
+            const locked = !isChapterUnlocked(c, completed)
+            const active = i === menuIndex
             return (
               <button
+                key={c.id}
                 type="button"
-                key={ch.id}
-                data-ui-chrome=""
+                className={`btn ${active ? 'gold' : ''}`}
+                style={{ minHeight: '2.5rem' }}
                 disabled={locked}
-                className={`flex flex-col items-center gap-2 bg-transparent border-0 p-0 ${locked ? 'map-node-locked cursor-not-allowed' : 'cursor-pointer'}`}
-                onClick={() => !locked && goLesson(i)}
-                onDoubleClick={() => !locked && goPlay(i)}
+                onClick={() => pickChapter(i)}
               >
-                <div className={`map-stage ${i === menuIndex ? 'map-stage-active' : ''}`}>
-                  {locked ? '🔒' : i + 1}
-                </div>
-                <div className="text-xs max-w-28 text-center font-body">
-                  <span className="block text-[var(--paper)]">{ch.mapLabel}</span>
-                  <span className="text-[10px] text-[var(--mist)]">{ch.title}</span>
-                  {stars > 0 ? (
-                    <span className="block text-[var(--gold)]">
-                      {'★'.repeat(stars)}
-                      {'☆'.repeat(3 - stars)}
-                    </span>
-                  ) : null}
-                  {lessonsSeen[ch.id] ? (
-                    <span className="block text-[var(--jade)]">đã học</span>
-                  ) : null}
-                </div>
+                {locked ? <IconLock /> : null} {c.title}
+                {active ? (
+                  <span className="chip" style={{ background: 'var(--ink)', color: 'var(--gold)', borderColor: 'var(--ink)' }}>
+                    {stars}/3
+                  </span>
+                ) : null}
               </button>
             )
           })}
+          <div style={{ flex: 1 }} />
+          <span className="t-small muted hide-tab">{practiceMode ? 'Luyện tập' : 'Chế độ chính'}</span>
         </div>
-        <div className="flex flex-wrap gap-2 justify-center mt-10">
-          <PixelButton active onClick={() => goLesson(menuIndex)}>
-            Bài học [Enter]
-          </PixelButton>
-          <PixelButton onClick={() => goPlay(menuIndex)}>Vào ải [P]</PixelButton>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 21rem', gap: '1.25rem', alignItems: 'stretch' }} className="two-col">
+          <div className="pos-rel panel flat" style={{ padding: 0, minHeight: '30rem', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', inset: 0 }}>
+              <SceneBackdrop width={240} height={160} moon pagoda={false} />
+            </div>
+            <svg
+              viewBox="0 0 760 520"
+              preserveAspectRatio="none"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+              aria-hidden
+            >
+              <polyline points={path} fill="none" stroke="#0D0A14" strokeWidth={14} strokeLinejoin="round" />
+              <polyline
+                points={path}
+                fill="none"
+                stroke="#C9C0DD"
+                strokeWidth={5}
+                strokeDasharray="4 12"
+                strokeLinecap="square"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {mapNodes.map((node, i) => (
+              <MapNodeButton
+                key={node.key}
+                node={node}
+                index={i}
+                focused={mapFocus === i}
+                onSelect={() => {
+                  setMapFocus(i)
+                  if (node.unlocked) runMapAction(node)
+                }}
+              />
+            ))}
+          </div>
+
+          <aside className="stack" style={{ gap: '1rem' }}>
+            <section className="panel" style={{ borderColor: 'var(--gold)' }}>
+              <div className="row" style={{ gap: '0.5rem', marginBottom: '0.6rem' }}>
+                <span className="chip gold">{focusedNode?.label}</span>
+                <span className="chip">
+                  Node {mapFocus + 1}/{mapNodes.length}
+                </span>
+              </div>
+              <h2 className="t-h2" style={{ marginBottom: '0.4rem' }}>
+                {focusedNode?.sub ?? ch.title}
+              </h2>
+              <p className="muted t-body">
+                {focusedNode?.action === 'lesson'
+                  ? 'Xem lại lý thuyết và biểu đồ trước khi vào ải.'
+                  : 'Vào học để bắt đầu từ mốc đã chọn trên bản đồ.'}
+              </p>
+              <hr className="divider" />
+              <h3 className="t-cap faint" style={{ marginBottom: '0.4rem' }}>
+                Mục tiêu sao
+              </h3>
+              <ul className="stack t-small" style={{ gap: '0.35rem', listStyle: 'none', padding: 0 }}>
+                <li className="row" style={{ gap: '0.5rem' }}>
+                  <PixelStar full={stars >= 1} />
+                  Hoàn thành chương
+                </li>
+                <li className="row" style={{ gap: '0.5rem' }}>
+                  <PixelStar full={stars >= 2} />
+                  Độ chính xác tốt
+                </li>
+                <li className="row" style={{ gap: '0.5rem' }}>
+                  <PixelStar full={stars >= 3} />
+                  Giữ máu
+                </li>
+              </ul>
+              <DsButton
+                variant="primary"
+                className="block lg"
+                style={{ marginTop: '1rem', width: '100%' }}
+                onClick={() => focusedNode && runMapAction(focusedNode)}
+                disabled={focusedNode?.unlocked === false}
+                keyHint="Enter"
+              >
+                Vào học
+              </DsButton>
+            </section>
+
+            <section className="panel inset row" style={{ gap: '0.9rem' }}>
+              <div
+                style={{
+                  width: '2.75rem',
+                  height: '2.75rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--sel-bg)',
+                  border: 'var(--bw-thin) solid var(--gold)',
+                  color: 'var(--gold)',
+                }}
+              >
+                <MenuIcon name="redo" className="" />
+              </div>
+              <div className="grow" style={{ flex: 1 }}>
+                <b>Ôn tập hôm nay</b>
+                <div className="t-small muted">
+                  {reviewCount} thẻ đến hạn · ~{Math.max(1, Math.ceil(reviewCount / 2))} phút
+                </div>
+              </div>
+              <kbd className="key wide">R</kbd>
+            </section>
+          </aside>
         </div>
-      </div>
-    </AcademyShell>
+      </main>
+
+      <footer className="dock">
+        <div className="wrap wide dock-in">
+          <div className="hints">
+            <span>
+              <kbd className="key inline">1–5</kbd>chọn mốc
+            </span>
+            <span>
+              <kbd className="key inline">Enter</kbd>vào
+            </span>
+            <span>
+              <kbd className="key inline">Esc</kbd>menu
+            </span>
+          </div>
+          <div style={{ flex: 1 }} />
+          <DsButton variant="ghost" onClick={() => enterLesson(ch.id)}>
+            <MenuIcon name="book" className="" /> Xem lại bài học
+          </DsButton>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+function MapNodeButton({
+  node,
+  index,
+  focused,
+  onSelect,
+}: {
+  node: ChapterMapNode
+  index: number
+  focused: boolean
+  onSelect: () => void
+}) {
+  const stateClass =
+    node.state === 'done' ? 'done' : node.state === 'cur' ? 'cur' : node.state === 'boss' ? 'boss' : 'lock'
+  const icon = node.action === 'lesson' ? 'book' : node.action === 'boss' ? 'skull' : 'play'
+
+  return (
+    <button
+      type="button"
+      className={`mapnode ${stateClass} ${node.unlocked ? '' : 'lock'}`}
+      style={{ left: `${node.x}%`, top: `${node.y}%`, outline: focused ? '3px solid var(--focus)' : undefined }}
+      aria-label={node.label}
+      onClick={onSelect}
+    >
+      <span className="mn-box">
+        {node.state === 'lock' || !node.unlocked ? (
+          <IconLock />
+        ) : node.action === 'boss' ? (
+          <MenuIcon name="sword" className="" />
+        ) : (
+          <MenuIcon name={icon} className="" />
+        )}
+        <span className="mn-badge">{index + 1}</span>
+      </span>
+      <span className="mn-lbl">{node.label}</span>
+    </button>
   )
 }

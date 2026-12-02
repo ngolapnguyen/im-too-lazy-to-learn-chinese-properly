@@ -37,7 +37,7 @@ export function ToneChart({ focusIndex }: { focusIndex?: number }) {
       </h3>
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="tone-chart-svg mb-4"
+        className="tonechart tone-chart-svg mb-4"
         role="img"
         aria-label="Đồ thị cao độ năm thanh tiếng Trung"
       >
