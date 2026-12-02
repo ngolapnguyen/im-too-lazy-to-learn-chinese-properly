@@ -139,6 +139,9 @@ export function PauseOverlay() {
               <span>
                 <kbd className="key inline">Esc</kbd>tiếp tục
               </span>
+              <span>
+                <kbd className="key inline">← →</kbd>xem lại câu (ngoài menu tạm dừng)
+              </span>
             </div>
           </div>
         </div>

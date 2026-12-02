@@ -74,6 +74,12 @@ export function StrictPinyinTypingNode({
   )
 
   const live = renderMarkedPinyin(value)
+  const expectedRaw = node.prompt.rawPinyin
+  const syllableCount = expectedRaw ? expectedRaw.trim().split(/\s+/).length : 1
+  const previewHint =
+    syllableCount > 1
+      ? `Gõ từng âm tiết kèm số thanh (vd: ni3hao3 hoặc ni3 hao3) · ${syllableCount} âm tiết`
+      : 'Gõ thanh điệu 1–5 ở cuối âm tiết để hoàn tất'
 
   return (
     <div className="stack" data-testid="quiz-body">
@@ -126,7 +132,7 @@ export function StrictPinyinTypingNode({
       />
 
       <div data-testid="answer-area" style={{ width: '100%' }}>
-        <PinyinSlots inputValue={value} />
+        <PinyinSlots inputValue={value} expectedRaw={expectedRaw} showFeedback={nodeResolved} />
       </div>
 
       <div className="preview">
@@ -134,7 +140,7 @@ export function StrictPinyinTypingNode({
           <span className="t-cap faint">Xem trước</span>
           <span className="pv">{live || '—'}</span>
         </div>
-        <div className="t-small muted">Gõ thanh điệu để hoàn tất</div>
+        <div className="t-small muted">{previewHint}</div>
       </div>
 
       <div className="panel inset" style={{ padding: '.75rem 1rem' }}>

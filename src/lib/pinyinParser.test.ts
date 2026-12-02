@@ -65,4 +65,11 @@ describe('pinyinParser', () => {
     const result = comparePinyinInput('ni3 hao3', { rawPinyin: 'ni3 hao3' })
     expect(result.ok).toBe(true)
   })
+
+  it('tokenizes concatenated multi-syllable input', () => {
+    expect(renderMarkedPinyin('ni3hao')).toBe('nǐ hao')
+    expect(renderMarkedPinyin('ni3hao3')).toBe('nǐ hǎo')
+    const result = comparePinyinInput('ni3hao3', { rawPinyin: 'ni3 hao3' })
+    expect(result.ok).toBe(true)
+  })
 })

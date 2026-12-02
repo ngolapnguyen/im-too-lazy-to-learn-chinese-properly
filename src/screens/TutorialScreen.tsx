@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { tutorialSlides } from '../data/lessons'
+import { defaultFirstChapterId } from '../lib/freshStart'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
@@ -22,7 +23,8 @@ export function TutorialScreen() {
           setIdx((i) => i + 1)
         } else {
           completeTutorial()
-          setScreen('menu')
+          const ch = defaultFirstChapterId()
+          useGameStore.getState().enterLesson(ch)
         }
       }
       if (e.key === 'ArrowLeft' || e.key === 'h' || e.key === 'H') {
@@ -32,7 +34,7 @@ export function TutorialScreen() {
       }
       if (e.key === 'Escape') {
         completeTutorial()
-        setScreen('menu')
+        useGameStore.getState().enterLesson(defaultFirstChapterId())
       }
     }
     window.addEventListener('keydown', onKey)
@@ -97,7 +99,7 @@ export function TutorialScreen() {
               if (idx < tutorialSlides.length - 1) setIdx((i) => i + 1)
               else {
                 completeTutorial()
-                setScreen('menu')
+                useGameStore.getState().enterLesson(defaultFirstChapterId())
               }
             }}
             keyHint="Enter"

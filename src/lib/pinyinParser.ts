@@ -1,4 +1,8 @@
+import { splitPinyinTokens, syllableHasTone } from './pinyinTokenizer'
+
 export type ToneNumber = 1 | 2 | 3 | 4 | 5
+
+export { splitPinyinTokens, syllableHasTone, tokenizePinyinCompact } from './pinyinTokenizer'
 
 export interface ParsedSyllable {
   /** Lowercase letters with ü as v internally before display */
@@ -105,16 +109,16 @@ export function parseSyllableToken(token: string): ParsedSyllable {
 }
 
 export function parsePinyinInput(input: string): ParsedSyllable[] {
-  const parts = input
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-  return parts.map(parseSyllableToken)
+  return splitPinyinTokens(input).map(parseSyllableToken)
 }
 
+/** Marked preview; incomplete syllable (no tone digit) shown as raw letters. */
 export function renderMarkedPinyin(input: string): string {
-  return parsePinyinInput(input)
-    .map((s) => s.marked)
+  return splitPinyinTokens(input)
+    .map((token) => {
+      if (!syllableHasTone(token)) return token.replace(/[1-5]/g, '')
+      return parseSyllableToken(token).marked
+    })
     .join(' ')
 }
 

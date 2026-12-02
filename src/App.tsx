@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { defaultFirstChapterId, isFreshLearner } from './lib/freshStart'
 import { useGameStore } from './store/gameStore'
 import { useSettingsStore } from './store/settingsStore'
 import { MenuScreen } from './screens/MenuScreen'
@@ -21,7 +22,15 @@ export default function App() {
   useEffect(() => {
     hydrate()
     hydrateSettings()
-    if (!useSettingsStore.getState().tutorialComplete) setScreen('tutorial')
+    const settings = useSettingsStore.getState()
+    if (!settings.tutorialComplete) {
+      setScreen('tutorial')
+      return
+    }
+    if (isFreshLearner(settings)) {
+      const ch = defaultFirstChapterId()
+      useGameStore.getState().enterLesson(ch)
+    }
   }, [hydrate, hydrateSettings, setScreen])
 
   useEffect(() => {

@@ -78,6 +78,12 @@ export interface ReviewItem {
   kind: string
 }
 
+export interface NodeAttemptRecord {
+  success: boolean
+  detail: string
+  correctHint?: string
+}
+
 export interface ProgressSnapshot {
   chapterId: string
   nodeIndex: number

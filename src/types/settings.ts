@@ -21,6 +21,8 @@ export interface GameSettings {
   practiceMode: boolean
   tutorialComplete: boolean
   lessonsSeen: Record<string, boolean>
+  /** `${chapterId}:${NodeType}` — completed thử trước in lesson */
+  nodeTypesPracticed: Record<string, boolean>
   /** Legacy alias for voiceVolume mute */
   soundMuted: boolean
 }
@@ -43,5 +45,6 @@ export const DEFAULT_SETTINGS: GameSettings = {
   practiceMode: false,
   tutorialComplete: false,
   lessonsSeen: {},
+  nodeTypesPracticed: {},
   soundMuted: false,
 }

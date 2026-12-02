@@ -1,4 +1,4 @@
-import { parseSyllableToken, type ToneNumber } from './pinyinParser'
+import { parseSyllableToken, splitPinyinTokens, syllableHasTone, type ToneNumber } from './pinyinParser'
 
 const INITIALS = [
   'zh',
@@ -57,9 +57,10 @@ export function splitSyllableParts(token: string): SlotPiece {
 }
 
 /** Active slot inferred from incomplete syllable at end of input. */
-export function activeSlotFromInput(input: string): 'initial' | 'final' | 'tone' {
-  const parts = input.trim().split(/\s+/)
-  const cur = parts[parts.length - 1] ?? ''
+export function activeSlotFromInput(input: string, syllableIndex?: number): 'initial' | 'final' | 'tone' {
+  const parts = splitPinyinTokens(input)
+  const idx = syllableIndex ?? Math.max(0, parts.length - 1)
+  const cur = parts[idx] ?? ''
   if (!cur) return 'initial'
   const { final, tone } = splitSyllableParts(cur)
   if (tone === '_') return 'tone'
@@ -68,8 +69,29 @@ export function activeSlotFromInput(input: string): 'initial' | 'final' | 'tone'
 }
 
 export function currentSyllableToken(input: string): string {
-  const parts = input.trim().split(/\s+/)
+  const parts = splitPinyinTokens(input)
   return parts[parts.length - 1] ?? ''
+}
+
+export function multiSyllableLayout(input: string, expectedRaw?: string) {
+  const tokens = splitPinyinTokens(input)
+  const expected = expectedRaw ? splitPinyinTokens(expectedRaw) : []
+  const expectedCount = Math.max(expected.length, 1)
+  let activeIndex = 0
+  if (tokens.length === 0) {
+    activeIndex = 0
+  } else {
+    const last = tokens[tokens.length - 1]!
+    const lastComplete = syllableHasTone(last)
+    if (!lastComplete) activeIndex = tokens.length - 1
+    else if (tokens.length < expectedCount) activeIndex = tokens.length
+    else activeIndex = Math.min(tokens.length - 1, expectedCount - 1)
+  }
+  let displayCount = expectedCount
+  if (tokens.length > displayCount) displayCount = tokens.length
+  if (tokens.length === 0) displayCount = expectedCount
+  const activeSlot = activeSlotFromInput(input, activeIndex)
+  return { tokens, expected, activeIndex, displayCount, activeSlot }
 }
 
 export function toneFromToken(token: string): ToneNumber | undefined {

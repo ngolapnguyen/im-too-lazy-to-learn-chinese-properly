@@ -94,6 +94,85 @@ export const chapterLessons: ChapterLesson[] = [
         },
       },
       {
+        id: 'ch1-s-audio',
+        title: 'Thử: nghe & chọn',
+        body: 'Ải [Nghe phân biệt]: nghe mẫu, bấm 1–4 (hoặc H/J/K/L). Không cần chuột.',
+        warmup: {
+          id: 'w-audio',
+          prompt: 'Bấm [1] — thử chọn đáp án (không trừ HP).',
+          acceptKeys: ['1'],
+          success: 'Đúng — trong ải bạn chọn 1–4 để khớp âm thanh.',
+        },
+      },
+      {
+        id: 'ch1-s-type',
+        title: 'Thử: gõ pinyin',
+        body: 'Ải [Gõ pinyin]: mỗi âm tiết kết bằng số thanh — 你好 → ni3hao3 (có thể gõ liền hoặc có dấu cách).',
+        hanzi: '你好',
+        pinyin: 'nǐ hǎo',
+        warmup: {
+          id: 'w-type',
+          prompt: 'Bấm phím [3] để thử đặt thanh 3 lên âm tiết đang gõ.',
+          acceptKeys: ['3'],
+          success: 'Thanh 3 (hạ–lên) thường gắn cuối âm tiết: …hao3.',
+        },
+      },
+      {
+        id: 'ch1-s-visual',
+        title: 'Thử: nhận mặt chữ',
+        body: 'Ải [Nhận mặt chữ]: bốn ô hanzi giống nhau — bấm 1–4.',
+        warmup: {
+          id: 'w-visual',
+          prompt: 'Bấm [2] — thử phím trên bàn phím.',
+          acceptKeys: ['2'],
+          success: 'Đúng — chọn ô đúng bằng số.',
+        },
+      },
+      {
+        id: 'ch1-s-mic',
+        title: 'Thử: nói thanh',
+        body: 'Ải [Luyện nói]: giữ Space, đọc theo đường cong. Không cần Azure — dùng micro trong trình duyệt.',
+        warmup: {
+          id: 'w-mic',
+          prompt: 'Bấm [Space] một lần (thử phím).',
+          acceptKeys: [' ', 'spacebar'],
+          success: 'Trong ải: giữ Space để ghi âm.',
+        },
+      },
+      {
+        id: 'ch1-s-cloze',
+        title: 'Thử: điền từ',
+        body: 'Ải [Điền pinyin]: gõ pinyin của từ thiếu (kèm số thanh).',
+        warmup: {
+          id: 'w-cloze',
+          prompt: 'Bấm [v] — gõ ü bằng v.',
+          acceptKeys: ['v'],
+          success: 'v → ü khi gõ.',
+        },
+      },
+      {
+        id: 'ch1-s-token',
+        title: 'Thử: sắp xếp câu',
+        body: 'Ải [Sắp từ]: bấm 1–4 để đặt từ vào ô trống, Enter nộp.',
+        warmup: {
+          id: 'w-token',
+          prompt: 'Bấm [4] — thử đặt từ.',
+          acceptKeys: ['4'],
+          success: 'Số trên mỗi từ = phím đặt vào ô trống kế tiếp.',
+        },
+      },
+      {
+        id: 'ch1-s-syntax',
+        title: 'Thử: tìm lỗi ngữ pháp',
+        body: 'Ải [Tìm từ sai]: bấm số trên ô chữ thừa/sai trong câu.',
+        warmup: {
+          id: 'w-syntax',
+          prompt: 'Bấm [1] — chọn ô đầu tiên (ví dụ).',
+          acceptKeys: ['1'],
+          success: 'Chọn đúng ô sai, Enter nộp.',
+        },
+      },
+      {
         id: 'ch1-s8',
         title: 'Ngữ pháp khởi động',
         body:
@@ -171,7 +250,7 @@ export const tutorialSlides: LessonSlide[] = [
     id: 'tut-3',
     title: 'Đọc bài học trước khi vào chương',
     body:
-      'Mỗi chương có Bài học (Enter / click trên bản đồ). [P] hoặc double-click = vào ải trực tiếp.',
+      'Mỗi chương có Bài học trước khi vào ải (bản đồ · ô Bài học). Trong ải: [← →] xem lại câu đã làm (không đổi điểm).',
   },
   {
     id: 'tut-4',

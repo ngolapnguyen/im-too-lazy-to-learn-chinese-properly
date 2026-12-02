@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import type { Chapter, GameScreen, PuzzleNode, ReviewItem, ShortcutMode } from '../types/game'
+import type { Chapter, GameScreen, NodeAttemptRecord, PuzzleNode, ReviewItem, ShortcutMode } from '../types/game'
+import { chapterLessonComplete } from '../lib/freshStart'
 import { failMessageVi } from '../lib/gameLogic'
 import { defaultProgress, loadProgress, saveProgress } from '../lib/storage'
 import { chapters } from '../data/chapters'
@@ -29,6 +30,10 @@ export interface GameState {
   timerStartedAt: number | null
   timerCarryMs: number
   paused: boolean
+  reviewing: boolean
+  /** When set, UI shows this node index (read-only) while play head stays on nodeIndex */
+  viewNodeIndex: number | null
+  nodeAttempts: Record<string, NodeAttemptRecord>
   combatFx: { boss: BossState; player: 'idle' | 'hit' | 'celebrate' }
   sessionAttempts: number
   sessionSuccesses: number
@@ -67,6 +72,11 @@ export interface GameState {
   openPause: () => void
   closePause: () => void
   resumeFromPause: () => void
+  goReviewBack: () => void
+  goReviewForward: () => void
+  exitReview: () => void
+  displayNodeIndex: () => number
+  maxReviewIndex: () => number
 }
 
 export const useGameStore = create<GameState>((set, get) => ({
@@ -90,6 +100,9 @@ export const useGameStore = create<GameState>((set, get) => ({
   timerStartedAt: null,
   timerCarryMs: 0,
   paused: false,
+  reviewing: false,
+  viewNodeIndex: null,
+  nodeAttempts: {},
   masterySeed: {},
   menuIndex: 0,
   combatFx: { boss: 'idle', player: 'idle' },
@@ -146,7 +159,11 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   finishLessonAndStart: () => {
     const id = get().selectedChapterId
-    if (id) useSettingsStore.getState().markLessonSeen(id)
+    if (id) {
+      useSettingsStore.getState().markLessonSeen(id)
+      const ch = chapters.find((c) => c.id === id)
+      if (ch) useSettingsStore.getState().markChapterNodeTypesPracticed(id, ch.nodes)
+    }
     get().startChapter()
   },
 
@@ -154,6 +171,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     const id = get().selectedChapterId
     if (!id) return
     const settings = useSettingsStore.getState()
+    if (!chapterLessonComplete(settings, id)) {
+      set({ selectedChapterId: id })
+      get().enterLesson(id)
+      return
+    }
     const ch = chapters.find((c) => c.id === id)
     if (!ch) return
     const idx = Math.max(0, Math.min(nodeIndex, ch.nodes.length - 1))
@@ -178,6 +200,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       sessionMissed: [],
       startSessionHp: settings.hp,
       combatFx: { boss: 'idle', player: 'idle' },
+      reviewing: false,
+      viewNodeIndex: null,
     })
     get().persist()
   },
@@ -192,6 +216,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     const ch = chapters.find((c) => c.id === p.chapterId)
     if (!ch || p.nodeIndex < 0 || p.nodeIndex >= ch.nodes.length) return false
     const settings = useSettingsStore.getState()
+    if (!chapterLessonComplete(settings, p.chapterId)) {
+      set({ selectedChapterId: p.chapterId })
+      get().enterLesson(p.chapterId)
+      return true
+    }
     const bossStart = ch.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id))
     const atBoss = bossStart !== -1 && p.nodeIndex >= bossStart
     set({
@@ -221,6 +250,9 @@ export const useGameStore = create<GameState>((set, get) => ({
   restartChapterFromScratch: (chapterId) => {
     const id = chapterId ?? get().selectedChapterId ?? chapters[0]?.id
     if (!id) return
+    const lessonsSeen = { ...useSettingsStore.getState().lessonsSeen }
+    delete lessonsSeen[id]
+    useSettingsStore.getState().patch({ lessonsSeen })
     set({ selectedChapterId: id })
     saveProgress({
       ...defaultProgress(),
@@ -232,7 +264,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       chapterStars: get().chapterStars,
       reviewQueue: get().reviewQueue,
     })
-    get().startChapterAt(0)
+    get().enterLesson(id)
   },
 
   openPause: () => {
@@ -287,7 +319,20 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   onNodeSuccess: () => {
     const boss = get().isBossPhase()
-  const isBoss = boss
+    const isBoss = boss
+    const cur = get().currentNode()
+    if (cur) {
+      set((s) => ({
+        nodeAttempts: {
+          ...s.nodeAttempts,
+          [cur.id]: {
+            success: true,
+            detail: 'Đúng',
+            correctHint: cur.prompt.pinyin ?? cur.prompt.rawPinyin,
+          },
+        },
+      }))
+    }
     set((s) => ({
       combo: s.combo + 1,
       nodeResolved: true,
@@ -306,6 +351,16 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   onNodeFail: (node, kind, message) => {
+    set((s) => ({
+      nodeAttempts: {
+        ...s.nodeAttempts,
+        [node.id]: {
+          success: false,
+          detail: message ?? failMessageVi(kind),
+          correctHint: node.prompt.pinyin ?? node.prompt.rawPinyin,
+        },
+      },
+    }))
     const isBoss = get().isBossPhase()
     const ch = chapters.find((c) => c.id === get().selectedChapterId)
     const bossStart = ch?.nodes.findIndex((n) => ch.bossNodeIds.includes(n.id)) ?? -1
@@ -445,10 +500,59 @@ export const useGameStore = create<GameState>((set, get) => ({
       shortcutLock: false,
     }),
 
+  displayNodeIndex: () => {
+    const s = get()
+    return s.viewNodeIndex ?? s.nodeIndex
+  },
+
+  maxReviewIndex: () => {
+    const s = get()
+    return Math.max(0, s.nodeIndex - (s.nodeResolved ? 0 : 1))
+  },
+
   currentNode: () => {
     const { selectedChapterId, nodeIndex } = get()
     const ch = chapters.find((c) => c.id === selectedChapterId)
     return ch?.nodes[nodeIndex] ?? null
+  },
+
+  goReviewBack: () => {
+    const s = get()
+    if (s.paused) return
+    const max = get().maxReviewIndex()
+    if (max < 0 || s.nodeIndex <= 0) return
+    let carry = s.timerCarryMs
+    if (s.timerStartedAt != null) carry += Date.now() - s.timerStartedAt
+    const nextView = s.viewNodeIndex === null ? s.nodeIndex - 1 : Math.max(0, s.viewNodeIndex - 1)
+    if (nextView > max) return
+    set({
+      reviewing: true,
+      viewNodeIndex: nextView,
+      timerCarryMs: carry,
+      timerStartedAt: null,
+      explanationOpen: false,
+    })
+  },
+
+  goReviewForward: () => {
+    const s = get()
+    if (s.viewNodeIndex === null) return
+    const max = get().maxReviewIndex()
+    const next = s.viewNodeIndex + 1
+    if (next > max) {
+      get().exitReview()
+      return
+    }
+    set({ viewNodeIndex: next })
+  },
+
+  exitReview: () => {
+    const s = get()
+    set({
+      reviewing: false,
+      viewNodeIndex: null,
+      timerStartedAt: s.nodeResolved ? null : Date.now(),
+    })
   },
 
   isBossPhase: () => {

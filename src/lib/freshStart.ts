@@ -1,0 +1,23 @@
+import type { ProgressSnapshot } from '../types/game'
+import type { GameSettings } from '../types/settings'
+import { loadProgress } from './storage'
+
+const DEFAULT_CHAPTER = 'ch1-zh-z-tones'
+
+export function defaultFirstChapterId(): string {
+  return DEFAULT_CHAPTER
+}
+
+/** No saved chapter progress and ch1 lesson not finished yet */
+export function isFreshLearner(settings: GameSettings, progress?: ProgressSnapshot | null): boolean {
+  const p = progress ?? loadProgress()
+  if (settings.lessonsSeen[DEFAULT_CHAPTER]) return false
+  if (p?.completedChapters?.length) return false
+  if (p?.chapterId && p.nodeIndex > 0) return false
+  if (p?.chapterId && p.chapterId !== DEFAULT_CHAPTER) return false
+  return true
+}
+
+export function chapterLessonComplete(settings: GameSettings, chapterId: string): boolean {
+  return !!settings.lessonsSeen[chapterId]
+}

@@ -20,9 +20,9 @@ import { Hearts } from '../ds/Hearts'
 import { PixelArt } from '../art/pixel/PixelArt'
 import { SceneBackdrop } from '../art/SceneBackdrop'
 import type { NodeType } from '../types/game'
+import { NodeReviewPanel } from '../components/NodeReviewPanel'
 
 export function GameScreen() {
-  const node = useGameStore((s) => s.currentNode())
   const nodeIndex = useGameStore((s) => s.nodeIndex)
   const selectedChapterId = useGameStore((s) => s.selectedChapterId)
   const chapters = useGameStore((s) => s.chapters)
@@ -41,18 +41,26 @@ export function GameScreen() {
   const resumeFromPause = useGameStore((s) => s.resumeFromPause)
   const resetCurrentNode = useGameStore((s) => s.resetCurrentNode)
   const setScreen = useGameStore((s) => s.setScreen)
+  const reviewing = useGameStore((s) => s.reviewing)
+  const viewNodeIndex = useGameStore((s) => s.viewNodeIndex)
+  const nodeAttempts = useGameStore((s) => s.nodeAttempts)
   const hp = useGameStore((s) => s.hp)
   const bossHp = useGameStore((s) => s.bossHp)
   const settings = useSettingsStore()
   const expiredOnce = useRef(false)
+  const reviewFocusRef = useRef<HTMLElement>(null)
 
-  const segment = node && ch ? nodeSegment(ch, node) : 'challenge'
+  const playNode = ch?.nodes[nodeIndex]
+  const displayIdx = viewNodeIndex ?? nodeIndex
+  const displayNode = ch?.nodes[displayIdx] ?? playNode
+  const isReviewing = viewNodeIndex !== null
+  const segment = playNode && ch ? nodeSegment(ch, playNode) : 'challenge'
   const isWarmup = segment === 'warmup'
 
   const limitMs =
-    node && !nodeResolved
+    playNode && !nodeResolved
       ? getEffectiveTimeLimitMs(
-          node,
+          playNode,
           {
             difficulty: settings.difficulty,
             timeMultiplier: settings.timeMultiplier,
@@ -64,25 +72,31 @@ export function GameScreen() {
         )
       : undefined
 
-  useNodeAudioGate(node, paused, nodeResolved)
+  useNodeAudioGate(isReviewing ? null : playNode ?? null, paused, nodeResolved)
 
   useEffect(() => {
     expiredOnce.current = false
-  }, [node?.id])
+  }, [playNode?.id])
+
+  useEffect(() => {
+    if (viewNodeIndex != null) {
+      reviewFocusRef.current?.focus({ preventScroll: true })
+    }
+  }, [viewNodeIndex])
 
   const onExpire = useCallback(() => {
-    if (!node || nodeResolved || expiredOnce.current || paused) return
+    if (!playNode || nodeResolved || expiredOnce.current || paused || isReviewing) return
     expiredOnce.current = true
     sfxError()
-    void playCorrectAnswerForNode(node)
-    onNodeFail(node, 'timeout')
-  }, [node, nodeResolved, onNodeFail, paused])
+    void playCorrectAnswerForNode(playNode)
+    onNodeFail(playNode, 'timeout')
+  }, [playNode, nodeResolved, onNodeFail, paused, isReviewing])
 
   const timePct = useTimer(
     limitMs,
     timerStartedAt,
     timerCarryMs,
-    !nodeResolved && !!limitMs && !paused,
+    !nodeResolved && !!limitMs && !paused && !isReviewing,
     onExpire,
   )
 
@@ -109,8 +123,24 @@ export function GameScreen() {
         }
         return
       }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        e.stopPropagation()
+        useGameStore.getState().goReviewBack()
+        return
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        e.stopPropagation()
+        useGameStore.getState().goReviewForward()
+        return
+      }
       if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
         e.preventDefault()
+        if (isReviewing) {
+          useGameStore.getState().exitReview()
+          return
+        }
         openPause()
         return
       }
@@ -123,11 +153,20 @@ export function GameScreen() {
         advanceNode()
       }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [paused, nodeResolved, advanceNode, openPause, resumeFromPause, resetCurrentNode, setScreen])
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [
+    paused,
+    nodeResolved,
+    advanceNode,
+    openPause,
+    resumeFromPause,
+    resetCurrentNode,
+    setScreen,
+    isReviewing,
+  ])
 
-  if (!node || !ch) {
+  if (!displayNode || !ch) {
     return (
       <div className="screen">
         <div className="wrap panel" style={{ margin: '1.5rem' }}>
@@ -171,20 +210,29 @@ export function GameScreen() {
 
       <main className="wrap stack" style={{ flex: 1, paddingTop: '1rem', paddingBottom: '1rem' }} data-testid="content-column">
         <NodeHead
-          type={node.type as NodeType}
+          type={(isReviewing ? displayNode : playNode)!.type as NodeType}
           done={progressDone}
-          current={nodeIndex}
+          current={displayIdx}
           total={Math.max(progressTotal, 1)}
           chipVariant={isBoss ? 'red' : 'gold'}
         />
-        <div className={isBoss ? 'answers' : undefined} style={isBoss ? { gap: '0.5rem' } : undefined}>
-          <NodeRenderer
-            node={node}
-            timeLimitSec={limitMs ? Math.round(limitMs / 1000) : undefined}
-            paused={paused}
-            compactAnswers={isBoss}
-          />
-        </div>
+        {isReviewing ? (
+          <NodeReviewPanel ref={reviewFocusRef} node={displayNode} attempt={nodeAttempts[displayNode.id]} />
+        ) : (
+          <div className={isBoss ? 'answers' : undefined} style={isBoss ? { gap: '0.5rem' } : undefined}>
+            <NodeRenderer
+              node={playNode!}
+              timeLimitSec={limitMs ? Math.round(limitMs / 1000) : undefined}
+              paused={paused || reviewing}
+              compactAnswers={isBoss}
+            />
+          </div>
+        )}
+        {reviewing ? (
+          <p className="t-small" style={{ color: 'var(--sky)' }} role="status">
+            Đang xem lại câu {displayIdx + 1}. Đồng hồ tạm dừng. <kbd className="key inline">→</kbd> quay lại câu hiện tại.
+          </p>
+        ) : null}
         {getAudioFallbackHint() ? (
           <p className="t-small" style={{ color: 'var(--gold)' }} role="status">
             {getAudioFallbackHint()}
@@ -195,7 +243,11 @@ export function GameScreen() {
       <FeedbackDock
         kind={dockKind}
         title={nodeResolved && lastMessage ? lastMessage.replace(/\s*\[.*$/g, '') : undefined}
-        detail={nodeResolved ? 'R nghe lại · Tab giải thích · Enter tiếp' : undefined}
+        detail={
+          nodeResolved
+            ? 'R nghe lại · Tab giải thích · Enter tiếp · ← → xem lại'
+            : '← → xem lại câu đã làm'
+        }
         primaryAction={
           nodeResolved ? { label: 'Tiếp tục', onClick: () => advanceNode(), keyHint: 'Enter' } : undefined
         }
@@ -206,7 +258,7 @@ export function GameScreen() {
         }
       />
 
-      <ExplanationPanel node={node} open={explanationOpen} />
+      <ExplanationPanel node={playNode ?? displayNode} open={explanationOpen && !isReviewing} />
       <PauseOverlay />
     </div>
   )

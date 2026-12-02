@@ -31,16 +31,18 @@ export function LessonScreen() {
     const onKey = (e: KeyboardEvent) => {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       if (slide.warmup && !warmupDone[slide.warmup.id]) {
-        if (slide.warmup.acceptKeys.includes(key)) {
+        const keys = slide.warmup.acceptKeys.map((k) => k.toLowerCase())
+        if (keys.includes(key) || (e.code === 'Space' && keys.includes(' '))) {
           e.preventDefault()
           sfxSuccess()
           setWarmupDone((w) => ({ ...w, [slide.warmup!.id]: true }))
         }
         return
       }
-      if (e.key === 'Enter' || e.key === 'l' || e.key === 'L') {
+      const canAdvance = !slide.warmup || warmupDone[slide.warmup.id]
+      if (e.key === 'Enter' || e.key === 'l' || e.key === 'L' || e.key === 'ArrowRight') {
         e.preventDefault()
-        if (!lesson) return
+        if (!lesson || !canAdvance) return
         if (idx < lesson.slides.length - 1) {
           sfxMenuMove()
           setIdx((i) => i + 1)
@@ -177,6 +179,10 @@ export function LessonScreen() {
               <kbd className="key inline">H</kbd>lùi
             </span>
             <span>
+              <kbd className="key inline">←</kbd>
+              <kbd className="key inline">→</kbd>trang
+            </span>
+            <span>
               <kbd className="key inline">Enter</kbd>tiếp
             </span>
             <span>
@@ -189,7 +195,9 @@ export function LessonScreen() {
           </DsButton>
           <DsButton
             variant="primary"
+            disabled={!!(slide.warmup && !warmupDone[slide.warmup.id])}
             onClick={() => {
+              if (slide.warmup && !warmupDone[slide.warmup.id]) return
               if (idx < lesson.slides.length - 1) setIdx((i) => i + 1)
               else finishLessonAndStart()
             }}
