@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useState, type ButtonHTMLAttributes } from 'react'
 import { playNodeAudio } from '../../lib/audio'
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
   speakLabel?: string
   className?: string
   hotkeyHint?: string
-}
+} & Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>
 
 export function SpeakButton({
   hanzi,
@@ -22,6 +22,7 @@ export function SpeakButton({
   speakLabel = 'Nghe',
   className = '',
   hotkeyHint,
+  onClick,
 }: Props) {
   const [playing, setPlaying] = useState(false)
   const id = useId()
@@ -42,7 +43,10 @@ export function SpeakButton({
       className={`speak-btn ${playing ? 'speak-btn-playing' : ''} ${className}`}
       aria-label={`${speakLabel}: ${aria}`}
       title={hotkeyHint ? `${speakLabel} (${hotkeyHint})` : speakLabel}
-      onClick={() => void play()}
+      onClick={(e) => {
+        onClick?.(e)
+        if (!e.defaultPrevented) void play()
+      }}
     >
       <span className="speak-btn-icon" aria-hidden>
         {playing ? '◉' : '🔊'}

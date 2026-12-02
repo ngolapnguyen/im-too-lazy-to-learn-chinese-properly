@@ -92,7 +92,7 @@ export function StrictPinyinTypingNode({
       <p className="font-ui text-[var(--muted)] mb-2 text-sm">GÕ PINYIN · Không tự sửa</p>
       <p className="font-body text-base mb-2">
         Gõ pinyin + số thanh, <span className="font-pinyin">Enter</span> xác nhận
-        {timeLimitSec ? ` · ${timeLimitSec}s` : ''}
+        {timeLimitSec ? ` · ${timeLimitSec}s (theo độ khó)` : ''}
       </p>
       <p className="font-body text-sm text-[var(--muted)] mb-4">Nghĩa: {node.prompt.meaningVi}</p>
       {lastMessage && (

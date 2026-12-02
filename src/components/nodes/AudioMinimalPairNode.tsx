@@ -92,31 +92,49 @@ export function AudioMinimalPairNode({
       ) : null}
       <p className="font-body text-base mb-2">
         Nghe và bấm <span className="font-pinyin">1–4</span> hoặc <span className="font-pinyin">H J K L</span>
-        {timeLimitSec ? ` — ${sec}s` : ' — không giới hạn'}
+        {timeLimitSec ? ` — ${sec}s (theo độ khó)` : ' — không giới hạn'}
       </p>
       <p className="font-body text-sm text-[var(--mist)] mb-4">Gợi ý: {node.prompt.meaningVi}</p>
-      <OptionsGrid options={node.options} />
+      <OptionsGrid options={node.options} disabled={nodeResolved || paused} onPick={(k) => void pick(k)} />
     </div>
   )
 }
 
-function OptionsGrid({ options }: { options: PuzzleNode['options'] }) {
+function OptionsGrid({
+  options,
+  onPick,
+  disabled,
+}: {
+  options: PuzzleNode['options']
+  onPick: (key: string) => void
+  disabled: boolean
+}) {
   return (
-    <div className="grid grid-cols-2 gap-2 max-w-md">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-lg" role="listbox" aria-label="Đáp án">
       {options?.map((o) => (
-        <div
+        <button
+          type="button"
           key={o.keyBinding}
-          className="pixel-plaque flex justify-between items-center text-sm py-2 px-2 gap-2"
+          disabled={disabled}
+          className="answer-option-slot"
+          onClick={() => onPick(o.keyBinding)}
+          aria-label={`Đáp án ${o.label}, phím ${o.keyBinding}`}
         >
-          <span className="font-ui text-[var(--gold)]">[{o.keyBinding}]</span>
-          <span className="font-pinyin flex-1 text-center">{o.label}</span>
-          <SpeakButton
-            label={o.label}
-            audioUrl={o.audioUrl}
-            speakLabel="Nghe"
-            className="!min-w-8 !min-h-8"
-          />
-        </div>
+          <span className="font-ui text-[var(--gold)] min-w-[2.5rem]">[{o.keyBinding}]</span>
+          <span className="font-pinyin text-base">{o.label}</span>
+          <span
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            role="presentation"
+          >
+            <SpeakButton
+              label={o.label}
+              audioUrl={o.audioUrl}
+              speakLabel="Nghe"
+              className="!min-w-8 !min-h-8"
+            />
+          </span>
+        </button>
       ))}
     </div>
   )

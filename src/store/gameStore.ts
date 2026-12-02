@@ -354,7 +354,10 @@ export const useGameStore = create<GameState>((set, get) => ({
         nodeResolved: false,
         explanationOpen: false,
         explanationUnlocked: false,
+        lastMessage: null,
         timerStartedAt: null,
+        timerCarryMs: 0,
+        combatFx: { boss: 'idle', player: 'idle' },
       })
       return true
     }
