@@ -1,0 +1,325 @@
+{
+ "source": "repo data/curriculum/hsk30-l1-words.json @ f157f4d; audio audio-cmn (hugolpz) CC BY-SA 4.0",
+ "words": [
+  {
+   "id": "hsk1:一",
+   "hanzi": "一",
+   "pinyin": "yī",
+   "rawPinyin": "yi1",
+   "meaningVi": "một, số một",
+   "hanViet": "Nhất",
+   "audio": "audio/yi1.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:二",
+   "hanzi": "二",
+   "pinyin": "èr",
+   "rawPinyin": "er4",
+   "meaningVi": "hai, số 2",
+   "hanViet": "Nhị",
+   "audio": "audio/er4.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:三",
+   "hanzi": "三",
+   "pinyin": "sān",
+   "rawPinyin": "san1",
+   "meaningVi": "ba (số 3)",
+   "hanViet": "Tam",
+   "audio": "audio/san1.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:四",
+   "hanzi": "四",
+   "pinyin": "sì",
+   "rawPinyin": "si4",
+   "meaningVi": "bốn, số 4",
+   "hanViet": "Tứ",
+   "audio": "audio/si4.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:五",
+   "hanzi": "五",
+   "pinyin": "wǔ",
+   "rawPinyin": "wu3",
+   "meaningVi": "năm, số 5",
+   "hanViet": "Ngũ",
+   "audio": "audio/wu3.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:六",
+   "hanzi": "六",
+   "pinyin": "liù",
+   "rawPinyin": "liu4",
+   "meaningVi": "sáu, số 6",
+   "hanViet": "Lục",
+   "audio": "audio/liu4.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:七",
+   "hanzi": "七",
+   "pinyin": "qī",
+   "rawPinyin": "qi1",
+   "meaningVi": "bảy, số 7",
+   "hanViet": "Thất",
+   "audio": "audio/qi1.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:八",
+   "hanzi": "八",
+   "pinyin": "bā",
+   "rawPinyin": "ba1",
+   "meaningVi": "tám, số 8",
+   "hanViet": "Bát",
+   "audio": "audio/ba1.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:九",
+   "hanzi": "九",
+   "pinyin": "jiǔ",
+   "rawPinyin": "jiu3",
+   "meaningVi": "chín, số 9",
+   "hanViet": "Cửu",
+   "audio": "audio/jiu3.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:十",
+   "hanzi": "十",
+   "pinyin": "shí",
+   "rawPinyin": "shi2",
+   "meaningVi": "mười",
+   "hanViet": "Thập",
+   "audio": "audio/shi2.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:零",
+   "hanzi": "零",
+   "pinyin": "líng",
+   "rawPinyin": "ling2",
+   "meaningVi": "số không",
+   "hanViet": "Linh",
+   "audio": "audio/ling2.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:两",
+   "hanzi": "两",
+   "pinyin": "liǎng",
+   "rawPinyin": "liang3",
+   "meaningVi": "hai",
+   "hanViet": "Lưỡng",
+   "audio": "audio/liang3.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:百",
+   "hanzi": "百",
+   "pinyin": "bǎi",
+   "rawPinyin": "bai3",
+   "meaningVi": "trăm",
+   "hanViet": "Bách",
+   "audio": "audio/bai3.mp3",
+   "pos": "m"
+  },
+  {
+   "id": "hsk1:你",
+   "hanzi": "你",
+   "pinyin": "nǐ",
+   "rawPinyin": "ni3",
+   "meaningVi": "bạn, ngươi",
+   "hanViet": "Nễ",
+   "audio": "audio/ni3.mp3",
+   "pos": "r"
+  },
+  {
+   "id": "hsk1:我",
+   "hanzi": "我",
+   "pinyin": "wǒ",
+   "rawPinyin": "wo3",
+   "meaningVi": "tôi",
+   "hanViet": "Ngã",
+   "audio": "audio/wo3.mp3",
+   "pos": "r"
+  },
+  {
+   "id": "hsk1:他",
+   "hanzi": "他",
+   "pinyin": "tā",
+   "rawPinyin": "ta1",
+   "meaningVi": "anh ấy",
+   "hanViet": "Tha",
+   "audio": "audio/ta1.mp3",
+   "pos": "r"
+  },
+  {
+   "id": "hsk1:她",
+   "hanzi": "她",
+   "pinyin": "tā",
+   "rawPinyin": "ta1",
+   "meaningVi": "cô ấy (ngôi thứ ba, nữ)",
+   "hanViet": "Tha",
+   "audio": "audio/ta1.mp3",
+   "pos": "r"
+  },
+  {
+   "id": "hsk1:好",
+   "hanzi": "好",
+   "pinyin": "hǎo",
+   "rawPinyin": "hao3",
+   "meaningVi": "tốt",
+   "hanViet": "Hảo",
+   "audio": "audio/hao3.mp3",
+   "pos": "a"
+  },
+  {
+   "id": "hsk1:人",
+   "hanzi": "人",
+   "pinyin": "rén",
+   "rawPinyin": "ren2",
+   "meaningVi": "người",
+   "hanViet": "Nhân",
+   "audio": "audio/ren2.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:大",
+   "hanzi": "大",
+   "pinyin": "dà",
+   "rawPinyin": "da4",
+   "meaningVi": "to, lớn",
+   "hanViet": "Đại",
+   "audio": "audio/da4.mp3",
+   "pos": "a"
+  },
+  {
+   "id": "hsk1:小",
+   "hanzi": "小",
+   "pinyin": "xiǎo",
+   "rawPinyin": "xiao3",
+   "meaningVi": "nhỏ",
+   "hanViet": "Tiểu",
+   "audio": "audio/xiao3.mp3",
+   "pos": "a"
+  },
+  {
+   "id": "hsk1:水",
+   "hanzi": "水",
+   "pinyin": "shuǐ",
+   "rawPinyin": "shui3",
+   "meaningVi": "nước",
+   "hanViet": "Thuỷ",
+   "audio": "audio/shui3.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:茶",
+   "hanzi": "茶",
+   "pinyin": "chá",
+   "rawPinyin": "cha2",
+   "meaningVi": "trà, chè",
+   "hanViet": "Trà",
+   "audio": "audio/cha2.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:吃",
+   "hanzi": "吃",
+   "pinyin": "chī",
+   "rawPinyin": "chi1",
+   "meaningVi": "ăn",
+   "hanViet": "Ngật",
+   "audio": "audio/chi1.mp3",
+   "pos": "v"
+  },
+  {
+   "id": "hsk1:喝",
+   "hanzi": "喝",
+   "pinyin": "hē",
+   "rawPinyin": "he1",
+   "meaningVi": "uống",
+   "hanViet": "Hát",
+   "audio": "audio/he1.mp3",
+   "pos": "g"
+  },
+  {
+   "id": "hsk1:爸爸",
+   "hanzi": "爸爸",
+   "pinyin": "bà ba",
+   "rawPinyin": "ba4 ba5",
+   "meaningVi": "cha",
+   "hanViet": null,
+   "audio": "audio/ba4ba5.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:妈妈",
+   "hanzi": "妈妈",
+   "pinyin": "mā ma",
+   "rawPinyin": "ma1 ma5",
+   "meaningVi": "mẹ",
+   "hanViet": null,
+   "audio": "audio/ma1ma5.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:老师",
+   "hanzi": "老师",
+   "pinyin": "lǎo shī",
+   "rawPinyin": "lao3 shi1",
+   "meaningVi": "giáo viên",
+   "hanViet": "Lão Sư",
+   "audio": "audio/lao3shi1.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:学生",
+   "hanzi": "学生",
+   "pinyin": "xué sheng",
+   "rawPinyin": "xue2 sheng5",
+   "meaningVi": "học sinh",
+   "hanViet": "Học Sinh",
+   "audio": "audio/xue2sheng5.mp3",
+   "pos": "n"
+  },
+  {
+   "id": "hsk1:中国",
+   "hanzi": "中国",
+   "pinyin": "zhōng guó",
+   "rawPinyin": "zhong1 guo2",
+   "meaningVi": "Trung Quốc",
+   "hanViet": "Trung Quốc",
+   "audio": null,
+   "pos": "ns"
+  },
+  {
+   "id": "hsk1:是",
+   "hanzi": "是",
+   "pinyin": "shì",
+   "rawPinyin": "shi4",
+   "meaningVi": "là, đúng, phải",
+   "hanViet": "Thị",
+   "audio": "audio/shi4.mp3",
+   "pos": "v"
+  },
+  {
+   "id": "hsk1:不",
+   "hanzi": "不",
+   "pinyin": "bù",
+   "rawPinyin": "bu4",
+   "meaningVi": "không (phủ định)",
+   "hanViet": "Bất",
+   "audio": "audio/bu4.mp3",
+   "pos": "d"
+  }
+ ]
+}
