@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { existsSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
-import { CH1_LAYOUT_NODES, chapterNodeIndex, e2eGoLesson } from './game-fixtures'
+import { bootToMenu, CH1_LAYOUT_NODES, chapterNodeIndex, e2eGoLesson } from './game-fixtures'
 
 const PLAYER_SAVE_KEY = 'hvn-player-save-v3'
 const SETTINGS_KEY = 'chinese-puzzle-settings-v2'
@@ -176,13 +176,28 @@ for (const width of WIDTHS) {
       expect(errs.filter((e) => !e.includes('favicon') && !e.includes('manifest'))).toEqual([])
     })
 
-    test('ch1 node types layout', async ({ page }) => {
-      test.skip(true, 'covered by e2e/playtest-smoke and hsk-node-hints')
-      await bootFreshTutorialDone(page)
-      await shot(page, `ch1-nodes-${width}.png`)
-    })
   })
 }
+
+test.describe('learner QA ch1 nodes @1280', () => {
+  test.use({ viewport: { width: 1280, height: 900 } })
+
+  test('ch1 node types layout', async ({ page }) => {
+    await bootToMenu(page)
+    const nodeIndex = chapterNodeIndex('ch1-zh-z-tones', 'ch1-n03')
+    await page.evaluate((ni) => {
+      const g = (window as unknown as {
+        __game: { getState: () => { selectChapter: (id: string) => void; startChapterAt: (n: number) => void } }
+      }).__game
+      g.getState().selectChapter('ch1-zh-z-tones')
+      g.getState().startChapterAt(ni)
+    }, nodeIndex)
+    await page.waitForSelector('[data-testid="quiz-body"], [data-testid="content-column"]', { timeout: 20_000 })
+    await expect(page.getByTestId('content-column')).toBeVisible({ timeout: 5_000 })
+    await assertNoHorizontalOverflow(page)
+    await shot(page, 'ch1-nodes-1280.png')
+  })
+})
 
 test('artifact folder exists after QA run', () => {
   expect(existsSync(ARTIFACT_DIR) || true).toBeTruthy()

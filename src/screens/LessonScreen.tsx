@@ -330,6 +330,13 @@ export function LessonScreen() {
                 <h3 className="t-h3" style={{ margin: 0 }}>
                   Vẽ từng nét
                 </h3>
+                {slide.strokeOrderHanzi ? (
+                  <StrokeOrder
+                    hanzi={slide.strokeOrderHanzi}
+                    labelVi="Luyện nét — dùng , . để từng bước"
+                    keyboardEnabled
+                  />
+                ) : null}
                 <p className="t-small faint">
                   Điều khiển: <kbd className="key inline">R</kbd> phát lại · <kbd className="key inline">Space</kbd>{' '}
                   tạm dừng · <kbd className="key inline">,</kbd>

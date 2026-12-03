@@ -196,7 +196,7 @@ async function main() {
 
   /** @type {Map<string, { url: string, source: string }>} */
   const idToClip = new Map()
-  const stats = { 'human-syllab': 0, 'human-hsk': 0, tatoeba: 0, 'tts-fallback': 0 }
+  let stats = { 'human-syllab': 0, 'human-hsk': 0, tatoeba: 0, 'tts-fallback': 0 }
   const ttsNeeded = []
   const ttsFallbackWords = []
   const spotChecks = []
@@ -212,6 +212,16 @@ async function main() {
     const jobId = `${kind}:${key}`
     if (!downloadJobs.has(jobId)) {
       downloadJobs.set(jobId, { kind, key, entry })
+    }
+  }
+
+  for (const entry of entries) {
+    if (!entry.hanzi || entry.audioPrefer === 'syllab') continue
+    const key = humanKey('hsk', entry)
+    if (!key) continue
+    const jobId = `hsk:${key}`
+    if (!downloadJobs.has(jobId)) {
+      downloadJobs.set(jobId, { kind: 'hsk', key, entry })
     }
   }
 
@@ -250,6 +260,20 @@ async function main() {
   }
 
   mkdirSync(path.join(audioRoot, 'human/composite'), { recursive: true })
+
+  function tryAssignHumanHsk(entry) {
+    if (!entry.hanzi || entry.audioPrefer === 'syllab') return false
+    const key = humanKey('hsk', entry)
+    if (!key) return false
+    const job = jobById.get(`hsk:${key}`)
+    if (!job || (job.status !== 'ok' && job.status !== 'cached')) return false
+    idToClip.set(entry.id, { url: job.url, source: 'human-hsk' })
+  }
+
+  for (const entry of entries) {
+    if (idToClip.has(entry.id)) continue
+    if (tryAssignHumanHsk(entry)) stats['human-hsk']++
+  }
 
   for (const entry of entries) {
     if (idToClip.has(entry.id)) continue
@@ -383,6 +407,21 @@ async function main() {
     if (entry.source?.startsWith('hsk:l1:word:') && entry.hanzi && !ttsFallbackWords.includes(entry.hanzi)) {
       ttsFallbackWords.push(entry.hanzi)
     }
+  }
+
+  for (const entry of entries) {
+    if (!entry.hanzi || entry.audioPrefer === 'syllab') continue
+  if (isSingleSyllableRaw(entry.rawPinyin) && entry.source?.includes(':opt:')) continue
+    const key = humanKey('hsk', entry)
+    if (!key) continue
+    const job = jobById.get(`hsk:${key}`)
+    if (!job || (job.status !== 'ok' && job.status !== 'cached')) continue
+    idToClip.set(entry.id, { url: job.url, source: 'human-hsk' })
+  }
+
+  stats = { 'human-syllab': 0, 'human-hsk': 0, tatoeba: 0, 'tts-fallback': 0 }
+  for (const clip of idToClip.values()) {
+    if (stats[clip.source] != null) stats[clip.source]++
   }
 
   const files = {}

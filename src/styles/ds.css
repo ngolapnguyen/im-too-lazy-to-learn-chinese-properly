@@ -291,10 +291,10 @@ table.tbl.lesson{border-collapse:separate;border-spacing:0 .35rem}
 .radical-diagram__eq{display:flex;align-items:flex-end;justify-content:center;gap:.65rem .85rem;flex-wrap:wrap}
 .radical-diagram__op{color:var(--gold);align-self:center;padding-bottom:1.75rem;line-height:1}
 .hanzi-diagram-tile{width:5.75rem;min-height:5.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.45rem .35rem .55rem;
-  background:var(--bg-2);border:var(--bw) solid var(--gold);box-shadow:var(--sh-1),var(--sh-in)}
-.hanzi-diagram-tile.is-result{background:var(--bg-3);border-color:var(--jade)}
-.hanzi-diagram-tile .hz{font-family:var(--font-hanzi);font-size:4rem;line-height:1;font-weight:500;color:var(--t-1)}
-.hanzi-diagram-tile .lbl{font-size:.75rem;line-height:1.2;color:var(--t-2);text-align:center}
+  background:#f2ece3;border:var(--bw) solid var(--gold);box-shadow:var(--sh-1),var(--sh-in)}
+.hanzi-diagram-tile.is-result{background:#e8f3eb;border-color:var(--jade)}
+.hanzi-diagram-tile .hz{font-family:var(--font-hanzi);font-size:4rem;line-height:1;font-weight:600;color:#0d0a14}
+.hanzi-diagram-tile .lbl{font-size:.75rem;line-height:1.2;color:#3a3348;text-align:center}
 
 /* ---------- stroke order (makemeahanzi) ---------- */
 .stroke-order{display:flex;flex-direction:column;align-items:center;gap:.65rem;width:100%}

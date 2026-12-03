@@ -17,8 +17,24 @@ type GrammarPoint = {
   example: { hanzi: string; pinyin: string; vi: string }
 }
 
-function titleCase(s: string): string {
-  return s.replace(/^\w/, (c) => c.toUpperCase())
+const UNIT_TITLE_VI: Record<string, string> = {
+  greetings: 'Chào hỏi',
+  numbers: 'Số đếm',
+  family: 'Gia đình',
+  food: 'Ăn uống',
+  time: 'Thời gian',
+  school: 'Học tập',
+  work: 'Công việc',
+  place: 'Địa điểm',
+  body: 'Cơ thể',
+  weather: 'Thời tiết',
+}
+
+function unitTitleVi(slug: string, unitIdx: number): string {
+  if (UNIT_TITLE_VI[slug]) return UNIT_TITLE_VI[slug]!
+  const m = /^unit-(\d+)$/.exec(slug)
+  if (m) return `Chủ đề ${m[1]}`
+  return `Đơn ${unitIdx + 1}`
 }
 
 function unitSlug(words: HskWordRecord[], i: number): string {
@@ -76,7 +92,7 @@ function buildUnits(words: HskWordRecord[]): { slug: string; titleVi: string; wo
   while (i < sorted.length) {
     const chunk = sorted.slice(i, i + WORDS_PER_UNIT)
     const slug = unitSlug(chunk, unitIdx)
-    const titleVi = slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    const titleVi = unitTitleVi(slug, unitIdx)
     units.push({ slug, titleVi, words: chunk })
     i += WORDS_PER_UNIT
     unitIdx++

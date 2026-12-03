@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { SETTINGS_KEY, bootToMenu, openIntroLesson, waitForGame } from './game-fixtures'
+import { SETTINGS_KEY, bootToMenu, openIntroLesson, prepareLessonSlide, waitForGame } from './game-fixtures'
 
 test.describe('Lap QA regression', () => {
   test.describe.configure({ mode: 'serial' })
@@ -64,6 +64,14 @@ test.describe('Lap QA regression', () => {
     await bootToMenu(page)
     await page.getByRole('button', { name: /Review hôm nay/i }).click()
     await expect(page.getByText(/chưa có thẻ đến hạn/i)).toBeVisible({ timeout: 10_000 })
+  })
+
+  test('grammar slide shows single 我喝水 vocab row', async ({ page }) => {
+    await bootToMenu(page)
+    await openIntroLesson(page, 8)
+    await expect(page.getByTestId('lesson-concept-deck')).toBeVisible()
+    await expect(page.locator('.vocab-hanzi', { hasText: '我喝水' })).toHaveCount(1)
+    await expect(page.getByTestId('vocab-row')).toHaveCount(1)
   })
 
   test('stepper slide jump is clickable', async ({ page }) => {

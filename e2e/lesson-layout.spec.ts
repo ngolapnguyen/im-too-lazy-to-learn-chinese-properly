@@ -1,20 +1,11 @@
 import { test, expect } from '@playwright/test'
+import { bootToMenu, prepareLessonSlide } from './game-fixtures'
 
 test.describe('lesson layout regression', () => {
   test('tone lesson chart + table spacing @1280', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
-    await page.evaluate(() => {
-      localStorage.setItem(
-        'chinese-puzzle-settings-v2',
-        JSON.stringify({ tutorialComplete: true, lessonsSeen: {} }),
-      )
-      ;(window as unknown as { __game: { setState: (p: unknown) => void } }).__game.setState({
-        screen: 'lesson',
-        selectedChapterId: 'ch1-zh-z-tones',
-      })
-    })
-    await page.keyboard.press('ArrowRight')
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
+    await prepareLessonSlide(page, 1)
     await page.keyboard.press('3')
     await expect(page.getByTestId('tone-chart-panel')).toBeVisible()
     await expect(page.getByTestId('tone-vocab-table')).toBeVisible()
@@ -55,19 +46,9 @@ test.describe('lesson layout regression', () => {
   })
 
   test('tone lesson @390 mobile', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
-    await page.evaluate(() => {
-      localStorage.setItem(
-        'chinese-puzzle-settings-v2',
-        JSON.stringify({ tutorialComplete: true }),
-      )
-      ;(window as unknown as { __game: { setState: (p: unknown) => void } }).__game.setState({
-        screen: 'lesson',
-        selectedChapterId: 'ch1-zh-z-tones',
-      })
-    })
-    await page.keyboard.press('ArrowRight')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
+    await prepareLessonSlide(page, 1)
     await page.keyboard.press('3')
     await expect(page.getByTestId('tone-chart-panel')).toBeVisible()
     await page.screenshot({

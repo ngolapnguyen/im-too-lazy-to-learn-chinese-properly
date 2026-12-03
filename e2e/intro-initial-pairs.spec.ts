@@ -1,21 +1,12 @@
 import { test, expect } from '@playwright/test'
+import { bootToMenu, prepareLessonSlide } from './game-fixtures'
 
 test.describe('intro foundation lessons @1280', () => {
-  test.use({ viewport: { width: 1280, height: 800 } })
+  test.use({ viewport: { width: 1280, height: 900 } })
 
   test('stepper list + initial-pairs drills with audio', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
-    await page.evaluate(() => {
-      localStorage.setItem(
-        'chinese-puzzle-settings-v2',
-        JSON.stringify({ tutorialComplete: true, lessonsSeen: {}, lessonSlideProgress: {} }),
-      )
-      ;(window as unknown as { __game: { setState: (p: unknown) => void } }).__game.setState({
-        screen: 'lesson',
-        selectedChapterId: 'ch1-zh-z-tones',
-      })
-    })
+    await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
+    await prepareLessonSlide(page, 0)
 
     const stepper = page.locator('.stepper .step')
     await expect(stepper).toHaveCount(9)
@@ -26,13 +17,8 @@ test.describe('intro foundation lessons @1280', () => {
       fullPage: true,
     })
 
-    await page.keyboard.press('Enter')
-    await page.keyboard.press('3')
-    for (let i = 0; i < 4; i++) {
-      await page.keyboard.press('Enter')
-    }
+    await prepareLessonSlide(page, 5)
     await expect(page.locator('.stepper .step.cur')).toContainText('Âm đầu')
-
     await expect(page.getByTestId('lesson-minimal-pairs')).toBeVisible()
     const drills = page.getByTestId('lesson-minimal-pairs').locator('.panel.inset')
     await expect(drills).toHaveCount(4)
@@ -54,9 +40,9 @@ test.describe('intro foundation lessons @1280', () => {
     })
 
     await page.evaluate(() => {
-      ;(window as unknown as { __game: { setState: (p: unknown) => void } }).__game.setState({
-        screen: 'chapter-select',
-      })
+      ;(window as unknown as { __game: { getState: () => { setScreen: (s: string) => void } } }).__game
+        .getState()
+        .setScreen('chapter-select')
     })
     await expect(page.getByTestId('skip-intro-foundation')).toBeVisible()
     await page.screenshot({

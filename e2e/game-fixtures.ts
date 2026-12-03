@@ -44,6 +44,13 @@ export async function bootToMenu(
   )
   await page.reload()
   await waitForGame(page)
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { __game: { getState: () => { curriculumReady: boolean } } }).__game.getState()
+        .curriculumReady,
+    null,
+    { timeout: 90_000 },
+  )
   await page.evaluate(() => {
     const g = (window as unknown as { __game: { getState: () => { setScreen: (s: string) => void } } }).__game
     g.getState().setScreen('menu')
@@ -70,6 +77,49 @@ export async function e2eGoLesson(page: Page, chapterId: string, slideIndex = 0)
 
 export async function openIntroLesson(page: Page, slideIndex = 0) {
   await e2eGoLesson(page, 'ch1-zh-z-tones', slideIndex)
+}
+
+/** Jump to lesson slide and complete concept-deck quick-check on current slide if present. */
+export async function prepareLessonSlide(page: Page, slideIndex: number, chapterId = 'ch1-zh-z-tones') {
+  await e2eGoLesson(page, chapterId, slideIndex)
+  const deck = page.getByTestId('lesson-concept-deck')
+  for (let i = 0; i < 5; i++) {
+    const quick = page.getByTestId('concept-quick-check')
+    if (await quick.isVisible().catch(() => false)) {
+      const done = await quick.evaluate((el) => el.classList.contains('ok')).catch(() => false)
+      if (!done) {
+        for (const key of ['3', '1', 'Enter'] as const) {
+          await page.keyboard.press(key)
+          await page.waitForTimeout(80)
+          if (await quick.evaluate((el) => el.classList.contains('ok')).catch(() => false)) break
+        }
+      }
+      break
+    }
+    if (!(await deck.isVisible().catch(() => false))) break
+    const tiếp = deck.getByRole('button', { name: 'Tiếp' })
+    if (!(await tiếp.isEnabled().catch(() => false))) break
+    await tiếp.click()
+    await page.waitForTimeout(60)
+  }
+}
+
+/** Finish radical deck on current slide (assumes slide with radicalDeck). */
+export async function finishRadicalDeckOnSlide(page: Page) {
+  const deadline = Date.now() + 120_000
+  while (Date.now() < deadline) {
+    const stepTitle = await page.locator('.stepper .step.cur').textContent()
+    if (stepTitle && !/bộ thủ|thủ đầu/i.test(stepTitle)) return
+    if (await page.getByTestId('radical-deck-complete').isVisible().catch(() => false)) return
+    if (await page.getByTestId('radical-quiz').isVisible()) {
+      for (const key of ['1', '2', '3', '4']) {
+        await page.keyboard.press(key)
+        if (await page.getByText(/Đúng — Enter/).isVisible().catch(() => false)) break
+      }
+    }
+    await page.keyboard.press('Enter')
+    await page.waitForTimeout(50)
+  }
 }
 
 /** ch1-zh-z-tones node indices (must match CHAPTER_NODE_ORDER in src/data/nodeConcepts.ts) */

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import catalog from '../../scripts/.audio-catalog.json'
 import manifest from './audioManifest.json'
@@ -56,8 +56,28 @@ describe('audio manifest quality', () => {
     const total = Object.values(m.stats).reduce((a, b) => a + b, 0)
     expect(total).toBeGreaterThanOrEqual(entries.filter((e) => !e.id.endsWith('__male')).length - 5)
     expect(m.stats['human-syllab'] ?? 0).toBeGreaterThan(50)
-    /** Regression guard: db38b18 misclassified HSK clips as syllab (~561). */
-    expect(m.stats['human-hsk'] ?? 0).toBeGreaterThanOrEqual(580)
+    const hskDir = path.join(root, 'public/audio/human/hsk')
+    const onDisk = new Set(
+      existsSync(hskDir)
+        ? readdirSync(hskDir).filter((f) => f.endsWith('.mp3'))
+        : [],
+    )
+    const isSingleSyllable = (raw?: string) => {
+      const n = raw?.replace(/\s+/g, '').replace(/ü/g, 'v').replace(/'/g, '').toLowerCase()
+      return Boolean(n && /^[a-z]+[1-5]$/.test(n))
+    }
+    let eligibleHumanHsk = 0
+    for (const e of entries) {
+      if (e.id.endsWith('__male')) continue
+      if (!e.hanzi) continue
+      if ((e as { audioPrefer?: string }).audioPrefer === 'syllab') continue
+      if (e.source?.includes(':opt:') && isSingleSyllable(e.rawPinyin)) continue
+      if (onDisk.has(`cmn-${e.hanzi}.mp3`)) eligibleHumanHsk++
+    }
+    const humanHsk = m.stats['human-hsk'] ?? 0
+    /** Regression guard: assign every catalog row whose hanzi has a free hugolpz clip (target ≥766 when repo coverage allows). */
+    expect(humanHsk).toBeGreaterThanOrEqual(Math.min(766, eligibleHumanHsk))
+    expect(humanHsk).toBeGreaterThanOrEqual(eligibleHumanHsk - 3)
   })
 
   it('minimal-pair catalog opts prefer human-syllab when rawPinyin set', () => {
