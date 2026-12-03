@@ -53,19 +53,35 @@ async function completeSlideKeyboard(page: import('@playwright/test').Page) {
   throw new Error(`completeSlideKeyboard: dock stuck on «${stepTitle.trim()}»`)
 }
 
-async function finishFirstArenaNodeKeyboard(page: import('@playwright/test').Page) {
+/** Answer at least one arena prompt by keyboard, or exit when the node advances. */
+async function finishFirstArenaNodeKeyboard(
+  page: import('@playwright/test').Page,
+  maxMs = 60_000,
+) {
   await expect(page.getByTestId('content-column')).toBeVisible({ timeout: 20_000 })
-  const deadline = Date.now() + 90_000
-  while (Date.now() < deadline) {
+  const startIdx = await page.evaluate(
+    () =>
+      (window as unknown as { __game: { getState: () => { nodeIndex: number } } }).__game.getState().nodeIndex,
+  )
+  const deadline = Date.now() + maxMs
+  let bursts = 0
+  while (Date.now() < deadline && bursts < 12) {
     if (await page.getByTestId('chapter-results-screen').isVisible().catch(() => false)) return
     const inQuiz = await page.getByTestId('quiz-body').isVisible().catch(() => false)
     if (inQuiz) {
-      for (const key of ['1', '2', '3', '4', 'Enter', ' '] as const) {
+      for (const key of ['1', '2', '3', '4', 'Enter'] as const) {
         await page.keyboard.press(key)
-        await page.waitForTimeout(80)
+        await page.waitForTimeout(60)
       }
+      bursts++
+      const idx = await page.evaluate(
+        () =>
+          (window as unknown as { __game: { getState: () => { nodeIndex: number } } }).__game.getState().nodeIndex,
+      )
+      if (idx !== startIdx) return
+      continue
     }
-    await page.waitForTimeout(200)
+    await page.waitForTimeout(150)
     const screen = await page.evaluate(
       () => (window as unknown as { __game: { getState: () => { screen: string } } }).__game.getState().screen,
     )
@@ -138,7 +154,9 @@ test.describe('keyboard-only lesson walkthrough', () => {
     expect(hskIds.length).toBeGreaterThan(0)
     for (const chapterId of hskIds) {
       if (!getLesson(chapterId)) continue
-      await enterArenaFromLastSlide(page, chapterId)
+      await test.step(`HSK ${chapterId} → ải`, async () => {
+        await enterArenaFromLastSlide(page, chapterId)
+      })
     }
   })
 })
