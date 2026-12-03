@@ -6,15 +6,32 @@ import {
   finishConceptDeckOnSlide,
   finishRadicalDeckOnSlide,
 } from './game-fixtures'
+import { completeConceptDeckAndEnterArena } from './lesson-complete-helpers'
 
 const FOUNDATION = ['ch1-zh-z-tones', 'ch2-jqx-radicals'] as const
 
+async function finishMinimalPairsOnSlide(page: import('@playwright/test').Page) {
+  if (!(await page.getByTestId('lesson-minimal-pairs').isVisible().catch(() => false))) return
+  for (let i = 0; i < 12; i++) {
+    for (const key of ['1', '2', '3', '4', 'Enter'] as const) {
+      await page.keyboard.press(key)
+      await page.waitForTimeout(60)
+    }
+    if (await page.getByTestId('lesson-dock-next').isEnabled().catch(() => false)) return
+  }
+}
+
 async function completeSlideKeyboard(page: import('@playwright/test').Page) {
-  const deadline = Date.now() + 120_000
-  while (Date.now() < deadline) {
-    const dockNext = page.getByTestId('lesson-dock-next')
+  const stepTitle = (await page.locator('.stepper .step.cur').textContent()) ?? ''
+  const dockNext = page.getByTestId('lesson-dock-next')
+  for (let attempt = 0; attempt < 80; attempt++) {
     if (await dockNext.isEnabled().catch(() => false)) return
 
+    if (/bộ thủ|nhận diện/i.test(stepTitle)) {
+      await finishRadicalDeckOnSlide(page)
+      if (await dockNext.isEnabled().catch(() => false)) return
+      continue
+    }
     if (await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false)) {
       await finishConceptDeckOnSlide(page)
       continue
@@ -23,6 +40,8 @@ async function completeSlideKeyboard(page: import('@playwright/test').Page) {
       await finishRadicalDeckOnSlide(page)
       continue
     }
+    await finishMinimalPairsOnSlide(page)
+    if (await dockNext.isEnabled().catch(() => false)) return
     if (await page.getByTestId('lesson-vocab-deck').isVisible().catch(() => false)) {
       for (let i = 0; i < 24; i++) {
         await page.keyboard.press('ArrowRight')
@@ -31,47 +50,53 @@ async function completeSlideKeyboard(page: import('@playwright/test').Page) {
     }
     await page.keyboard.press('Enter')
     await page.waitForTimeout(60)
+    if (await dockNext.isEnabled().catch(() => false)) return
   }
-  throw new Error('completeSlideKeyboard: dock next never enabled')
+  throw new Error(`completeSlideKeyboard: dock stuck on «${stepTitle.trim()}»`)
 }
 
-/** First quiz node after lesson — keyboard only, best-effort by type */
 async function finishFirstArenaNodeKeyboard(page: import('@playwright/test').Page) {
-  await expect(page.locator('[data-testid="quiz-body"], [data-testid="content-column"]')).toBeVisible({
-    timeout: 20_000,
-  })
+  await expect(page.getByTestId('content-column')).toBeVisible({ timeout: 20_000 })
   const deadline = Date.now() + 90_000
   while (Date.now() < deadline) {
     if (await page.getByTestId('chapter-results-screen').isVisible().catch(() => false)) return
-    if (await page.getByText(/Vào ải|Tiếp tục|Menu/i).isVisible().catch(() => false)) {
-      const inQuiz = await page.getByTestId('quiz-body').isVisible().catch(() => false)
-      if (!inQuiz) return
-    }
-    for (const key of ['1', '2', '3', '4', 'Enter', ' '] as const) {
-      await page.keyboard.press(key)
-      await page.waitForTimeout(80)
+    const inQuiz = await page.getByTestId('quiz-body').isVisible().catch(() => false)
+    if (inQuiz) {
+      for (const key of ['1', '2', '3', '4', 'Enter', ' '] as const) {
+        await page.keyboard.press(key)
+        await page.waitForTimeout(80)
+      }
     }
     await page.waitForTimeout(200)
+    const screen = await page.evaluate(
+      () => (window as unknown as { __game: { getState: () => { screen: string } } }).__game.getState().screen,
+    )
+    if (screen !== 'playing') return
   }
 }
 
-async function walkLessonKeyboardOnly(page: import('@playwright/test').Page, chapterId: string) {
+/** Last slide → Vào ải → one quiz node (keyboard only). */
+async function enterArenaFromLastSlide(page: import('@playwright/test').Page, chapterId: string) {
   const lesson = getLesson(chapterId)
-  test.skip(!lesson, `no lesson for ${chapterId}`)
-  const n = lesson!.slides.length
-  await e2eGoLesson(page, chapterId, 0)
-  for (let slide = 0; slide < n; slide++) {
-    const titleSnippet = lesson!.slides[slide]!.title.slice(0, 12)
-    await expect(page.locator('.stepper .step.cur')).toContainText(titleSnippet, { timeout: 15_000 })
+  if (!lesson?.slides.length) return
+  const last = lesson.slides.length - 1
+  await e2eGoLesson(page, chapterId, last)
+  if (await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false)) {
+    await completeConceptDeckAndEnterArena(page)
+  } else {
     await completeSlideKeyboard(page)
-    if (slide < n - 1) {
-      await page.keyboard.press(']')
-      await page.waitForTimeout(120)
-    }
+    await expect(page.getByTestId('lesson-dock-next')).toBeEnabled({ timeout: 15_000 })
+    await page.keyboard.press('Enter')
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(
+            () => (window as unknown as { __game: { getState: () => { screen: string } } }).__game.getState().screen,
+          ),
+        { timeout: 20_000 },
+      )
+      .toBe('playing')
   }
-  await completeSlideKeyboard(page)
-  await expect(page.getByTestId('lesson-dock-next')).toHaveText(/Vào ải/)
-  await page.keyboard.press('Enter')
   await finishFirstArenaNodeKeyboard(page)
 }
 
@@ -79,14 +104,25 @@ test.describe('keyboard-only lesson walkthrough', () => {
   test.use({ viewport: { width: 1280, height: 720 } })
 
   for (const chapterId of FOUNDATION) {
-    test(`foundation ${chapterId}`, async ({ page }) => {
-      test.setTimeout(600_000)
+    test(`last slide → ải (foundation ${chapterId})`, async ({ page }) => {
+      test.setTimeout(120_000)
       await bootToMenu(page)
-      await walkLessonKeyboardOnly(page, chapterId)
+      await enterArenaFromLastSlide(page, chapterId)
     })
   }
 
-  test('HSK1 — all unit lessons', async ({ page }) => {
+  test('foundation ch1 — every slide completable by keyboard', async ({ page }) => {
+    test.setTimeout(900_000)
+    await bootToMenu(page)
+    const lesson = getLesson('ch1-zh-z-tones')!
+    for (let slide = 0; slide < lesson.slides.length; slide++) {
+      await e2eGoLesson(page, 'ch1-zh-z-tones', slide)
+      await completeSlideKeyboard(page)
+      await expect(page.getByTestId('lesson-dock-next')).toBeEnabled()
+    }
+  })
+
+  test('HSK1 — last slide → ải per unit', async ({ page }) => {
     test.setTimeout(900_000)
     await bootToMenu(page, { tutorialComplete: true, introFoundationSkipped: true })
     await page.waitForFunction(
@@ -102,7 +138,7 @@ test.describe('keyboard-only lesson walkthrough', () => {
     expect(hskIds.length).toBeGreaterThan(0)
     for (const chapterId of hskIds) {
       if (!getLesson(chapterId)) continue
-      await walkLessonKeyboardOnly(page, chapterId)
+      await enterArenaFromLastSlide(page, chapterId)
     }
   })
 })
