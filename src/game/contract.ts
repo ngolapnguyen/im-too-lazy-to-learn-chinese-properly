@@ -52,6 +52,8 @@ export interface DuelSpec {
   weakItemIds: string[]
   /** relative weights of prompt directions */
   promptMix: { read: number; meaning: number; listen: number }
+  /** Easy mode: scale player self-damage on wrong answers */
+  wrongDamageScale?: number
 }
 
 export interface GameLaunchConfig {

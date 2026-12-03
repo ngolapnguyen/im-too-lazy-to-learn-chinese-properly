@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie'
-import { createEmptyCard, fsrs, type Card, type CardInput, Rating, State } from 'ts-fsrs'
+import { createEmptyCard, fsrs, type Card, type CardInput, type Grade, Rating, State } from 'ts-fsrs'
 
 export interface WordReviewCard {
   hanzi: string
@@ -60,14 +60,16 @@ export function gradeReviewCard(
   card: WordReviewCard,
   good: boolean,
   elapsedSec?: number,
+  explicitRating?: Grade,
 ): WordReviewCard | null {
   const now = new Date()
-  const rating =
-    good && elapsedSec !== undefined && elapsedSec < 4
+  const rating: Grade =
+    explicitRating ??
+    (good && elapsedSec !== undefined && elapsedSec < 4
       ? Rating.Easy
       : good
         ? Rating.Good
-        : Rating.Again
+        : Rating.Again)
   const scheduled = f.next(card.card, now, rating)
   const nextCard = 'card' in scheduled ? scheduled.card : scheduled
   if (!nextCard) return null
