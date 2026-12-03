@@ -1,7 +1,11 @@
 export type DifficultyPreset = 'easy' | 'medium' | 'hard'
 export type FontSize = 's' | 'm' | 'l'
 export type KeyStyle = 'num' | 'hjkl' | 'both'
+export type PlayStyle = 'quiz' | 'game'
+
 export interface GameSettings {
+  /** Trắc nghiệm (mặc định) hoặc Võ đường (Phaser) */
+  gameMode: PlayStyle
   difficulty: DifficultyPreset
   fontSize: FontSize
   reducedMotion: boolean
@@ -33,6 +37,7 @@ export interface GameSettings {
 }
 
 export const DEFAULT_SETTINGS: GameSettings = {
+  gameMode: 'quiz',
   difficulty: 'easy',
   fontSize: 'm',
   reducedMotion: false,

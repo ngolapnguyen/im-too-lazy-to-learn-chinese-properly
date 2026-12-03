@@ -122,5 +122,7 @@ export type GameScreen =
   | 'chapter-clear'
   | 'chapter-results'
   | 'review-boss'
+  | 'game-play'
+  | 'game-results'
 
 export type ShortcutMode = 'typing' | 'quick_pick' | 'radical' | 'grid' | 'menu'

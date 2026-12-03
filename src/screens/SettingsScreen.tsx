@@ -3,7 +3,7 @@ import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import { KeymapHelpPanel } from '../components/KeymapHelpPanel'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
-import type { DifficultyPreset, FontSize, KeyStyle } from '../types/settings'
+import type { DifficultyPreset, FontSize, KeyStyle, PlayStyle } from '../types/settings'
 import { DsButton } from '../ds/Button'
 import { DEFAULT_SETTINGS } from '../types/settings'
 import { PRESET_HP, PRESET_MULTIPLIER } from '../lib/gameLogic'
@@ -70,6 +70,30 @@ export function SettingsScreen() {
                 <span className="t-small faint">
                   ×{PRESET_MULTIPLIER[d]} thời gian · {PRESET_HP[d].hp}♥ · boss {PRESET_HP[d].bossHp}♥
                 </span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="stack">
+          <h2 className="t-h2 px">Kiểu chơi</h2>
+          <div className="row" style={{ flexWrap: 'wrap' }}>
+            {(
+              [
+                ['quiz', 'Trắc nghiệm', 'Luồng nút bản đồ + boss như hiện tại'],
+                ['game', 'Võ đường', 'Tỉ võ + đánh cột gỗ (chương số đếm HSK1)'],
+              ] as const
+            ).map(([id, title, hint]) => (
+              <button
+                key={id}
+                type="button"
+                className={`diff ${settings.gameMode === id ? 'sel' : ''}`}
+                aria-checked={settings.gameMode === id}
+                role="radio"
+                onClick={() => patch({ gameMode: id as PlayStyle })}
+              >
+                <b>{title}</b>
+                <span className="t-small faint">{hint}</span>
               </button>
             ))}
           </div>

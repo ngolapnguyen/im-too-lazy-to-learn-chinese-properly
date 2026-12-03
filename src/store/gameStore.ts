@@ -19,6 +19,7 @@ import { useSettingsStore } from './settingsStore'
 import { computeStars, nodeSegment } from '../lib/chapterFlow'
 import { shouldReduceMotion } from '../lib/motion'
 import type { BossState } from '../art/sprites/BossArenaSprite'
+import { isGameSliceChapter } from '../game/content/buildLaunch'
 
 export interface GameState {
   screen: GameScreen
@@ -204,6 +205,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       useSettingsStore.getState().markLessonSeen(id)
       const ch = get().chapters.find((c) => c.id === id)
       if (ch) useSettingsStore.getState().markChapterNodeTypesPracticed(id, ch.nodes)
+      if (useSettingsStore.getState().gameMode === 'game' && isGameSliceChapter(id) && ch) {
+        void import('./gameSessionStore').then((m) => m.useGameSessionStore.getState().startSlice(ch))
+        return
+      }
     }
     get().startChapter()
   },
