@@ -64,7 +64,7 @@ describe('gameLogic', () => {
   })
 
   it('answer lock allows post-resolve keys only', () => {
-    expect(isKeyAllowedWhenAnswerLocked('r', 'quick_pick')).toBe(true)
+    expect(isKeyAllowedWhenAnswerLocked(' ', 'quick_pick')).toBe(true)
     expect(isKeyAllowedWhenAnswerLocked('Tab', 'quick_pick')).toBe(true)
     expect(isKeyAllowedWhenAnswerLocked('1', 'quick_pick')).toBe(false)
     expect(isAnswerInputKey('1', 'quick_pick')).toBe(true)

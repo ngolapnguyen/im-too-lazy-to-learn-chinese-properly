@@ -3,6 +3,8 @@ import type { LessonConceptCard } from '../data/lessons'
 import { VocabRow } from '../ds/VocabRow'
 import { sfxMenuMove, sfxSuccess } from '../lib/sfx'
 import { IconCheck } from '../ds/icons'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 
 type Props = {
   cards: LessonConceptCard[]
@@ -23,27 +25,25 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
     }
   }, [cards, onDeckComplete])
 
-  useEffect(() => {
-    if (!card?.quickCheck) return
-    const onKey = (e: KeyboardEvent) => {
-      if (checkDone[card.id]) return
+  useKeyLayer(
+    'lesson.concept-deck',
+    KEY_LAYER_PRIORITY.conceptDeck,
+    (e) => {
+      if (!card) return false
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
-      const keys = card.quickCheck!.acceptKeys.map((k) => k.toLowerCase())
-      if (keys.includes(key) || (e.code === 'Space' && keys.includes(' '))) {
-        e.preventDefault()
-        sfxSuccess()
-        setCheckDone((d) => ({ ...d, [card.id]: true }))
+      if (card.quickCheck && !checkDone[card.id]) {
+        const keys = card.quickCheck.acceptKeys.map((k) => k.toLowerCase())
+        if (keys.includes(key) || (e.code === 'Space' && keys.includes(' '))) {
+          e.preventDefault()
+          sfxSuccess()
+          setCheckDone((d) => ({ ...d, [card.id]: true }))
+          return true
+        }
+        return false
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [card, checkDone])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const quizOk = !card?.quickCheck || checkDone[card.id]
-      if (!quizOk) return
-      if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      const quizOk = !card.quickCheck || checkDone[card.id]
+      if (!quizOk) return false
+      if (e.key === 'ArrowRight') {
         e.preventDefault()
         if (idx < cards.length - 1) {
           sfxMenuMove()
@@ -51,6 +51,17 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
         } else {
           onDeckComplete?.()
         }
+        return true
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        if (idx < cards.length - 1) {
+          sfxMenuMove()
+          setIdx((i) => i + 1)
+        } else {
+          onDeckComplete?.()
+        }
+        return true
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
@@ -58,11 +69,12 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
           sfxMenuMove()
           setIdx((i) => i - 1)
         }
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [card, checkDone, cards.length, idx, onDeckComplete])
+      return false
+    },
+    Boolean(card),
+  )
 
   if (!card) return null
 
@@ -72,8 +84,11 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
     <div className="panel stack" data-testid="lesson-concept-deck" style={{ gap: '1rem' }}>
       <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <span className="chip sky">{title ?? 'Ý chính'}</span>
-        <span className="t-small muted">
-          {idx + 1}/{cards.length} · ← → Enter
+        <span className="t-small muted" data-testid="slide-deck-nav-hint">
+          <span data-testid="slide-deck-counter">
+            {idx + 1}/{cards.length}
+          </span>
+          {' · ← → thẻ · Enter xác nhận'}
         </span>
       </div>
       <h3 className="t-h3">{card.titleVi}</h3>
@@ -108,7 +123,10 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
           type="button"
           className="seg-row"
           disabled={idx >= cards.length - 1 || !quizOk}
-          onClick={() => setIdx((i) => Math.min(cards.length - 1, i + 1))}
+          onClick={() => {
+            if (idx < cards.length - 1) setIdx((i) => i + 1)
+            else onDeckComplete?.()
+          }}
         >
           Tiếp
         </button>

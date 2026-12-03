@@ -30,6 +30,8 @@ export interface LessonRadicalQuiz {
 export interface LessonRadicalDeck {
   id: string
   title: string
+  /** Shown once under the slide title — replaces a separate concept-deck intro card. */
+  introHintVi?: string
   cardsPerQuiz?: number
   cards: LessonRadicalCard[]
 }
@@ -308,42 +310,14 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch1-s-initial-pairs',
         title: 'Âm đầu hay lẫn (zh/z · ch/c · sh/s · b/p)',
         teachesConcepts: ['zh-z', 'ch-c', 'sh-s', 'b-p'],
-        body: 'Nghe human audio · chọn 1–4.',
-        conceptDeck: {
-          cards: [
-            {
-              id: 'ch1-s-pairs-c1',
-              titleVi: 'Không thuộc HSK — nhưng bắt buộc',
-              bodyVi: 'Ải zh/z · ch/c · sh/s · b/p là bẫy người Việt. Luyện ở đây trước khi vào chương.',
-            },
-            {
-              id: 'ch1-s-pairs-c2',
-              titleVi: 'Cách luyện',
-              bodyVi: 'Nghe mẫu (loa), chọn đúng pinyin + chữ bằng phím 1–4. Lặp đến khi tự tin.',
-            },
-          ],
-        },
+        body: 'Zh/z · ch/c · sh/s · b/p là bẫy người Việt (không thuộc HSK nhưng bắt buộc). Nghe mẫu (loa), chọn đúng bằng phím 1–4 — không trừ HP.',
         minimalPairDrills: ch1InitialPairDrills,
       },
       {
         id: 'ch1-s-radicals',
         title: '20 bộ thủ đầu (nhận diện)',
         teachesConcepts: ['radicals-20', 'visual-glyphs'],
-        body: '1 bộ / thẻ · quick-check mỗi 5 bộ.',
-        conceptDeck: {
-          cards: [
-            {
-              id: 'ch1-s-rad-c1',
-              titleVi: 'Học bộ như flashcard',
-              bodyVi: 'Nghe · xem StrokeOrder · Hán-Việt · gợi ý nhớ · ví dụ.',
-            },
-            {
-              id: 'ch1-s-rad-c2',
-              titleVi: 'Kiểm tra nhanh',
-              bodyVi: 'Sau mỗi nhóm 5 bộ, chọn đúng chữ bằng phím 1–4.',
-            },
-          ],
-        },
+        body: 'Lật từng bộ — một màn hình, một bộ đếm.',
         radicalDeck: ch1RadicalDeck20,
       },
       {
@@ -577,20 +551,12 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch2-s4',
         title: 'Ôn 10 bộ thủ cơ bản',
         teachesConcepts: ['radicals-20', 'radicals-intro', 'visual-glyphs', 'cloze-typing', 'syntax-hunt', 'hsk-pinyin-ready'],
-        body: 'Ôn 10 bộ — thẻ + quiz.',
-        conceptDeck: {
-          cards: [
-            {
-              id: 'ch2-s4-c1',
-              titleVi: 'Giống chương 1',
-              bodyVi: 'Một bộ mỗi thẻ: nghe, nét, Hán-Việt, quick-check.',
-            },
-          ],
-        },
+        body: 'Cùng kiểu flashcard chương 1 — 10 bộ đầu.',
         radicalDeck: {
           ...ch1RadicalDeck20,
           id: 'ch2-radicals-10',
           title: '10 bộ thủ — ôn',
+          introHintVi: ch1RadicalDeck20.introHintVi,
           cards: ch1RadicalDeck20.cards.slice(0, 10),
           cardsPerQuiz: 5,
         },

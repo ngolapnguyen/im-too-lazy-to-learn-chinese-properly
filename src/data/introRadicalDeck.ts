@@ -3,6 +3,8 @@ import type { LessonRadicalDeck } from './lessons'
 export const ch1RadicalDeck20: LessonRadicalDeck = {
   id: 'ch1-radicals-20',
   title: '20 bộ thủ — nhận mặt',
+  introHintVi:
+    'Học bộ như flashcard: nghe · StrokeOrder · Hán–Việt · gợi ý nhớ · ví dụ. Sau mỗi 5 bộ: quick-check phím 1–4.',
   cardsPerQuiz: 5,
   cards: [
     {

@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
+import { KEY_LAYER_PRIORITY } from '../../lib/keymap/router'
+import { useKeyLayer } from '../../lib/keymap/useKeyLayer'
 import { toneChartExamples } from '../../data/toneExamples'
 import { ToneChart as ToneChartSvg } from '../pixel/ToneChart'
 
@@ -20,14 +22,15 @@ export function ToneChart({
   const onToneKeyRef = useRef(onToneKey)
   onToneKeyRef.current = onToneKey
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const n = Number(e.key)
-      if (n >= 1 && n <= 5) onToneKeyRef.current?.(n)
+  useKeyLayer('lesson.tone-chart', KEY_LAYER_PRIORITY.toneChart, (e) => {
+    const n = Number(e.key)
+    if (n >= 1 && n <= 5) {
+      e.preventDefault()
+      onToneKeyRef.current?.(n)
+      return true
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    return false
+  })
 
   return (
     <div className="tone-chart-panel stack" data-testid="tone-chart-panel" style={{ gap: '.9rem' }}>

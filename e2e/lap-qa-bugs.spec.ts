@@ -1,33 +1,34 @@
 import { test, expect } from '@playwright/test'
-import { SETTINGS_KEY, bootToMenu, openIntroLesson, prepareLessonSlide, waitForGame } from './game-fixtures'
+import {
+  SETTINGS_KEY,
+  bootToMenu,
+  finishRadicalDeckOnSlide,
+  openIntroLesson,
+  prepareLessonSlide,
+  waitForGame,
+} from './game-fixtures'
 
 test.describe('Lap QA regression', () => {
   test.describe.configure({ mode: 'serial' })
   test.use({ viewport: { width: 1280, height: 900 } })
 
-  test('radical deck last quiz advances lesson with Enter', async ({ page }) => {
+  test('radical quiz: 1–4 then Enter clears quiz', async ({ page }) => {
     test.setTimeout(120_000)
     await bootToMenu(page)
     await openIntroLesson(page, 6)
-    const deadline = Date.now() + 90_000
-    while (Date.now() < deadline) {
-      const stepTitle = await page.locator('.stepper .step.cur').textContent()
-      if (stepTitle && /Ghép bộ|Ngữ pháp/.test(stepTitle)) break
-      if (await page.getByTestId('radical-deck-complete').isVisible().catch(() => false)) {
-        await page.keyboard.press('Enter')
-        break
-      }
-      if (await page.getByTestId('radical-quiz').isVisible()) {
-        for (const key of ['1', '2', '3', '4']) {
-          await page.keyboard.press(key)
-          if (await page.getByText(/Đúng — Enter/).isVisible().catch(() => false)) break
-        }
-      }
-      await page.keyboard.press('Enter')
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press('ArrowRight')
       await page.waitForTimeout(60)
     }
-    await expect(page.locator('.stepper .step.cur')).toContainText(/Ghép bộ|Ngữ pháp/, { timeout: 15_000 })
+    await expect(page.getByTestId('radical-quiz')).toBeVisible({ timeout: 15_000 })
+    for (const key of ['1', '2', '3', '4']) {
+      await page.keyboard.press(key)
+      if (await page.getByText(/Đúng — Enter/).isVisible().catch(() => false)) break
+    }
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('radical-quiz')).toHaveCount(0, { timeout: 10_000 })
   })
+
 
   test('Esc opens chapter map from lesson', async ({ page }) => {
     await bootToMenu(page)

@@ -106,19 +106,30 @@ export async function prepareLessonSlide(page: Page, slideIndex: number, chapter
 
 /** Finish radical deck on current slide (assumes slide with radicalDeck). */
 export async function finishRadicalDeckOnSlide(page: Page) {
-  const deadline = Date.now() + 120_000
+  const deadline = Date.now() + 180_000
   while (Date.now() < deadline) {
     const stepTitle = await page.locator('.stepper .step.cur').textContent()
     if (stepTitle && !/bộ thủ|thủ đầu/i.test(stepTitle)) return
     if (await page.getByTestId('radical-deck-complete').isVisible().catch(() => false)) return
+    if (stepTitle && !/bộ thủ|thủ đầu/i.test(stepTitle)) return
     if (await page.getByTestId('radical-quiz').isVisible()) {
       for (const key of ['1', '2', '3', '4']) {
         await page.keyboard.press(key)
+        await page.waitForTimeout(80)
         if (await page.getByText(/Đúng — Enter/).isVisible().catch(() => false)) break
       }
+      await page.keyboard.press('Enter')
+      await page.waitForTimeout(100)
+      continue
     }
+    if (await page.getByTestId('radical-card').isVisible().catch(() => false)) {
+      await page.keyboard.press('ArrowRight')
+      await page.waitForTimeout(100)
+      continue
+    }
+    if (await page.getByTestId('radical-deck-complete').isVisible().catch(() => false)) return
     await page.keyboard.press('Enter')
-    await page.waitForTimeout(50)
+    await page.waitForTimeout(100)
   }
 }
 

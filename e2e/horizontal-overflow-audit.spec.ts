@@ -88,9 +88,6 @@ for (const width of WIDTHS) {
     test(`all ch1 lesson slides`, async ({ page }) => {
       for (let slide = 0; slide < 9; slide++) {
         await prepareLessonSlide(page, slide)
-        if (slide === 6) {
-          await finishRadicalDeckOnSlide(page)
-        }
         await assertLayout(page)
       }
     })

@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
+import { hintLinesForContext } from '../lib/keymap/catalog'
 import { DsButton } from '../ds/Button'
 import { isChapterUnlocked } from '../lib/chapterFlow'
 import { SceneBackdrop } from '../art/SceneBackdrop'
@@ -72,41 +75,52 @@ export function ChapterSelectScreen() {
     startChapterAt(node.nodeIndex ?? 0)
   }
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  useKeyLayer(
+    'chapter-select',
+    KEY_LAYER_PRIORITY.chapterSelect,
+    (e) => {
       if (e.key >= '1' && e.key <= '5') {
         e.preventDefault()
         sfxMenuMove()
         setMapFocus(Number(e.key) - 1)
-        return
+        return true
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(1)
+        return true
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(-1)
+        return true
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
         setMapFocus((f) => Math.max(0, f - 1))
+        return true
       }
       if (e.key === 'ArrowRight') {
         e.preventDefault()
         setMapFocus((f) => Math.min(mapNodes.length - 1, f + 1))
+        return true
       }
-      if (e.key === 'Escape') setScreen('menu')
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setScreen('menu')
+        return true
+      }
       if (e.key === 'Enter' && focusedNode?.unlocked !== false) {
         e.preventDefault()
         runMapAction(focusedNode!)
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuIndex, menuDown, chapters, setScreen, mapNodes, focusedNode])
+      return false
+    },
+    true,
+  )
 
   if (!ch) return null
 
@@ -285,7 +299,7 @@ export function ChapterSelectScreen() {
                   {reviewCount} thẻ đến hạn · ~{Math.max(1, Math.ceil(reviewCount / 2))} phút
                 </div>
               </div>
-              <kbd className="key wide">R</kbd>
+              <kbd className="key wide">Y</kbd>
             </section>
           </aside>
         </div>
@@ -293,16 +307,10 @@ export function ChapterSelectScreen() {
 
       <footer className="dock">
         <div className="wrap wide dock-in">
-          <div className="hints">
-            <span>
-              <kbd className="key inline">1–5</kbd>chọn mốc
-            </span>
-            <span>
-              <kbd className="key inline">Enter</kbd>vào
-            </span>
-            <span>
-              <kbd className="key inline">Esc</kbd>menu
-            </span>
+          <div className="hints" data-testid="chapter-select-dock-hints">
+            {hintLinesForContext('chapter-select').map((line) => (
+              <span key={line}>{line.split('—')[0]?.trim()}</span>
+            ))}
           </div>
           <div style={{ flex: 1 }} />
           <DsButton variant="ghost" onClick={() => enterLesson(ch.id)}>

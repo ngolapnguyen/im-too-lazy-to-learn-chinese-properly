@@ -33,11 +33,11 @@ test.describe('playtest sweep', () => {
   })
 
   test('menu → settings → menu', async ({ page }) => {
-    await page.getByText('Cài đặt').waitFor({ timeout: 20_000 })
-    await page.getByText('Cài đặt').click()
+    await page.getByRole('button', { name: /Cài đặt/ }).waitFor({ timeout: 20_000 })
+    await page.keyboard.press('s')
     await expect(page.getByText(/Âm thanh/i)).toBeVisible()
     await page.getByRole('button', { name: /Quay lại|Xong/i }).first().click()
-    await expect(page.getByText('Review hôm nay')).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Menu chính' })).toBeVisible()
   })
 
   test('chapter select loads map', async ({ page }) => {

@@ -88,10 +88,10 @@ export function AudioMinimalPairNode({
             audioUrl={node.prompt.audioUrl}
             label={node.prompt.pinyin}
           />
-          <DsButton variant="secondary" onClick={() => void replay(false)} keyHint="R">
+          <DsButton variant="secondary" onClick={() => void replay(false)} keyHint="Space">
             Nghe lại
           </DsButton>
-          <DsButton variant="ghost" onClick={() => void replay(true)} keyHint="Shift+R">
+          <DsButton variant="ghost" onClick={() => void replay(true)} keyHint="Shift+Space">
             Nghe chậm
           </DsButton>
         </div>

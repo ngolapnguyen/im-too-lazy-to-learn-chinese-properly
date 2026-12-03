@@ -113,7 +113,7 @@ for (const width of WIDTHS) {
       await assertNoHorizontalOverflow(page)
       await shot(page, `menu-fresh-${width}.png`)
 
-      await page.getByText('Cài đặt').click()
+      await page.keyboard.press('s')
       await expect(page.getByText(/Âm thanh|audio/i).first()).toBeVisible()
       await assertNoHorizontalOverflow(page)
       await shot(page, `settings-fresh-${width}.png`)

@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
+import { hintLinesForContext } from '../lib/keymap/catalog'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { MenuIcon } from '../ds/MenuIcons'
@@ -6,7 +9,7 @@ import { sfxMenuMove } from '../lib/sfx'
 
 const ITEMS = [
   { icon: 'play', label: 'Tiếp tục', key: 'Esc', action: 'resume' as const },
-  { icon: 'redo', label: 'Chơi lại node này', key: 'R', action: 'reset' as const },
+  { icon: 'redo', label: 'Chơi lại node này', key: 'N', action: 'reset' as const },
   { icon: 'gear', label: 'Cài đặt', key: 'S', action: 'settings' as const },
   { icon: 'map', label: 'Về bản đồ', key: 'M', action: 'map' as const },
 ]
@@ -24,58 +27,71 @@ export function PauseOverlay() {
     if (paused) setMenuIndex(0)
   }, [paused])
 
-  useEffect(() => {
-    if (!paused) return
-    const run = (action: (typeof ITEMS)[number]['action']) => {
-      if (action === 'resume') resumeFromPause()
-      if (action === 'reset') {
-        resetCurrentNode()
-        resumeFromPause()
-      }
-      if (action === 'settings') {
-        closePause()
-        setScreen('settings')
-      }
-      if (action === 'map') {
-        closePause()
-        setScreen('chapter-select')
-      }
+  const runAction = (action: (typeof ITEMS)[number]['action']) => {
+    if (action === 'resume') resumeFromPause()
+    if (action === 'reset') {
+      resetCurrentNode()
+      resumeFromPause()
     }
+    if (action === 'settings') {
+      closePause()
+      setScreen('settings')
+    }
+    if (action === 'map') {
+      closePause()
+      setScreen('chapter-select')
+    }
+  }
 
-    const onKey = (e: KeyboardEvent) => {
+  useKeyLayer(
+    'playing.paused',
+    KEY_LAYER_PRIORITY.playingPaused,
+    (e) => {
+      if (!paused) return false
       if (e.key === 'ArrowDown') {
         e.preventDefault()
         sfxMenuMove()
         setMenuIndex((i) => Math.min(ITEMS.length - 1, i + 1))
+        return true
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault()
         sfxMenuMove()
         setMenuIndex((i) => Math.max(0, i - 1))
+        return true
       }
       if (e.key === 'Enter') {
         e.preventDefault()
-        run(ITEMS[menuIndex]!.action)
+        runAction(ITEMS[menuIndex]!.action)
+        return true
       }
       if (e.key === 'm' || e.key === 'M') {
         e.preventDefault()
         closePause()
         setScreen('chapter-select')
+        return true
       }
       if (e.key === 's' || e.key === 'S') {
         e.preventDefault()
         closePause()
         setScreen('settings')
+        return true
       }
-      if (e.key === 'r' || e.key === 'R') {
+      if (e.key === 'n' || e.key === 'N') {
         e.preventDefault()
         resetCurrentNode()
         resumeFromPause()
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [paused, closePause, setScreen, menuIndex, resumeFromPause, resetCurrentNode])
+      if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+        e.preventDefault()
+        resumeFromPause()
+        return true
+      }
+      return false
+    },
+    paused,
+  )
 
   if (!paused) return null
 
@@ -129,19 +145,11 @@ export function PauseOverlay() {
         </div>
         <div className="dock" style={{ position: 'static' }}>
           <div className="dock-in" style={{ padding: '0.5rem 1.5rem' }}>
-            <div className="hints">
-              <span>
-                <kbd className="key inline">↑ ↓</kbd>chọn
-              </span>
-              <span>
-                <kbd className="key inline">Enter</kbd>xác nhận
-              </span>
-              <span>
-                <kbd className="key inline">Esc</kbd>tiếp tục
-              </span>
-              <span>
-                <kbd className="key inline">← →</kbd>xem lại câu (ngoài menu tạm dừng)
-              </span>
+            <div className="hints" data-testid="pause-dock-hints">
+              {hintLinesForContext('playing.paused').map((line) => (
+                <span key={line}>{line.split('—')[0]?.trim()}</span>
+              ))}
+              <span className="faint">← → chỉ khi xem lại câu (không tạm dừng)</span>
             </div>
           </div>
         </div>

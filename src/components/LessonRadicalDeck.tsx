@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import type { LessonRadicalDeck, LessonRadicalQuiz } from '../data/lessons'
 import { StrokeOrder } from './StrokeOrder'
 import { SpeakerButton } from '../ds/SpeakerButton'
@@ -32,9 +34,11 @@ function buildQuizzes(deck: LessonRadicalDeck): LessonRadicalQuiz[] {
 
 export function LessonRadicalDeck({
   deck,
+  slideTitle,
   onComplete,
 }: {
   deck: LessonRadicalDeck
+  slideTitle?: string
   onComplete: () => void
 }) {
   const keyStyle = useSettingsStore((s) => s.keyStyle)
@@ -113,31 +117,53 @@ export function LessonRadicalDeck({
     }
   }
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (finished) return
+  useKeyLayer(
+    'lesson.radical-deck',
+    KEY_LAYER_PRIORITY.radicalDeck,
+    (e) => {
+      if (finished) return false
       if (inQuiz && !quizPassed && ['1', '2', '3', '4'].includes(e.key)) {
         e.preventDefault()
         pickQuiz(e.key)
-        return
+        return true
       }
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
         e.preventDefault()
         goNext()
+        return true
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
         goBack()
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [finished, goNext, inQuiz, quizPassed, quiz])
+      return false
+    },
+    !finished,
+  )
+
+  const deckShell = (children: ReactNode) => (
+    <div className="panel stack" data-testid="lesson-radical-deck" style={{ gap: '1rem' }}>
+      <DeckHeader
+        chip={slideTitle ?? deck.title}
+        introHintVi={deck.introHintVi}
+        counter={inQuiz ? `Quiz ${quizIdx! + 1}/${quizzes.length}` : `Bộ ${cardIdx + 1}/${deck.cards.length}`}
+        navHint={inQuiz ? '1–4 chọn · Enter xác nhận' : '← → bộ · Enter tiếp'}
+      />
+      {children}
+    </div>
+  )
 
   if (finished) {
     return (
-      <div className="panel stack" data-testid="radical-deck-complete" style={{ gap: '0.75rem' }}>
-        <p className="t-body" style={{ color: 'var(--jade)' }}>
+      <div className="panel stack" data-testid="lesson-radical-deck" style={{ gap: '0.75rem' }}>
+        <DeckHeader
+          chip={slideTitle ?? deck.title}
+          introHintVi={deck.introHintVi}
+          counter={`Hoàn tất ${deck.cards.length}/${deck.cards.length}`}
+          navHint="Enter hoặc Tiếp (dock)"
+        />
+        <p className="t-body" style={{ color: 'var(--jade)' }} data-testid="radical-deck-complete">
           Xong {deck.cards.length} bộ thủ · Enter hoặc nút Tiếp để sang phần kế.
         </p>
       </div>
@@ -145,12 +171,9 @@ export function LessonRadicalDeck({
   }
 
   if (inQuiz && quiz) {
-    return (
-      <div className="panel stack" style={{ gap: '1rem' }} data-testid="radical-quiz">
+    return deckShell(
+      <div data-testid="radical-quiz">
         <p className="t-h3">{quiz.promptVi}</p>
-        <p className="t-small faint">
-          Kiểm tra nhóm {quizIdx! + 1}/{quizzes.length} · phím 1–4
-        </p>
         <AnswerGrid variant="grid">
           {quiz.choices.map((c) => (
             <AnswerRow
@@ -180,20 +203,14 @@ export function LessonRadicalDeck({
             Đúng — Enter để tiếp tục.
           </p>
         ) : null}
-      </div>
+      </div>,
     )
   }
 
   if (!card) return null
 
-  return (
-    <div className="panel stack" style={{ gap: '1.25rem' }} data-testid="radical-card">
-      <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-        <span className="chip gold">
-          Bộ {cardIdx + 1}/{deck.cards.length}
-        </span>
-        <span className="t-small muted">← → hoặc Enter</span>
-      </div>
+  return deckShell(
+    <div className="stack" style={{ gap: '1.25rem' }} data-testid="radical-card">
       <div className="row" style={{ gap: '1.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <div
           className="hanzi t-hanzi-xl"
@@ -244,6 +261,36 @@ export function LessonRadicalDeck({
           ))}
         </div>
       </div>
+    </div>,
+  )
+}
+
+function DeckHeader({
+  chip,
+  introHintVi,
+  counter,
+  navHint,
+}: {
+  chip: string
+  introHintVi?: string
+  counter: string
+  navHint: string
+}) {
+  return (
+    <div className="stack" style={{ gap: '0.35rem' }}>
+      <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <span className="chip sky">{chip}</span>
+        <span className="t-small muted" data-testid="slide-deck-nav-hint">
+          <span data-testid="slide-deck-counter">{counter}</span>
+          {' · '}
+          {navHint}
+        </span>
+      </div>
+      {introHintVi ? (
+        <p className="t-small faint" style={{ margin: 0, maxWidth: '42rem' }}>
+          {introHintVi}
+        </p>
+      ) : null}
     </div>
   )
 }

@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
+import { hintLinesForContext } from '../lib/keymap/catalog'
+import { KeymapHelpPanel } from '../components/KeymapHelpPanel'
 import { tutorialSlides } from '../data/lessons'
 import { defaultFirstChapterId } from '../lib/freshStart'
 import { useGameStore } from '../store/gameStore'
@@ -10,36 +14,49 @@ import { PixelArt } from '../art/pixel/PixelArt'
 
 export function TutorialScreen() {
   const [idx, setIdx] = useState(0)
-  const setScreen = useGameStore((s) => s.setScreen)
   const completeTutorial = useSettingsStore((s) => s.completeTutorial)
   const slide = tutorialSlides[idx]!
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' || e.key === 'Enter') {
+  const goNext = () => {
+    if (idx < tutorialSlides.length - 1) {
+      sfxMenuMove()
+      setIdx((i) => i + 1)
+    } else {
+      completeTutorial()
+      useGameStore.getState().enterLesson(defaultFirstChapterId())
+    }
+  }
+
+  useKeyLayer(
+    'tutorial',
+    KEY_LAYER_PRIORITY.tutorial,
+    (e) => {
+      if (e.key === 'ArrowRight' || e.key === ']' || e.key === 'PageDown') {
         e.preventDefault()
-        if (idx < tutorialSlides.length - 1) {
-          sfxMenuMove()
-          setIdx((i) => i + 1)
-        } else {
-          completeTutorial()
-          const ch = defaultFirstChapterId()
-          useGameStore.getState().enterLesson(ch)
-        }
+        goNext()
+        return true
       }
-      if (e.key === 'ArrowLeft') {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        goNext()
+        return true
+      }
+      if (e.key === 'ArrowLeft' || e.key === '[' || e.key === 'PageUp') {
         e.preventDefault()
         sfxMenuMove()
         setIdx((i) => Math.max(0, i - 1))
+        return true
       }
       if (e.key === 'Escape') {
+        e.preventDefault()
         completeTutorial()
         useGameStore.getState().enterLesson(defaultFirstChapterId())
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [idx, setScreen, completeTutorial])
+      return false
+    },
+    true,
+  )
 
   return (
     <div className="screen">
@@ -74,17 +91,14 @@ export function TutorialScreen() {
           ) : null}
         </section>
 
-        <div className="hints">
-          <span>
-            <kbd className="key inline">Enter</kbd>tiếp
-          </span>
-          <span>
-            <kbd className="key inline">←</kbd>lùi
-          </span>
-          <span>
-            <kbd className="key inline">Esc</kbd>bỏ qua
-          </span>
+        <div className="hints" data-testid="tutorial-dock-hints">
+          {hintLinesForContext('tutorial').map((line) => (
+            <span key={line}>{line}</span>
+          ))}
         </div>
+        {idx >= tutorialSlides.length - 1 ? (
+          <KeymapHelpPanel />
+        ) : null}
       </main>
 
       <footer className="dock">

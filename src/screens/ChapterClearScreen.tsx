@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import { useGameStore } from '../store/gameStore'
 import { AppChrome } from '../components/layout/AppChrome'
 import { PixelButton } from '../components/ui/PixelButton'
@@ -9,14 +10,24 @@ export function ChapterClearScreen() {
   const chapters = useGameStore((s) => s.chapters)
   const ch = chapters.find((c) => c.id === selectedChapterId)
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') setScreen('chapter-select')
-      if (e.key === 'Escape') setScreen('menu')
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [setScreen])
+  useKeyLayer(
+    'chapter-clear',
+    KEY_LAYER_PRIORITY.chapterClear,
+    (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        setScreen('chapter-select')
+        return true
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setScreen('menu')
+        return true
+      }
+      return false
+    },
+    true,
+  )
 
   return (
     <div className="min-h-full flex flex-col game-bg">

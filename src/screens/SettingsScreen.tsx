@@ -1,4 +1,6 @@
-import { useEffect } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
+import { KeymapHelpPanel } from '../components/KeymapHelpPanel'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import type { DifficultyPreset, FontSize, KeyStyle } from '../types/settings'
@@ -19,16 +21,24 @@ export function SettingsScreen() {
   const patch = useSettingsStore((s) => s.patch)
   const setDifficulty = useSettingsStore((s) => s.setDifficulty)
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  useKeyLayer(
+    'settings',
+    KEY_LAYER_PRIORITY.settings,
+    (e) => {
       if (e.key === 'Escape') {
         e.preventDefault()
         setScreen('menu')
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [setScreen])
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        setScreen('menu')
+        return true
+      }
+      return false
+    },
+    true,
+  )
 
   const toggle = (key: keyof typeof settings, next?: boolean) => {
     const cur = settings[key]
@@ -43,7 +53,7 @@ export function SettingsScreen() {
         </div>
       </header>
 
-      <main className="wrap wide stack" style={{ flex: 1, padding: '1.25rem 1.5rem 5rem' }}>
+      <main className="wrap wide stack" style={{ flex: 1, padding: '1.25rem 1.5rem 5rem', overflowX: 'hidden', maxWidth: '100%' }}>
         <section className="stack">
           <h2 className="t-h2 px">Độ khó</h2>
           <div className="row" style={{ flexWrap: 'wrap' }}>
@@ -146,6 +156,11 @@ export function SettingsScreen() {
           <p className="t-small faint">
             Bản CV điển từ dùng giấy phép ShareAlike — nếu bạn phát hành lại nội dung từ điển, cần ghi nguồn tương ứng.
           </p>
+        </section>
+
+        <section className="stack">
+          <h2 className="t-h2 px">Bảng phím</h2>
+          <KeymapHelpPanel />
         </section>
       </main>
 

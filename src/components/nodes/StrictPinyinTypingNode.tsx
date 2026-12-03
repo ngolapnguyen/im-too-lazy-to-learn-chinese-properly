@@ -162,7 +162,7 @@ export function StrictPinyinTypingNode({
       ) : null}
 
       <p className="t-small faint">
-        <span className="mono">v</span> → ü · [R] nghe lại
+        <span className="mono">v</span> → ü · [Space] nghe lại
       </p>
     </div>
   )

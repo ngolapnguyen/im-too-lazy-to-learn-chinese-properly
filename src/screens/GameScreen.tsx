@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
+import { hintLinesForContext } from '../lib/keymap/catalog'
 import { useGameStore } from '../store/gameStore'
 import { NodeRenderer } from '../components/NodeRenderer'
 import { ExplanationPanel } from '../components/ExplanationPanel'
@@ -37,9 +40,6 @@ export function GameScreen() {
   const isBoss = useGameStore((s) => s.isBossPhase())
   const lastMessage = useGameStore((s) => s.lastMessage)
   const openPause = useGameStore((s) => s.openPause)
-  const resumeFromPause = useGameStore((s) => s.resumeFromPause)
-  const resetCurrentNode = useGameStore((s) => s.resetCurrentNode)
-  const setScreen = useGameStore((s) => s.setScreen)
   const reviewing = useGameStore((s) => s.reviewing)
   const viewNodeIndex = useGameStore((s) => s.viewNodeIndex)
   const nodeAttempts = useGameStore((s) => s.nodeAttempts)
@@ -99,71 +99,30 @@ export function GameScreen() {
     onExpire,
   )
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (paused) {
-        if (e.key === 'm' || e.key === 'M') {
-          e.preventDefault()
-          useGameStore.getState().closePause()
-          setScreen('chapter-select')
-        }
-        if (e.key === 's' || e.key === 'S') {
-          e.preventDefault()
-          useGameStore.getState().closePause()
-          setScreen('settings')
-        }
-        if (e.key === 'Enter') {
-          e.preventDefault()
-          resumeFromPause()
-        }
-        if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
-          e.preventDefault()
-          resumeFromPause()
-        }
-        return
-      }
+  useKeyLayer(
+    'playing.review',
+    KEY_LAYER_PRIORITY.playingReview,
+    (e) => {
+      if (paused) return false
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        e.stopPropagation()
         useGameStore.getState().goReviewBack()
-        return
+        return true
       }
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight' && viewNodeIndex !== null) {
         e.preventDefault()
-        e.stopPropagation()
         useGameStore.getState().goReviewForward()
-        return
+        return true
       }
-      if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+      if (e.key === 'Escape' && isReviewing) {
         e.preventDefault()
-        if (isReviewing) {
-          useGameStore.getState().exitReview()
-          return
-        }
-        openPause()
-        return
+        useGameStore.getState().exitReview()
+        return true
       }
-      if (e.shiftKey && e.key === 'Escape') {
-        e.preventDefault()
-        resetCurrentNode()
-      }
-      if (e.key === 'Enter' && nodeResolved) {
-        e.preventDefault()
-        advanceNode()
-      }
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  }, [
-    paused,
-    nodeResolved,
-    advanceNode,
-    openPause,
-    resumeFromPause,
-    resetCurrentNode,
-    setScreen,
-    isReviewing,
-  ])
+      return false
+    },
+    !paused,
+  )
 
   if (!displayNode || !ch) {
     return (
@@ -244,8 +203,12 @@ export function GameScreen() {
         title={nodeResolved && lastMessage ? lastMessage.replace(/\s*\[.*$/g, '') : undefined}
         detail={
           nodeResolved
-            ? `R nghe · Tab giải · Enter tiếp · ← →`
-            : `← → xem lại`
+            ? hintLinesForContext('playing.quiz')
+                .filter((l) => /Space|Enter|Tab|←/.test(l))
+                .join(' · ')
+            : isReviewing
+              ? hintLinesForContext('playing.review').join(' · ')
+              : undefined
         }
         primaryAction={
           nodeResolved ? { label: 'Tiếp tục', onClick: () => advanceNode(), keyHint: 'Enter' } : undefined

@@ -8,6 +8,9 @@ test.describe('interactive radical deck @1280', () => {
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
     await prepareLessonSlide(page, 6)
     await expect(page.locator('.stepper .step.cur')).toContainText(/bộ thủ|thủ đầu/i)
+    await expect(page.getByTestId('lesson-concept-deck')).toHaveCount(0)
+    await expect(page.getByTestId('lesson-radical-deck')).toBeVisible()
+    await expect(page.getByTestId('slide-deck-counter')).toContainText('Bộ 1/20')
     await expect(page.getByTestId('radical-card')).toBeVisible()
     await expect(page.getByTestId('radical-card').locator('.t-hanzi-xl')).toContainText('人')
     await page.screenshot({

@@ -25,7 +25,8 @@ test('HSK1 lesson slide shows Hán-Việt panel', async ({ page }) => {
     })
   }, chapterId)
   for (let i = 0; i < 4; i++) {
-    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press(']')
+    await page.waitForTimeout(80)
   }
   const panel = page.getByTestId('hsk-lexicon-panel')
   await expect(panel).toBeVisible({ timeout: 8000 })

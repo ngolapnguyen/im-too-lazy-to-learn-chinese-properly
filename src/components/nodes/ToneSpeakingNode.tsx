@@ -248,7 +248,7 @@ export function ToneSpeakingNode({
       ) : null}
 
       <div className="row hide-mob">
-        <DsButton variant="ghost" onClick={() => void replay()} keyHint="R">
+        <DsButton variant="ghost" onClick={() => void replay()} keyHint="Space">
           Nghe mẫu
         </DsButton>
       </div>

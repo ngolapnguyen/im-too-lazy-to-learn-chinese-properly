@@ -5,7 +5,7 @@ const PLAYER_SAVE_KEY = 'hvn-player-save-v3'
 test.describe('Review hôm nay', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('menu shows due count and R starts session', async ({ page }) => {
+  test('menu shows due count and Y starts session', async ({ page }) => {
     test.setTimeout(90_000)
     await page.goto('/')
     await page.waitForFunction(
@@ -31,7 +31,7 @@ test.describe('Review hôm nay', () => {
       () => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined',
       { timeout: 60_000 },
     )
-    await page.getByText('Review hôm nay').waitFor({ timeout: 20_000 })
+    await page.getByRole('button', { name: /Review hôm nay/i }).waitFor({ timeout: 20_000 })
     await expect(page.getByText(/thẻ đến hạn/)).toBeVisible()
     await expect(page.getByText(/thẻ đến hạn/)).toContainText(/\d+/)
   })

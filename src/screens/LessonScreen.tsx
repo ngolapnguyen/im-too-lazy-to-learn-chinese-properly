@@ -23,6 +23,9 @@ import { shouldShowLegacyVocabRow, shouldShowSlideLexiconPanel } from '../lib/le
 import { hydrateLessonDrills } from '../lib/lessonDrills'
 import { LessonUnavailableFallback } from '../components/LessonUnavailableFallback'
 import { isDeferredHskChapterId } from '../lib/saveRepair'
+import { hintLinesForContext } from '../lib/keymap/catalog'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 
 export function LessonScreen() {
   const chapterId = useGameStore((s) => s.selectedChapterId)
@@ -74,9 +77,20 @@ export function LessonScreen() {
     if (chapterId) markLessonSlideProgress(chapterId, idx)
   }, [chapterId, idx, markLessonSlideProgress])
 
-  useEffect(() => {
-    if (!slide) return
-    const onKey = (e: KeyboardEvent) => {
+  const conceptOk = !slide?.conceptDeck || slide?.radicalDeck || !slide || !!conceptDeckDone[slide.id]
+  const deckOk = !slide?.radicalDeck || !slide || radicalDeckDone[slide.radicalDeck.id]
+  const canAdvanceSlide =
+    slide &&
+    lesson &&
+    (!slide.warmup || warmupDone[slide.warmup.id]) &&
+    conceptOk &&
+    deckOk
+
+  useKeyLayer(
+    'lesson.slide',
+    KEY_LAYER_PRIORITY.lessonSlide,
+    (e) => {
+      if (!slide || !lesson) return false
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       if (slide.warmup && !warmupDone[slide.warmup.id]) {
         const keys = slide.warmup.acceptKeys.map((k) => k.toLowerCase())
@@ -84,38 +98,46 @@ export function LessonScreen() {
           e.preventDefault()
           sfxSuccess()
           setWarmupDone((w) => ({ ...w, [slide.warmup!.id]: true }))
+          return true
         }
-        return
+        return false
       }
-      const conceptOk = !slide.conceptDeck || !!conceptDeckDone[slide.id]
-      const deckOk = !slide.radicalDeck || radicalDeckDone[slide.radicalDeck.id]
-      const canAdvance =
-        (!slide.warmup || warmupDone[slide.warmup.id]) && conceptOk && deckOk
       if (e.key === 'Escape') {
         e.preventDefault()
         setScreen('chapter-select')
-        return
+        return true
       }
-      if (slide.radicalDeck && !deckOk && e.key !== 'Escape') return
-      if (e.key === 'Enter' || e.key === 'ArrowRight') {
+      if (e.key === '[' || e.key === 'PageUp') {
         e.preventDefault()
-        if (!lesson || !canAdvance) return
+        sfxMenuMove()
+        setIdx((i) => Math.max(0, i - 1))
+        return true
+      }
+      if (e.key === ']' || e.key === 'PageDown') {
+        e.preventDefault()
+        if (!canAdvanceSlide) return true
         if (idx < lesson.slides.length - 1) {
           sfxMenuMove()
           setIdx((i) => i + 1)
         } else {
           finishLessonAndStart()
         }
+        return true
       }
-      if (e.key === 'ArrowLeft') {
+      if (e.key === 'Enter' && canAdvanceSlide) {
         e.preventDefault()
-        sfxMenuMove()
-        setIdx((i) => Math.max(0, i - 1))
+        if (idx < lesson.slides.length - 1) {
+          sfxMenuMove()
+          setIdx((i) => i + 1)
+        } else {
+          finishLessonAndStart()
+        }
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [slide, idx, lesson, finishLessonAndStart, setScreen, warmupDone, radicalDeckDone, conceptDeckDone])
+      return false
+    },
+    Boolean(slide && lesson),
+  )
 
   if (!chapterId) {
     return <LessonUnavailableFallback chapterId={null} reason="missing-lesson" />
@@ -205,7 +227,7 @@ export function LessonScreen() {
 
             {slide.grammarReveal ? <LessonGrammarCard grammar={slide.grammarReveal} /> : null}
 
-            {slide.conceptDeck ? (
+            {slide.conceptDeck && !slide.radicalDeck ? (
               <LessonConceptDeck
                 cards={slide.conceptDeck.cards}
                 title={slide.title}
@@ -298,9 +320,9 @@ export function LessonScreen() {
             ) : null}
 
             {slide.radicalDeck ? (
-              <section className="panel flat">
                 <LessonRadicalDeck
                   deck={slide.radicalDeck}
+                  slideTitle={slide.title}
                   onComplete={() => {
                     const deckId = slide.radicalDeck!.id
                     setRadicalDeckDone((r) => ({ ...r, [deckId]: true }))
@@ -310,7 +332,6 @@ export function LessonScreen() {
                     }
                   }}
                 />
-              </section>
             ) : null}
 
             {pairDrills?.length ? (
@@ -404,20 +425,10 @@ export function LessonScreen() {
 
       <footer className="dock">
         <div className="wrap wide dock-in">
-          <div className="hints">
-            <span>
-              <kbd className="key inline">←</kbd>
-              <kbd className="key inline">→</kbd>trang
-            </span>
-            <span>
-              <kbd className="key inline">Enter</kbd>tiếp
-            </span>
-            <span>
-              <kbd className="key inline">V</kbd>giọng
-            </span>
-            <span>
-              <kbd className="key inline">Esc</kbd>bản đồ
-            </span>
+          <div className="hints" data-testid="lesson-dock-hints">
+            {hintLinesForContext('lesson.slide').map((line) => (
+              <span key={line}>{line.split('—')[0]?.trim()}</span>
+            ))}
           </div>
           <div style={{ flex: 1 }} />
           <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))}>
@@ -427,12 +438,12 @@ export function LessonScreen() {
             variant="primary"
             disabled={
               !!(slide.warmup && !warmupDone[slide.warmup.id]) ||
-              !!(slide.conceptDeck && !conceptDeckDone[slide.id]) ||
+              !!(slide.conceptDeck && !slide.radicalDeck && !conceptDeckDone[slide.id]) ||
               !!(slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id])
             }
             onClick={() => {
               if (slide.warmup && !warmupDone[slide.warmup.id]) return
-              if (slide.conceptDeck && !conceptDeckDone[slide.id]) return
+              if (slide.conceptDeck && !slide.radicalDeck && !conceptDeckDone[slide.id]) return
               if (slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id]) return
               if (idx < lesson.slides.length - 1) setIdx((i) => i + 1)
               else finishLessonAndStart()

@@ -92,21 +92,10 @@ export function TokenReorderNode({
     {
       onQuickPick: place,
       onConfirm: submit,
+      onBackspace: nodeResolved || paused ? undefined : pop,
     },
-    { answerLocked: nodeResolved || paused },
+    { answerLocked: nodeResolved || paused, layerId: 'playing.quiz.token-reorder' },
   )
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (nodeResolved || paused) return
-      if (e.key === 'Backspace') {
-        e.preventDefault()
-        pop()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [nodeResolved, paused, pop])
 
   if (!data) {
     return (

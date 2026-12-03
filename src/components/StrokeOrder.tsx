@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import { useSettingsStore } from '../store/settingsStore'
 import {
   HANZI_GRAPHICS_VIEWBOX,
@@ -77,44 +79,43 @@ export function StrokeOrder({
     return () => cancelAnimationFrame(animRef.current)
   }, [record, playing, activeIndex, n, speed, reducedMotion])
 
-  useEffect(() => {
-    if (!keyboardEnabled) return
-    const onKey = (e: KeyboardEvent) => {
-      if (!rootRef.current?.isConnected) return
+  useKeyLayer(
+    `lesson.stroke.${hanzi}`,
+    KEY_LAYER_PRIORITY.stroke,
+    (e) => {
+      if (!keyboardEnabled) return false
+      if (!rootRef.current?.isConnected) return false
       const rect = rootRef.current.getBoundingClientRect()
-      if (rect.height === 0) return
+      if (rect.height === 0) return false
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       if (key === 'r') {
         e.preventDefault()
-        e.stopPropagation()
         reset()
-        return
+        return true
       }
       if (key === ' ') {
         e.preventDefault()
-        e.stopPropagation()
         setPlaying((p) => !p)
-        return
+        return true
       }
       if (key === '.') {
         e.preventDefault()
-        e.stopPropagation()
         setPlaying(false)
         setStep((s) => Math.min(n, s + 1))
         setDash(0)
-        return
+        return true
       }
       if (key === ',') {
         e.preventDefault()
-        e.stopPropagation()
         setPlaying(false)
         setStep((s) => Math.max(0, s - 1))
         setDash(0)
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  }, [n, reset, keyboardEnabled])
+      return false
+    },
+    keyboardEnabled,
+  )
 
   if (!record) {
     return (

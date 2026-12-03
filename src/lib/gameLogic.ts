@@ -34,14 +34,12 @@ export function getEffectiveTimeLimitMs(
   return ms
 }
 
-export type PostAnswerKey = 'Enter' | 'Escape' | 'Tab' | 'r' | 'R'
+export type PostAnswerKey = 'Enter' | 'Escape' | 'Tab' | ' '
 
-const POST_ANSWER_KEYS = new Set(['Enter', 'Escape', 'Tab', 'r', 'R'])
+const POST_ANSWER_KEYS = new Set<string>(['Enter', 'Escape', 'Tab', ' '])
 
 export function isKeyAllowedWhenAnswerLocked(key: string, _mode: string): boolean {
-  if (POST_ANSWER_KEYS.has(key)) return true
-  if (key === ' ') return false
-  return false
+  return POST_ANSWER_KEYS.has(key)
 }
 
 export function isAnswerInputKey(key: string, mode: string): boolean {
@@ -53,7 +51,7 @@ export function isAnswerInputKey(key: string, mode: string): boolean {
 
 export function failMessageVi(kind: string): string {
   if (kind === 'timeout') {
-    return 'Hết giờ! [R] nghe đáp án · [Tab] giải thích · [Enter] tiếp'
+    return 'Hết giờ! [Space] nghe đáp án · [Tab] giải thích · [Enter] tiếp'
   }
-  return '[Enter] tiếp · [Tab] giải thích · [R] nghe lại'
+  return '[Enter] tiếp · [Tab] giải thích · [Space] nghe lại'
 }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import type { LessonVocabWord } from '../data/lessons'
 import { SpeakerButton } from '../ds/SpeakerButton'
 import { StrokeOrder } from './StrokeOrder'
@@ -12,14 +14,17 @@ export function LessonVocabDeck({ words, title }: { words: LessonVocabWord[]; ti
     setIdx(0)
   }, [words])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  useKeyLayer(
+    'lesson.vocab-deck',
+    KEY_LAYER_PRIORITY.vocabDeck,
+    (e) => {
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
         e.preventDefault()
         if (idx < words.length - 1) {
           sfxMenuMove()
           setIdx((i) => i + 1)
         }
+        return true
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
@@ -27,11 +32,12 @@ export function LessonVocabDeck({ words, title }: { words: LessonVocabWord[]; ti
           sfxMenuMove()
           setIdx((i) => i - 1)
         }
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [idx, words.length])
+      return false
+    },
+    true,
+  )
 
   if (!word) return null
 

@@ -1,4 +1,6 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import { useGameStore } from '../store/gameStore'
 import { SceneBackdrop } from '../art/SceneBackdrop'
 import { PixelStar } from '../art/pixel/PixelArt'
@@ -25,15 +27,24 @@ export function ChapterResultsScreen() {
   const accuracy = sessionAttempts > 0 ? Math.round((sessionSuccesses / sessionAttempts) * 100) : 100
   const uniqueMissed = useMemo(() => [...new Set(sessionMissed)].slice(0, 8), [sessionMissed])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') setScreen('chapter-select')
-      if (e.key === 'r' || e.key === 'R') startChapter()
-      if (e.key === 'Escape') setScreen('chapter-select')
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [setScreen, startChapter])
+  useKeyLayer(
+    'chapter-results',
+    KEY_LAYER_PRIORITY.chapterResults,
+    (e) => {
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        e.preventDefault()
+        setScreen('chapter-select')
+        return true
+      }
+      if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault()
+        startChapter()
+        return true
+      }
+      return false
+    },
+    true,
+  )
 
   return (
     <div className="screen pos-rel" style={{ overflow: 'hidden' }}>
@@ -141,7 +152,7 @@ export function ChapterResultsScreen() {
               <DsButton variant="primary" className="block lg" onClick={() => setScreen('chapter-select')} keyHint="Enter">
                 Chương tiếp / Bản đồ
               </DsButton>
-              <DsButton className="block lg" onClick={() => startChapter()} keyHint="R">
+              <DsButton className="block lg" onClick={() => startChapter()} keyHint="N">
                 <MenuIcon name="redo" className="" /> Chơi lại
               </DsButton>
               <DsButton variant="ghost" className="block lg" onClick={() => setScreen('chapter-select')} keyHint="Esc">

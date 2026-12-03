@@ -8,6 +8,9 @@ import { SceneBackdrop } from '../art/SceneBackdrop'
 import { PixelArt } from '../art/pixel/PixelArt'
 import { MenuIcon } from '../ds/MenuIcons'
 import { loadProgress } from '../lib/storage'
+import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
+import { useKeyLayer } from '../lib/keymap/useKeyLayer'
+import { hintLinesForContext } from '../lib/keymap/catalog'
 export function MenuScreen() {
   const chapters = useGameStore((s) => s.chapters)
   const menuIndex = useGameStore((s) => s.menuIndex)
@@ -83,7 +86,7 @@ export function MenuScreen() {
       icon: 'redo',
       label: 'Review hôm nay',
       sub: `${dueCount} thẻ đến hạn · chuỗi cao nhất ${reviewStreakBest} · không HP`,
-      key: 'R',
+      key: 'Y',
       action: () => {
         void startReviewBoss()
       },
@@ -110,39 +113,47 @@ export function MenuScreen() {
     return () => stopBgm()
   }, [setShortcutMode])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  useKeyLayer(
+    'menu',
+    KEY_LAYER_PRIORITY.menu,
+    (e) => {
       if (e.key === 's' || e.key === 'S') {
         e.preventDefault()
         setScreen('settings')
+        return true
       }
-      if (e.key === 'r' || e.key === 'R') {
+      if (e.key === 'y' || e.key === 'Y') {
         e.preventDefault()
         void startReviewBoss()
+        return true
       }
       if (e.key === '?' || e.key === '/') {
         e.preventDefault()
         setScreen('tutorial')
+        return true
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(1)
+        return true
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault()
         sfxMenuMove()
         menuDown(-1)
+        return true
       }
       if (e.key === 'Enter') {
         e.preventDefault()
         const item = items[menuIndex]
         if (item && !item.disabled) item.action()
+        return true
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuIndex, menuDown, setScreen, patch, items])
+      return false
+    },
+    true,
+  )
 
   return (
     <div className="screen pos-rel" style={{ overflow: 'hidden' }}>
@@ -229,16 +240,10 @@ export function MenuScreen() {
 
       <footer className="pos-rel" style={{ zIndex: 3, background: 'var(--bg-1)', borderTop: 'var(--bw) solid var(--line)' }}>
         <div className="wrap wide" style={{ minHeight: '3.25rem', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-          <div className="hints">
-            <span>
-              <kbd className="key inline">↑ ↓</kbd>chọn
-            </span>
-            <span>
-              <kbd className="key inline">Enter</kbd>xác nhận
-            </span>
-            <span>
-              <kbd className="key inline">Esc</kbd>quay lại
-            </span>
+          <div className="hints" data-testid="menu-dock-hints">
+            {hintLinesForContext('menu').map((line) => (
+              <span key={line}>{line}</span>
+            ))}
             <span className="faint">Chuột &amp; cảm ứng dùng được ở mọi nơi</span>
           </div>
           <div style={{ flex: 1 }} />
