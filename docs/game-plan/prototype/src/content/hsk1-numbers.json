@@ -1,0 +1,126 @@
+{
+ "source": "repo data/curriculum/hsk30-l1-words.json @ f157f4d (audio: audio-cmn hugolpz CC BY-SA 4.0)",
+ "dataIssues": [
+  "三: pinyin 'Sān' capitalized in repo data",
+  "百: pinyin 'Bǎi' capitalized in repo data"
+ ],
+ "words": [
+  {
+   "id": "hsk1:一",
+   "hanzi": "一",
+   "pinyin": "yī",
+   "rawPinyin": "yi1",
+   "meaningVi": "một, số một",
+   "hanViet": "Nhất",
+   "audio": "audio/yi1.mp3"
+  },
+  {
+   "id": "hsk1:二",
+   "hanzi": "二",
+   "pinyin": "èr",
+   "rawPinyin": "er4",
+   "meaningVi": "hai, số 2",
+   "hanViet": "Nhị",
+   "audio": "audio/er4.mp3"
+  },
+  {
+   "id": "hsk1:三",
+   "hanzi": "三",
+   "pinyin": "sān",
+   "rawPinyin": "san1",
+   "meaningVi": "ba (số 3)",
+   "hanViet": "Tam",
+   "audio": "audio/san1.mp3"
+  },
+  {
+   "id": "hsk1:四",
+   "hanzi": "四",
+   "pinyin": "sì",
+   "rawPinyin": "si4",
+   "meaningVi": "bốn, số 4",
+   "hanViet": "Tứ",
+   "audio": "audio/si4.mp3"
+  },
+  {
+   "id": "hsk1:五",
+   "hanzi": "五",
+   "pinyin": "wǔ",
+   "rawPinyin": "wu3",
+   "meaningVi": "năm, số 5",
+   "hanViet": "Ngũ",
+   "audio": "audio/wu3.mp3"
+  },
+  {
+   "id": "hsk1:六",
+   "hanzi": "六",
+   "pinyin": "liù",
+   "rawPinyin": "liu4",
+   "meaningVi": "sáu, số 6",
+   "hanViet": "Lục",
+   "audio": "audio/liu4.mp3"
+  },
+  {
+   "id": "hsk1:七",
+   "hanzi": "七",
+   "pinyin": "qī",
+   "rawPinyin": "qi1",
+   "meaningVi": "bảy, số 7",
+   "hanViet": "Thất",
+   "audio": "audio/qi1.mp3"
+  },
+  {
+   "id": "hsk1:八",
+   "hanzi": "八",
+   "pinyin": "bā",
+   "rawPinyin": "ba1",
+   "meaningVi": "tám, số 8",
+   "hanViet": "Bát",
+   "audio": "audio/ba1.mp3"
+  },
+  {
+   "id": "hsk1:九",
+   "hanzi": "九",
+   "pinyin": "jiǔ",
+   "rawPinyin": "jiu3",
+   "meaningVi": "chín, số 9",
+   "hanViet": "Cửu",
+   "audio": "audio/jiu3.mp3"
+  },
+  {
+   "id": "hsk1:十",
+   "hanzi": "十",
+   "pinyin": "shí",
+   "rawPinyin": "shi2",
+   "meaningVi": "mười",
+   "hanViet": "Thập",
+   "audio": "audio/shi2.mp3"
+  },
+  {
+   "id": "hsk1:零",
+   "hanzi": "零",
+   "pinyin": "líng",
+   "rawPinyin": "ling2",
+   "meaningVi": "số không",
+   "hanViet": "Linh",
+   "audio": "audio/ling2.mp3"
+  },
+  {
+   "id": "hsk1:两",
+   "hanzi": "两",
+   "pinyin": "liǎng",
+   "rawPinyin": "liang3",
+   "meaningVi": "hai",
+   "hanViet": "Lưỡng",
+   "audio": "audio/liang3.mp3"
+  },
+  {
+   "id": "hsk1:百",
+   "hanzi": "百",
+   "pinyin": "bǎi",
+   "rawPinyin": "bai3",
+   "meaningVi": "trăm",
+   "hanViet": "Bách",
+   "audio": "audio/bai3.mp3"
+  }
+ ]
+}
