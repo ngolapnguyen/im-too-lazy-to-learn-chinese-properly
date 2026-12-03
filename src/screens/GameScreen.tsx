@@ -73,9 +73,20 @@ export function GameScreen() {
 
   useNodeAudioGate(isReviewing ? null : playNode ?? null, paused, nodeResolved)
 
+  const touchMcNodeAttempt = useGameStore((s) => s.touchMcNodeAttempt)
+  const mcSeedPrimed = useRef<string | null>(null)
+
   useEffect(() => {
     expiredOnce.current = false
+    mcSeedPrimed.current = null
   }, [playNode?.id])
+
+  useEffect(() => {
+    if (isReviewing || !playNode?.options?.length) return
+    if (mcSeedPrimed.current === playNode.id) return
+    mcSeedPrimed.current = playNode.id
+    touchMcNodeAttempt(playNode.id)
+  }, [isReviewing, playNode?.id, playNode?.options?.length, touchMcNodeAttempt])
 
   useEffect(() => {
     if (viewNodeIndex != null) {

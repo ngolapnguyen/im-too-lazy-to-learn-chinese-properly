@@ -1,6 +1,20 @@
 import type { Page } from '@playwright/test'
 import type { NodeType } from '../src/types/game'
 
+/** Press 1–4 until the active quiz node resolves (works with seeded MC shuffle). */
+export async function pickCorrectMcAnswer(page: Page) {
+  for (const key of ['1', '2', '3', '4']) {
+    await page.keyboard.press(key)
+    await page.keyboard.press('Enter')
+    const resolved = await page.evaluate(
+      () => (window as unknown as { __game: { getState: () => { nodeResolved: boolean } } }).__game.getState().nodeResolved,
+    )
+    if (resolved) return key
+    await page.waitForTimeout(40)
+  }
+  throw new Error('no MC key resolved the node')
+}
+
 export const PLAYER_SAVE_KEY = 'hvn-player-save-v3'
 export const SETTINGS_KEY = 'chinese-puzzle-settings-v2'
 
@@ -235,7 +249,20 @@ export function chapterNodeIndex(_chapterId: string, nodeId: string): number {
 }
 
 export async function bootPlayingNode(page: Page, nodeId: string, screen: 'playing' | 'boss' = 'playing') {
+  const hasGame = await page
+    .evaluate(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined')
+    .catch(() => false)
+  if (!hasGame) {
+    await page.goto('/')
+  }
   await waitForGame(page)
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { __game: { getState: () => { curriculumReady: boolean } } }).__game.getState()
+        .curriculumReady,
+    null,
+    { timeout: 90_000 },
+  )
   const nodeIndex = chapterNodeIndex('ch1-zh-z-tones', nodeId)
   await page.evaluate(
     ({ nodeIndex: ni, screen: scr }) => {

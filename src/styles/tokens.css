@@ -14,7 +14,7 @@
   --font-pixel:'Pixel Digits','Pixelify Sans','Noto Sans SC',monospace;
   --font-body:'Be Vietnam Pro','Noto Sans SC',system-ui,sans-serif;
   --font-hanzi:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
-  --font-mono:'IBM Plex Mono','Be Vietnam Pro',ui-monospace,monospace;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
 
   --fs-root:17px;          /* M. S=15px, L=19px via html[data-fs] */
   --bw:3px; --bw-thin:2px;

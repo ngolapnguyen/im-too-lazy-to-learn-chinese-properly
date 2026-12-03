@@ -11,6 +11,7 @@ import { SpeakerButton } from '../../ds/SpeakerButton'
 import { DsButton } from '../../ds/Button'
 import { toneFromPinyin, toneSubText } from '../../lib/toneVi'
 import { useQuickPickAnswers } from '../../hooks/useQuickPickAnswers'
+import { useShuffledMcOptions } from '../../hooks/useShuffledMcOptions'
 
 export function AudioMinimalPairNode({
   node,
@@ -30,6 +31,7 @@ export function AudioMinimalPairNode({
   const keyStyle = useSettingsStore((s) => s.keyStyle)
   const toneColors = useSettingsStore((s) => s.toneColors)
   const selectSubmits = useSettingsStore((s) => s.selectSubmits)
+  const options = useShuffledMcOptions(node)
 
   const replay = async (slow?: boolean) => {
     const rate = slow ? 0.75 : undefined
@@ -50,14 +52,14 @@ export function AudioMinimalPairNode({
   const submit = async (binding: string) => {
     if (nodeResolved) return
     setLastPick(binding)
-    const opt = node.options?.find((o) => o.keyBinding === binding)
+    const opt = options?.find((o) => o.keyBinding === binding)
     if (!opt) return
     if (opt.isCorrect) {
       sfxSuccess()
       onSuccess()
     } else {
       sfxError()
-      const correct = node.options?.find((o) => o.isCorrect)
+      const correct = options?.find((o) => o.isCorrect)
       if (correct) {
         await playCorrectAnswerForNode(node)
         await playOptionAudio(opt.audioUrl, opt.label)
@@ -67,7 +69,7 @@ export function AudioMinimalPairNode({
   }
 
   const { pick, rowState } = useQuickPickAnswers({
-    node,
+    node: { ...node, options },
     nodeResolved,
     paused,
     onSubmit: (b) => void submit(b),
@@ -103,7 +105,7 @@ export function AudioMinimalPairNode({
       </div>
 
       <AnswerGrid data-testid="answer-area">
-        {node.options?.map((o) => {
+        {options?.map((o) => {
           const tone = toneFromPinyin(o.label)
           return (
             <AnswerRow

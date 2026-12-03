@@ -30,7 +30,35 @@ const UNIT_TITLE_VI: Record<string, string> = {
   weather: 'Thời tiết',
 }
 
-function unitTitleVi(slug: string, unitIdx: number): string {
+const NUMBER_KEYWORDS = [
+  'number',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'hundred',
+  'zero',
+]
+
+function numberKeywordHits(words: HskWordRecord[]): number {
+  return words.filter((w) => {
+    const s = w.english.split(/[;,(]/)[0]?.trim().toLowerCase() ?? ''
+    return NUMBER_KEYWORDS.some((k) => s.includes(k))
+  }).length
+}
+
+function unitTitleVi(slug: string, unitIdx: number, words: HskWordRecord[]): string {
+  if (slug === 'numbers' && numberKeywordHits(words) < 3) {
+    const first = words[0]?.hanzi ?? '?'
+    const last = words[words.length - 1]?.hanzi ?? first
+    return `Khởi đầu · ${first}–${last}`
+  }
   if (UNIT_TITLE_VI[slug]) return UNIT_TITLE_VI[slug]!
   const m = /^unit-(\d+)$/.exec(slug)
   if (m) return `Chủ đề ${m[1]}`
@@ -92,7 +120,7 @@ function buildUnits(words: HskWordRecord[]): { slug: string; titleVi: string; wo
   while (i < sorted.length) {
     const chunk = sorted.slice(i, i + WORDS_PER_UNIT)
     const slug = unitSlug(chunk, unitIdx)
-    const titleVi = unitTitleVi(slug, unitIdx)
+    const titleVi = unitTitleVi(slug, unitIdx, chunk)
     units.push({ slug, titleVi, words: chunk })
     i += WORDS_PER_UNIT
     unitIdx++

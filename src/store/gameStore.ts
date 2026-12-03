@@ -46,6 +46,8 @@ export interface GameState {
   /** When set, UI shows this node index (read-only) while play head stays on nodeIndex */
   viewNodeIndex: number | null
   nodeAttempts: Record<string, NodeAttemptRecord>
+  /** Per-node attempt ordinal for MC option shuffle (nodeId + attempt). */
+  nodeMcAttempt: Record<string, number>
   combatFx: { boss: BossState; player: 'idle' | 'hit' | 'celebrate' }
   sessionAttempts: number
   sessionSuccesses: number
@@ -62,6 +64,7 @@ export interface GameState {
   selectChapter: (id: string) => void
   startChapter: () => void
   startChapterAt: (nodeIndex: number) => void
+  touchMcNodeAttempt: (nodeId: string) => void
   resumeFromSave: () => boolean
   restartChapterFromScratch: (chapterId?: string) => void
   enterLesson: (chapterId: string) => void
@@ -121,6 +124,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   reviewing: false,
   viewNodeIndex: null,
   nodeAttempts: {},
+  nodeMcAttempt: {},
   masterySeed: {},
   reviewBossActive: false,
   reviewStreak: 0,
@@ -221,6 +225,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       screen: atBoss ? 'boss' : 'playing',
       nodeIndex: idx,
+      nodeMcAttempt: {},
       hp: settings.hp,
       combo: 0,
       bossHp: settings.bossHp,
@@ -342,6 +347,16 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
   startTimer: () => set({ timerStartedAt: Date.now() }),
   clearTimer: () => set({ timerStartedAt: null }),
+
+  /** First visit: seed 0. Re-entering the same node in one run bumps attempt for a new shuffle. */
+  touchMcNodeAttempt: (nodeId) =>
+    set((s) => {
+      const prev = s.nodeMcAttempt[nodeId]
+      if (prev === undefined) {
+        return { nodeMcAttempt: { ...s.nodeMcAttempt, [nodeId]: 0 } }
+      }
+      return { nodeMcAttempt: { ...s.nodeMcAttempt, [nodeId]: prev + 1 } }
+    }),
 
   recordWrong: (node, kind) => {
     if (get().reviewBossActive) return

@@ -7,6 +7,7 @@ import { useKeyboardController } from '../../hooks/useKeyboardController'
 import { useSettingsStore } from '../../store/settingsStore'
 import { AnswerGrid } from '../../ds/AnswerGrid'
 import { AnswerRow } from '../../ds/AnswerRow'
+import { useShuffledMcOptions } from '../../hooks/useShuffledMcOptions'
 
 export function VisualDiscriminationNode({
   node,
@@ -26,6 +27,7 @@ export function VisualDiscriminationNode({
   const onSuccess = useGameStore((s) => s.onNodeSuccess)
   const onFail = useGameStore((s) => s.onNodeFail)
   const keyStyle = useSettingsStore((s) => s.keyStyle)
+  const options = useShuffledMcOptions(node)
 
   useEffect(() => {
     setShortcutMode('quick_pick')
@@ -35,7 +37,7 @@ export function VisualDiscriminationNode({
   const pick = (key: string) => {
     if (nodeResolved) return
     setLastPick(key)
-    const opt = node.options?.find((o) => o.keyBinding === key)
+    const opt = options?.find((o) => o.keyBinding === key)
     if (!opt) return
     if (opt.isCorrect) {
       sfxSuccess()
@@ -64,7 +66,7 @@ export function VisualDiscriminationNode({
     <div className="stack">
       <p className="t-h3">{node.prompt.meaningVi}</p>
       <AnswerGrid variant="grid" data-testid="answer-area">
-        {node.options?.map((o) => (
+        {options?.map((o) => (
           <AnswerRow
             key={o.keyBinding}
             binding={o.keyBinding}

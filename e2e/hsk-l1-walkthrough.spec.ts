@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { PLAYER_SAVE_KEY, SETTINGS_KEY } from './game-fixtures'
+import { PLAYER_SAVE_KEY, SETTINGS_KEY, pickCorrectMcAnswer } from './game-fixtures'
 
 const HSK1_U01 = 'hsk1-u01-numbers'
 
@@ -91,7 +91,7 @@ test.describe('HSK L1 walkthrough @1280', () => {
     }, HSK1_U01)
 
     await expect(page.getByTestId('quiz-body')).toBeVisible({ timeout: 20_000 })
-    await page.getByTestId('answer-area').locator('button.ans-btn').nth(1).click()
+    await pickCorrectMcAnswer(page)
     await page.keyboard.press('Enter')
     await expect
       .poll(

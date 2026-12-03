@@ -1081,7 +1081,18 @@
     "zuo4__做__321f1091": "human-hsk",
     "Zuo4__坐__e8ca8733": "human-hsk",
     "zuo4-xia5__坐下__65eabac8": "tts-fallback",
-    "zuo4xia5__坐下__c24297f1": "tts-fallback"
+    "zuo4xia5__坐下__c24297f1": "tts-fallback",
+    "ji3__几__d432dd01": "human-hsk",
+    "ge4__个__1ae245fd": "human-hsk",
+    "hao4__号__bbb33aa0": "human-hsk",
+    "san1__三__0c267871": "human-hsk",
+    "nian2__年__cb96f9c3": "human-hsk",
+    "zhong1guo2__中国__5e038ecb": "human-syllab",
+    "bai3__百__d04fd96c": "human-hsk",
+    "jǐ__几__2502e8bf": "human-hsk",
+    "ji3__jǐ__5435b0e9": "human-hsk",
+    "hào__号__f4526799": "human-hsk",
+    "hao4__hào__2662efc8": "human-hsk"
   },
   "files": {
     "ài__爱__3d41953b": "/audio/human/hsk/cmn-爱.mp3",
@@ -2148,7 +2159,18 @@
     "zuo4__做__321f1091": "/audio/human/hsk/cmn-做.mp3",
     "Zuo4__坐__e8ca8733": "/audio/human/hsk/cmn-坐.mp3",
     "zuo4-xia5__坐下__65eabac8": "/audio/tts/zuo4-xia5__坐下__65eabac8.mp3",
-    "zuo4xia5__坐下__c24297f1": "/audio/tts/zuo4xia5__坐下__c24297f1.mp3"
+    "zuo4xia5__坐下__c24297f1": "/audio/tts/zuo4xia5__坐下__c24297f1.mp3",
+    "ji3__几__d432dd01": "/audio/human/hsk/cmn-几.mp3",
+    "ge4__个__1ae245fd": "/audio/human/hsk/cmn-个.mp3",
+    "hao4__号__bbb33aa0": "/audio/human/hsk/cmn-号.mp3",
+    "san1__三__0c267871": "/audio/human/hsk/cmn-三.mp3",
+    "nian2__年__cb96f9c3": "/audio/human/hsk/cmn-年.mp3",
+    "zhong1guo2__中国__5e038ecb": "/audio/human/composite/Zhong1-guo2__中国__835d7dfc.mp3",
+    "bai3__百__d04fd96c": "/audio/human/hsk/cmn-百.mp3",
+    "jǐ__几__2502e8bf": "/audio/human/hsk/cmn-几.mp3",
+    "ji3__jǐ__5435b0e9": "/audio/human/hsk/cmn-几.mp3",
+    "hào__号__f4526799": "/audio/human/hsk/cmn-号.mp3",
+    "hao4__hào__2662efc8": "/audio/human/hsk/cmn-号.mp3"
   },
   "bySpeakText": {
     "爱": "/audio/human/hsk/cmn-爱.mp3",

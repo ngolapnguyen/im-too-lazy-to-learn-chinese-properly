@@ -1,3 +1,13 @@
+export type NodeOption = {
+  keyBinding: string
+  label: string
+  hanzi?: string
+  rawPinyin?: string
+  meaningVi?: string
+  audioUrl?: string
+  isCorrect: boolean
+}
+
 export type NodeType =
   | 'AUDIO_MINIMAL_PAIR'
   | 'STRICT_PINYIN_TYPING'
@@ -24,15 +34,7 @@ export interface PuzzleNode {
     strokeHint?: string
     contextSentence?: string
   }
-  options?: {
-    keyBinding: string
-    label: string
-    hanzi?: string
-    rawPinyin?: string
-    meaningVi?: string
-    audioUrl?: string
-    isCorrect: boolean
-  }[]
+  options?: NodeOption[]
   radicalSequence?: string[]
   radicalKeyMap?: Record<string, string>
   toneSpeaking?: { tone: 1 | 2 | 3 | 4; maxAttempts?: number }

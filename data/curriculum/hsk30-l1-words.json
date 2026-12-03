@@ -218,9 +218,9 @@
     {
       "hanzi": "百",
       "traditional": "百",
-      "pinyin": "Bǎi",
+      "pinyin": "bǎi",
       "rawPinyin": "Bai3",
-      "english": "surname Bai",
+      "english": "hundred",
       "pos": [
         "m",
         "t"
@@ -239,7 +239,7 @@
       "hanVietSource": "hanzi-sv",
       "showHanViet": true,
       "exampleHanzi": "百。",
-      "examplePinyin": "Bǎi.",
+      "examplePinyin": "bǎi.",
       "exampleVi": "trăm"
     },
     {
@@ -2271,8 +2271,8 @@
     {
       "hanzi": "多少",
       "traditional": "多少",
-      "pinyin": "duō shǎo",
-      "rawPinyin": "duo1 shao3",
+      "pinyin": "duōshao",
+      "rawPinyin": "duo1shao3",
       "english": "number",
       "pos": [
         "r"
@@ -2850,9 +2850,9 @@
     {
       "hanzi": "个",
       "traditional": "個",
-      "pinyin": "gě",
-      "rawPinyin": "ge3",
-      "english": "used in 自个儿",
+      "pinyin": "gè",
+      "rawPinyin": "ge4",
+      "english": "classifier (general)",
       "pos": [
         "q",
         "g"
@@ -3384,8 +3384,8 @@
     {
       "hanzi": "号",
       "traditional": "號",
-      "pinyin": "háo",
-      "rawPinyin": "hao2",
+      "pinyin": "hào",
+      "rawPinyin": "hao4",
       "english": "roar",
       "pos": [
         "q",
@@ -3882,9 +3882,9 @@
     {
       "hanzi": "几",
       "traditional": "几",
-      "pinyin": "jī",
-      "rawPinyin": "ji1",
-      "english": "small table",
+      "pinyin": "jǐ",
+      "rawPinyin": "ji3",
+      "english": "how many",
       "pos": [
         "m",
         "d"
@@ -3892,7 +3892,7 @@
       "radical": "几",
       "hskLevel": 1,
       "meaningViSource": "agent-draft",
-      "meaningVi": "nhỏ",
+      "meaningVi": "mấy",
       "mnemonic": "Hai nét như cái ghế con - hỏi 'mấy' cái → 几.",
       "strokeHint": "Viết phẩy trước, rồi gập-móc cong (横折弯钩). Đúng 2 nét. Mẹo: lưng ghế rồi chân ghế.",
       "radicals": [
@@ -3902,7 +3902,7 @@
       "hanVietSource": "hanzi-sv",
       "showHanViet": true,
       "exampleHanzi": "几。",
-      "examplePinyin": "jī.",
+      "examplePinyin": "jǐ.",
       "exampleVi": "nhỏ"
     },
     {
@@ -6452,9 +6452,9 @@
     {
       "hanzi": "年",
       "traditional": "年",
-      "pinyin": "Nián",
-      "rawPinyin": "Nian2",
-      "english": "surname Nian",
+      "pinyin": "nián",
+      "rawPinyin": "nian2",
+      "english": "year",
       "pos": [
         "qt",
         "t",
@@ -6473,7 +6473,7 @@
       "hanVietSource": "hanzi-sv",
       "showHanViet": true,
       "exampleHanzi": "年。",
-      "examplePinyin": "Nián.",
+      "examplePinyin": "nián.",
       "exampleVi": "năm"
     },
     {
@@ -7319,9 +7319,9 @@
     {
       "hanzi": "三",
       "traditional": "三",
-      "pinyin": "Sān",
-      "rawPinyin": "San1",
-      "english": "surname San",
+      "pinyin": "sān",
+      "rawPinyin": "san1",
+      "english": "three",
       "pos": [
         "m",
         "t"
@@ -7339,7 +7339,7 @@
       "hanVietSource": "hanzi-sv",
       "showHanViet": true,
       "exampleHanzi": "三。",
-      "examplePinyin": "Sān.",
+      "examplePinyin": "sān.",
       "exampleVi": "ba (số 3)"
     },
     {
@@ -8435,7 +8435,7 @@
       "radical": "大",
       "hskLevel": 1,
       "meaningViSource": "agent-draft",
-      "meaningVi": "trời, bầu trời",
+      "meaningVi": "ngày, trời, bầu trời",
       "mnemonic": "Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天.",
       "strokeHint": "Hai ngang trước (ngang ngắn trên → ngang dài dưới), rồi phẩy → mác như chữ 大. Mẹo: trời có hai tầng vạch, người đứng dưới.",
       "radicals": [
@@ -8447,7 +8447,7 @@
       "showHanViet": true,
       "exampleHanzi": "天。",
       "examplePinyin": "tiān.",
-      "exampleVi": "trời, bầu trời"
+      "exampleVi": "ngày, trời"
     },
     {
       "hanzi": "天气",
@@ -10537,7 +10537,7 @@
       "radical": "月",
       "hskLevel": 1,
       "meaningViSource": "agent-draft",
-      "meaningVi": "trăng",
+      "meaningVi": "tháng, trăng",
       "mnemonic": "Khung cong như lưỡi liềm, hai vạch trong là bóng → vầng 'trăng' = 月.",
       "strokeHint": "Phẩy → sổ-gập-móc → ngang → ngang (hai vạch trong). 4 nét. Mẹo: lưỡi liềm trăng, hai vệt mây.",
       "radicals": [
@@ -11111,8 +11111,8 @@
     {
       "hanzi": "中国",
       "traditional": "中國",
-      "pinyin": "Zhōng guó",
-      "rawPinyin": "Zhong1 guo2",
+      "pinyin": "zhōngguó",
+      "rawPinyin": "zhong1guo2",
       "english": "China",
       "pos": [
         "ns"

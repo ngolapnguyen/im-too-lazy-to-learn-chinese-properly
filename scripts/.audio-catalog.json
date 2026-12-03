@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T03:48:21.369Z",
+  "generatedAt": "2026-12-03T14:56:28.996Z",
   "voices": {
     "fallback": "zh-CN-XiaoxiaoNeural"
   },
-  "count": 1065,
+  "count": 1066,
   "entries": [
     {
       "id": "ài__爱__3d41953b",
@@ -11,7 +11,7 @@
       "hanzi": "爱",
       "pinyin": "ài",
       "rate": "-10%",
-      "source": "lesson:hsk1-u01-numbers-w-爱"
+      "source": "lesson:hsk1-u01-time-w-爱"
     },
     {
       "id": "ài-hào__爱好__157e4b3e",
@@ -19,7 +19,7 @@
       "hanzi": "爱好",
       "pinyin": "ài hào",
       "rate": "-10%",
-      "source": "lesson:hsk1-u01-numbers-w-爱好"
+      "source": "lesson:hsk1-u01-time-w-爱好"
     },
     {
       "id": "ai4__ài__9c13e35c",
@@ -28,7 +28,7 @@
       "pinyin": "ài",
       "rawPinyin": "ai4",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n00:opt:1",
+      "source": "node:hsk1-u01-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -58,7 +58,7 @@
       "pinyin": "ài hào",
       "rawPinyin": "ai4hao4",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n03:prompt",
+      "source": "node:hsk1-u01-time-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -68,7 +68,7 @@
       "hanzi": "八",
       "pinyin": "bā",
       "rate": "-10%",
-      "source": "lesson:hsk1-u01-numbers-w-八"
+      "source": "lesson:hsk1-u01-time-w-八"
     },
     {
       "id": "bā__吧__9db2d6df",
@@ -76,7 +76,7 @@
       "hanzi": "吧",
       "pinyin": "bā",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n07:ex:吧",
+      "source": "node:hsk1-u01-time-n07:ex:吧",
       "audioPrefer": "tatoeba"
     },
     {
@@ -85,7 +85,7 @@
       "hanzi": "爸",
       "pinyin": "bà",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n00:ex:爸",
+      "source": "node:hsk1-u01-time-n00:ex:爸",
       "audioPrefer": "tatoeba"
     },
     {
@@ -94,7 +94,7 @@
       "hanzi": "爸爸",
       "pinyin": "bà ba",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n06:ex:爸爸",
+      "source": "node:hsk1-u01-time-n06:ex:爸爸",
       "audioPrefer": "tatoeba"
     },
     {
@@ -104,7 +104,7 @@
       "pinyin": "bā",
       "rawPinyin": "ba1",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n00:opt:2",
+      "source": "node:hsk1-u01-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -154,7 +154,7 @@
       "pinyin": "bà ba",
       "rawPinyin": "ba4ba5",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n06:prompt",
+      "source": "node:hsk1-u01-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -174,7 +174,7 @@
       "pinyin": "bái",
       "rawPinyin": "bai2",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n09:cloze:gap"
+      "source": "node:hsk1-u01-time-n09:cloze:gap"
     },
     {
       "id": "Bai2__白__a8291968",
@@ -203,17 +203,27 @@
       "pinyin": "bái tiān",
       "rawPinyin": "bai2tian1",
       "rate": "-10%",
-      "source": "node:hsk1-u01-numbers-n09:prompt",
+      "source": "node:hsk1-u01-time-n09:prompt",
       "subdir": "hsk/l1"
     },
     {
       "id": "Bai3__百__1a89350c",
       "speakText": "百",
       "hanzi": "百",
-      "pinyin": "Bǎi",
+      "pinyin": "bǎi",
       "rawPinyin": "Bai3",
       "rate": "-10%",
       "source": "hsk:l1:word:百",
+      "subdir": "hsk/l1"
+    },
+    {
+      "id": "bai3__百__d04fd96c",
+      "speakText": "百",
+      "hanzi": "百",
+      "pinyin": "bǎi",
+      "rawPinyin": "bai3",
+      "rate": "-10%",
+      "source": "node:hsk1-u01-time-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -605,7 +615,7 @@
       "hanzi": "不是",
       "pinyin": "bú shì",
       "rate": "-10%",
-      "source": "lesson:hsk1-u03-family-s-grammar"
+      "source": "lesson:hsk1-u03-food-s-grammar"
     },
     {
       "id": "bu4__不__29d0c59d",
@@ -673,7 +683,7 @@
       "hanzi": "差",
       "pinyin": "chā",
       "rate": "-10%",
-      "source": "lesson:hsk1-u03-family-w-差"
+      "source": "lesson:hsk1-u03-food-w-差"
     },
     {
       "id": "chá__茶__bbbdf557",
@@ -681,7 +691,7 @@
       "hanzi": "茶",
       "pinyin": "chá",
       "rate": "-10%",
-      "source": "lesson:hsk1-u03-family-w-茶"
+      "source": "lesson:hsk1-u03-food-w-茶"
     },
     {
       "id": "cha1__chā__f396bb78",
@@ -690,7 +700,7 @@
       "pinyin": "chā",
       "rawPinyin": "cha1",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n00:opt:2",
+      "source": "node:hsk1-u03-food-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -710,7 +720,7 @@
       "pinyin": "chá",
       "rawPinyin": "cha2",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n00:opt:1",
+      "source": "node:hsk1-u03-food-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -729,7 +739,7 @@
       "hanzi": "唱",
       "pinyin": "chàng",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n06:ex:唱",
+      "source": "node:hsk1-u03-food-n06:ex:唱",
       "audioPrefer": "tatoeba"
     },
     {
@@ -738,7 +748,7 @@
       "hanzi": "常",
       "pinyin": "Cháng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u03-family-w-常"
+      "source": "lesson:hsk1-u03-food-w-常"
     },
     {
       "id": "cháng-cháng__常常__613ff780",
@@ -746,7 +756,7 @@
       "hanzi": "常常",
       "pinyin": "cháng cháng",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n05:ex:常常",
+      "source": "node:hsk1-u03-food-n05:ex:常常",
       "audioPrefer": "tatoeba"
     },
     {
@@ -755,7 +765,7 @@
       "hanzi": "唱歌",
       "pinyin": "chàng gē",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n07:ex:唱歌",
+      "source": "node:hsk1-u03-food-n07:ex:唱歌",
       "audioPrefer": "tatoeba"
     },
     {
@@ -765,7 +775,7 @@
       "pinyin": "Cháng",
       "rawPinyin": "Chang2",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n00:opt:3",
+      "source": "node:hsk1-u03-food-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -795,7 +805,7 @@
       "pinyin": "cháng cháng",
       "rawPinyin": "chang2chang2",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n05:prompt",
+      "source": "node:hsk1-u03-food-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -806,7 +816,7 @@
       "pinyin": "chàng",
       "rawPinyin": "chang4",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n00:opt:4",
+      "source": "node:hsk1-u03-food-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -836,7 +846,7 @@
       "pinyin": "chàng gē",
       "rawPinyin": "chang4ge1",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n07:prompt",
+      "source": "node:hsk1-u03-food-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -847,7 +857,7 @@
       "pinyin": "chē",
       "rawPinyin": "che1",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n09:cloze:gap"
+      "source": "node:hsk1-u03-food-n09:cloze:gap"
     },
     {
       "id": "Che1__车__b7614ef0",
@@ -896,7 +906,7 @@
       "pinyin": "chē piào",
       "rawPinyin": "che1piao4",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n09:prompt",
+      "source": "node:hsk1-u03-food-n09:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -906,7 +916,7 @@
       "pinyin": "chē shàng",
       "rawPinyin": "che1shang4",
       "rate": "-10%",
-      "source": "node:hsk1-u03-family-n10:prompt",
+      "source": "node:hsk1-u03-food-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -960,7 +970,7 @@
       "hanzi": "重",
       "pinyin": "chóng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u28-family-w-重"
+      "source": "lesson:hsk1-u28-school-w-重"
     },
     {
       "id": "chong2__chóng__ea943e9b",
@@ -969,7 +979,7 @@
       "pinyin": "chóng",
       "rawPinyin": "chong2",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n00:opt:1",
+      "source": "node:hsk1-u28-school-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -1076,7 +1086,7 @@
       "hanzi": "从",
       "pinyin": "cóng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u04-numbers-w-从"
+      "source": "lesson:hsk1-u04-school-w-从"
     },
     {
       "id": "cong2__cóng__8febf18d",
@@ -1085,7 +1095,7 @@
       "pinyin": "cóng",
       "rawPinyin": "cong2",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n00:opt:1",
+      "source": "node:hsk1-u04-school-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -1104,7 +1114,7 @@
       "hanzi": "错",
       "pinyin": "Cuò",
       "rate": "-10%",
-      "source": "lesson:hsk1-u04-numbers-w-错"
+      "source": "lesson:hsk1-u04-school-w-错"
     },
     {
       "id": "Cuo4__Cuò__23e123a6",
@@ -1113,7 +1123,7 @@
       "pinyin": "Cuò",
       "rawPinyin": "Cuo4",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n00:opt:2",
+      "source": "node:hsk1-u04-school-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -1132,7 +1142,7 @@
       "hanzi": "打",
       "pinyin": "dá",
       "rate": "-10%",
-      "source": "lesson:hsk1-u04-numbers-w-打"
+      "source": "lesson:hsk1-u04-school-w-打"
     },
     {
       "id": "dǎ-chē__打车__d6dc8b8d",
@@ -1140,7 +1150,7 @@
       "hanzi": "打车",
       "pinyin": "dǎ chē",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n05:ex:打车",
+      "source": "node:hsk1-u04-school-n05:ex:打车",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1149,7 +1159,7 @@
       "hanzi": "打电话",
       "pinyin": "dǎ diàn huà",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n06:ex:打电话",
+      "source": "node:hsk1-u04-school-n06:ex:打电话",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1158,7 +1168,7 @@
       "hanzi": "打开",
       "pinyin": "dǎ kāi",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n07:ex:打开",
+      "source": "node:hsk1-u04-school-n07:ex:打开",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1168,7 +1178,7 @@
       "pinyin": "dá",
       "rawPinyin": "da2",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n00:opt:3",
+      "source": "node:hsk1-u04-school-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -1188,7 +1198,7 @@
       "pinyin": "dǎ",
       "rawPinyin": "da3",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n08:cloze:gap"
+      "source": "node:hsk1-u04-school-n08:cloze:gap"
     },
     {
       "id": "da3-che1__打车__a66cc2c0",
@@ -1237,7 +1247,7 @@
       "pinyin": "dǎ chē",
       "rawPinyin": "da3che1",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n05:prompt",
+      "source": "node:hsk1-u04-school-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1248,7 +1258,7 @@
       "pinyin": "dǎ diàn huà",
       "rawPinyin": "da3dian4hua4",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n06:prompt",
+      "source": "node:hsk1-u04-school-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1259,7 +1269,7 @@
       "pinyin": "dǎ kāi",
       "rawPinyin": "da3kai1",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n07:prompt",
+      "source": "node:hsk1-u04-school-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1270,7 +1280,7 @@
       "pinyin": "dǎ qiú",
       "rawPinyin": "da3qiu2",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n08:prompt",
+      "source": "node:hsk1-u04-school-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -1290,7 +1300,7 @@
       "pinyin": "Dà",
       "rawPinyin": "Da4",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n10:cloze:gap"
+      "source": "node:hsk1-u04-school-n10:cloze:gap"
     },
     {
       "id": "Da4-xue2__大学__bb04fbe6",
@@ -1319,7 +1329,7 @@
       "pinyin": "Dà xué",
       "rawPinyin": "Da4xue2",
       "rate": "-10%",
-      "source": "node:hsk1-u04-numbers-n10:prompt",
+      "source": "node:hsk1-u04-school-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -1377,7 +1387,7 @@
       "hanzi": "等",
       "pinyin": "děng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u05-numbers-w-等"
+      "source": "lesson:hsk1-u05-family-w-等"
     },
     {
       "id": "deng3__děng__e390df4e",
@@ -1386,7 +1396,7 @@
       "pinyin": "děng",
       "rawPinyin": "deng3",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n00:opt:1",
+      "source": "node:hsk1-u05-family-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -1405,7 +1415,7 @@
       "hanzi": "弟",
       "pinyin": "dì",
       "rate": "-10%",
-      "source": "lesson:hsk1-u05-numbers-w-弟"
+      "source": "lesson:hsk1-u05-family-w-弟"
     },
     {
       "id": "dì__第__d84c8405",
@@ -1413,7 +1423,7 @@
       "hanzi": "第",
       "pinyin": "dì",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n00:ex:第",
+      "source": "node:hsk1-u05-family-n00:ex:第",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1422,7 +1432,7 @@
       "hanzi": "弟弟",
       "pinyin": "dì di",
       "rate": "-10%",
-      "source": "lesson:hsk1-u05-numbers-w-弟弟"
+      "source": "lesson:hsk1-u05-family-w-弟弟"
     },
     {
       "id": "dì-èr__第二__5ced32bc",
@@ -1430,7 +1440,7 @@
       "hanzi": "第二",
       "pinyin": "dì èr",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n06:ex:第二",
+      "source": "node:hsk1-u05-family-n06:ex:第二",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1440,7 +1450,7 @@
       "pinyin": "dì",
       "rawPinyin": "di4",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n00:opt:2",
+      "source": "node:hsk1-u05-family-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -1530,7 +1540,7 @@
       "pinyin": "dì di",
       "rawPinyin": "di4di5",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n04:prompt",
+      "source": "node:hsk1-u05-family-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1541,7 +1551,7 @@
       "pinyin": "dì èr",
       "rawPinyin": "di4er4",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n06:prompt",
+      "source": "node:hsk1-u05-family-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1551,7 +1561,7 @@
       "hanzi": "点",
       "pinyin": "diǎn",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n07:ex:点",
+      "source": "node:hsk1-u05-family-n07:ex:点",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1561,7 +1571,7 @@
       "pinyin": "diǎn",
       "rawPinyin": "dian3",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n00:opt:4",
+      "source": "node:hsk1-u05-family-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -1651,7 +1661,7 @@
       "pinyin": "diàn huà",
       "rawPinyin": "dian4hua4",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n09:prompt",
+      "source": "node:hsk1-u05-family-n09:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -1661,7 +1671,7 @@
       "pinyin": "diàn nǎo",
       "rawPinyin": "dian4nao3",
       "rate": "-10%",
-      "source": "node:hsk1-u05-numbers-n10:prompt",
+      "source": "node:hsk1-u05-family-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -1729,7 +1739,7 @@
       "hanzi": "读",
       "pinyin": "dòu",
       "rate": "-10%",
-      "source": "lesson:hsk1-u06-greetings-w-读"
+      "source": "lesson:hsk1-u06-numbers-w-读"
     },
     {
       "id": "dou4__dòu__4a8d4560",
@@ -1738,7 +1748,7 @@
       "pinyin": "dòu",
       "rawPinyin": "dou4",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n00:opt:2",
+      "source": "node:hsk1-u06-numbers-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -1757,7 +1767,7 @@
       "hanzi": "都",
       "pinyin": "Dū",
       "rate": "-10%",
-      "source": "lesson:hsk1-u06-greetings-w-都"
+      "source": "lesson:hsk1-u06-numbers-w-都"
     },
     {
       "id": "dú-shū__读书__bd3e4f91",
@@ -1765,7 +1775,7 @@
       "hanzi": "读书",
       "pinyin": "dú shū",
       "rate": "-10%",
-      "source": "lesson:hsk1-u06-greetings-w-读书"
+      "source": "lesson:hsk1-u06-numbers-w-读书"
     },
     {
       "id": "Du1__Dū__7901c666",
@@ -1774,7 +1784,7 @@
       "pinyin": "Dū",
       "rawPinyin": "Du1",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n00:opt:1",
+      "source": "node:hsk1-u06-numbers-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -1804,7 +1814,7 @@
       "pinyin": "dú shū",
       "rawPinyin": "du2shu1",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n04:prompt",
+      "source": "node:hsk1-u06-numbers-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1814,7 +1824,7 @@
       "hanzi": "对",
       "pinyin": "duì",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n00:ex:对",
+      "source": "node:hsk1-u06-numbers-n00:ex:对",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1823,7 +1833,7 @@
       "hanzi": "对不起",
       "pinyin": "duì bu qǐ",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n06:ex:对不起",
+      "source": "node:hsk1-u06-numbers-n06:ex:对不起",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1833,7 +1843,7 @@
       "pinyin": "duì",
       "rawPinyin": "dui4",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n00:opt:3",
+      "source": "node:hsk1-u06-numbers-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -1863,7 +1873,7 @@
       "pinyin": "duì bu qǐ",
       "rawPinyin": "dui4bu5qi3",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n06:prompt",
+      "source": "node:hsk1-u06-numbers-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -1873,7 +1883,7 @@
       "hanzi": "多",
       "pinyin": "duō",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n07:ex:多",
+      "source": "node:hsk1-u06-numbers-n07:ex:多",
       "audioPrefer": "tatoeba"
     },
     {
@@ -1883,7 +1893,7 @@
       "pinyin": "duō",
       "rawPinyin": "duo1",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n00:opt:4",
+      "source": "node:hsk1-u06-numbers-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -1897,23 +1907,13 @@
       "subdir": "hsk/l1"
     },
     {
-      "id": "duo1-shao3__多少__931cb554",
-      "speakText": "多少",
-      "hanzi": "多少",
-      "pinyin": "duō shǎo",
-      "rawPinyin": "duo1 shao3",
-      "rate": "-10%",
-      "source": "hsk:l1:word:多少",
-      "subdir": "hsk/l1"
-    },
-    {
       "id": "duo1shao3__多少__fc886d2d",
       "speakText": "多少",
       "hanzi": "多少",
-      "pinyin": "duō shǎo",
+      "pinyin": "duōshao",
       "rawPinyin": "duo1shao3",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n08:prompt",
+      "source": "hsk:l1:word:多少",
       "subdir": "hsk/l1"
     },
     {
@@ -1941,7 +1941,7 @@
       "pinyin": "ér",
       "rawPinyin": "er2",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n10:cloze:gap"
+      "source": "node:hsk1-u06-numbers-n10:cloze:gap"
     },
     {
       "id": "er2-zi5__儿子__e483aee8",
@@ -1960,7 +1960,7 @@
       "pinyin": "ér zi",
       "rawPinyin": "er2zi5",
       "rate": "-10%",
-      "source": "node:hsk1-u06-greetings-n10:prompt",
+      "source": "node:hsk1-u06-numbers-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -2356,11 +2356,11 @@
       "subdir": "hsk/l1"
     },
     {
-      "id": "ge3__个__849e5d0a",
+      "id": "ge4__个__1ae245fd",
       "speakText": "个",
       "hanzi": "个",
-      "pinyin": "gě",
-      "rawPinyin": "ge3",
+      "pinyin": "gè",
+      "rawPinyin": "ge4",
       "rate": "-10%",
       "source": "hsk:l1:word:个",
       "subdir": "hsk/l1"
@@ -2692,7 +2692,7 @@
       "hanzi": "行",
       "pinyin": "háng",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n00:ex:行",
+      "source": "node:hsk1-u24-time-n00:ex:行",
       "audioPrefer": "tatoeba"
     },
     {
@@ -2702,7 +2702,7 @@
       "pinyin": "háng",
       "rawPinyin": "hang2",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n00:opt:2",
+      "source": "node:hsk1-u24-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -2716,10 +2716,10 @@
       "subdir": "hsk/l1"
     },
     {
-      "id": "háo__号__81e219f6",
+      "id": "hào__号__f4526799",
       "speakText": "号",
       "hanzi": "号",
-      "pinyin": "háo",
+      "pinyin": "hào",
       "rate": "-10%",
       "source": "lesson:hsk1-u09-food-w-号"
     },
@@ -2731,26 +2731,6 @@
       "rate": "-10%",
       "source": "node:ch1-n03:ex:好",
       "audioPrefer": "tatoeba"
-    },
-    {
-      "id": "hao2__háo__0e9bf8af",
-      "speakText": "háo",
-      "hanzi": "号",
-      "pinyin": "háo",
-      "rawPinyin": "hao2",
-      "rate": "-10%",
-      "source": "node:hsk1-u09-food-n00:opt:1",
-      "audioPrefer": "syllab"
-    },
-    {
-      "id": "hao2__号__258d466e",
-      "speakText": "号",
-      "hanzi": "号",
-      "pinyin": "háo",
-      "rawPinyin": "hao2",
-      "rate": "-10%",
-      "source": "hsk:l1:word:号",
-      "subdir": "hsk/l1"
     },
     {
       "id": "hao3__好__0e9f66cd",
@@ -2800,6 +2780,26 @@
       "rawPinyin": "hao3 wan2 r5",
       "rate": "-10%",
       "source": "hsk:l1:word:好玩儿",
+      "subdir": "hsk/l1"
+    },
+    {
+      "id": "hao4__hào__2662efc8",
+      "speakText": "hào",
+      "hanzi": "号",
+      "pinyin": "hào",
+      "rawPinyin": "hao4",
+      "rate": "-10%",
+      "source": "node:hsk1-u09-food-n00:opt:1",
+      "audioPrefer": "syllab"
+    },
+    {
+      "id": "hao4__号__bbb33aa0",
+      "speakText": "号",
+      "hanzi": "号",
+      "pinyin": "hào",
+      "rawPinyin": "hao4",
+      "rate": "-10%",
+      "source": "hsk:l1:word:号",
       "subdir": "hsk/l1"
     },
     {
@@ -2872,7 +2872,7 @@
       "hanzi": "很好",
       "pinyin": "hěn hǎo",
       "rate": "-10%",
-      "source": "lesson:hsk1-u04-numbers-s-grammar"
+      "source": "lesson:hsk1-u04-school-s-grammar"
     },
     {
       "id": "hen3__hěn__a3bda9ac",
@@ -3121,10 +3121,10 @@
       "audioPrefer": "tatoeba"
     },
     {
-      "id": "jī__几__c4265cb8",
+      "id": "jǐ__几__2502e8bf",
       "speakText": "几",
       "hanzi": "几",
-      "pinyin": "jī",
+      "pinyin": "jǐ",
       "rate": "-10%",
       "source": "node:hsk1-u10-family-n00:ex:几",
       "audioPrefer": "tatoeba"
@@ -3170,16 +3170,6 @@
       "pinyin": "jī piào",
       "rate": "-10%",
       "source": "lesson:hsk1-u10-family-w-机票"
-    },
-    {
-      "id": "ji1__几__c2418b9f",
-      "speakText": "几",
-      "hanzi": "几",
-      "pinyin": "jī",
-      "rawPinyin": "ji1",
-      "rate": "-10%",
-      "source": "hsk:l1:word:几",
-      "subdir": "hsk/l1"
     },
     {
       "id": "ji1__鸡__001b8dcc",
@@ -3253,6 +3243,26 @@
       "source": "node:hsk1-u10-family-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
+    },
+    {
+      "id": "ji3__jǐ__5435b0e9",
+      "speakText": "jǐ",
+      "hanzi": "几",
+      "pinyin": "jǐ",
+      "rawPinyin": "ji3",
+      "rate": "-10%",
+      "source": "node:hsk1-u10-family-n00:opt:1",
+      "audioPrefer": "syllab"
+    },
+    {
+      "id": "ji3__几__d432dd01",
+      "speakText": "几",
+      "hanzi": "几",
+      "pinyin": "jǐ",
+      "rawPinyin": "ji3",
+      "rate": "-10%",
+      "source": "hsk:l1:word:几",
+      "subdir": "hsk/l1"
     },
     {
       "id": "ji4__jì__8a670920",
@@ -3450,7 +3460,7 @@
       "hanzi": "姐姐",
       "pinyin": "jiě jie",
       "rate": "-10%",
-      "source": "lesson:hsk1-u11-numbers-w-姐姐"
+      "source": "lesson:hsk1-u11-time-w-姐姐"
     },
     {
       "id": "jie3__姐__01c165fa",
@@ -3479,7 +3489,7 @@
       "pinyin": "jiě jie",
       "rawPinyin": "jie3jie5",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n02:prompt",
+      "source": "node:hsk1-u11-time-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -3499,7 +3509,7 @@
       "hanzi": "进",
       "pinyin": "jìn",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:ex:进",
+      "source": "node:hsk1-u11-time-n00:ex:进",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3508,7 +3518,7 @@
       "hanzi": "进来",
       "pinyin": "jìn lái",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n06:ex:进来",
+      "source": "node:hsk1-u11-time-n06:ex:进来",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3517,7 +3527,7 @@
       "hanzi": "今年",
       "pinyin": "jīn nián",
       "rate": "-10%",
-      "source": "lesson:hsk1-u11-numbers-w-今年"
+      "source": "lesson:hsk1-u11-time-w-今年"
     },
     {
       "id": "jìn-qù__进去__474d83d0",
@@ -3525,7 +3535,7 @@
       "hanzi": "进去",
       "pinyin": "jìn qù",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n07:ex:进去",
+      "source": "node:hsk1-u11-time-n07:ex:进去",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3534,7 +3544,7 @@
       "hanzi": "今天",
       "pinyin": "jīn tiān",
       "rate": "-10%",
-      "source": "lesson:hsk1-u11-numbers-w-今天"
+      "source": "lesson:hsk1-u11-time-w-今天"
     },
     {
       "id": "jin1-nian2__今年__d592e608",
@@ -3563,7 +3573,7 @@
       "pinyin": "jīn nián",
       "rawPinyin": "jin1nian2",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n03:prompt",
+      "source": "node:hsk1-u11-time-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -3574,7 +3584,7 @@
       "pinyin": "jīn tiān",
       "rawPinyin": "jin1tian1",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n04:prompt",
+      "source": "node:hsk1-u11-time-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -3585,7 +3595,7 @@
       "pinyin": "jìn",
       "rawPinyin": "jin4",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:opt:1",
+      "source": "node:hsk1-u11-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -3625,7 +3635,7 @@
       "pinyin": "jìn lái",
       "rawPinyin": "jin4lai2",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n06:prompt",
+      "source": "node:hsk1-u11-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -3636,7 +3646,7 @@
       "pinyin": "jìn qù",
       "rawPinyin": "jin4qu4",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n07:prompt",
+      "source": "node:hsk1-u11-time-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -3646,7 +3656,7 @@
       "hanzi": "九",
       "pinyin": "jiǔ",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:ex:九",
+      "source": "node:hsk1-u11-time-n00:ex:九",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3655,7 +3665,7 @@
       "hanzi": "就",
       "pinyin": "jiù",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:ex:就",
+      "source": "node:hsk1-u11-time-n00:ex:就",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3665,7 +3675,7 @@
       "pinyin": "jiǔ",
       "rawPinyin": "jiu3",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:opt:2",
+      "source": "node:hsk1-u11-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -3685,7 +3695,7 @@
       "pinyin": "jiù",
       "rawPinyin": "jiu4",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:opt:3",
+      "source": "node:hsk1-u11-time-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -3735,7 +3745,7 @@
       "pinyin": "jué",
       "rawPinyin": "jue2",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n10:cloze:gap"
+      "source": "node:hsk1-u11-time-n10:cloze:gap"
     },
     {
       "id": "jue2-de5__觉得__c2f5a69a",
@@ -3754,7 +3764,7 @@
       "pinyin": "jué de",
       "rawPinyin": "jue2de5",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n10:prompt",
+      "source": "node:hsk1-u11-time-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -3773,7 +3783,7 @@
       "pinyin": "kāi",
       "rawPinyin": "kai1",
       "rate": "-10%",
-      "source": "node:hsk1-u11-numbers-n00:opt:4",
+      "source": "node:hsk1-u11-time-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -3862,7 +3872,7 @@
       "hanzi": "考试",
       "pinyin": "kǎo shì",
       "rate": "-10%",
-      "source": "lesson:hsk1-u12-family-w-考试"
+      "source": "lesson:hsk1-u12-school-w-考试"
     },
     {
       "id": "kao3__考__1d25c2ae",
@@ -3891,7 +3901,7 @@
       "pinyin": "kǎo shì",
       "rawPinyin": "kao3shi4",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n02:prompt",
+      "source": "node:hsk1-u12-school-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -3901,7 +3911,7 @@
       "hanzi": "渴",
       "pinyin": "kě",
       "rate": "-10%",
-      "source": "lesson:hsk1-u12-family-w-渴"
+      "source": "lesson:hsk1-u12-school-w-渴"
     },
     {
       "id": "kè__课__3028db16",
@@ -3909,7 +3919,7 @@
       "hanzi": "课",
       "pinyin": "kè",
       "rate": "-10%",
-      "source": "lesson:hsk1-u12-family-w-课"
+      "source": "lesson:hsk1-u12-school-w-课"
     },
     {
       "id": "kè-běn__课本__61f617c4",
@@ -3917,7 +3927,7 @@
       "hanzi": "课本",
       "pinyin": "kè běn",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n05:ex:课本",
+      "source": "node:hsk1-u12-school-n05:ex:课本",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3926,7 +3936,7 @@
       "hanzi": "课文",
       "pinyin": "kè wén",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n06:ex:课文",
+      "source": "node:hsk1-u12-school-n06:ex:课文",
       "audioPrefer": "tatoeba"
     },
     {
@@ -3936,7 +3946,7 @@
       "pinyin": "kě",
       "rawPinyin": "ke3",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n00:opt:1",
+      "source": "node:hsk1-u12-school-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -3956,7 +3966,7 @@
       "pinyin": "kè",
       "rawPinyin": "ke4",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n00:opt:2",
+      "source": "node:hsk1-u12-school-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -3996,7 +4006,7 @@
       "pinyin": "kè běn",
       "rawPinyin": "ke4ben3",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n05:prompt",
+      "source": "node:hsk1-u12-school-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -4007,7 +4017,7 @@
       "pinyin": "kè wén",
       "rawPinyin": "ke4wen2",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n06:prompt",
+      "source": "node:hsk1-u12-school-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -4027,7 +4037,7 @@
       "hanzi": "口",
       "pinyin": "kǒu",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n00:ex:口",
+      "source": "node:hsk1-u12-school-n00:ex:口",
       "audioPrefer": "tatoeba"
     },
     {
@@ -4037,7 +4047,7 @@
       "pinyin": "kǒu",
       "rawPinyin": "kou3",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n00:opt:3",
+      "source": "node:hsk1-u12-school-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -4076,7 +4086,7 @@
       "pinyin": "kuài",
       "rawPinyin": "kuai4",
       "rate": "-10%",
-      "source": "node:hsk1-u12-family-n00:opt:4",
+      "source": "node:hsk1-u12-school-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -4603,7 +4613,7 @@
       "hanzi": "妹",
       "pinyin": "mèi",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n00:ex:妹",
+      "source": "node:hsk1-u14-time-n00:ex:妹",
       "audioPrefer": "tatoeba"
     },
     {
@@ -4612,7 +4622,7 @@
       "hanzi": "没",
       "pinyin": "méi",
       "rate": "-10%",
-      "source": "lesson:hsk1-u14-family-w-没"
+      "source": "lesson:hsk1-u14-time-w-没"
     },
     {
       "id": "méi-guān-xi__没关系__e641d92d",
@@ -4620,7 +4630,7 @@
       "hanzi": "没关系",
       "pinyin": "méi guān xi",
       "rate": "-10%",
-      "source": "lesson:hsk1-u14-family-w-没关系"
+      "source": "lesson:hsk1-u14-time-w-没关系"
     },
     {
       "id": "méi-shén-me__没什么__f1bba1c7",
@@ -4628,7 +4638,7 @@
       "hanzi": "没什么",
       "pinyin": "méi shén me",
       "rate": "-10%",
-      "source": "lesson:hsk1-u14-family-w-没什么"
+      "source": "lesson:hsk1-u14-time-w-没什么"
     },
     {
       "id": "méi-shì-r__没事儿__604c3458",
@@ -4636,7 +4646,7 @@
       "hanzi": "没事儿",
       "pinyin": "méi shì r",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n05:ex:没事儿",
+      "source": "node:hsk1-u14-time-n05:ex:没事儿",
       "audioPrefer": "tatoeba"
     },
     {
@@ -4645,7 +4655,7 @@
       "hanzi": "没有",
       "pinyin": "méi yǒu",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n06:ex:没有",
+      "source": "node:hsk1-u14-time-n06:ex:没有",
       "audioPrefer": "tatoeba"
     },
     {
@@ -4655,7 +4665,7 @@
       "pinyin": "méi",
       "rawPinyin": "mei2",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n00:opt:1",
+      "source": "node:hsk1-u14-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -4715,7 +4725,7 @@
       "pinyin": "méi guān xi",
       "rawPinyin": "mei2guan1xi5",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n03:prompt",
+      "source": "node:hsk1-u14-time-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -4726,7 +4736,7 @@
       "pinyin": "méi shén me",
       "rawPinyin": "mei2shen2me5",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n04:prompt",
+      "source": "node:hsk1-u14-time-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -4737,7 +4747,7 @@
       "pinyin": "méi shì r",
       "rawPinyin": "mei2shi4r5",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n05:prompt",
+      "source": "node:hsk1-u14-time-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -4748,7 +4758,7 @@
       "pinyin": "méi yǒu",
       "rawPinyin": "mei2you3",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n06:prompt",
+      "source": "node:hsk1-u14-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -4759,7 +4769,7 @@
       "pinyin": "mèi",
       "rawPinyin": "mei4",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n00:opt:2",
+      "source": "node:hsk1-u14-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -4789,7 +4799,7 @@
       "pinyin": "mèi mei",
       "rawPinyin": "mei4mei5",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n08:prompt",
+      "source": "node:hsk1-u14-time-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -4806,7 +4816,7 @@
       "hanzi": "门",
       "pinyin": "Mén",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n00:ex:门",
+      "source": "node:hsk1-u14-time-n00:ex:门",
       "audioPrefer": "tatoeba"
     },
     {
@@ -4816,7 +4826,7 @@
       "pinyin": "Mén",
       "rawPinyin": "Men2",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n00:opt:3",
+      "source": "node:hsk1-u14-time-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -4836,7 +4846,7 @@
       "pinyin": "mén",
       "rawPinyin": "men2",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n10:cloze:gap"
+      "source": "node:hsk1-u14-time-n10:cloze:gap"
     },
     {
       "id": "men2-kou3__门口__54ab32a3",
@@ -4865,7 +4875,7 @@
       "pinyin": "mén kǒu",
       "rawPinyin": "men2kou3",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n10:prompt",
+      "source": "node:hsk1-u14-time-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -4875,7 +4885,7 @@
       "pinyin": "men",
       "rawPinyin": "men5",
       "rate": "-10%",
-      "source": "node:hsk1-u14-family-n00:opt:4",
+      "source": "node:hsk1-u14-time-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -5010,7 +5020,7 @@
       "hanzi": "哪",
       "pinyin": "nǎ",
       "rate": "-10%",
-      "source": "lesson:hsk1-u15-numbers-w-哪"
+      "source": "lesson:hsk1-u15-place-w-哪"
     },
     {
       "id": "ná__拿__27ebecfb",
@@ -5018,7 +5028,7 @@
       "hanzi": "拿",
       "pinyin": "ná",
       "rate": "-10%",
-      "source": "lesson:hsk1-u15-numbers-w-拿"
+      "source": "lesson:hsk1-u15-place-w-拿"
     },
     {
       "id": "Nā__那__b82ddebf",
@@ -5026,7 +5036,7 @@
       "hanzi": "那",
       "pinyin": "Nā",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n00:ex:那",
+      "source": "node:hsk1-u15-place-n00:ex:那",
       "audioPrefer": "tatoeba"
     },
     {
@@ -5035,7 +5045,7 @@
       "hanzi": "哪里",
       "pinyin": "nǎ lǐ",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n05:ex:哪里",
+      "source": "node:hsk1-u15-place-n05:ex:哪里",
       "audioPrefer": "tatoeba"
     },
     {
@@ -5044,7 +5054,7 @@
       "hanzi": "哪儿",
       "pinyin": "nǎ r",
       "rate": "-10%",
-      "source": "lesson:hsk1-u15-numbers-w-哪儿"
+      "source": "lesson:hsk1-u15-place-w-哪儿"
     },
     {
       "id": "nǎ-xiē__哪些__af73f43d",
@@ -5052,7 +5062,7 @@
       "hanzi": "哪些",
       "pinyin": "nǎ xiē",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n06:ex:哪些",
+      "source": "node:hsk1-u15-place-n06:ex:哪些",
       "audioPrefer": "tatoeba"
     },
     {
@@ -5062,7 +5072,7 @@
       "pinyin": "Nā",
       "rawPinyin": "Na1",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n00:opt:3",
+      "source": "node:hsk1-u15-place-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -5082,7 +5092,7 @@
       "pinyin": "ná",
       "rawPinyin": "na2",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n00:opt:1",
+      "source": "node:hsk1-u15-place-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -5102,7 +5112,7 @@
       "pinyin": "nǎ",
       "rawPinyin": "na3",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n00:opt:2",
+      "source": "node:hsk1-u15-place-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -5152,7 +5162,7 @@
       "pinyin": "nǎ lǐ",
       "rawPinyin": "na3li3",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n05:prompt",
+      "source": "node:hsk1-u15-place-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -5163,7 +5173,7 @@
       "pinyin": "nǎ r",
       "rawPinyin": "na3r5",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n04:prompt",
+      "source": "node:hsk1-u15-place-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -5174,7 +5184,7 @@
       "pinyin": "nǎ xiē",
       "rawPinyin": "na3xie1",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n06:prompt",
+      "source": "node:hsk1-u15-place-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -5185,7 +5195,7 @@
       "pinyin": "nà",
       "rawPinyin": "na4",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n08:cloze:gap"
+      "source": "node:hsk1-u15-place-n08:cloze:gap"
     },
     {
       "id": "na4-bian5__那边__99f7e7a6",
@@ -5234,7 +5244,7 @@
       "pinyin": "nà bian",
       "rawPinyin": "na4bian5",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n08:prompt",
+      "source": "node:hsk1-u15-place-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -5244,7 +5254,7 @@
       "pinyin": "nà li",
       "rawPinyin": "na4li5",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n10:prompt",
+      "source": "node:hsk1-u15-place-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -5254,7 +5264,7 @@
       "pinyin": "nà r",
       "rawPinyin": "na4r5",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n09:prompt",
+      "source": "node:hsk1-u15-place-n09:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -5264,7 +5274,7 @@
       "pinyin": "nǎi",
       "rawPinyin": "nai3",
       "rate": "-10%",
-      "source": "node:hsk1-u15-numbers-n00:opt:4",
+      "source": "node:hsk1-u15-place-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -5539,11 +5549,11 @@
       "audioPrefer": "syllab"
     },
     {
-      "id": "Nian2__年__8a177be3",
+      "id": "nian2__年__cb96f9c3",
       "speakText": "年",
       "hanzi": "年",
-      "pinyin": "Nián",
-      "rawPinyin": "Nian2",
+      "pinyin": "nián",
+      "rawPinyin": "nian2",
       "rate": "-10%",
       "source": "hsk:l1:word:年",
       "subdir": "hsk/l1"
@@ -6033,7 +6043,7 @@
       "hanzi": "去年",
       "pinyin": "qù nián",
       "rate": "-10%",
-      "source": "lesson:hsk1-u18-family-w-去年"
+      "source": "lesson:hsk1-u18-time-w-去年"
     },
     {
       "id": "qu4__去__1d954210",
@@ -6062,7 +6072,7 @@
       "pinyin": "qù nián",
       "rawPinyin": "qu4nian2",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n02:prompt",
+      "source": "node:hsk1-u18-time-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6090,7 +6100,7 @@
       "hanzi": "热",
       "pinyin": "rè",
       "rate": "-10%",
-      "source": "lesson:hsk1-u18-family-w-热"
+      "source": "lesson:hsk1-u18-time-w-热"
     },
     {
       "id": "re4__rè__3bc2a248",
@@ -6099,7 +6109,7 @@
       "pinyin": "rè",
       "rawPinyin": "re4",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n00:opt:1",
+      "source": "node:hsk1-u18-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -6118,7 +6128,7 @@
       "hanzi": "人",
       "pinyin": "rén",
       "rate": "-10%",
-      "source": "lesson:hsk1-u18-family-w-人"
+      "source": "lesson:hsk1-u18-time-w-人"
     },
     {
       "id": "rèn-shi__认识__b2f23008",
@@ -6126,7 +6136,7 @@
       "hanzi": "认识",
       "pinyin": "rèn shi",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n05:ex:认识",
+      "source": "node:hsk1-u18-time-n05:ex:认识",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6135,7 +6145,7 @@
       "hanzi": "认真",
       "pinyin": "rèn zhēn",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n06:ex:认真",
+      "source": "node:hsk1-u18-time-n06:ex:认真",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6145,7 +6155,7 @@
       "pinyin": "rén",
       "rawPinyin": "ren2",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n00:opt:2",
+      "source": "node:hsk1-u18-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -6185,7 +6195,7 @@
       "pinyin": "rèn shi",
       "rawPinyin": "ren4shi5",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n05:prompt",
+      "source": "node:hsk1-u18-time-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6196,7 +6206,7 @@
       "pinyin": "rèn zhēn",
       "rawPinyin": "ren4zhen1",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n06:prompt",
+      "source": "node:hsk1-u18-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6224,7 +6234,7 @@
       "hanzi": "日",
       "pinyin": "Rì",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n00:ex:日",
+      "source": "node:hsk1-u18-time-n00:ex:日",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6234,7 +6244,7 @@
       "pinyin": "Rì",
       "rawPinyin": "Ri4",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n00:opt:3",
+      "source": "node:hsk1-u18-time-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -6273,7 +6283,7 @@
       "pinyin": "rì qī",
       "rawPinyin": "ri4qi1",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n08:prompt",
+      "source": "node:hsk1-u18-time-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -6292,7 +6302,7 @@
       "pinyin": "ròu",
       "rawPinyin": "rou4",
       "rate": "-10%",
-      "source": "node:hsk1-u18-family-n00:opt:4",
+      "source": "node:hsk1-u18-time-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -6320,14 +6330,14 @@
       "hanzi": "三个人",
       "pinyin": "sān ge rén",
       "rate": "-10%",
-      "source": "lesson:hsk1-u05-numbers-s-grammar"
+      "source": "lesson:hsk1-u05-family-s-grammar"
     },
     {
-      "id": "San1__三__42972fd1",
+      "id": "san1__三__0c267871",
       "speakText": "三",
       "hanzi": "三",
-      "pinyin": "Sān",
-      "rawPinyin": "San1",
+      "pinyin": "sān",
+      "rawPinyin": "san1",
       "rate": "-10%",
       "source": "hsk:l1:word:三",
       "subdir": "hsk/l1"
@@ -6357,7 +6367,7 @@
       "hanzi": "上网",
       "pinyin": "shàng wǎng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u19-numbers-w-上网"
+      "source": "lesson:hsk1-u19-time-w-上网"
     },
     {
       "id": "shàng-wǔ__上午__ed60f03f",
@@ -6365,7 +6375,7 @@
       "hanzi": "上午",
       "pinyin": "shàng wǔ",
       "rate": "-10%",
-      "source": "lesson:hsk1-u19-numbers-w-上午"
+      "source": "lesson:hsk1-u19-time-w-上午"
     },
     {
       "id": "shàng-xué__上学__917e0af4",
@@ -6373,7 +6383,7 @@
       "hanzi": "上学",
       "pinyin": "shàng xué",
       "rate": "-10%",
-      "source": "lesson:hsk1-u19-numbers-w-上学"
+      "source": "lesson:hsk1-u19-time-w-上学"
     },
     {
       "id": "shang1-chang3__商场__8ba84c84",
@@ -6492,7 +6502,7 @@
       "pinyin": "shàng wǎng",
       "rawPinyin": "shang4wang3",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n02:prompt",
+      "source": "node:hsk1-u19-time-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6503,7 +6513,7 @@
       "pinyin": "shàng wǔ",
       "rawPinyin": "shang4wu3",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n03:prompt",
+      "source": "node:hsk1-u19-time-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6514,7 +6524,7 @@
       "pinyin": "shàng xué",
       "rawPinyin": "shang4xue2",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n04:prompt",
+      "source": "node:hsk1-u19-time-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6524,7 +6534,7 @@
       "hanzi": "少",
       "pinyin": "shǎo",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n00:ex:少",
+      "source": "node:hsk1-u19-time-n00:ex:少",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6534,7 +6544,7 @@
       "pinyin": "shǎo",
       "rawPinyin": "shao3",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n00:opt:1",
+      "source": "node:hsk1-u19-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -6582,7 +6592,7 @@
       "hanzi": "身上",
       "pinyin": "shēn shang",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n06:ex:身上",
+      "source": "node:hsk1-u19-time-n06:ex:身上",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6591,7 +6601,7 @@
       "hanzi": "身体",
       "pinyin": "shēn tǐ",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n07:ex:身体",
+      "source": "node:hsk1-u19-time-n07:ex:身体",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6621,7 +6631,7 @@
       "pinyin": "shēn shang",
       "rawPinyin": "shen1shang5",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n06:prompt",
+      "source": "node:hsk1-u19-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6632,7 +6642,7 @@
       "pinyin": "shēn tǐ",
       "rawPinyin": "shen1ti3",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n07:prompt",
+      "source": "node:hsk1-u19-time-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -6643,7 +6653,7 @@
       "pinyin": "shén",
       "rawPinyin": "shen2",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n08:cloze:gap"
+      "source": "node:hsk1-u19-time-n08:cloze:gap"
     },
     {
       "id": "shen2-me5__什么__1f641b97",
@@ -6662,7 +6672,7 @@
       "pinyin": "shén me",
       "rawPinyin": "shen2me5",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n08:prompt",
+      "source": "node:hsk1-u19-time-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -6672,7 +6682,7 @@
       "pinyin": "shēng",
       "rawPinyin": "sheng1",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n09:cloze:gap"
+      "source": "node:hsk1-u19-time-n09:cloze:gap"
     },
     {
       "id": "sheng1-bing4__生病__bb5447d8",
@@ -6711,7 +6721,7 @@
       "pinyin": "shēng bìng",
       "rawPinyin": "sheng1bing4",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n09:prompt",
+      "source": "node:hsk1-u19-time-n09:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -6721,7 +6731,7 @@
       "pinyin": "shēng qì",
       "rawPinyin": "sheng1qi4",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n10:prompt",
+      "source": "node:hsk1-u19-time-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -6730,7 +6740,7 @@
       "hanzi": "事",
       "pinyin": "shì",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n00:ex:事",
+      "source": "node:hsk1-u19-time-n00:ex:事",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6739,7 +6749,7 @@
       "hanzi": "十",
       "pinyin": "shí",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n00:ex:十",
+      "source": "node:hsk1-u19-time-n00:ex:十",
       "audioPrefer": "tatoeba"
     },
     {
@@ -6767,7 +6777,7 @@
       "pinyin": "shí",
       "rawPinyin": "shi2",
       "rate": "-10%",
-      "source": "node:hsk1-u19-numbers-n00:opt:2",
+      "source": "node:hsk1-u19-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -7719,7 +7729,7 @@
       "hanzi": "我很好，你呢",
       "pinyin": "wǒ hěn hǎo, nǐ ne",
       "rate": "-10%",
-      "source": "lesson:hsk1-u06-greetings-s-grammar"
+      "source": "lesson:hsk1-u06-numbers-s-grammar"
     },
     {
       "id": "wǒ-méiyǒu-qián__我没有钱__918ed8a6",
@@ -7736,7 +7746,7 @@
       "hanzi": "我是学生",
       "pinyin": "wǒ shì xuésheng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u01-numbers-s-grammar"
+      "source": "lesson:hsk1-u01-time-s-grammar"
     },
     {
       "id": "wǒ-xǐhuan-Zhōngwén__我喜欢中文__ab77f105",
@@ -7984,7 +7994,7 @@
       "hanzi": "下次",
       "pinyin": "xià cì",
       "rate": "-10%",
-      "source": "lesson:hsk1-u23-food-w-下次"
+      "source": "lesson:hsk1-u23-school-w-下次"
     },
     {
       "id": "xià-kè__下课__ebbe0bcd",
@@ -7992,7 +8002,7 @@
       "hanzi": "下课",
       "pinyin": "xià kè",
       "rate": "-10%",
-      "source": "lesson:hsk1-u23-food-w-下课"
+      "source": "lesson:hsk1-u23-school-w-下课"
     },
     {
       "id": "xià-wǔ__下午__2a2c7b6b",
@@ -8000,7 +8010,7 @@
       "hanzi": "下午",
       "pinyin": "xià wǔ",
       "rate": "-10%",
-      "source": "lesson:hsk1-u23-food-w-下午"
+      "source": "lesson:hsk1-u23-school-w-下午"
     },
     {
       "id": "xià-yǔ__下雨__fcce1999",
@@ -8008,7 +8018,7 @@
       "hanzi": "下雨",
       "pinyin": "xià yǔ",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n05:ex:下雨",
+      "source": "node:hsk1-u23-school-n05:ex:下雨",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8098,7 +8108,7 @@
       "pinyin": "xià cì",
       "rawPinyin": "xia4ci4",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n02:prompt",
+      "source": "node:hsk1-u23-school-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8109,7 +8119,7 @@
       "pinyin": "xià kè",
       "rawPinyin": "xia4ke4",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n03:prompt",
+      "source": "node:hsk1-u23-school-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8120,7 +8130,7 @@
       "pinyin": "xià wǔ",
       "rawPinyin": "xia4wu3",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n04:prompt",
+      "source": "node:hsk1-u23-school-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8131,7 +8141,7 @@
       "pinyin": "xià yǔ",
       "rawPinyin": "xia4yu3",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n05:prompt",
+      "source": "node:hsk1-u23-school-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8141,7 +8151,7 @@
       "hanzi": "先",
       "pinyin": "xiān",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:ex:先",
+      "source": "node:hsk1-u23-school-n00:ex:先",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8150,7 +8160,7 @@
       "hanzi": "先生",
       "pinyin": "xiān sheng",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n07:ex:先生",
+      "source": "node:hsk1-u23-school-n07:ex:先生",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8160,7 +8170,7 @@
       "pinyin": "xiān",
       "rawPinyin": "xian1",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:opt:1",
+      "source": "node:hsk1-u23-school-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -8190,7 +8200,7 @@
       "pinyin": "xiān sheng",
       "rawPinyin": "xian1sheng5",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n07:prompt",
+      "source": "node:hsk1-u23-school-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8201,7 +8211,7 @@
       "pinyin": "xiàn",
       "rawPinyin": "xian4",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n08:cloze:gap"
+      "source": "node:hsk1-u23-school-n08:cloze:gap"
     },
     {
       "id": "xian4-zai4__现在__e7d464c4",
@@ -8220,7 +8230,7 @@
       "pinyin": "xiàn zài",
       "rawPinyin": "xian4zai4",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n08:prompt",
+      "source": "node:hsk1-u23-school-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -8229,7 +8239,7 @@
       "hanzi": "想",
       "pinyin": "xiǎng",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:ex:想",
+      "source": "node:hsk1-u23-school-n00:ex:想",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8239,7 +8249,7 @@
       "pinyin": "xiǎng",
       "rawPinyin": "xiang3",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:opt:2",
+      "source": "node:hsk1-u23-school-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -8258,7 +8268,7 @@
       "hanzi": "小",
       "pinyin": "xiǎo",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:ex:小",
+      "source": "node:hsk1-u23-school-n00:ex:小",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8268,7 +8278,7 @@
       "pinyin": "xiǎo",
       "rawPinyin": "xiao3",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:opt:3",
+      "source": "node:hsk1-u23-school-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -8348,7 +8358,7 @@
       "pinyin": "xiào",
       "rawPinyin": "xiao4",
       "rate": "-10%",
-      "source": "node:hsk1-u23-food-n00:opt:4",
+      "source": "node:hsk1-u23-school-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -8405,7 +8415,7 @@
       "hanzi": "新",
       "pinyin": "Xīn",
       "rate": "-10%",
-      "source": "lesson:hsk1-u24-numbers-w-新"
+      "source": "lesson:hsk1-u24-time-w-新"
     },
     {
       "id": "xīn-nián__新年__7dcfdce5",
@@ -8413,7 +8423,7 @@
       "hanzi": "新年",
       "pinyin": "xīn nián",
       "rate": "-10%",
-      "source": "lesson:hsk1-u24-numbers-w-新年"
+      "source": "lesson:hsk1-u24-time-w-新年"
     },
     {
       "id": "Xin1__Xīn__67d7ae8e",
@@ -8422,7 +8432,7 @@
       "pinyin": "Xīn",
       "rawPinyin": "Xin1",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n00:opt:1",
+      "source": "node:hsk1-u24-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -8452,7 +8462,7 @@
       "pinyin": "xīn nián",
       "rawPinyin": "xin1nian2",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n03:prompt",
+      "source": "node:hsk1-u24-time-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8462,7 +8472,7 @@
       "hanzi": "星期",
       "pinyin": "xīng qī",
       "rate": "-10%",
-      "source": "lesson:hsk1-u24-numbers-w-星期"
+      "source": "lesson:hsk1-u24-time-w-星期"
     },
     {
       "id": "Xīng-qī-rì__星期日__42a6fe5a",
@@ -8470,7 +8480,7 @@
       "hanzi": "星期日",
       "pinyin": "Xīng qī rì",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n05:ex:星期日",
+      "source": "node:hsk1-u24-time-n05:ex:星期日",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8479,7 +8489,7 @@
       "hanzi": "星期天",
       "pinyin": "Xīng qī tiān",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n06:ex:星期天",
+      "source": "node:hsk1-u24-time-n06:ex:星期天",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8519,7 +8529,7 @@
       "pinyin": "xīng qī",
       "rawPinyin": "xing1qi1",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n04:prompt",
+      "source": "node:hsk1-u24-time-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8530,7 +8540,7 @@
       "pinyin": "Xīng qī rì",
       "rawPinyin": "Xing1qi1ri4",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n05:prompt",
+      "source": "node:hsk1-u24-time-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8541,7 +8551,7 @@
       "pinyin": "Xīng qī tiān",
       "rawPinyin": "Xing1qi1tian1",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n06:prompt",
+      "source": "node:hsk1-u24-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8571,7 +8581,7 @@
       "pinyin": "xiū xi",
       "rawPinyin": "xiu1xi5",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n08:prompt",
+      "source": "node:hsk1-u24-time-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -8599,7 +8609,7 @@
       "hanzi": "学",
       "pinyin": "xué",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n00:ex:学",
+      "source": "node:hsk1-u24-time-n00:ex:学",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8609,7 +8619,7 @@
       "pinyin": "xué",
       "rawPinyin": "xue2",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n00:opt:3",
+      "source": "node:hsk1-u24-time-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
@@ -8669,7 +8679,7 @@
       "pinyin": "xué sheng",
       "rawPinyin": "xue2sheng5",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n10:prompt",
+      "source": "node:hsk1-u24-time-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -8714,7 +8724,7 @@
       "pinyin": "yāo",
       "rawPinyin": "yao1",
       "rate": "-10%",
-      "source": "node:hsk1-u24-numbers-n00:opt:4",
+      "source": "node:hsk1-u24-time-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -8753,7 +8763,7 @@
       "hanzi": "一边",
       "pinyin": "yī biān",
       "rate": "-10%",
-      "source": "lesson:hsk1-u25-numbers-w-一边"
+      "source": "lesson:hsk1-u25-time-w-一边"
     },
     {
       "id": "yī-diǎn-r__一点儿__18ef6a4e",
@@ -8761,7 +8771,7 @@
       "hanzi": "一点儿",
       "pinyin": "yī diǎn r",
       "rate": "-10%",
-      "source": "lesson:hsk1-u25-numbers-w-一点儿"
+      "source": "lesson:hsk1-u25-time-w-一点儿"
     },
     {
       "id": "yī-huì-r__一会儿__2347829b",
@@ -8769,7 +8779,7 @@
       "hanzi": "一会儿",
       "pinyin": "yī huì r",
       "rate": "-10%",
-      "source": "lesson:hsk1-u25-numbers-w-一会儿"
+      "source": "lesson:hsk1-u25-time-w-一会儿"
     },
     {
       "id": "yī-kuài-r__一块儿__0ccd9cdc",
@@ -8777,7 +8787,7 @@
       "hanzi": "一块儿",
       "pinyin": "yī kuài r",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n05:ex:一块儿",
+      "source": "node:hsk1-u25-time-n05:ex:一块儿",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8786,7 +8796,7 @@
       "hanzi": "一起",
       "pinyin": "yī qǐ",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n06:ex:一起",
+      "source": "node:hsk1-u25-time-n06:ex:一起",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8795,7 +8805,7 @@
       "hanzi": "一下儿",
       "pinyin": "yī xià r",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n07:ex:一下儿",
+      "source": "node:hsk1-u25-time-n07:ex:一下儿",
       "audioPrefer": "tatoeba"
     },
     {
@@ -8815,7 +8825,7 @@
       "pinyin": "yī",
       "rawPinyin": "yi1",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n10:cloze:gap"
+      "source": "node:hsk1-u25-time-n10:cloze:gap"
     },
     {
       "id": "yi1-ban4__一半__b95992f2",
@@ -8944,7 +8954,7 @@
       "pinyin": "yī biān",
       "rawPinyin": "yi1bian1",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n02:prompt",
+      "source": "node:hsk1-u25-time-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8955,7 +8965,7 @@
       "pinyin": "yī diǎn r",
       "rawPinyin": "yi1dian3r5",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n03:prompt",
+      "source": "node:hsk1-u25-time-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8966,7 +8976,7 @@
       "pinyin": "yī fu",
       "rawPinyin": "yi1fu5",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n10:prompt",
+      "source": "node:hsk1-u25-time-n10:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -8976,7 +8986,7 @@
       "pinyin": "yī huì r",
       "rawPinyin": "yi1hui4r5",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n04:prompt",
+      "source": "node:hsk1-u25-time-n04:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8987,7 +8997,7 @@
       "pinyin": "yī kuài r",
       "rawPinyin": "yi1kuai4r5",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n05:prompt",
+      "source": "node:hsk1-u25-time-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -8998,7 +9008,7 @@
       "pinyin": "yī qǐ",
       "rawPinyin": "yi1qi3",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n06:prompt",
+      "source": "node:hsk1-u25-time-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -9009,7 +9019,7 @@
       "pinyin": "yī xià r",
       "rawPinyin": "yi1xia4r5",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n07:prompt",
+      "source": "node:hsk1-u25-time-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -9020,7 +9030,7 @@
       "pinyin": "yī xiē",
       "rawPinyin": "yi1xie1",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n08:prompt",
+      "source": "node:hsk1-u25-time-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -9030,7 +9040,7 @@
       "pinyin": "yī yàng",
       "rawPinyin": "yi1yang4",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n09:prompt",
+      "source": "node:hsk1-u25-time-n09:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -9068,7 +9078,7 @@
       "hanzi": "用",
       "pinyin": "yòng",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n00:ex:用",
+      "source": "node:hsk1-u25-time-n00:ex:用",
       "audioPrefer": "tatoeba"
     },
     {
@@ -9078,7 +9088,7 @@
       "pinyin": "yòng",
       "rawPinyin": "yong4",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n00:opt:1",
+      "source": "node:hsk1-u25-time-n00:opt:1",
       "audioPrefer": "syllab"
     },
     {
@@ -9105,7 +9115,7 @@
       "hanzi": "有",
       "pinyin": "yǒu",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n00:ex:有",
+      "source": "node:hsk1-u25-time-n00:ex:有",
       "audioPrefer": "tatoeba"
     },
     {
@@ -9148,7 +9158,7 @@
       "pinyin": "yǒu",
       "rawPinyin": "you3",
       "rate": "-10%",
-      "source": "node:hsk1-u25-numbers-n00:opt:2",
+      "source": "node:hsk1-u25-time-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -9854,7 +9864,7 @@
       "hanzi": "中学",
       "pinyin": "zhōng xué",
       "rate": "-10%",
-      "source": "lesson:hsk1-u28-family-w-中学"
+      "source": "lesson:hsk1-u28-school-w-中学"
     },
     {
       "id": "zhōng-xué-shēng__中学生__bd4ee582",
@@ -9862,7 +9872,7 @@
       "hanzi": "中学生",
       "pinyin": "zhōng xué shēng",
       "rate": "-10%",
-      "source": "lesson:hsk1-u28-family-w-中学生"
+      "source": "lesson:hsk1-u28-school-w-中学生"
     },
     {
       "id": "zhòng-yào__重要__45264aab",
@@ -9870,7 +9880,7 @@
       "hanzi": "重要",
       "pinyin": "zhòng yào",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n05:ex:重要",
+      "source": "node:hsk1-u28-school-n05:ex:重要",
       "audioPrefer": "tatoeba"
     },
     {
@@ -9881,16 +9891,6 @@
       "rawPinyin": "Zhong1",
       "rate": "-10%",
       "source": "hsk:l1:word:中",
-      "subdir": "hsk/l1"
-    },
-    {
-      "id": "Zhong1-guo2__中国__835d7dfc",
-      "speakText": "中国",
-      "hanzi": "中国",
-      "pinyin": "Zhōng guó",
-      "rawPinyin": "Zhong1 guo2",
-      "rate": "-10%",
-      "source": "hsk:l1:word:中国",
       "subdir": "hsk/l1"
     },
     {
@@ -9954,13 +9954,23 @@
       "subdir": "hsk/l1"
     },
     {
+      "id": "zhong1guo2__中国__5e038ecb",
+      "speakText": "中国",
+      "hanzi": "中国",
+      "pinyin": "zhōngguó",
+      "rawPinyin": "zhong1guo2",
+      "rate": "-10%",
+      "source": "hsk:l1:word:中国",
+      "subdir": "hsk/l1"
+    },
+    {
       "id": "zhong1xue2__中学__94a82923",
       "speakText": "中学",
       "hanzi": "中学",
       "pinyin": "zhōng xué",
       "rawPinyin": "zhong1xue2",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n02:prompt",
+      "source": "node:hsk1-u28-school-n02:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -9971,7 +9981,7 @@
       "pinyin": "zhōng xué shēng",
       "rawPinyin": "zhong1xue2sheng1",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n03:prompt",
+      "source": "node:hsk1-u28-school-n03:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -9992,7 +10002,7 @@
       "pinyin": "zhòng yào",
       "rawPinyin": "zhong4yao4",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n05:prompt",
+      "source": "node:hsk1-u28-school-n05:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -10040,7 +10050,7 @@
       "hanzi": "住",
       "pinyin": "zhù",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n00:ex:住",
+      "source": "node:hsk1-u28-school-n00:ex:住",
       "audioPrefer": "tatoeba"
     },
     {
@@ -10050,7 +10060,7 @@
       "pinyin": "zhù",
       "rawPinyin": "zhu4",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n00:opt:2",
+      "source": "node:hsk1-u28-school-n00:opt:2",
       "audioPrefer": "syllab"
     },
     {
@@ -10069,7 +10079,7 @@
       "hanzi": "准备",
       "pinyin": "zhǔn bèi",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n07:ex:准备",
+      "source": "node:hsk1-u28-school-n07:ex:准备",
       "audioPrefer": "tatoeba"
     },
     {
@@ -10089,7 +10099,7 @@
       "pinyin": "zhǔn bèi",
       "rawPinyin": "zhun3bei4",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n07:prompt",
+      "source": "node:hsk1-u28-school-n07:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
     },
@@ -10100,7 +10110,7 @@
       "pinyin": "zhuō",
       "rawPinyin": "zhuo1",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n08:cloze:gap"
+      "source": "node:hsk1-u28-school-n08:cloze:gap"
     },
     {
       "id": "zhuo1-zi5__桌子__3dc17581",
@@ -10119,7 +10129,7 @@
       "pinyin": "zhuō zi",
       "rawPinyin": "zhuo1zi5",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n08:prompt",
+      "source": "node:hsk1-u28-school-n08:prompt",
       "subdir": "hsk/l1"
     },
     {
@@ -10148,7 +10158,7 @@
       "pinyin": "zǐ",
       "rawPinyin": "zi3",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n00:opt:4",
+      "source": "node:hsk1-u28-school-n00:opt:4",
       "audioPrefer": "syllab"
     },
     {
@@ -10168,7 +10178,7 @@
       "pinyin": "zì",
       "rawPinyin": "zi4",
       "rate": "-10%",
-      "source": "node:hsk1-u28-family-n00:opt:3",
+      "source": "node:hsk1-u28-school-n00:opt:3",
       "audioPrefer": "syllab"
     },
     {
