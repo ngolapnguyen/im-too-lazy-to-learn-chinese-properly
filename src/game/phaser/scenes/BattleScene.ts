@@ -15,6 +15,7 @@ import {
 } from '../../sim/battle'
 import { FONT } from '../fonts'
 import { sfx } from '../../sfx'
+import type { LayoutBox } from '../layoutProbe'
 
 export interface BattleInit {
   cfg: GameLaunchConfig
@@ -57,11 +58,15 @@ export class BattleScene extends Phaser.Scene {
     preview: Phaser.GameObjects.Text
     feedback: Phaser.GameObjects.Text
     help: Phaser.GameObjects.Text
+    targetHanzi: Phaser.GameObjects.Text
+    targetMeaning: Phaser.GameObjects.Text
+    promptBg: Phaser.GameObjects.Rectangle
     post: Phaser.GameObjects.Container
     postG: Phaser.GameObjects.Graphics
     player: Phaser.GameObjects.Image
     bg: Phaser.GameObjects.Graphics
   }
+  private layoutBoxes: LayoutBox[] = []
   private sparks!: Phaser.GameObjects.Particles.ParticleEmitter
   private chips!: Phaser.GameObjects.Particles.ParticleEmitter
   /** last N frame deltas for perf sampling (debug hook) */
@@ -93,17 +98,48 @@ export class BattleScene extends Phaser.Scene {
   private layout() {
     const W = this.W
     const H = this.H
-    const top = 64
-    const bottomBar = Math.max(140, Math.min(176, H * 0.23))
-    const barTop = H - bottomBar
-    const floorY = barTop - 14
-    const postX = W / 2 + Math.min(90, W * 0.06)
-    const postTop = top + 28
-    const fighterH = 132
-    const postH = Math.min(floorY - postTop, fighterH * 1.12)
-    const armIn = Math.min(130, W * 0.1)
-    const armOut = Math.min(225, W * 0.17)
-    return { W, H, top, barTop, floorY, postX, postTop, postH, armIn, armOut, playerX: postX - armOut - 150 }
+    const hudH = 52
+    const stageBottom = Math.round(H * 0.58)
+    const promptH = Math.max(68, Math.min(92, H * 0.13))
+    const promptTop = stageBottom
+    const inputTop = promptTop + promptH
+    const helpH = 26
+    const inputH = Math.max(72, H - inputTop - helpH - 4)
+    const floorY = stageBottom - 10
+    const postX = W / 2 + Math.min(56, W * 0.04)
+    const postTop = hudH + 12
+    const stageInner = Math.max(100, floorY - postTop - 12)
+    const fighterTarget = Math.min(160, Math.max(124, stageInner * 0.88))
+    const postH = Math.round(fighterTarget * 1.05)
+    const discipleRows = 15
+    const spriteUnit = 4
+    const playerScale = Math.min(3.05, Math.max(2.45, fighterTarget / (discipleRows * spriteUnit)))
+    const armIn = Math.min(120, W * 0.09)
+    const armOut = Math.min(210, W * 0.16)
+    const playerX = Math.max(72, postX - armOut - Math.min(140, W * 0.12))
+    return {
+      W,
+      H,
+      hudH,
+      stageBottom,
+      promptTop,
+      promptH,
+      inputTop,
+      inputH,
+      helpH,
+      floorY,
+      postX,
+      postTop,
+      postH,
+      playerScale,
+      armIn,
+      armOut,
+      playerX,
+    }
+  }
+
+  layoutProbe(): LayoutBox[] {
+    return [...this.layoutBoxes]
   }
   /** 5 fixed strike points on the mộc nhân: 2 upper arms, 2 middle arms, 1 leg. */
   private point(lane: number) {
@@ -128,14 +164,14 @@ export class BattleScene extends Phaser.Scene {
 
     const bg = this.add.graphics()
     const hearts = Array.from({ length: this.battle.state.maxHp }, (_, i) =>
-      this.add.image(24 + i * 34, 30, 'heart').setScale(1).setOrigin(0, 0.5),
+      this.add.image(14 + i * 30, 26, 'heart').setScale(1.15).setOrigin(0, 0.5),
     )
     this.ui = {
       bg,
       hearts,
-      wave: txt(0, 30, '', { fontFamily: FONT.VI_PIXEL, fontSize: '30px', color: C.gold }).setOrigin(0.5),
-      score: txt(0, 22, '0', { fontFamily: FONT.VI_PIXEL, fontSize: '30px', color: C.paper }).setOrigin(1, 0.5),
-      combo: txt(0, 46, '', { fontFamily: FONT.VI_PIXEL, fontSize: '22px', color: C.jade }).setOrigin(1, 0.5),
+      wave: txt(0, 26, '', { fontFamily: FONT.VI_PIXEL, fontSize: '26px', color: C.gold }).setOrigin(0.5, 0.5),
+      score: txt(0, 26, '0', { fontFamily: FONT.VI_PIXEL, fontSize: '26px', color: C.paper }).setOrigin(1, 0.5),
+      combo: txt(0, 42, '', { fontFamily: FONT.VI_PIXEL, fontSize: '22px', color: C.jade }).setOrigin(1, 0.5),
       postG: this.add.graphics(),
       post: this.add.container(0, 0),
       player: this.add.image(0, 0, 'disciple').setOrigin(0.5, 1),
@@ -144,12 +180,23 @@ export class BattleScene extends Phaser.Scene {
       preview: txt(0, 0, '', { fontFamily: FONT.PINYIN, fontSize: '40px', color: C.paper, fontStyle: '500' }).setOrigin(0.5, 0.5),
       // Plex Mono: the only font with BOTH Vietnamese and pinyin caron vowels (ǎ ǐ ǒ ǔ) — feedback mixes both.
       feedback: txt(0, 0, '', { fontFamily: FONT.PINYIN, fontSize: '17px', color: C.paper, fontStyle: '500' }).setOrigin(0.5, 0.5),
+      promptBg: this.add.rectangle(0, 0, 10, 10, 0x110e1c, 0.94).setStrokeStyle(1, 0x3a3166, 0.8).setOrigin(0.5, 0),
+      targetHanzi: txt(0, 0, '', {
+        fontFamily: FONT.HANZI,
+        fontSize: '52px',
+        color: C.paper,
+        fontStyle: '700',
+      }).setOrigin(0, 0.5),
+      targetMeaning: txt(0, 0, '', { fontFamily: FONT.VI_BODY, fontSize: '18px', color: C.dim, fontStyle: '600' }).setOrigin(0, 0.5),
       help: txt(0, 0, 'Gõ pinyin + số thanh (san1)  ·  Enter: ra đòn  ·  Backspace: xoá  ·  Space: nghe lại  ·  Esc: tạm dừng', {
         fontFamily: FONT.VI_BODY,
         fontSize: '14px',
         color: C.dim,
       }).setOrigin(0.5, 0.5),
     }
+    this.ui.promptBg.setDepth(18)
+    this.ui.targetHanzi.setDepth(19)
+    this.ui.targetMeaning.setDepth(19)
 
     this.ui.post.add(this.ui.postG)
     this.chips = this.add.particles(0, 0, 'chip', {
@@ -197,8 +244,8 @@ export class BattleScene extends Phaser.Scene {
     const L = this.layout()
     const g = this.ui.bg
     g.clear()
-    // dojo back wall (dark wood bands) + floor planks
-    g.fillStyle(0x15101f, 1).fillRect(0, 0, L.W, L.floorY)
+    // stage only (upper ~58%)
+    g.fillStyle(0x15101f, 1).fillRect(0, 0, L.W, L.stageBottom)
     g.fillStyle(0x1c1527, 1)
     for (let x = 0; x < L.W; x += 96) g.fillRect(x, 56, 6, L.floorY - 56)
     g.fillStyle(0x241a2c, 1).fillRect(0, L.floorY - 30, L.W, 30) // skirting board
@@ -210,14 +257,18 @@ export class BattleScene extends Phaser.Scene {
       for (let i = 1; i < 4; i++) g.lineBetween(wx, 92 + i * 37.5, wx + 120, 92 + i * 37.5)
       g.strokeRect(wx, 92, 120, 150)
     }
-    g.fillStyle(0xf3ead7, 0.22).fillCircle(L.W - 24 - 60, 150, 22)
-    // HUD band
-    g.fillStyle(0x0b0916, 0.9).fillRect(0, 0, L.W, 56)
-    g.fillStyle(0x2e2650, 1).fillRect(0, 56, L.W, 1)
-    // floor
-    g.fillStyle(0x3a2718, 1).fillRect(0, L.floorY, L.W, L.H - L.floorY)
+    g.fillStyle(0xf3ead7, 0.22).fillCircle(L.W - 24 - 60, Math.min(150, L.floorY * 0.45), 22)
+  // HUD band
+    g.fillStyle(0x0b0916, 0.92).fillRect(0, 0, L.W, L.hudH)
+    g.fillStyle(0x2e2650, 1).fillRect(0, L.hudH, L.W, 1)
+    // floor plank (stage floor)
+    g.fillStyle(0x3a2718, 1).fillRect(0, L.floorY, L.W, L.stageBottom - L.floorY)
     g.lineStyle(1, 0x2a1b10, 1)
-    for (let y = L.floorY + 12; y < L.H; y += 14) g.lineBetween(0, y, L.W, y)
+    for (let y = L.floorY + 10; y < L.stageBottom; y += 12) g.lineBetween(0, y, L.W, y)
+    // prompt + input bands (below stage — never overlap stage)
+    g.fillStyle(0x0d0a14, 1).fillRect(0, L.promptTop, L.W, L.promptH)
+    g.fillStyle(0x242038, 1).fillRect(0, L.promptTop, L.W, 1)
+    g.fillStyle(0x0a0814, 1).fillRect(0, L.inputTop, L.W, L.H - L.inputTop)
 
     // the wooden post (mộc nhân thung), drawn in a container anchored at its base so it can wobble
     const pg = this.ui.postG
@@ -239,16 +290,41 @@ export class BattleScene extends Phaser.Scene {
       pg.lineStyle(10, 0x9a6a38, 1).lineBetween(sx, p.y, p.x, p.y)
     }
 
-    this.ui.player.setPosition(L.playerX, L.floorY + 2).setScale(1.5)
-    this.ui.wave.setPosition(L.W / 2, 30)
-    this.ui.score.setPosition(L.W - 24, 22)
-    this.ui.combo.setPosition(L.W - 24, 48)
-    const boxW = Math.min(560, L.W - 80)
-    this.ui.inputBox.setPosition(L.W / 2, L.barTop + 8).setSize(boxW, 64)
-    this.ui.typed.setPosition(L.W / 2 - boxW / 2 + 16, L.barTop + 40)
-    this.ui.preview.setPosition(L.W / 2, L.barTop + 40)
-    this.ui.feedback.setPosition(L.W / 2, L.barTop + 90)
-    this.ui.help.setPosition(L.W / 2, L.H - 14)
+    this.ui.player.setPosition(L.playerX, L.floorY + 2).setScale(L.playerScale)
+    this.ui.wave.setPosition(L.W / 2, L.hudH / 2)
+    this.ui.score.setPosition(L.W - 16, L.hudH / 2)
+    this.ui.combo.setPosition(L.W - 16, L.hudH + 2)
+    const promptPad = 20
+    const promptW = L.W - promptPad * 2
+    this.ui.promptBg.setPosition(L.W / 2, L.promptTop + 4).setSize(promptW, L.promptH - 8)
+    this.ui.targetHanzi.setPosition(promptPad + 12, L.promptTop + L.promptH / 2)
+    this.ui.targetMeaning.setPosition(promptPad + 84, L.promptTop + L.promptH / 2 + 2)
+    const boxW = Math.min(520, L.W - 48)
+    const boxH = Math.min(58, L.inputH - 28)
+    const boxY = L.inputTop + 10
+    this.ui.inputBox.setPosition(L.W / 2, boxY).setSize(boxW, boxH).setDepth(22)
+    this.ui.typed.setPosition(L.W / 2 - boxW / 2 + 16, boxY + boxH / 2)
+    this.ui.preview.setPosition(L.W / 2, boxY + boxH / 2)
+    this.ui.feedback.setPosition(L.W / 2, boxY + boxH + 18)
+    this.ui.help.setPosition(L.W / 2, L.H - L.helpH / 2)
+    this.ui.typed.setDepth(23)
+    this.ui.preview.setDepth(23)
+    this.ui.feedback.setDepth(23)
+
+    this.layoutBoxes = [
+      { id: 'stage', x: 0, y: L.hudH, w: L.W, h: L.stageBottom - L.hudH },
+      { id: 'post', x: L.postX - trunkW / 2, y: L.postTop, w: trunkW, h: L.postH },
+      {
+        id: 'player',
+        x: L.playerX - 40 * L.playerScale,
+        y: L.floorY - 60 * L.playerScale,
+        w: 80 * L.playerScale,
+        h: 60 * L.playerScale,
+      },
+      { id: 'promptBand', x: 0, y: L.promptTop, w: L.W, h: L.promptH },
+      { id: 'inputBox', x: L.W / 2 - boxW / 2, y: boxY, w: boxW, h: boxH },
+      { id: 'hud', x: 0, y: 0, w: L.W, h: L.hudH },
+    ]
     for (const [uid, v] of this.views) {
       const e = this.battle.state.enemies.find((x) => x.uid === uid)
       if (e) {
@@ -320,8 +396,20 @@ export class BattleScene extends Phaser.Scene {
     this.ui.hearts.forEach((h, i) => h.setTexture(i < s.hp ? 'heart' : 'heartEmpty'))
     this.ui.score.setText(String(s.score))
     this.ui.combo.setText(s.combo >= 2 ? `Liên hoàn x${s.combo}` : '')
-    const waveTxt = s.wave < 0 ? 'Chuẩn bị…' : `Hiệp ${s.wave + 1}/${this.battle.cfg.waves!.length}`
+    const waveTxt = s.wave < 0 ? 'Chuẩn bị' : `Hiệp ${s.wave + 1}/${this.battle.cfg.waves!.length}`
     if (this.ui.wave.text !== waveTxt) this.ui.wave.setText(waveTxt)
+    const urgent = [...s.enemies].sort((a, b) => b.y - a.y)[0]
+    if (urgent) {
+      const it = this.battle.items.get(urgent.itemId)!
+      this.ui.targetHanzi.setText(it.hanzi)
+      this.ui.targetMeaning.setText(it.meaningVi)
+    } else if (s.wave < 0) {
+      this.ui.targetHanzi.setText('…')
+      this.ui.targetMeaning.setText('Sẵn sàng — chờ mục tiêu treo lên cột gỗ')
+    } else {
+      this.ui.targetHanzi.setText('—')
+      this.ui.targetMeaning.setText('Gõ pinyin theo thẻ trên cột')
+    }
     if (s.buffer !== this.lastBuffer) {
       this.lastBuffer = s.buffer
       this.ui.typed.setText(s.buffer)
@@ -357,28 +445,7 @@ export class BattleScene extends Phaser.Scene {
       case 'wave-start': {
         sfx.wave()
         const L = this.layout()
-        const ids = this.battle.cfg.waves![ev.wave]!.itemIds
-        const hz = ids.map((id) => this.battle.items.get(id)!.hanzi).join(' ')
-        const banner = this.add
-          .text(L.W / 2, L.H * 0.38, `Hiệp ${ev.wave + 1}\n${hz}`, {
-            fontFamily: FONT.VI_PIXEL,
-            fontSize: '52px',
-            color: C.gold,
-            align: 'center',
-            resolution: this.init_.dpr,
-            stroke: '#0d0b14',
-            strokeThickness: 6,
-          })
-          .setOrigin(0.5)
-          .setDepth(40)
-          .setAlpha(0)
-        this.tweens.chain({
-          targets: banner,
-          tweens: [
-            { alpha: 1, scale: { from: 1.4, to: 1 }, duration: 260, ease: 'Back.Out' },
-            { alpha: 0, delay: 700, duration: 300, onComplete: () => banner.destroy() },
-          ],
-        })
+        this.floatText(L.W / 2, L.hudH + 18, `Hiệp ${ev.wave + 1}`, C.gold, 30)
         break
       }
       case 'kill': {

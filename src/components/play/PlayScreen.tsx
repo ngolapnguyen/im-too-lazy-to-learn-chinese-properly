@@ -71,9 +71,16 @@ export function PlayScreen({ cfg }: { cfg: GameLaunchConfig }) {
       const kind = cfg.mode === 'duel' ? 'duel' : 'battle'
       gameRef.current = mount.mountGame(parent, { kind, cfg, bridge, voice })
       if (exposePlayDebug) {
-        ;(window as unknown as { __gamePlay?: { snapshot: () => unknown; input: (a: InputAction) => void } }).__gamePlay = {
+        ;(window as unknown as {
+          __gamePlay?: {
+            snapshot: () => unknown
+            input: (a: InputAction | import('../../game/sim/duel').DuelInput) => void
+            layoutProbe: () => import('../../game/phaser/layoutProbe').LayoutBox[] | null
+          }
+        }).__gamePlay = {
           snapshot: () => gameRef.current?.debug() ?? null,
           input: (a) => gameRef.current?.input(a),
+          layoutProbe: () => gameRef.current?.layoutProbe() ?? null,
         }
       }
     })()

@@ -4,6 +4,7 @@ import type { GameLaunchConfig } from '../../contract'
 import { advanceDuel, createDuel, duelResult, pushDuelInput, type Duel, type DuelEvent, type DuelInput, type DuelQuestion } from '../../sim/duel'
 import { FONT } from '../fonts'
 import { sfx } from '../../sfx'
+import type { LayoutBox } from '../layoutProbe'
 
 export interface FightInit {
   cfg: GameLaunchConfig
@@ -46,6 +47,8 @@ export class FightScene extends Phaser.Scene {
   private windupTween?: Phaser.Tweens.Tween
   /** scene time until which a super cinematic is playing (K.O. waits for it) */
   private cinematicUntil = 0
+  private layoutBoxes: LayoutBox[] = []
+  private fighterScale = 2.35
 
   constructor() {
     super('fight')
@@ -72,11 +75,17 @@ export class FightScene extends Phaser.Scene {
   private L() {
     const W = this.W
     const H = this.H
-    const dashH = Math.round(Math.max(224, Math.min(300, H * 0.4)))
-    const stageBottom = H - dashH
-    const floorY = stageBottom - 10
-    const split = Math.round(W * 0.66)
-    return { W, H, dashH, stageBottom, floorY, split, pX: W * 0.37, aX: W * 0.63 }
+    const hudH = 50
+    const stageBottom = Math.round(H * 0.56)
+    const dashH = H - stageBottom
+    const floorY = stageBottom - 8
+    const split = Math.round(W * 0.62)
+    const fighterScale = Math.min(2.9, Math.max(2.45, (floorY - hudH - 20) / 64))
+    return { W, H, hudH, dashH, stageBottom, floorY, split, fighterScale, pX: W * 0.34, aX: W * 0.66 }
+  }
+
+  layoutProbe(): LayoutBox[] {
+    return [...this.layoutBoxes]
   }
 
   create() {
@@ -84,14 +93,15 @@ export class FightScene extends Phaser.Scene {
     this.cameras.main.setOrigin(0, 0).setZoom(dpr)
     const txt = (s: string, style: Phaser.Types.GameObjects.Text.TextStyle) => this.add.text(0, 0, s, { resolution: dpr, ...style })
     this.g = { bg: this.add.graphics(), bars: this.add.graphics().setDepth(30), dash: this.add.graphics().setDepth(40), charge: this.add.graphics().setDepth(41) }
-    this.player = this.add.image(0, 0, 'f_idle').setOrigin(0.5, 1).setScale(2).setDepth(10)
-    this.ai = this.add.image(0, 0, 'f_idle_ai').setOrigin(0.5, 1).setScale(2).setFlipX(true).setDepth(10)
+    this.player = this.add.image(0, 0, 'f_idle').setOrigin(0.5, 1).setScale(2.35).setDepth(12)
+    this.ai = this.add.image(0, 0, 'f_idle_ai').setOrigin(0.5, 1).setScale(2.35).setFlipX(true).setDepth(12)
     const spec = this.duel.spec
+    const oppShort = spec.opponent.nameVi.length > 14 ? 'SƯ HUYNH' : spec.opponent.nameVi
     this.t = {
-      pName: txt('ĐỆ TỬ', { fontFamily: FONT.VI_PIXEL, fontSize: '24px', color: C.paper }),
-      aName: txt(spec.opponent.nameVi, { fontFamily: FONT.VI_PIXEL, fontSize: '24px', color: C.paper }).setOrigin(1, 0),
-      khi: txt('KHÍ', { fontFamily: FONT.VI_PIXEL, fontSize: '18px', color: C.gold }),
-      combo: txt('', { fontFamily: FONT.VI_PIXEL, fontSize: '40px', color: C.gold, stroke: '#0d0b14', strokeThickness: 6 }).setDepth(35),
+      pName: txt('ĐỆ TỬ', { fontFamily: FONT.VI_PIXEL, fontSize: '20px', color: C.paper }),
+      aName: txt(oppShort, { fontFamily: FONT.VI_PIXEL, fontSize: '20px', color: C.paper }).setOrigin(1, 0),
+      khi: txt('', { fontFamily: FONT.VI_PIXEL, fontSize: '1px', color: C.gold }),
+      combo: txt('', { fontFamily: FONT.VI_PIXEL, fontSize: '28px', color: C.gold, stroke: '#0d0b14', strokeThickness: 5 }).setDepth(35),
       promptMain: txt('', { fontFamily: FONT.HANZI, fontSize: '44px', color: C.paper, fontStyle: '700' }).setOrigin(0, 0.5).setDepth(42),
       promptSub: txt('', { fontFamily: FONT.VI_BODY, fontSize: '15px', color: C.dim, fontStyle: '600' }).setOrigin(0, 0.5).setDepth(42),
       feedback: txt('', { fontFamily: FONT.PINYIN, fontSize: '16px', color: C.paper, fontStyle: '500' }).setOrigin(1, 0.5).setDepth(42),
@@ -125,7 +135,8 @@ export class FightScene extends Phaser.Scene {
       if (cmd.type === 'resume') this.setPaused(false)
       if (cmd.type === 'quit') this.finish(true)
     })
-    this.banner('TỈ VÕ!', C.gold, 64, 1000)
+    const introHold = import.meta.env?.VITE_E2E === '1' ? 320 : 700
+    this.banner('TỈ VÕ!', C.gold, 52, introHold)
     this.init_.bridge.toShell.emit({ type: 'ready' })
   }
 
@@ -144,55 +155,73 @@ export class FightScene extends Phaser.Scene {
     const L = this.L()
     const g = this.g.bg
     g.clear()
-    // dojo hall: back wall, pillars, banner, floor
-    g.fillStyle(0x15101f, 1).fillRect(0, 0, L.W, L.floorY)
+    this.fighterScale = L.fighterScale
+    this.player.setScale(L.fighterScale)
+    this.ai.setScale(L.fighterScale).setFlipX(true)
+    // dojo hall: back wall, pillars, banner, floor (stage only)
+    g.fillStyle(0x15101f, 1).fillRect(0, 0, L.W, L.stageBottom)
     g.fillStyle(0x1c1527, 1)
     for (let x = 40; x < L.W; x += 120) g.fillRect(x, 70, 10, L.floorY - 70)
     g.fillStyle(0x3a1d24, 1).fillRect(L.W / 2 - 50, 84, 100, Math.max(60, L.floorY - 200))
     g.fillStyle(0x0d0b14, 1).fillRect(L.W / 2 - 50, 84, 100, 6)
     g.fillStyle(0x241a2c, 1).fillRect(0, L.floorY - 24, L.W, 24)
     g.fillStyle(0x3a2718, 1).fillRect(0, L.floorY, L.W, L.stageBottom - L.floorY)
-    // dashboard background
+    g.fillStyle(0x0b0916, 0.95).fillRect(0, 0, L.W, L.hudH)
+    g.fillStyle(0x2e2650, 1).fillRect(0, L.hudH, L.W, 1)
+    // dashboard background (below stage)
     g.fillStyle(0x0d0a18, 1).fillRect(0, L.stageBottom, L.W, L.dashH)
     g.fillStyle(0x2e2650, 1).fillRect(0, L.stageBottom, L.W, 2)
 
     this.player.setPosition(L.pX, L.floorY + 4)
     this.ai.setPosition(L.aX, L.floorY + 4)
-    this.t.pName.setPosition(20, 44)
-    this.t.aName.setPosition(L.W - 20, 44)
-    this.t.khi.setPosition(20, 72)
-    this.t.combo.setPosition(20, 112)
+    this.t.pName.setPosition(14, L.hudH + 2)
+    this.t.aName.setPosition(L.W - 14, L.hudH + 2)
+    this.t.combo.setPosition(14, L.hudH + 26)
 
-    const top = L.stageBottom + 12
-    const leftW = L.split - 28
-    this.t.promptMain.setPosition(28, top + 28)
-    this.t.promptSub.setPosition(28, top + 64)
-    this.t.feedback.setPosition(L.split - 16, top + 28)
-    const gridTop = top + 82
-    const help = 22
-    const cellH = Math.floor((L.H - gridTop - help - 8 - 8) / 2)
-    const cellW = Math.floor((leftW - 8) / 2)
+    const top = L.stageBottom + 14
+    const leftW = L.split - 24
+    this.t.promptMain.setPosition(22, top + 6)
+    this.t.promptSub.setPosition(22, top + 52)
+    this.t.feedback.setPosition(L.split - 18, top + 12)
+    const gridTop = top + 78
+    const help = 24
+    const cellH = Math.floor((L.H - gridTop - help - 6) / 2)
+    const cellW = Math.floor((leftW - 10) / 2)
     this.cells.forEach((c, i) => {
-      const x = 20 + (i % 2) * (cellW + 8)
+      const x = 18 + (i % 2) * (cellW + 10)
       const y = gridTop + Math.floor(i / 2) * (cellH + 8)
       c.box.setPosition(x, y).setSize(cellW, cellH)
-      c.key.setPosition(x + 10, y + 6)
-      c.main.setPosition(x + 14, y + cellH * 0.56)
-      c.sub.setPosition(x + 14, y + cellH * 0.56)
+      c.key.setPosition(x + 10, y + 8)
+      c.main.setPosition(x + 12, y + cellH * 0.4)
+      c.sub.setPosition(x + 12, y + cellH * 0.68)
     })
     this.layoutCellTexts()
-    const rx = L.split + 16
-    this.t.aiTitle.setPosition(rx, top)
-    this.t.aiState.setPosition(rx, top + 30)
-    this.t.aiMove.setPosition(rx, top + 76)
-    this.t.defense.setPosition(rx, top + 110)
-    this.t.help.setPosition(L.W / 2, L.H - 4)
+    const rx = L.split + 14
+    const panelW = L.W - rx - 16
+    this.t.aiTitle.setPosition(rx, top + 4).setText('ĐỐI THỦ')
+    this.t.aiState.setPosition(rx, top + 30).setWordWrapWidth(panelW)
+    this.t.aiMove.setPosition(rx, top + 64).setWordWrapWidth(panelW)
+    this.t.defense.setPosition(rx, top + 100)
+    this.t.help.setPosition(L.W / 2, L.H - 8)
+    const fH = 72 * L.fighterScale
+    const fW = 40 * L.fighterScale
+    this.layoutBoxes = [
+      { id: 'stage', x: 0, y: L.hudH, w: L.W, h: L.stageBottom - L.hudH },
+      { id: 'player', x: L.pX - fW / 2, y: L.floorY - fH, w: fW, h: fH },
+      { id: 'ai', x: L.aX - fW / 2, y: L.floorY - fH, w: fW, h: fH },
+      { id: 'hpBarL', x: 16, y: 8, w: L.W / 2 - 70, h: 22 },
+      { id: 'hpBarR', x: L.W / 2 + 30, y: 8, w: L.W / 2 - 70, h: 22 },
+      { id: 'pName', x: 14, y: L.hudH + 2, w: 120, h: 22 },
+      { id: 'aName', x: L.W - 154, y: L.hudH + 2, w: 140, h: 22 },
+      { id: 'prompt', x: 18, y: top, w: L.split - 28, h: 70 },
+      { id: 'answerGrid', x: 18, y: gridTop, w: leftW, h: cellH * 2 + 8 },
+    ]
   }
 
   private layoutCellTexts() {
     for (const c of this.cells) {
-      // main on the left, sub to the right of main (one line, fits 1024 wide)
-      c.sub.x = c.main.x + c.main.width + 12
+      c.sub.x = c.main.x
+      c.sub.y = c.main.y + Math.max(22, c.main.height + 2)
     }
   }
 
@@ -215,36 +244,35 @@ export class FightScene extends Phaser.Scene {
     const L = this.L()
     const g = this.g.bars
     g.clear()
-    const barW = L.W / 2 - 70
-    const h = 18
+    const barW = L.W / 2 - 78
+    const h = 14
+    const barY = 10
     const p = s.hp / s.maxHp
     const a = s.aiHp / s.aiMaxHp
     const k = Math.min(1, delta / 400)
     this.ghostHp.p += (p - this.ghostHp.p) * k
     this.ghostHp.a += (a - this.ghostHp.a) * k
-    // player bar (left, drains toward the left edge)
-    g.fillStyle(0x0d0b14, 1).fillRect(16, 14, barW + 8, h + 8)
-    g.fillStyle(0x3a1d24, 1).fillRect(20, 18, barW, h)
-    g.fillStyle(0xf3ead7, 1).fillRect(20, 18, barW * this.ghostHp.p, h)
-    g.fillStyle(p > 0.3 ? 0x5fd3b0 : 0xff6b5e, 1).fillRect(20, 18, barW * p, h)
-    // AI bar (right, drains toward the right edge)
-    g.fillStyle(0x0d0b14, 1).fillRect(L.W - 24 - barW, 14, barW + 8, h + 8)
-    g.fillStyle(0x3a1d24, 1).fillRect(L.W - 20 - barW, 18, barW, h)
-    g.fillStyle(0xf3ead7, 1).fillRect(L.W - 20 - barW * this.ghostHp.a, 18, barW * this.ghostHp.a, h)
-    g.fillStyle(0xe0b44a, 1).fillRect(L.W - 20 - barW * a, 18, barW * a, h)
-    // KHÍ (super meter)
-    g.fillStyle(0x0d0b14, 1).fillRect(56, 74, 164, 14)
-    g.fillStyle(s.superMeter >= 100 ? 0xffd465 : 0x8b6bd6, 1).fillRect(58, 76, 160 * (s.superMeter / 100), 10)
-    // AI charge bar (in the opponent panel) + over its head
+    // player bar (left)
+    g.fillStyle(0x0d0b14, 1).fillRect(12, barY, barW + 8, h + 8)
+    g.fillStyle(0x3a1d24, 1).fillRect(16, barY + 4, barW, h)
+    g.fillStyle(0xf3ead7, 1).fillRect(16, barY + 4, barW * this.ghostHp.p, h)
+    g.fillStyle(p > 0.3 ? 0x5fd3b0 : 0xff6b5e, 1).fillRect(16, barY + 4, barW * p, h)
+    // AI bar (right)
+    g.fillStyle(0x0d0b14, 1).fillRect(L.W - 20 - barW, barY, barW + 8, h + 8)
+    g.fillStyle(0x3a1d24, 1).fillRect(L.W - 16 - barW, barY + 4, barW, h)
+    g.fillStyle(0xf3ead7, 1).fillRect(L.W - 16 - barW * this.ghostHp.a, barY + 4, barW * this.ghostHp.a, h)
+    g.fillStyle(0xe0b44a, 1).fillRect(L.W - 16 - barW * a, barY + 4, barW * a, h)
+    // KHÍ (super meter) under player bar
+    g.fillStyle(0x0d0b14, 1).fillRect(16, barY + h + 10, Math.min(180, barW), 10)
+    g.fillStyle(s.superMeter >= 100 ? 0xffd465 : 0x8b6bd6, 1).fillRect(18, barY + h + 11, Math.min(176, barW - 4) * (s.superMeter / 100), 8)
     const c = this.g.charge
     c.clear()
-    const rx = L.split + 16
-    const cw = L.W - rx - 20
+    const rx = L.split + 14
+    const cw = L.W - rx - 16
     const heavy = this.q?.heavy ?? false
-    c.fillStyle(0x0d0b14, 1).fillRect(rx, L.stageBottom + 62, cw, 12)
-    c.fillStyle(heavy ? 0xff6b5e : 0xe0b44a, 1).fillRect(rx + 2, L.stageBottom + 64, (cw - 4) * Math.min(1, s.aiCharge), 8)
-    c.fillStyle(0x0d0b14, 0.8).fillRect(L.aX - 40, L.floorY - 172, 80, 8)
-    c.fillStyle(heavy ? 0xff6b5e : 0xe0b44a, 1).fillRect(L.aX - 39, L.floorY - 171, 78 * Math.min(1, s.aiCharge), 6)
+    const chargeY = L.stageBottom + 108
+    c.fillStyle(0x0d0b14, 1).fillRect(rx, chargeY, cw, 10)
+    c.fillStyle(heavy ? 0xff6b5e : 0xe0b44a, 1).fillRect(rx + 2, chargeY + 2, (cw - 4) * Math.min(1, s.aiCharge), 6)
     const stunned = s.t < s.aiStunnedUntil
     this.t.aiState.setText(s.phase !== 'fight' ? '' : stunned ? 'Choáng, chưa ra đòn được' : heavy ? 'Đang tụ lực CHIÊU TỦ!' : 'Đang ra đòn… trả lời nhanh!')
     const def = s.defenseUpUntil - s.t
@@ -421,7 +449,8 @@ export class FightScene extends Phaser.Scene {
         this.floatText(this.player.x, this.player.y - 190, 'KHÍ ĐẦY!', C.gold, 30)
         this.aura?.stop()
         this.player.setTint(0xffe8a0)
-        this.aura = this.tweens.add({ targets: this.player, scale: { from: 2, to: 2.08 }, duration: 260, yoyo: true, repeat: -1 })
+        const sc = this.fighterScale
+        this.aura = this.tweens.add({ targets: this.player, scale: { from: sc, to: sc * 1.04 }, duration: 260, yoyo: true, repeat: -1 })
         break
       }
       case 'ko': {
@@ -471,8 +500,14 @@ export class FightScene extends Phaser.Scene {
   private superCinematic(damage: number) {
     const L = this.L()
     this.aura?.stop()
-    this.player.clearTint().setScale(2)
-    this.cinematicUntil = this.time.now + 1100
+    this.player.clearTint().setScale(this.fighterScale)
+    const fast = import.meta.env?.VITE_E2E === '1'
+    this.cinematicUntil = this.time.now + (fast ? 320 : 1100)
+    if (fast) {
+      const p = this.strike(this.player, this.ai, false, 2)
+      this.floatText(p.x + 30, p.y - 30, `-${damage}`, C.gold, 52)
+      return
+    }
     const dim = this.add.rectangle(0, 0, L.W, L.stageBottom, 0x05040a, 0.78).setOrigin(0, 0).setDepth(9)
     const title = this.add
       .text(-20, L.floorY * 0.38, 'PHÁ SƠN QUYỀN', { fontFamily: FONT.VI_PIXEL, fontSize: '64px', color: C.gold, resolution: this.init_.dpr, stroke: '#0d0b14', strokeThickness: 8 })

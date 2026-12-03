@@ -82,6 +82,20 @@ html[data-motion='reduced'] *::after {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+.game-chrome-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: auto;
+  z-index: 4;
+  justify-content: flex-end;
+  padding: 0.25rem 0.55rem;
+  pointer-events: none;
+  background: transparent;
 }
 
 .game-phaser-host {

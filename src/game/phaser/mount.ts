@@ -15,6 +15,7 @@ export interface MountedGame {
   input(a: InputAction | DuelInput): void
   destroy(): void
   debug(): DebugSnapshot
+  layoutProbe(): import('./layoutProbe').LayoutBox[] | null
 }
 
 export interface DebugSnapshot {
@@ -120,6 +121,13 @@ export function mountGame(
         state: b?.battle ? structuredClone(b.battle.state) : f?.duel ? structuredClone(f.duel.state) : null,
         renderer: game.renderer?.type === Phaser.WEBGL ? 'webgl' : 'canvas',
       }
+    },
+    layoutProbe: () => {
+      const b = battle()
+      const f = fight()
+      if (f) return f.layoutProbe()
+      if (b) return b.layoutProbe()
+      return null
     },
   }
 }
