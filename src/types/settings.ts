@@ -28,6 +28,8 @@ export interface GameSettings {
   soundMuted: boolean
   /** Skip optional intro pronunciation maps; HSK L1 still needs minimum tone lesson. */
   introFoundationSkipped?: boolean
+  /** Best consecutive correct cards in Review hôm nay */
+  reviewStreakBest?: number
 }
 
 export const DEFAULT_SETTINGS: GameSettings = {
@@ -52,4 +54,5 @@ export const DEFAULT_SETTINGS: GameSettings = {
   nodeTypesPracticed: {},
   soundMuted: false,
   introFoundationSkipped: false,
+  reviewStreakBest: 0,
 }

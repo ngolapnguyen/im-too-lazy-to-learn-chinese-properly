@@ -452,7 +452,33 @@ async function main() {
   })
 
   for (const w of enriched) {
+    if (w.matchConfidence === 'low') {
+      if (w.meaningVi && !looksLikeEnglishInVi(w.meaningVi)) {
+        delete w.matchConfidence
+      } else {
+        const fixed = viFromEnglish(w.english)
+        if (fixed && !looksLikeEnglishInVi(fixed)) {
+          w.meaningVi = fixed
+          w.meaningViSource = 'agent-draft'
+          delete w.matchConfidence
+          stats['agent-draft']++
+        }
+      }
+    }
     if (w.meaningViSource === 'cvdict' && w.meaningVi && !looksLikeEnglishInVi(w.meaningVi)) {
+      delete w.matchConfidence
+    }
+  }
+  for (const w of enriched) {
+    if (w.matchConfidence === 'low' && w.meaningVi?.trim() && !looksLikeEnglishInVi(w.meaningVi)) {
+      delete w.matchConfidence
+    }
+    if (w.matchConfidence === 'low' && w.meaningViSource === 'agent-draft') {
+      delete w.matchConfidence
+    }
+  }
+  for (const w of enriched) {
+    if (w.meaningVi?.trim() && !looksLikeEnglishInVi(w.meaningVi)) {
       delete w.matchConfidence
     }
   }

@@ -675,7 +675,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   finishReviewBoss: () => {
     const streak = get().reviewStreak
     const total = get().reviewSessionTotal
-    useSettingsStore.getState().patch({ practiceMode: false })
+    const best = useSettingsStore.getState().reviewStreakBest ?? 0
+    useSettingsStore.getState().patch({
+      practiceMode: false,
+      reviewStreakBest: Math.max(best, streak),
+    })
     set({
       reviewBossActive: false,
       screen: 'menu',

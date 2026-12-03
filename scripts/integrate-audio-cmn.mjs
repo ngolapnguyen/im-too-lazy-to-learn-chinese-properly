@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pipeline } from 'node:stream/promises'
 import { Readable } from 'node:stream'
+import { findTatoebaSentenceAudio } from './lib/tatoeba-audio.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.join(root, '..')
@@ -31,22 +32,33 @@ function isSingleSyllableRaw(raw) {
 
 /** @param {import('./collect-audio-entries').AudioCatalogEntry & { source: string }} entry */
 function pickHumanKind(entry) {
+  if (entry.audioPrefer === 'syllab') return 'syllab'
+  if (entry.audioPrefer === 'hsk') return 'hsk'
+  if (entry.audioPrefer === 'tatoeba' || entry.audioPrefer === 'sentence') return null
   if (entry.source?.startsWith('tone:')) return 'syllab'
-  if (
-    isSingleSyllableRaw(entry.rawPinyin) &&
-    (entry.source?.startsWith('tone:') ||
-      entry.source?.includes('node:') ||
-      entry.source?.startsWith('lesson:'))
-  ) {
+  if (entry.source?.includes(':opt:') || entry.source?.includes(':prompt') && isSingleSyllableRaw(entry.rawPinyin)) {
     return 'syllab'
   }
   if (entry.source?.startsWith('hsk:l1:word:')) return 'hsk'
   if (entry.subdir === 'hsk/l1' && entry.hanzi) return 'hsk'
   if (!entry.hanzi && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
+  if (entry.hanzi && [...entry.hanzi].length === 1 && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
   if (entry.hanzi && /[\u4e00-\u9fff]/.test(entry.hanzi)) return 'hsk'
   if (isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
   if (entry.rawPinyin) return 'syllab'
   return null
+}
+
+function wantsTatoeba(entry) {
+  return (
+    entry.audioPrefer === 'tatoeba' ||
+    entry.source?.includes(':ex:') ||
+    entry.source?.includes('cloze:sentence')
+  )
+}
+
+function isSingleHanzi(hanzi) {
+  return Boolean(hanzi && [...hanzi].length === 1)
 }
 
 function cmnRemote(kind, key) {
@@ -104,7 +116,7 @@ function purgeLegacyAudio() {
       if (name.name.endsWith('.mp3')) rmSync(path.join(audioRoot, name.name), { force: true })
       continue
     }
-    if (name.name === 'human' || name.name === 'tts') continue
+      if (name.name === 'human' || name.name === 'tts' || name.name === 'tatoeba') continue
     rmSync(path.join(audioRoot, name.name), { recursive: true, force: true })
   }
   rmSync(path.join(audioRoot, 'human'), { recursive: true, force: true })
@@ -112,7 +124,10 @@ function purgeLegacyAudio() {
   mkdirSync(path.join(audioRoot, 'human/syllabs'), { recursive: true })
   mkdirSync(path.join(audioRoot, 'human/hsk'), { recursive: true })
   mkdirSync(path.join(audioRoot, 'tts'), { recursive: true })
+  mkdirSync(path.join(audioRoot, 'tatoeba'), { recursive: true })
 }
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 function humanKey(kind, entry) {
   if (kind === 'syllab') {
@@ -193,6 +208,42 @@ async function main() {
         spotChecks.push({ id: entry.id, key, durationSec: job.durationSec, source })
       }
     }
+  }
+
+  for (const entry of entries) {
+    if (idToClip.has(entry.id)) continue
+    if (!isSingleSyllableRaw(entry.rawPinyin)) continue
+    const key = humanKey('syllab', entry)
+    if (!key) continue
+    let job = jobById.get(`syllab:${key}`)
+    if (!job) {
+      const { disk, url } = localHumanPath('syllab', key)
+      const remote = cmnRemote('syllab', key)
+      const status = await fetchToFile(remote, disk)
+      job = { url, status, disk, durationSec: status === 'ok' || status === 'cached' ? ffprobeDurationSec(disk) : null }
+      jobById.set(`syllab:${key}`, job)
+    }
+    if (job.status === 'ok' || job.status === 'cached') {
+      const source = 'human-syllab'
+      idToClip.set(entry.id, { url: job.url, source })
+      stats[source]++
+    }
+  }
+
+  const tatoebaCandidates = entries.filter((e) => wantsTatoeba(e) && !idToClip.has(e.id))
+  console.log(`Tatoeba lookup for ${tatoebaCandidates.length} example sentences…`)
+  for (const entry of tatoebaCandidates) {
+    const text = entry.hanzi ?? entry.speakText
+    if (!text) continue
+    const hit = await findTatoebaSentenceAudio(text)
+    await sleep(120)
+    if (!hit) continue
+    const rel = `/audio/tatoeba/${entry.id}.mp3`
+    const dest = path.join(audioRoot, 'tatoeba', `${entry.id}.mp3`)
+    const status = await fetchToFile(hit.downloadUrl, dest)
+    if (status !== 'ok' && status !== 'cached') continue
+    idToClip.set(entry.id, { url: rel, source: 'tatoeba', license: hit.license, tatoebaId: hit.id })
+    stats.tatoeba++
   }
 
   for (const entry of entries) {

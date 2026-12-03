@@ -16,6 +16,8 @@ import { HskLexiconRow } from '../ds/HskLexiconRow'
 import { StrokeOrder } from '../components/StrokeOrder'
 import { LessonMinimalPairSection } from '../components/LessonMinimalPairSection'
 import { LessonRadicalDeck } from '../components/LessonRadicalDeck'
+import { LessonVocabDeck } from '../components/LessonVocabDeck'
+import { LessonGrammarCard } from '../components/LessonGrammarCard'
 import { hydrateLessonDrills } from '../lib/lessonDrills'
 import { LessonUnavailableFallback } from '../components/LessonUnavailableFallback'
 import { isDeferredHskChapterId } from '../lib/saveRepair'
@@ -163,10 +165,22 @@ export function LessonScreen() {
                   <strong className="t-h3" style={{ display: 'block', marginBottom: '0.35rem' }}>
                     {slide.title}
                   </strong>
-                  {slide.body}
+                  {slide.vocabDeck || slide.grammarReveal ? (
+                    <p className="t-small faint" style={{ whiteSpace: 'pre-line' }}>
+                      {slide.body}
+                    </p>
+                  ) : (
+                    <span style={{ whiteSpace: 'pre-line' }}>{slide.body}</span>
+                  )}
                 </div>
               </div>
             </div>
+
+            {slide.vocabDeck ? (
+              <LessonVocabDeck words={slide.vocabDeck.words} title={slide.title} />
+            ) : null}
+
+            {slide.grammarReveal ? <LessonGrammarCard grammar={slide.grammarReveal} /> : null}
 
             {slide.hanzi && (slide.meaningVi || slide.hanViet) ? (
               <section className="panel" data-testid="hsk-lexicon-panel">

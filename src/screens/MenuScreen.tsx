@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { dueReviewCount } from '../db/reviewDb'
 import { useGameStore } from '../store/gameStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { sfxMenuMove } from '../lib/sfx'
@@ -17,8 +18,13 @@ export function MenuScreen() {
   const patch = useSettingsStore((s) => s.patch)
   const resumeFromSave = useGameStore((s) => s.resumeFromSave)
   const restartChapterFromScratch = useGameStore((s) => s.restartChapterFromScratch)
-  const reviewCount = useGameStore((s) => s.reviewQueue.length)
+  const reviewStreakBest = useSettingsStore((s) => s.reviewStreakBest ?? 0)
+  const [dueCount, setDueCount] = useState(0)
   const startReviewBoss = useGameStore((s) => s.startReviewBoss)
+
+  useEffect(() => {
+    void dueReviewCount().then(setDueCount)
+  }, [])
 
   const continueSub = useMemo(() => {
     const p = loadProgress()
@@ -54,8 +60,8 @@ export function MenuScreen() {
     },
     {
       icon: 'redo',
-      label: 'Ôn tập hôm nay',
-      sub: `${reviewCount || 0} thẻ trong hàng đợi · không HP`,
+      label: 'Review hôm nay',
+      sub: `${dueCount} thẻ đến hạn · chuỗi cao nhất ${reviewStreakBest} · không HP`,
       key: 'R',
       action: () => {
         void startReviewBoss()

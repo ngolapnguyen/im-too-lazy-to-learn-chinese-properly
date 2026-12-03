@@ -44,6 +44,7 @@ Pipeline: `npm run curriculum:import -- 1` → `npm run curriculum:enrich -- 1` 
 |---------|-----|---------|-----|
 | **audio-cmn** | https://github.com/hugolpz/audio-cmn | **CC BY-SA 4.0** | `64k/syllabs/cmn-{tonedPinyin}.mp3` (Chen Wang) — tones, minimal pairs, pinyin drills. `64k/hsk/cmn-{hanzi}.mp3` (Yue Tan) — HSK 3.0 L1 words & characters. Project: Hugo Lopez / PLIDAM-INALCO, Nicolas Vion. |
 
+- **Tatoeba:** Example sentence audio from [Tatoeba](https://tatoeba.org) where license is CC BY, CC BY-SA, or CC0 (no NC). Files under `public/audio/tatoeba/`.
 - **Fallback TTS:** Microsoft Edge TTS `zh-CN-XiaoxiaoNeural`, rate at most **−10%**, mono ~48 kbps — L1 gaps & example sentences without a human clip.
 - **Layout:** `public/audio/human/{syllabs,hsk}/cmn-*.mp3` + `public/audio/tts/{id}.mp3` fallbacks; manifest marks `human-syllab` \| `human-hsk` \| `tatoeba` \| `tts-fallback`.
 - **CDN:** set `VITE_AUDIO_BASE_URL` — paths stay `/audio/...`; app prepends base URL.

@@ -136,7 +136,11 @@ export function SettingsScreen() {
               <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noreferrer">
                 hugolpz/audio-cmn
               </a>{' '}
-              (Chen Wang, Yue Tan; CC BY-SA 4.0) — TTS dự phòng: Edge XiaoxiaoNeural
+              (Chen Wang, Yue Tan; CC BY-SA 4.0); câu mẫu:{' '}
+              <a href="https://tatoeba.org" target="_blank" rel="noreferrer">
+                Tatoeba
+              </a>{' '}
+              (CC BY / CC BY-SA / CC0); TTS dự phòng: Edge XiaoxiaoNeural
             </li>
           </ul>
           <p className="t-small faint">Chi tiết: docs/curriculum/SOURCES.md · CVDICT ShareAlike nếu phát hành app.</p>

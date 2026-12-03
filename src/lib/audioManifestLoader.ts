@@ -24,12 +24,10 @@ export async function preloadAudioManifest(): Promise<AudioManifest> {
 }
 
 export function getAudioManifest(): AudioManifest {
-  if (manifest) return manifest
-  if (typeof window === 'undefined') {
+  if (!manifest) {
     manifest = bundledManifest as AudioManifest
-    return manifest
   }
-  throw new Error('audio manifest not preloaded — call preloadAudioManifest() first')
+  return manifest
 }
 
 export function audioManifestReady(): boolean {

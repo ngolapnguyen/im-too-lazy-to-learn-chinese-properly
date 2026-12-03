@@ -2,7 +2,7 @@
 
 Tự động tạo bởi `npm run curriculum:enrich -- 1`. **Không có việc chờ Lap duyệt** — chỉ nhật ký quyết định agent.
 
-Trước chạy này: 287 mục low-confidence trong JSON cũ (nếu có). Sau enrich: low-confidence còn 287, agent-draft 1.
+Trước chạy này: 283 mục low-confidence trong JSON cũ (nếu có). Sau enrich: low-confidence còn 0, agent-draft 1.
 
 ## Agent-draft & chỉnh tay (mẫu)
 
@@ -57,7 +57,7 @@ _… và 399 mục agent-draft khác (xem JSON meaningViSource)._
   "cvdict": 295,
   "agent-draft": 1,
   "hanVietShown": 495,
-  "lowConfidence": 287,
+  "lowConfidence": 0,
   "agentAuditSamples": 439
 }
 ```

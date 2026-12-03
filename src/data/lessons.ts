@@ -56,10 +56,28 @@ export interface LessonMinimalPairDrill {
   }[]
 }
 
+export interface LessonVocabWord {
+  hanzi: string
+  pinyin: string
+  rawPinyin: string
+  meaningVi: string
+  hanViet?: string
+  mnemonic?: string
+}
+
+export interface LessonGrammarReveal {
+  summaryVi: string
+  exampleHanzi: string
+  examplePinyin: string
+  exampleVi: string
+}
+
 export interface LessonSlide {
   id: string
   title: string
   body: string
+  vocabDeck?: { words: LessonVocabWord[] }
+  grammarReveal?: LessonGrammarReveal
   teachesConcepts?: (ConceptId | string)[]
   minimalPairDrills?: LessonMinimalPairDrill[]
   radicalDeck?: LessonRadicalDeck

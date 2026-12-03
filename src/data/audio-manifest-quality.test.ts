@@ -55,7 +55,19 @@ describe('audio manifest quality', () => {
     if (!m.stats) return
     const total = Object.values(m.stats).reduce((a, b) => a + b, 0)
     expect(total).toBeGreaterThanOrEqual(entries.filter((e) => !e.id.endsWith('__male')).length - 5)
-    expect(m.stats['human-syllab'] ?? 0).toBeGreaterThan(0)
+    expect(m.stats['human-syllab'] ?? 0).toBeGreaterThan(50)
     expect(m.stats['human-hsk'] ?? 0).toBeGreaterThan(0)
+  })
+
+  it('minimal-pair catalog opts prefer human-syllab when rawPinyin set', () => {
+    const sources = (manifest as ManifestV2).sources ?? {}
+    const optEntries = entries.filter((e) => e.source.includes(':opt:') && e.rawPinyin)
+    expect(optEntries.length).toBeGreaterThan(100)
+    let syllab = 0
+    for (const e of optEntries) {
+      const src = sources[e.id]
+      if (src === 'human-syllab') syllab++
+    }
+    expect(syllab / optEntries.length).toBeGreaterThan(0.85)
   })
 })

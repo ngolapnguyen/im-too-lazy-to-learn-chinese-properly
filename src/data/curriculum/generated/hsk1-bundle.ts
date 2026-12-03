@@ -4,7 +4,7 @@ import type { ChapterLesson } from '../../lessons'
 
 export const hsk1Meta = {
   "level": 1,
-  "generatedAt": "2026-12-02T16:50:21.217Z",
+  "generatedAt": "2026-12-03T02:03:56.788Z",
   "stats": {
     "words": 506,
     "units": 29,
@@ -10103,7 +10103,147 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u01-numbers-vocab"
         ],
-        "body": "· 爱 ài (Ái) — yêu, yêu thương\n· 爱好 ài hào (Ái Hảo) — thích\n· 八 bā (Bát) — tám, số 8\n· 爸 bà (Ba) — bố, ba\n· 爸爸 bà ba — cha\n· 吧 bā (Ba) — trợ từ ngữ khí (nhé, đi)\n· 白 Bái (Bạch) — trắng\n· 白天 bái tiān (Bạch Thiên) — ban ngày\n· 百 Bǎi (Bách) — trăm\n· 班 Bān (Ban) — tổ, lớp\n· 半 bàn (Bán) — nửa, một nửa\n· 半年 bàn nián (Bán Niên) — nửa năm\n· 半天 bàn tiān (Bán Thiên) — nửa ngày\n· 帮 bāng (Bang) — già, cũ\n· 帮忙 bāng máng (Bang Mang) — giúp\n· 包 Bāo (Bao) — túi, cặp\n· 包子 bāo zi (Bao Tử) — bánh bao (bánh hấp có nhân)\n· 杯 bēi (Bôi) — cái chén, cái cốc"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "爱",
+              "pinyin": "ài",
+              "rawPinyin": "ai4",
+              "meaningVi": "yêu, yêu thương",
+              "hanViet": "Ái",
+              "mnemonic": "Giơ tay (爫) che chở dưới mái (冖) cho người bạn (友) → 'yêu thương' = 爱."
+            },
+            {
+              "hanzi": "爱好",
+              "pinyin": "ài hào",
+              "rawPinyin": "ai4 hao4",
+              "meaningVi": "thích",
+              "hanViet": "Ái Hảo"
+            },
+            {
+              "hanzi": "八",
+              "pinyin": "bā",
+              "rawPinyin": "ba1",
+              "meaningVi": "tám, số 8",
+              "hanViet": "Bát",
+              "mnemonic": "Một phẩy một mác tách rời hai phía → con số 'tám' = 八."
+            },
+            {
+              "hanzi": "爸",
+              "pinyin": "bà",
+              "rawPinyin": "ba4",
+              "meaningVi": "bố, ba",
+              "hanViet": "Ba",
+              "mnemonic": "Người cha (父) được con gọi thân mật bằng âm 'ba (巴)' → 'bố' = 爸."
+            },
+            {
+              "hanzi": "爸爸",
+              "pinyin": "bà ba",
+              "rawPinyin": "ba4 ba5",
+              "meaningVi": "cha"
+            },
+            {
+              "hanzi": "吧",
+              "pinyin": "bā",
+              "rawPinyin": "ba1",
+              "meaningVi": "trợ từ ngữ khí (nhé, đi)",
+              "hanViet": "Ba",
+              "mnemonic": "Miệng (口) nói nhỏ thêm chữ 巴 phía sau → buông câu rủ rê nhẹ 'nhé' = 吧."
+            },
+            {
+              "hanzi": "白",
+              "pinyin": "Bái",
+              "rawPinyin": "Bai2",
+              "meaningVi": "trắng",
+              "hanViet": "Bạch",
+              "mnemonic": "Một tia nắng (丿) rọi lên mặt trời (日) → sáng loá đến 'trắng' tinh = 白."
+            },
+            {
+              "hanzi": "白天",
+              "pinyin": "bái tiān",
+              "rawPinyin": "bai2 tian1",
+              "meaningVi": "ban ngày",
+              "hanViet": "Bạch Thiên"
+            },
+            {
+              "hanzi": "百",
+              "pinyin": "Bǎi",
+              "rawPinyin": "Bai3",
+              "meaningVi": "trăm",
+              "hanViet": "Bách",
+              "mnemonic": "Một (一) gộp với trắng (白) → đếm rõ tới con số 'trăm' = 百."
+            },
+            {
+              "hanzi": "班",
+              "pinyin": "Bān",
+              "rawPinyin": "Ban1",
+              "meaningVi": "tổ, lớp",
+              "hanViet": "Ban",
+              "mnemonic": "Dùng dao (刂) xẻ đôi viên ngọc (王...王) thành hai phần đều → chia 'tổ', phân 'ca' → 班."
+            },
+            {
+              "hanzi": "半",
+              "pinyin": "bàn",
+              "rawPinyin": "ban4",
+              "meaningVi": "nửa, một nửa",
+              "hanViet": "Bán",
+              "mnemonic": "Lấy nhát dao (丷) bổ cái trọn vẹn (十) làm đôi → còn lại một 'nửa' = 半."
+            },
+            {
+              "hanzi": "半年",
+              "pinyin": "bàn nián",
+              "rawPinyin": "ban4 nian2",
+              "meaningVi": "nửa năm",
+              "hanViet": "Bán Niên"
+            },
+            {
+              "hanzi": "半天",
+              "pinyin": "bàn tiān",
+              "rawPinyin": "ban4 tian1",
+              "meaningVi": "nửa ngày",
+              "hanViet": "Bán Thiên"
+            },
+            {
+              "hanzi": "帮",
+              "pinyin": "bāng",
+              "rawPinyin": "bang1",
+              "meaningVi": "già, cũ",
+              "hanViet": "Bang",
+              "mnemonic": "Cả vùng (邦) cùng góp tấm khăn (巾) sức lực → xúm vào 'giúp' = 帮."
+            },
+            {
+              "hanzi": "帮忙",
+              "pinyin": "bāng máng",
+              "rawPinyin": "bang1 mang2",
+              "meaningVi": "giúp",
+              "hanViet": "Bang Mang"
+            },
+            {
+              "hanzi": "包",
+              "pinyin": "Bāo",
+              "rawPinyin": "Bao1",
+              "meaningVi": "túi, cặp",
+              "hanViet": "Bao",
+              "mnemonic": "Vòng tay (勹) ôm trọn vật (巳) bên trong → 'bọc lại', thành cái 'túi' = 包."
+            },
+            {
+              "hanzi": "包子",
+              "pinyin": "bāo zi",
+              "rawPinyin": "bao1 zi5",
+              "meaningVi": "bánh bao (bánh hấp có nhân)",
+              "hanViet": "Bao Tử"
+            },
+            {
+              "hanzi": "杯",
+              "pinyin": "bēi",
+              "rawPinyin": "bei1",
+              "meaningVi": "cái chén, cái cốc",
+              "hanViet": "Bôi",
+              "mnemonic": "Khối gỗ (木) tiện rỗng cho nước chẳng (不) tràn → thành 'cái cốc' = 杯."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u01-numbers-s-grammar",
@@ -10111,7 +10251,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u01-numbers-grammar"
         ],
-        "body": "A + 是 + B — giới thiệu / nhận diện.\n\n我是学生 (wǒ shì xuésheng) — Tôi là học sinh.",
+        "body": "A + 是 + B — giới thiệu / nhận diện.",
+        "grammarReveal": {
+          "summaryVi": "A + 是 + B — giới thiệu / nhận diện.",
+          "exampleHanzi": "我是学生",
+          "examplePinyin": "wǒ shì xuésheng",
+          "exampleVi": "Tôi là học sinh."
+        },
         "hanzi": "我是学生",
         "pinyin": "wǒ shì xuésheng"
       },
@@ -10171,7 +10317,144 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u02-family-vocab"
         ],
-        "body": "· 杯子 bēi zi (Bôi Tử) — cốc\n· 北 běi (Bắc) — hướng Bắc\n· 北边 běi biān (Bắc Biên) — phía bắc\n· 北京 Běi jīng (Bắc kinh) — Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa\n· 本 běn (Bản) — gốc\n· 本子 běn zi (Bản Tử) — sách\n· 比 Bǐ (Tỉ) — so sánh, so với\n· 别 Bié (Biệt) — khác\n· 别的 bié de (Biệt Đích) — khác\n· 别人 bié ren (Biệt Nhân) — người khác\n· 病 bìng (Bệnh) — bệnh, ốm đau\n· 病人 bìng rén (Bệnh Nhân) — người bệnh\n· 不 bù (Bất) — không (phủ định)\n· 不大 bù dà (Bất Đại) — không quá\n· 不对 bù duì (Bất Đối) — không chính xác\n· 不客气 bù kè qi (Bất Khách Khí) — không có chi\n· 不用 bù yòng (Bất Dụng) — cần\n· 菜 cài (Thái) — rau"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "杯子",
+              "pinyin": "bēi zi",
+              "rawPinyin": "bei1 zi5",
+              "meaningVi": "cốc",
+              "hanViet": "Bôi Tử"
+            },
+            {
+              "hanzi": "北",
+              "pinyin": "běi",
+              "rawPinyin": "bei3",
+              "meaningVi": "hướng Bắc",
+              "hanViet": "Bắc",
+              "mnemonic": "Hai người (丬 và 匕) đứng quay lưng vào nhau → xưa nhà quay lưng về hướng lạnh = 'Bắc' = 北."
+            },
+            {
+              "hanzi": "北边",
+              "pinyin": "běi biān",
+              "rawPinyin": "bei3 bian1",
+              "meaningVi": "phía bắc",
+              "hanViet": "Bắc Biên"
+            },
+            {
+              "hanzi": "北京",
+              "pinyin": "Běi jīng",
+              "rawPinyin": "Bei3 jing1",
+              "meaningVi": "Bắc Kinh, thủ đô nước Cộng hòa Nhân dân Trung Hoa",
+              "hanViet": "Bắc kinh"
+            },
+            {
+              "hanzi": "本",
+              "pinyin": "běn",
+              "rawPinyin": "ben3",
+              "meaningVi": "gốc",
+              "hanViet": "Bản",
+              "mnemonic": "Thêm một vạch (一) ngay phần rễ cây (木) để chỉ 'gốc' → cũng là lượng từ 'quyển' = 本."
+            },
+            {
+              "hanzi": "本子",
+              "pinyin": "běn zi",
+              "rawPinyin": "ben3 zi5",
+              "meaningVi": "sách",
+              "hanViet": "Bản Tử"
+            },
+            {
+              "hanzi": "比",
+              "pinyin": "Bǐ",
+              "rawPinyin": "Bi3",
+              "meaningVi": "so sánh, so với",
+              "hanViet": "Tỉ",
+              "mnemonic": "Hai người (匕匕) đứng sát cạnh nhau cùng chiều → đặt cạnh để 'so sánh' = 比."
+            },
+            {
+              "hanzi": "别",
+              "pinyin": "Bié",
+              "rawPinyin": "Bie2",
+              "meaningVi": "khác",
+              "hanViet": "Biệt",
+              "mnemonic": "Lấy dao (刂) cắt tách riêng (另) ra → 'khác, chia tách' = 别."
+            },
+            {
+              "hanzi": "别的",
+              "pinyin": "bié de",
+              "rawPinyin": "bie2 de5",
+              "meaningVi": "khác",
+              "hanViet": "Biệt Đích"
+            },
+            {
+              "hanzi": "别人",
+              "pinyin": "bié ren",
+              "rawPinyin": "bie2 ren5",
+              "meaningVi": "người khác",
+              "hanViet": "Biệt Nhân"
+            },
+            {
+              "hanzi": "病",
+              "pinyin": "bìng",
+              "rawPinyin": "bing4",
+              "meaningVi": "bệnh, ốm đau",
+              "hanViet": "Bệnh",
+              "mnemonic": "Người sốt nóng như lửa (丙) phải nằm liệt trong gian bệnh (疒) → 'bệnh' = 病."
+            },
+            {
+              "hanzi": "病人",
+              "pinyin": "bìng rén",
+              "rawPinyin": "bing4 ren2",
+              "meaningVi": "người bệnh",
+              "hanViet": "Bệnh Nhân"
+            },
+            {
+              "hanzi": "不",
+              "pinyin": "bù",
+              "rawPinyin": "bu4",
+              "meaningVi": "không (phủ định)",
+              "hanViet": "Bất",
+              "mnemonic": "Một vạch trời (一) chặn trên, mầm rễ đâm xuống đất không vươn lên nổi → 'không' = 不."
+            },
+            {
+              "hanzi": "不大",
+              "pinyin": "bù dà",
+              "rawPinyin": "bu4 da4",
+              "meaningVi": "không quá",
+              "hanViet": "Bất Đại"
+            },
+            {
+              "hanzi": "不对",
+              "pinyin": "bù duì",
+              "rawPinyin": "bu4 dui4",
+              "meaningVi": "không chính xác",
+              "hanViet": "Bất Đối"
+            },
+            {
+              "hanzi": "不客气",
+              "pinyin": "bù kè qi",
+              "rawPinyin": "bu4 ke4 qi5",
+              "meaningVi": "không có chi",
+              "hanViet": "Bất Khách Khí"
+            },
+            {
+              "hanzi": "不用",
+              "pinyin": "bù yòng",
+              "rawPinyin": "bu4 yong4",
+              "meaningVi": "cần",
+              "hanViet": "Bất Dụng"
+            },
+            {
+              "hanzi": "菜",
+              "pinyin": "cài",
+              "rawPinyin": "cai4",
+              "meaningVi": "rau",
+              "hanViet": "Thái",
+              "mnemonic": "Tay vươn hái (采) ngọn rau cỏ (艹) về nấu → 'món ăn, rau' = 菜."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u02-family-s-grammar",
@@ -10179,7 +10462,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u02-family-grammar"
         ],
-        "body": "Thêm 吗 cuối câu khẳng định để hỏi có/không.\n\n你好吗 (nǐ hǎo ma) — Bạn khỏe không?",
+        "body": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+        "grammarReveal": {
+          "summaryVi": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+          "exampleHanzi": "你好吗",
+          "examplePinyin": "nǐ hǎo ma",
+          "exampleVi": "Bạn khỏe không?"
+        },
         "hanzi": "你好吗",
         "pinyin": "nǐ hǎo ma"
       },
@@ -10237,7 +10526,146 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u03-family-vocab"
         ],
-        "body": "· 茶 chá (Trà) — trà, chè\n· 差 chā (Sai) — kém, thiếu\n· 常 Cháng (Thường) — thường, hay\n· 常常 cháng cháng — thường xuyên\n· 唱 chàng (Xướng) — hát, xướng lên\n· 唱歌 chàng gē (Xướng Ca) — hát một bài hát\n· 车 Chē (Xa) — xe, xe cộ\n· 车票 chē piào (Xa Phiếu) — vé (xe buýt hoặc tàu hỏa)\n· 车上 chē shàng (Xa Thượng) — xe ô tô\n· 车站 chē zhàn (Xa Trạm) — ga tàu\n· 吃 chī (Ngật) — ăn\n· 吃饭 chī fàn (Ngật Phạn) — dùng bữa\n· 出 chū (Xuất) — ra, đi ra\n· 出来 chū lái (Xuất Lai) — đi ra\n· 出去 chū qù (Xuất Khứ) — đi ra ngoài\n· 穿 chuān (Xuyên) — mặc, xỏ vào\n· 床 chuáng (Sàng) — cái giường\n· 次 cì (Thứ) — lần, lượt"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "茶",
+              "pinyin": "chá",
+              "rawPinyin": "cha2",
+              "meaningVi": "trà, chè",
+              "hanViet": "Trà",
+              "mnemonic": "Lá non (艹) được người (人) hái từ cây (木) → đem pha thành 'trà' = 茶."
+            },
+            {
+              "hanzi": "差",
+              "pinyin": "chā",
+              "rawPinyin": "cha1",
+              "meaningVi": "kém, thiếu",
+              "hanViet": "Sai",
+              "mnemonic": "Đầu dê (丷+thân) lệch khỏi cái thước thợ (工) ở đáy → đo ra 'thiếu, sai' = 差."
+            },
+            {
+              "hanzi": "常",
+              "pinyin": "Cháng",
+              "rawPinyin": "Chang2",
+              "meaningVi": "thường, hay",
+              "hanViet": "Thường",
+              "mnemonic": "Tấm khăn (巾) treo dưới mái che - vật dùng 'thường' ngày, quen thuộc → 常."
+            },
+            {
+              "hanzi": "常常",
+              "pinyin": "cháng cháng",
+              "rawPinyin": "chang2 chang2",
+              "meaningVi": "thường xuyên"
+            },
+            {
+              "hanzi": "唱",
+              "pinyin": "chàng",
+              "rawPinyin": "chang4",
+              "meaningVi": "hát, xướng lên",
+              "hanViet": "Xướng",
+              "mnemonic": "Miệng (口) cất tiếng vang rạng rỡ (昌) như hai vầng nhật → 'hát' = 唱."
+            },
+            {
+              "hanzi": "唱歌",
+              "pinyin": "chàng gē",
+              "rawPinyin": "chang4 ge1",
+              "meaningVi": "hát một bài hát",
+              "hanViet": "Xướng Ca"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "Chē",
+              "rawPinyin": "Che1",
+              "meaningVi": "xe, xe cộ",
+              "hanViet": "Xa",
+              "mnemonic": "Một sổ xuyên qua thân xe, thêm nét hất cuối như trục bánh → chiếc 'xe' = 车."
+            },
+            {
+              "hanzi": "车票",
+              "pinyin": "chē piào",
+              "rawPinyin": "che1 piao4",
+              "meaningVi": "vé (xe buýt hoặc tàu hỏa)",
+              "hanViet": "Xa Phiếu"
+            },
+            {
+              "hanzi": "车上",
+              "pinyin": "chē shàng",
+              "rawPinyin": "che1 shang4",
+              "meaningVi": "xe ô tô",
+              "hanViet": "Xa Thượng"
+            },
+            {
+              "hanzi": "车站",
+              "pinyin": "chē zhàn",
+              "rawPinyin": "che1 zhan4",
+              "meaningVi": "ga tàu",
+              "hanViet": "Xa Trạm"
+            },
+            {
+              "hanzi": "吃",
+              "pinyin": "chī",
+              "rawPinyin": "chi1",
+              "meaningVi": "ăn",
+              "hanViet": "Ngật",
+              "mnemonic": "Miệng (口) đói nên đi xin (乞) miếng cơm để bỏ vào → 'ăn' = 吃."
+            },
+            {
+              "hanzi": "吃饭",
+              "pinyin": "chī fàn",
+              "rawPinyin": "chi1 fan4",
+              "meaningVi": "dùng bữa",
+              "hanViet": "Ngật Phạn"
+            },
+            {
+              "hanzi": "出",
+              "pinyin": "chū",
+              "rawPinyin": "chu1",
+              "meaningVi": "ra, đi ra",
+              "hanViet": "Xuất",
+              "mnemonic": "Núi chồng núi (山 trên 凵) nhô lên khỏi mặt đất → 'đi ra' = 出."
+            },
+            {
+              "hanzi": "出来",
+              "pinyin": "chū lái",
+              "rawPinyin": "chu1 lai2",
+              "meaningVi": "đi ra",
+              "hanViet": "Xuất Lai"
+            },
+            {
+              "hanzi": "出去",
+              "pinyin": "chū qù",
+              "rawPinyin": "chu1 qu4",
+              "meaningVi": "đi ra ngoài",
+              "hanViet": "Xuất Khứ"
+            },
+            {
+              "hanzi": "穿",
+              "pinyin": "chuān",
+              "rawPinyin": "chuan1",
+              "meaningVi": "mặc, xỏ vào",
+              "hanViet": "Xuyên",
+              "mnemonic": "Lấy chiếc răng (牙) đục qua cái hang (穴) → chui 'xuyên' qua, như xỏ tay vào áo mà 'mặc' = 穿."
+            },
+            {
+              "hanzi": "床",
+              "pinyin": "chuáng",
+              "rawPinyin": "chuang2",
+              "meaningVi": "cái giường",
+              "hanViet": "Sàng",
+              "mnemonic": "Dưới mái hiên (广) kê tấm ván gỗ (木) → 'cái giường' nằm = 床."
+            },
+            {
+              "hanzi": "次",
+              "pinyin": "cì",
+              "rawPinyin": "ci4",
+              "meaningVi": "lần, lượt",
+              "hanViet": "Thứ",
+              "mnemonic": "Hai giọt (冫) cộng với một cái ngáp (欠) → đếm thêm 'một lần' nữa = 次."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u03-family-s-grammar",
@@ -10245,7 +10673,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u03-family-grammar"
         ],
-        "body": "不 + động từ / tính từ — không làm / không …\n\n不是 (bú shì) — không phải",
+        "body": "不 + động từ / tính từ — không làm / không …",
+        "grammarReveal": {
+          "summaryVi": "不 + động từ / tính từ — không làm / không …",
+          "exampleHanzi": "不是",
+          "examplePinyin": "bú shì",
+          "exampleVi": "không phải"
+        },
         "hanzi": "不是",
         "pinyin": "bú shì"
       },
@@ -10307,7 +10741,144 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u04-numbers-vocab"
         ],
-        "body": "· 从 cóng (Tòng) — từ\n· 错 Cuò (Thác) — sai, nhầm lẫn\n· 打 dá (Đả) — đánh, làm, gọi (điện)\n· 打车 dǎ chē (Đả Xa) — bắt taxi (trong thành phố)\n· 打电话 dǎ diàn huà (Đả Điện Thoại) — gọi điện thoại\n· 打开 dǎ kāi (Đả Khai) — mở\n· 打球 dǎ qiú (Đả Cầu) — chơi bóng\n· 大 dà (Đại) — to, lớn\n· 大学 Dà xué (Đại Học) — Đại học, một trong Tứ thư\n· 大学生 dà xué shēng (Đại Học Sinh) — sinh viên đại học\n· 到 dào (Đáo) — đến, tới\n· 地 de (Địa) — đất, mặt đất; nơi\n· 地点 dì diǎn (Địa Điểm) — nơi\n· 地方 dì fāng (Địa Phương) — khu vực\n· 地上 dì shang (Địa Thượng) — ở trên\n· 地图 dì tú (Địa Đồ) — bản đồ\n· 的 de (Đích) — của\n· 得到 dé dào (Đắc Đáo) — được; đạt được; nhận được"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "从",
+              "pinyin": "cóng",
+              "rawPinyin": "cong2",
+              "meaningVi": "từ",
+              "hanViet": "Tòng",
+              "mnemonic": "Hai người (人 人) nối nhau, người sau đi 'theo' người trước, khởi hành 'từ' một nơi → 从."
+            },
+            {
+              "hanzi": "错",
+              "pinyin": "Cuò",
+              "rawPinyin": "Cuo4",
+              "meaningVi": "sai, nhầm lẫn",
+              "hanViet": "Thác",
+              "mnemonic": "Thợ rèn dùng kim loại (钅) theo cách cũ kĩ ngày xưa (昔), làm lệch một chút là 'sai' → 错."
+            },
+            {
+              "hanzi": "打",
+              "pinyin": "dá",
+              "rawPinyin": "da2",
+              "meaningVi": "đánh, làm, gọi (điện)",
+              "hanViet": "Đả",
+              "mnemonic": "Tay (扌) cầm búa nện cái đinh (丁) → 'đánh, ra tay làm' = 打."
+            },
+            {
+              "hanzi": "打车",
+              "pinyin": "dǎ chē",
+              "rawPinyin": "da3 che1",
+              "meaningVi": "bắt taxi (trong thành phố)",
+              "hanViet": "Đả Xa"
+            },
+            {
+              "hanzi": "打电话",
+              "pinyin": "dǎ diàn huà",
+              "rawPinyin": "da3 dian4 hua4",
+              "meaningVi": "gọi điện thoại",
+              "hanViet": "Đả Điện Thoại"
+            },
+            {
+              "hanzi": "打开",
+              "pinyin": "dǎ kāi",
+              "rawPinyin": "da3 kai1",
+              "meaningVi": "mở",
+              "hanViet": "Đả Khai"
+            },
+            {
+              "hanzi": "打球",
+              "pinyin": "dǎ qiú",
+              "rawPinyin": "da3 qiu2",
+              "meaningVi": "chơi bóng",
+              "hanViet": "Đả Cầu"
+            },
+            {
+              "hanzi": "大",
+              "pinyin": "dà",
+              "rawPinyin": "da4",
+              "meaningVi": "to, lớn",
+              "hanViet": "Đại",
+              "mnemonic": "Người dang tay (一) chân (人) hết cỡ → to lớn = 大."
+            },
+            {
+              "hanzi": "大学",
+              "pinyin": "Dà xué",
+              "rawPinyin": "Da4 xue2",
+              "meaningVi": "Đại học, một trong Tứ thư",
+              "hanViet": "Đại Học"
+            },
+            {
+              "hanzi": "大学生",
+              "pinyin": "dà xué shēng",
+              "rawPinyin": "da4 xue2 sheng1",
+              "meaningVi": "sinh viên đại học",
+              "hanViet": "Đại Học Sinh"
+            },
+            {
+              "hanzi": "到",
+              "pinyin": "dào",
+              "rawPinyin": "dao4",
+              "meaningVi": "đến, tới",
+              "hanViet": "Đáo",
+              "mnemonic": "Đi cho tới đích (至) dứt khoát như dao (刂) cắm xuống → 'đến nơi' = 到."
+            },
+            {
+              "hanzi": "地",
+              "pinyin": "de",
+              "rawPinyin": "de5",
+              "meaningVi": "đất, mặt đất; nơi",
+              "hanViet": "Địa",
+              "mnemonic": "Mặt đất (土) cũng (也) chính là nơi ta đứng → 'đất, chỗ' = 地."
+            },
+            {
+              "hanzi": "地点",
+              "pinyin": "dì diǎn",
+              "rawPinyin": "di4 dian3",
+              "meaningVi": "nơi",
+              "hanViet": "Địa Điểm"
+            },
+            {
+              "hanzi": "地方",
+              "pinyin": "dì fāng",
+              "rawPinyin": "di4 fang1",
+              "meaningVi": "khu vực",
+              "hanViet": "Địa Phương"
+            },
+            {
+              "hanzi": "地上",
+              "pinyin": "dì shang",
+              "rawPinyin": "di4 shang5",
+              "meaningVi": "ở trên",
+              "hanViet": "Địa Thượng"
+            },
+            {
+              "hanzi": "地图",
+              "pinyin": "dì tú",
+              "rawPinyin": "di4 tu2",
+              "meaningVi": "bản đồ",
+              "hanViet": "Địa Đồ"
+            },
+            {
+              "hanzi": "的",
+              "pinyin": "de",
+              "rawPinyin": "de5",
+              "meaningVi": "của",
+              "hanViet": "Đích",
+              "mnemonic": "Lấy thìa (勺) múc hạt sáng trắng (白) đưa cho ai → chỉ vật 'của' người đó = 的."
+            },
+            {
+              "hanzi": "得到",
+              "pinyin": "dé dào",
+              "rawPinyin": "de2 dao4",
+              "meaningVi": "được; đạt được; nhận được",
+              "hanViet": "Đắc Đáo"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u04-numbers-s-grammar",
@@ -10315,7 +10886,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u04-numbers-grammar"
         ],
-        "body": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.\n\n很好 (hěn hǎo) — rất tốt / khá tốt",
+        "body": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+        "grammarReveal": {
+          "summaryVi": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+          "exampleHanzi": "很好",
+          "examplePinyin": "hěn hǎo",
+          "exampleVi": "rất tốt / khá tốt"
+        },
         "hanzi": "很好",
         "pinyin": "hěn hǎo"
       },
@@ -10377,7 +10954,143 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u05-numbers-vocab"
         ],
-        "body": "· 等 děng (Đẳng) — đợi, chờ; hạng, bằng nhau\n· 弟 dì (Đệ) — em trai, em\n· 弟弟 dì di — em trai\n· 第 dì (Đệ) — thứ (đánh số thứ tự)\n· 第二 dì èr (Đệ Nhị) — thứ hai\n· 点 diǎn (Điểm) — giờ\n· 电 diàn (Điện) — điện; điện lực\n· 电话 diàn huà (Điện Thoại) — điện thoại\n· 电脑 diàn nǎo (Điện Não) — máy tính\n· 电视 diàn shì (Điện Thị) — truyền hình\n· 电视机 diàn shì jī (Điện Thị Cơ) — máy thu hình\n· 电影 diàn yǐng (Điện Ảnh) — phim\n· 电影院 diàn yǐng yuàn (Điện Ảnh Viện) — rạp chiếu phim\n· 东 Dōng (Đông) — phía đông\n· 东边 dōng bian (Đông Biên) — hướng đông\n· 东西 dōng xī (Đông Tây) — đông và tây\n· 动 dòng (Động) — chuyển động, làm\n· 动作 dòng zuò (Động Tác) — chuyển động"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "等",
+              "pinyin": "děng",
+              "rawPinyin": "deng3",
+              "meaningVi": "đợi, chờ; hạng, bằng nhau",
+              "hanViet": "Đẳng",
+              "mnemonic": "Cầm thẻ tre (竹) ngồi ở công đường (寺) xếp hàng 'đợi, chờ' đến lượt → 等."
+            },
+            {
+              "hanzi": "弟",
+              "pinyin": "dì",
+              "rawPinyin": "di4",
+              "meaningVi": "em trai, em",
+              "hanViet": "Đệ",
+              "mnemonic": "Sợi dây quấn quanh cây cung (弓) theo thứ tự trên xuống dưới (丷) → người quấn theo sau là 'em' = 弟."
+            },
+            {
+              "hanzi": "弟弟",
+              "pinyin": "dì di",
+              "rawPinyin": "di4 di5",
+              "meaningVi": "em trai"
+            },
+            {
+              "hanzi": "第",
+              "pinyin": "dì",
+              "rawPinyin": "di4",
+              "meaningVi": "thứ (đánh số thứ tự)",
+              "hanViet": "Đệ",
+              "mnemonic": "Thẻ tre (⺮) khắc theo thứ bậc em út (弟) để xếp 'thứ tự' → 第."
+            },
+            {
+              "hanzi": "第二",
+              "pinyin": "dì èr",
+              "rawPinyin": "di4 er4",
+              "meaningVi": "thứ hai",
+              "hanViet": "Đệ Nhị"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn",
+              "rawPinyin": "dian3",
+              "meaningVi": "giờ",
+              "hanViet": "Điểm",
+              "mnemonic": "Thầy bói (占) hơ trên lửa (灬), tàn lửa rơi thành từng 'chấm' → điểm giờ = 点."
+            },
+            {
+              "hanzi": "电",
+              "pinyin": "diàn",
+              "rawPinyin": "dian4",
+              "meaningVi": "điện; điện lực",
+              "hanViet": "Điện",
+              "mnemonic": "Từ đám mây sáng (日) phóng xuống một tia chớp ngoằn ngoèo (乚) → 'điện' = 电."
+            },
+            {
+              "hanzi": "电话",
+              "pinyin": "diàn huà",
+              "rawPinyin": "dian4 hua4",
+              "meaningVi": "điện thoại",
+              "hanViet": "Điện Thoại"
+            },
+            {
+              "hanzi": "电脑",
+              "pinyin": "diàn nǎo",
+              "rawPinyin": "dian4 nao3",
+              "meaningVi": "máy tính",
+              "hanViet": "Điện Não"
+            },
+            {
+              "hanzi": "电视",
+              "pinyin": "diàn shì",
+              "rawPinyin": "dian4 shi4",
+              "meaningVi": "truyền hình",
+              "hanViet": "Điện Thị"
+            },
+            {
+              "hanzi": "电视机",
+              "pinyin": "diàn shì jī",
+              "rawPinyin": "dian4 shi4 ji1",
+              "meaningVi": "máy thu hình",
+              "hanViet": "Điện Thị Cơ"
+            },
+            {
+              "hanzi": "电影",
+              "pinyin": "diàn yǐng",
+              "rawPinyin": "dian4 ying3",
+              "meaningVi": "phim",
+              "hanViet": "Điện Ảnh"
+            },
+            {
+              "hanzi": "电影院",
+              "pinyin": "diàn yǐng yuàn",
+              "rawPinyin": "dian4 ying3 yuan4",
+              "meaningVi": "rạp chiếu phim",
+              "hanViet": "Điện Ảnh Viện"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "Dōng",
+              "rawPinyin": "Dong1",
+              "meaningVi": "phía đông",
+              "hanViet": "Đông",
+              "mnemonic": "Mặt trời ló trên vạch ngang (一) phía chân trời, tia sáng (phần dưới trông như 小) toả ra → hướng 'đông' = 东."
+            },
+            {
+              "hanzi": "东边",
+              "pinyin": "dōng bian",
+              "rawPinyin": "dong1 bian5",
+              "meaningVi": "hướng đông",
+              "hanViet": "Đông Biên"
+            },
+            {
+              "hanzi": "东西",
+              "pinyin": "dōng xī",
+              "rawPinyin": "dong1 xi1",
+              "meaningVi": "đông và tây",
+              "hanViet": "Đông Tây"
+            },
+            {
+              "hanzi": "动",
+              "pinyin": "dòng",
+              "rawPinyin": "dong4",
+              "meaningVi": "chuyển động, làm",
+              "hanViet": "Động",
+              "mnemonic": "Dồn sức (力) vào đám mây (云) đẩy cho nó trôi → mọi thứ 'chuyển động' = 动."
+            },
+            {
+              "hanzi": "动作",
+              "pinyin": "dòng zuò",
+              "rawPinyin": "dong4 zuo4",
+              "meaningVi": "chuyển động",
+              "hanViet": "Động Tác"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u05-numbers-s-grammar",
@@ -10385,7 +11098,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u05-numbers-grammar"
         ],
-        "body": "Số + 个 + danh từ (người/vật thường gặp).\n\n三个人 (sān ge rén) — ba người",
+        "body": "Số + 个 + danh từ (người/vật thường gặp).",
+        "grammarReveal": {
+          "summaryVi": "Số + 个 + danh từ (người/vật thường gặp).",
+          "exampleHanzi": "三个人",
+          "examplePinyin": "sān ge rén",
+          "exampleVi": "ba người"
+        },
         "hanzi": "三个人",
         "pinyin": "sān ge rén"
       },
@@ -10444,7 +11163,146 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u06-greetings-vocab"
         ],
-        "body": "· 都 Dū (Đô) — đều, tất cả; thủ đô\n· 读 dòu (Độc) — đọc\n· 读书 dú shū (Độc Thư) — đọc sách\n· 对 duì (Đối) — đúng; đối với, đối diện\n· 对不起 duì bu qǐ (Đối Bất Khởi) — Tôi xin lỗi\n· 多 duō (Đa) — nhiều\n· 多少 duō shǎo (Đa Thiểu) — số lượng\n· 饿 è (Ngạ) — đói, đói bụng\n· 儿子 ér zi (Nhi Tử) — con trai\n· 二 èr (Nhị) — hai, số 2\n· 饭 fàn (Phạn) — cơm, bữa cơm\n· 饭店 fàn diàn (Phạn Điếm) — nhà hàng\n· 房间 fáng jiān (Phòng Gian) — phòng\n· 房子 fáng zi (Phòng Tử) — nhà\n· 放 fàng (Phóng) — đặt để; thả; phát ra\n· 放假 fàng jià (Phóng Giá) — nghỉ lễ hoặc kỳ nghỉ\n· 放学 fàng xué (Phóng Học) — tan học\n· 飞 fēi (Phi) — bay"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "都",
+              "pinyin": "Dū",
+              "rawPinyin": "Du1",
+              "meaningVi": "đều, tất cả; thủ đô",
+              "hanViet": "Đô",
+              "mnemonic": "Mọi kẻ (者) đều dồn về thành ấp (阝) đông đúc → gom lại 'tất cả, đều' → 都."
+            },
+            {
+              "hanzi": "读",
+              "pinyin": "dòu",
+              "rawPinyin": "dou4",
+              "meaningVi": "đọc",
+              "hanViet": "Độc",
+              "mnemonic": "Cất lời (讠) rao theo chữ như người rao bán (卖) hàng → đọc thành tiếng = 读."
+            },
+            {
+              "hanzi": "读书",
+              "pinyin": "dú shū",
+              "rawPinyin": "du2 shu1",
+              "meaningVi": "đọc sách",
+              "hanViet": "Độc Thư"
+            },
+            {
+              "hanzi": "对",
+              "pinyin": "duì",
+              "rawPinyin": "dui4",
+              "meaningVi": "đúng; đối với, đối diện",
+              "hanViet": "Đối",
+              "mnemonic": "Hai tay (又 + 寸) chụm lại khớp nhau → 'đối, đúng' = 对."
+            },
+            {
+              "hanzi": "对不起",
+              "pinyin": "duì bu qǐ",
+              "rawPinyin": "dui4 bu5 qi3",
+              "meaningVi": "Tôi xin lỗi",
+              "hanViet": "Đối Bất Khởi"
+            },
+            {
+              "hanzi": "多",
+              "pinyin": "duō",
+              "rawPinyin": "duo1",
+              "meaningVi": "nhiều",
+              "hanViet": "Đa",
+              "mnemonic": "Một chiều (夕) lại thêm một chiều (夕) chồng lên → ngày tháng 'nhiều' = 多."
+            },
+            {
+              "hanzi": "多少",
+              "pinyin": "duō shǎo",
+              "rawPinyin": "duo1 shao3",
+              "meaningVi": "số lượng",
+              "hanViet": "Đa Thiểu"
+            },
+            {
+              "hanzi": "饿",
+              "pinyin": "è",
+              "rawPinyin": "e4",
+              "meaningVi": "đói, đói bụng",
+              "hanViet": "Ngạ",
+              "mnemonic": "Tôi (我) nhìn thức ăn (饣) mà không được ăn - bụng réo lên vì 'đói' → 饿."
+            },
+            {
+              "hanzi": "儿子",
+              "pinyin": "ér zi",
+              "rawPinyin": "er2 zi5",
+              "meaningVi": "con trai",
+              "hanViet": "Nhi Tử"
+            },
+            {
+              "hanzi": "二",
+              "pinyin": "èr",
+              "rawPinyin": "er4",
+              "meaningVi": "hai, số 2",
+              "hanViet": "Nhị",
+              "mnemonic": "Hai vạch ngang, vạch trên ngắn vạch dưới dài → số 'hai' = 二."
+            },
+            {
+              "hanzi": "饭",
+              "pinyin": "fàn",
+              "rawPinyin": "fan4",
+              "meaningVi": "cơm, bữa cơm",
+              "hanViet": "Phạn",
+              "mnemonic": "Đồ ăn (饣) xới đi xới lại (反) trong nồi → bát 'cơm' = 饭."
+            },
+            {
+              "hanzi": "饭店",
+              "pinyin": "fàn diàn",
+              "rawPinyin": "fan4 dian4",
+              "meaningVi": "nhà hàng",
+              "hanViet": "Phạn Điếm"
+            },
+            {
+              "hanzi": "房间",
+              "pinyin": "fáng jiān",
+              "rawPinyin": "fang2 jian1",
+              "meaningVi": "phòng",
+              "hanViet": "Phòng Gian"
+            },
+            {
+              "hanzi": "房子",
+              "pinyin": "fáng zi",
+              "rawPinyin": "fang2 zi5",
+              "meaningVi": "nhà",
+              "hanViet": "Phòng Tử"
+            },
+            {
+              "hanzi": "放",
+              "pinyin": "fàng",
+              "rawPinyin": "fang4",
+              "meaningVi": "đặt để; thả; phát ra",
+              "hanViet": "Phóng",
+              "mnemonic": "Một tay giương cờ (方), tay kia vung que (攵) ra hiệu → 'thả ra, đặt xuống' = 放."
+            },
+            {
+              "hanzi": "放假",
+              "pinyin": "fàng jià",
+              "rawPinyin": "fang4 jia4",
+              "meaningVi": "nghỉ lễ hoặc kỳ nghỉ",
+              "hanViet": "Phóng Giá"
+            },
+            {
+              "hanzi": "放学",
+              "pinyin": "fàng xué",
+              "rawPinyin": "fang4 xue2",
+              "meaningVi": "tan học",
+              "hanViet": "Phóng Học"
+            },
+            {
+              "hanzi": "飞",
+              "pinyin": "fēi",
+              "rawPinyin": "fei1",
+              "meaningVi": "bay",
+              "hanViet": "Phi",
+              "mnemonic": "Nét cong-móc hất lên kèm một chấm như cánh vỗ → con chim 'bay' = 飞."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u06-greetings-s-grammar",
@@ -10452,7 +11310,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u06-greetings-grammar"
         ],
-        "body": "Hỏi lại / tiếp: …你呢？\n\n我很好，你呢 (wǒ hěn hǎo, nǐ ne) — Tôi khỏe, còn bạn?",
+        "body": "Hỏi lại / tiếp: …你呢？",
+        "grammarReveal": {
+          "summaryVi": "Hỏi lại / tiếp: …你呢？",
+          "exampleHanzi": "我很好，你呢",
+          "examplePinyin": "wǒ hěn hǎo, nǐ ne",
+          "exampleVi": "Tôi khỏe, còn bạn?"
+        },
         "hanzi": "我很好，你呢",
         "pinyin": "wǒ hěn hǎo, nǐ ne"
       },
@@ -10512,7 +11376,145 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u07-family-vocab"
         ],
-        "body": "· 飞机 fēi jī (Phi Cơ) — máy bay\n· 非常 fēi cháng (Phi Thường) — rất\n· 分 fēn (Phân) — phút\n· 风 fēng (Phong) — gió\n· 干 gān (Cán) — già, cũ\n· 干净 gān jìng (Cán Tịnh) — sạch\n· 干什么 gàn shén me (Cán Thập Ma) — bạn đang làm gì?\n· 高 Gāo (Cao) — cao\n· 高兴 gāo xìng (Cao Hứng) — vui\n· 告诉 gào sù (Cáo Tố) — khởi kiện\n· 哥 gē (Ca) — anh trai\n· 哥哥 gē ge — anh trai\n· 歌 gē (Ca) — bài hát, ca khúc\n· 个 gě (Cá) — cái, chiếc (lượng từ)\n· 给 gěi (Cấp) — cho, đưa cho\n· 跟 gēn (Cân) — gót chân\n· 工人 gōng rén (Công Nhân) — công nhân\n· 工作 gōng zuò (Công Tác) — làm việc"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "飞机",
+              "pinyin": "fēi jī",
+              "rawPinyin": "fei1 ji1",
+              "meaningVi": "máy bay",
+              "hanViet": "Phi Cơ"
+            },
+            {
+              "hanzi": "非常",
+              "pinyin": "fēi cháng",
+              "rawPinyin": "fei1 chang2",
+              "meaningVi": "rất",
+              "hanViet": "Phi Thường"
+            },
+            {
+              "hanzi": "分",
+              "pinyin": "fēn",
+              "rawPinyin": "fen1",
+              "meaningVi": "phút",
+              "hanViet": "Phân",
+              "mnemonic": "Con dao (刀) bổ xuống, tách (八) vật làm đôi → 'chia/phút' = 分."
+            },
+            {
+              "hanzi": "风",
+              "pinyin": "fēng",
+              "rawPinyin": "feng1",
+              "meaningVi": "gió",
+              "hanViet": "Phong",
+              "mnemonic": "Trong khung (几) có luồng xoáy chéo (乂) cuộn lên → cơn 'gió' = 风."
+            },
+            {
+              "hanzi": "干",
+              "pinyin": "gān",
+              "rawPinyin": "gan1",
+              "meaningVi": "già, cũ",
+              "hanViet": "Cán",
+              "mnemonic": "Hai vạch ngang xuyên một sổ thẳng như cái cán công cụ → cầm lên mà 'làm' = 干."
+            },
+            {
+              "hanzi": "干净",
+              "pinyin": "gān jìng",
+              "rawPinyin": "gan1 jing4",
+              "meaningVi": "sạch",
+              "hanViet": "Cán Tịnh"
+            },
+            {
+              "hanzi": "干什么",
+              "pinyin": "gàn shén me",
+              "rawPinyin": "gan4 shen2 me5",
+              "meaningVi": "bạn đang làm gì?",
+              "hanViet": "Cán Thập Ma"
+            },
+            {
+              "hanzi": "高",
+              "pinyin": "Gāo",
+              "rawPinyin": "Gao1",
+              "meaningVi": "cao",
+              "hanViet": "Cao",
+              "mnemonic": "Nóc (亠) trên đỉnh, tầng cửa (口) chồng lên gian dưới (冋) → toà nhà 'cao' = 高."
+            },
+            {
+              "hanzi": "高兴",
+              "pinyin": "gāo xìng",
+              "rawPinyin": "gao1 xing4",
+              "meaningVi": "vui",
+              "hanViet": "Cao Hứng"
+            },
+            {
+              "hanzi": "告诉",
+              "pinyin": "gào sù",
+              "rawPinyin": "gao4 su4",
+              "meaningVi": "khởi kiện",
+              "hanViet": "Cáo Tố"
+            },
+            {
+              "hanzi": "哥",
+              "pinyin": "gē",
+              "rawPinyin": "ge1",
+              "meaningVi": "anh trai",
+              "hanViet": "Ca",
+              "mnemonic": "Hai chữ 可 xếp chồng: người trên che chở người dưới → người 'anh' = 哥."
+            },
+            {
+              "hanzi": "哥哥",
+              "pinyin": "gē ge",
+              "rawPinyin": "ge1 ge5",
+              "meaningVi": "anh trai"
+            },
+            {
+              "hanzi": "歌",
+              "pinyin": "gē",
+              "rawPinyin": "ge1",
+              "meaningVi": "bài hát, ca khúc",
+              "hanViet": "Ca",
+              "mnemonic": "Anh trai (哥) há miệng (欠) cất tiếng ngân nga → 'bài ca' = 歌."
+            },
+            {
+              "hanzi": "个",
+              "pinyin": "gě",
+              "rawPinyin": "ge3",
+              "meaningVi": "cái, chiếc (lượng từ)",
+              "hanViet": "Cá",
+              "mnemonic": "Mái 人 chụm lại che một vạch 丨 đứng riêng → đếm từng 'cái' = 个."
+            },
+            {
+              "hanzi": "给",
+              "pinyin": "gěi",
+              "rawPinyin": "gei3",
+              "meaningVi": "cho, đưa cho",
+              "hanViet": "Cấp",
+              "mnemonic": "Gom cuộn tơ (纟) cho khớp vào nhau (合) rồi trao tận tay → 'cho' = 给."
+            },
+            {
+              "hanzi": "跟",
+              "pinyin": "gēn",
+              "rawPinyin": "gen1",
+              "meaningVi": "gót chân",
+              "hanViet": "Cân",
+              "mnemonic": "Bàn chân (⻊) bước theo, tới đâu dừng (艮) đó như cái bóng → 'đi cùng, theo' = 跟."
+            },
+            {
+              "hanzi": "工人",
+              "pinyin": "gōng rén",
+              "rawPinyin": "gong1 ren2",
+              "meaningVi": "công nhân",
+              "hanViet": "Công Nhân"
+            },
+            {
+              "hanzi": "工作",
+              "pinyin": "gōng zuò",
+              "rawPinyin": "gong1 zuo4",
+              "meaningVi": "làm việc",
+              "hanViet": "Công Tác"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u07-family-s-grammar",
@@ -10520,7 +11522,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u07-family-grammar"
         ],
-        "body": "这 cái này · 那 cái kia (+ danh từ).\n\n这个 (zhè ge) — cái này",
+        "body": "这 cái này · 那 cái kia (+ danh từ).",
+        "grammarReveal": {
+          "summaryVi": "这 cái này · 那 cái kia (+ danh từ).",
+          "exampleHanzi": "这个",
+          "examplePinyin": "zhè ge",
+          "exampleVi": "cái này"
+        },
         "hanzi": "这个",
         "pinyin": "zhè ge"
       },
@@ -10578,7 +11586,143 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u08-place-vocab"
         ],
-        "body": "· 关 Guān (Quan) — đóng (cửa); liên quan\n· 关上 guān shàng (Quan Thượng) — đóng (cửa)\n· 贵 guì (Quý) — đắt, mắc; quý giá\n· 国 Guó (Quốc) — nước, quốc gia\n· 国家 guó jiā (Quốc Gia) — quốc gia\n· 国外 guó wài (Quốc Ngoại) — ở nước ngoài\n· 过 Guō (Quá) — qua, vượt qua, trải qua\n· 还 Huán (Hoàn) — vẫn, còn\n· 还是 hái shi (Hoàn Thị) — vẫn (như trước)\n· 还有 hái yǒu (Hoàn Hữu) — vẫn còn\n· 孩子 hái zi (Hài Tử) — trẻ em\n· 汉语 Hàn yǔ (Hán Ngữ) — Ngôn ngữ tiếng Trung\n· 汉字 hàn zì (Hán Tự) — chữ Hán\n· 好 hǎo (Hảo) — tốt\n· 好吃 hǎo chī (Hảo Ngật) — ngon\n· 好看 hǎo kàn (Hảo Khán) — ưa nhìn\n· 好听 hǎo tīng (Hảo Thính) — nghe hay\n· 好玩儿 hǎo wán r (Hảo Ngoạn Nhi) — biến thể er hoá của 好玩[hao3 wan2]"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "关",
+              "pinyin": "Guān",
+              "rawPinyin": "Guan1",
+              "meaningVi": "đóng (cửa); liên quan",
+              "hanViet": "Quan",
+              "mnemonic": "Hai cánh (丷) khép lại che cả khoảng trời (天) → 'đóng lại, liên quan' = 关."
+            },
+            {
+              "hanzi": "关上",
+              "pinyin": "guān shàng",
+              "rawPinyin": "guan1 shang4",
+              "meaningVi": "đóng (cửa)",
+              "hanViet": "Quan Thượng"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì",
+              "rawPinyin": "gui4",
+              "meaningVi": "đắt, mắc; quý giá",
+              "hanViet": "Quý",
+              "mnemonic": "Thứ cất kỹ trên cao (phần trên) lại gắn nhiều tiền của (贝) → giá 'đắt, quý' = 贵."
+            },
+            {
+              "hanzi": "国",
+              "pinyin": "Guó",
+              "rawPinyin": "Guo2",
+              "meaningVi": "nước, quốc gia",
+              "hanViet": "Quốc",
+              "mnemonic": "Trong vòng biên giới (囗) cất giữ viên ngọc quý (玉) → 'đất nước' = 国."
+            },
+            {
+              "hanzi": "国家",
+              "pinyin": "guó jiā",
+              "rawPinyin": "guo2 jia1",
+              "meaningVi": "quốc gia",
+              "hanViet": "Quốc Gia"
+            },
+            {
+              "hanzi": "国外",
+              "pinyin": "guó wài",
+              "rawPinyin": "guo2 wai4",
+              "meaningVi": "ở nước ngoài",
+              "hanViet": "Quốc Ngoại"
+            },
+            {
+              "hanzi": "过",
+              "pinyin": "Guō",
+              "rawPinyin": "Guo1",
+              "meaningVi": "qua, vượt qua, trải qua",
+              "hanViet": "Quá",
+              "mnemonic": "Cứ bước đi (辶) vượt khỏi cái mốc một tấc (寸) phía trước → đã 'đi qua' = 过."
+            },
+            {
+              "hanzi": "还",
+              "pinyin": "Huán",
+              "rawPinyin": "Huan2",
+              "meaningVi": "vẫn, còn",
+              "hanViet": "Hoàn",
+              "mnemonic": "Trên đường đi (辶), việc 'chưa' (不) xong nên 'vẫn còn' phải tiếp → 还."
+            },
+            {
+              "hanzi": "还是",
+              "pinyin": "hái shi",
+              "rawPinyin": "hai2 shi5",
+              "meaningVi": "vẫn (như trước)",
+              "hanViet": "Hoàn Thị"
+            },
+            {
+              "hanzi": "还有",
+              "pinyin": "hái yǒu",
+              "rawPinyin": "hai2 you3",
+              "meaningVi": "vẫn còn",
+              "hanViet": "Hoàn Hữu"
+            },
+            {
+              "hanzi": "孩子",
+              "pinyin": "hái zi",
+              "rawPinyin": "hai2 zi5",
+              "meaningVi": "trẻ em",
+              "hanViet": "Hài Tử"
+            },
+            {
+              "hanzi": "汉语",
+              "pinyin": "Hàn yǔ",
+              "rawPinyin": "Han4 yu3",
+              "meaningVi": "Ngôn ngữ tiếng Trung",
+              "hanViet": "Hán Ngữ"
+            },
+            {
+              "hanzi": "汉字",
+              "pinyin": "hàn zì",
+              "rawPinyin": "han4 zi4",
+              "meaningVi": "chữ Hán",
+              "hanViet": "Hán Tự"
+            },
+            {
+              "hanzi": "好",
+              "pinyin": "hǎo",
+              "rawPinyin": "hao3",
+              "meaningVi": "tốt",
+              "hanViet": "Hảo",
+              "mnemonic": "Người mẹ (女) bên đứa con (子) → cảnh đầm ấm thật 'tốt đẹp' = 好."
+            },
+            {
+              "hanzi": "好吃",
+              "pinyin": "hǎo chī",
+              "rawPinyin": "hao3 chi1",
+              "meaningVi": "ngon",
+              "hanViet": "Hảo Ngật"
+            },
+            {
+              "hanzi": "好看",
+              "pinyin": "hǎo kàn",
+              "rawPinyin": "hao3 kan4",
+              "meaningVi": "ưa nhìn",
+              "hanViet": "Hảo Khán"
+            },
+            {
+              "hanzi": "好听",
+              "pinyin": "hǎo tīng",
+              "rawPinyin": "hao3 ting1",
+              "meaningVi": "nghe hay",
+              "hanViet": "Hảo Thính"
+            },
+            {
+              "hanzi": "好玩儿",
+              "pinyin": "hǎo wán r",
+              "rawPinyin": "hao3 wan2 r5",
+              "meaningVi": "biến thể er hoá của 好玩[hao3 wan2]",
+              "hanViet": "Hảo Ngoạn Nhi"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u08-place-s-grammar",
@@ -10586,7 +11730,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u08-place-grammar"
         ],
-        "body": "Có … không? — có/không có.\n\n有没有水 (yǒu méi yǒu shuǐ) — Có nước không?",
+        "body": "Có … không? — có/không có.",
+        "grammarReveal": {
+          "summaryVi": "Có … không? — có/không có.",
+          "exampleHanzi": "有没有水",
+          "examplePinyin": "yǒu méi yǒu shuǐ",
+          "exampleVi": "Có nước không?"
+        },
         "hanzi": "有没有水",
         "pinyin": "yǒu méi yǒu shuǐ"
       },
@@ -10646,7 +11796,147 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u09-food-vocab"
         ],
-        "body": "· 号 háo (Hiệu) — số hiệu\n· 喝 hē (Hát) — uống\n· 和 hé (Hoà) — già, cũ\n· 很 hěn (Ngận) — rất\n· 后 Hòu (Hậu) — sau, phía sau\n· 后边 hòu bian (Hậu Biên) — phía sau\n· 后天 hòu tiān (Hậu Thiên) — ngày mốt\n· 花 Huā (Hoa) — hoa\n· 话 huà (Thoại) — lời nói, câu nói\n· 坏 huài (Hoại) — xấu, tệ\n· 回 huí (Hồi) — quay lại, trở về\n· 回答 huí dá (Hồi Đáp) — trả lời\n· 回到 huí dào (Hồi Đáo) — trở về\n· 回家 huí jiā (Hồi Gia) — trở về nhà\n· 回来 huí lai (Hồi Lai) — trở về\n· 回去 huí qu (Hồi Khứ) — trở về\n· 会 huì (Hội) — có thể\n· 火车 huǒ chē (Hoả Xa) — tàu hỏa"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "号",
+              "pinyin": "háo",
+              "rawPinyin": "hao2",
+              "meaningVi": "số hiệu",
+              "hanViet": "Hiệu",
+              "mnemonic": "Mở miệng (口) hô lớn, hơi (丂) ngân dài → 'hô hiệu, đánh số' = 号."
+            },
+            {
+              "hanzi": "喝",
+              "pinyin": "hē",
+              "rawPinyin": "he1",
+              "meaningVi": "uống",
+              "hanViet": "Hát",
+              "mnemonic": "Miệng (口) há ra, ngửa cổ nuốt ực (曷) chất lỏng → 'uống' = 喝."
+            },
+            {
+              "hanzi": "和",
+              "pinyin": "hé",
+              "rawPinyin": "he2",
+              "meaningVi": "già, cũ",
+              "hanViet": "Hoà",
+              "mnemonic": "Lúa (禾) chia đều cho mỗi miệng (口) ăn → mọi người 'hoà thuận', nối 'và' = 和."
+            },
+            {
+              "hanzi": "很",
+              "pinyin": "hěn",
+              "rawPinyin": "hen3",
+              "meaningVi": "rất",
+              "hanViet": "Ngận",
+              "mnemonic": "Bước đi (彳) mà cứ ương bướng dừng lại (艮) mãi → mức độ đậm 'rất' = 很."
+            },
+            {
+              "hanzi": "后",
+              "pinyin": "Hòu",
+              "rawPinyin": "Hou4",
+              "meaningVi": "sau, phía sau",
+              "hanViet": "Hậu",
+              "mnemonic": "Đứng sau vách núi (厂) cất miệng (口) gọi với theo → người ở 'phía sau' = 后."
+            },
+            {
+              "hanzi": "后边",
+              "pinyin": "hòu bian",
+              "rawPinyin": "hou4 bian5",
+              "meaningVi": "phía sau",
+              "hanViet": "Hậu Biên"
+            },
+            {
+              "hanzi": "后天",
+              "pinyin": "hòu tiān",
+              "rawPinyin": "hou4 tian1",
+              "meaningVi": "ngày mốt",
+              "hanViet": "Hậu Thiên"
+            },
+            {
+              "hanzi": "花",
+              "pinyin": "Huā",
+              "rawPinyin": "Hua1",
+              "meaningVi": "hoa",
+              "hanViet": "Hoa",
+              "mnemonic": "Cây cỏ (艹) trải qua biến hoá (化) bung nở → đoá 'hoa' = 花."
+            },
+            {
+              "hanzi": "话",
+              "pinyin": "huà",
+              "rawPinyin": "hua4",
+              "meaningVi": "lời nói, câu nói",
+              "hanViet": "Thoại",
+              "mnemonic": "Lời (讠) bật ra nhờ cái lưỡi (舌) uốn éo → 'lời nói' = 话."
+            },
+            {
+              "hanzi": "坏",
+              "pinyin": "huài",
+              "rawPinyin": "huai4",
+              "meaningVi": "xấu, tệ",
+              "hanViet": "Hoại",
+              "mnemonic": "Mảnh đất (土) mà 'không' (不) trồng được gì → đất 'hỏng, xấu' = 坏."
+            },
+            {
+              "hanzi": "回",
+              "pinyin": "huí",
+              "rawPinyin": "hui2",
+              "meaningVi": "quay lại, trở về",
+              "hanViet": "Hồi",
+              "mnemonic": "Ô vuông bên trong ô vuông - đường xoắn ốc 'quay lại' điểm xuất phát → 回."
+            },
+            {
+              "hanzi": "回答",
+              "pinyin": "huí dá",
+              "rawPinyin": "hui2 da2",
+              "meaningVi": "trả lời",
+              "hanViet": "Hồi Đáp"
+            },
+            {
+              "hanzi": "回到",
+              "pinyin": "huí dào",
+              "rawPinyin": "hui2 dao4",
+              "meaningVi": "trở về",
+              "hanViet": "Hồi Đáo"
+            },
+            {
+              "hanzi": "回家",
+              "pinyin": "huí jiā",
+              "rawPinyin": "hui2 jia1",
+              "meaningVi": "trở về nhà",
+              "hanViet": "Hồi Gia"
+            },
+            {
+              "hanzi": "回来",
+              "pinyin": "huí lai",
+              "rawPinyin": "hui2 lai5",
+              "meaningVi": "trở về",
+              "hanViet": "Hồi Lai"
+            },
+            {
+              "hanzi": "回去",
+              "pinyin": "huí qu",
+              "rawPinyin": "hui2 qu5",
+              "meaningVi": "trở về",
+              "hanViet": "Hồi Khứ"
+            },
+            {
+              "hanzi": "会",
+              "pinyin": "huì",
+              "rawPinyin": "hui4",
+              "meaningVi": "có thể",
+              "hanViet": "Hội",
+              "mnemonic": "Người (人) tụ dưới mây (云) một chốc để bàn → 'họp/chốc' = 会."
+            },
+            {
+              "hanzi": "火车",
+              "pinyin": "huǒ chē",
+              "rawPinyin": "huo3 che1",
+              "meaningVi": "tàu hỏa",
+              "hanViet": "Hoả Xa"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u09-food-s-grammar",
@@ -10654,7 +11944,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u09-food-grammar"
         ],
-        "body": "在 + nơi / 在 + V — đang làm.\n\n在学校 (zài xuéxiào) — ở trường",
+        "body": "在 + nơi / 在 + V — đang làm.",
+        "grammarReveal": {
+          "summaryVi": "在 + nơi / 在 + V — đang làm.",
+          "exampleHanzi": "在学校",
+          "examplePinyin": "zài xuéxiào",
+          "exampleVi": "ở trường"
+        },
         "hanzi": "在学校",
         "pinyin": "zài xuéxiào"
       },
@@ -10716,7 +12012,145 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u10-family-vocab"
         ],
-        "body": "· 机场 jī chǎng (Cơ Trường) — sân bay\n· 机票 jī piào (Cơ Phiếu) — vé máy bay\n· 鸡蛋 jī dàn (Kê Đản) — trứng (gà)\n· 几 jī (Kỷ) — nhỏ\n· 记 jì (Ký) — ghi, nhớ, ghi chép\n· 记得 jì de (Ký Đắc) — nhớ\n· 记住 jì zhu (Ký Trú) — nhớ\n· 家 jiā (Gia) — nhà, gia đình\n· 家里 jiā lǐ (Gia Lý) — nhà\n· 家人 jiā rén (Gia Nhân) — thành viên gia đình\n· 间 jiān (Gian) — gian, phòng\n· 见 jiàn (Kiến) — thấy, gặp\n· 见面 jiàn miàn (Kiến Diện) — gặp mặt\n· 叫 jiào (Khiếu) — gọi, kêu\n· 教 Jiào (Giáo) — dạy, giảng dạy\n· 教学楼 jiào xué lóu (Giáo Học Lâu) — tòa nhà trường học\n· 介绍 jiè shào (Giới Thiệu) — giới thiệu (ai với ai)\n· 姐 jiě (Tỉ) — chị, chị gái"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "机场",
+              "pinyin": "jī chǎng",
+              "rawPinyin": "ji1 chang3",
+              "meaningVi": "sân bay",
+              "hanViet": "Cơ Trường"
+            },
+            {
+              "hanzi": "机票",
+              "pinyin": "jī piào",
+              "rawPinyin": "ji1 piao4",
+              "meaningVi": "vé máy bay",
+              "hanViet": "Cơ Phiếu"
+            },
+            {
+              "hanzi": "鸡蛋",
+              "pinyin": "jī dàn",
+              "rawPinyin": "ji1 dan4",
+              "meaningVi": "trứng (gà)",
+              "hanViet": "Kê Đản"
+            },
+            {
+              "hanzi": "几",
+              "pinyin": "jī",
+              "rawPinyin": "ji1",
+              "meaningVi": "nhỏ",
+              "hanViet": "Kỷ",
+              "mnemonic": "Hai nét như cái ghế con - hỏi 'mấy' cái → 几."
+            },
+            {
+              "hanzi": "记",
+              "pinyin": "jì",
+              "rawPinyin": "ji4",
+              "meaningVi": "ghi, nhớ, ghi chép",
+              "hanViet": "Ký",
+              "mnemonic": "Đem lời (讠) khắc vào của riêng mình (己) → 'ghi nhớ' = 记."
+            },
+            {
+              "hanzi": "记得",
+              "pinyin": "jì de",
+              "rawPinyin": "ji4 de5",
+              "meaningVi": "nhớ",
+              "hanViet": "Ký Đắc"
+            },
+            {
+              "hanzi": "记住",
+              "pinyin": "jì zhu",
+              "rawPinyin": "ji4 zhu5",
+              "meaningVi": "nhớ",
+              "hanViet": "Ký Trú"
+            },
+            {
+              "hanzi": "家",
+              "pinyin": "jiā",
+              "rawPinyin": "jia1",
+              "meaningVi": "nhà, gia đình",
+              "hanViet": "Gia",
+              "mnemonic": "Dưới mái nhà (宀) nuôi con lợn (豕) → nhà nông xưa có heo mới gọi là 'nhà' = 家."
+            },
+            {
+              "hanzi": "家里",
+              "pinyin": "jiā lǐ",
+              "rawPinyin": "jia1 li3",
+              "meaningVi": "nhà",
+              "hanViet": "Gia Lý"
+            },
+            {
+              "hanzi": "家人",
+              "pinyin": "jiā rén",
+              "rawPinyin": "jia1 ren2",
+              "meaningVi": "thành viên gia đình",
+              "hanViet": "Gia Nhân"
+            },
+            {
+              "hanzi": "间",
+              "pinyin": "jiān",
+              "rawPinyin": "jian1",
+              "meaningVi": "gian, phòng",
+              "hanViet": "Gian",
+              "mnemonic": "Nắng (日) lọt qua khe cửa (门) → khoảng trống là một 'gian phòng' = 间."
+            },
+            {
+              "hanzi": "见",
+              "pinyin": "jiàn",
+              "rawPinyin": "jian4",
+              "meaningVi": "thấy, gặp",
+              "hanViet": "Kiến",
+              "mnemonic": "Con mắt (目, giản lược) đặt trên đôi chân (儿) bước tới → 'nhìn thấy' = 见."
+            },
+            {
+              "hanzi": "见面",
+              "pinyin": "jiàn miàn",
+              "rawPinyin": "jian4 mian4",
+              "meaningVi": "gặp mặt",
+              "hanViet": "Kiến Diện"
+            },
+            {
+              "hanzi": "叫",
+              "pinyin": "jiào",
+              "rawPinyin": "jiao4",
+              "meaningVi": "gọi, kêu",
+              "hanViet": "Khiếu",
+              "mnemonic": "Miệng (口) bật ra tiếng, móc (丩) lấy sự chú ý → 'gọi' = 叫."
+            },
+            {
+              "hanzi": "教",
+              "pinyin": "Jiào",
+              "rawPinyin": "Jiao4",
+              "meaningVi": "dạy, giảng dạy",
+              "hanViet": "Giáo",
+              "mnemonic": "Cầm que (攵) đôn đốc con noi theo đạo hiếu (孝) → uốn nắn, 'dạy' = 教."
+            },
+            {
+              "hanzi": "教学楼",
+              "pinyin": "jiào xué lóu",
+              "rawPinyin": "jiao4 xue2 lou2",
+              "meaningVi": "tòa nhà trường học",
+              "hanViet": "Giáo Học Lâu"
+            },
+            {
+              "hanzi": "介绍",
+              "pinyin": "jiè shào",
+              "rawPinyin": "jie4 shao4",
+              "meaningVi": "giới thiệu (ai với ai)",
+              "hanViet": "Giới Thiệu"
+            },
+            {
+              "hanzi": "姐",
+              "pinyin": "jiě",
+              "rawPinyin": "jie3",
+              "meaningVi": "chị, chị gái",
+              "hanViet": "Tỉ",
+              "mnemonic": "Người nữ (女) sinh ra trước, bậc trên (且) trong nhà → người 'chị' = 姐."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u10-family-s-grammar",
@@ -10724,7 +12158,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u10-family-grammar"
         ],
-        "body": "V + 了 — đã / vừa xong (khởi động).\n\n吃了 (chī le) — đã ăn",
+        "body": "V + 了 — đã / vừa xong (khởi động).",
+        "grammarReveal": {
+          "summaryVi": "V + 了 — đã / vừa xong (khởi động).",
+          "exampleHanzi": "吃了",
+          "examplePinyin": "chī le",
+          "exampleVi": "đã ăn"
+        },
         "hanzi": "吃了",
         "pinyin": "chī le"
       },
@@ -10780,7 +12220,142 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u11-numbers-vocab"
         ],
-        "body": "· 姐姐 jiě jie — chị gái\n· 今年 jīn nián (Kim Niên) — năm nay\n· 今天 jīn tiān (Kim Thiên) — hôm nay\n· 进 jìn (Tiến) — vào, tiến vào\n· 进来 jìn lái (Tiến Lai) — đến\n· 进去 jìn qù (Tiến Khứ) — đi vào\n· 九 jiǔ (Cửu) — chín, số 9\n· 就 jiù (Tựu) — liền, ngay, thì\n· 觉得 jué de (Giác Đắc) — nghĩ rằng ...\n· 开 kāi (Khai) — mở, khai mở\n· 开车 kāi chē (Khai Xa) — lái xe\n· 开会 kāi huì (Khai Hội) — tổ chức cuộc họp\n· 开玩笑 kāi wán xiào (Khai Ngoạn Tiếu) — đùa giỡn; chế nhạo; nói đùa\n· 看 kān (Khán) — nhìn, xem, coi\n· 看病 kàn bìng (Khán Bệnh) — đi khám bệnh\n· 看到 kàn dào (Khán Đáo) — nhìn thấy\n· 看见 kàn jiàn (Khán Kiến) — nhìn thấy\n· 考 kǎo (Khảo) — thi, khảo sát"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "姐姐",
+              "pinyin": "jiě jie",
+              "rawPinyin": "jie3 jie5",
+              "meaningVi": "chị gái"
+            },
+            {
+              "hanzi": "今年",
+              "pinyin": "jīn nián",
+              "rawPinyin": "jin1 nian2",
+              "meaningVi": "năm nay",
+              "hanViet": "Kim Niên"
+            },
+            {
+              "hanzi": "今天",
+              "pinyin": "jīn tiān",
+              "rawPinyin": "jin1 tian1",
+              "meaningVi": "hôm nay",
+              "hanViet": "Kim Thiên"
+            },
+            {
+              "hanzi": "进",
+              "pinyin": "jìn",
+              "rawPinyin": "jin4",
+              "meaningVi": "vào, tiến vào",
+              "hanViet": "Tiến",
+              "mnemonic": "Cất bước (辶) đi tới khung cổng (井) rồi 'tiến vào' trong → 进."
+            },
+            {
+              "hanzi": "进来",
+              "pinyin": "jìn lái",
+              "rawPinyin": "jin4 lai2",
+              "meaningVi": "đến",
+              "hanViet": "Tiến Lai"
+            },
+            {
+              "hanzi": "进去",
+              "pinyin": "jìn qù",
+              "rawPinyin": "jin4 qu4",
+              "meaningVi": "đi vào",
+              "hanViet": "Tiến Khứ"
+            },
+            {
+              "hanzi": "九",
+              "pinyin": "jiǔ",
+              "rawPinyin": "jiu3",
+              "meaningVi": "chín, số 9",
+              "hanViet": "Cửu",
+              "mnemonic": "Một phẩy ngắn móc với một nét cong hất lên → con số 'chín' = 九."
+            },
+            {
+              "hanzi": "就",
+              "pinyin": "jiù",
+              "rawPinyin": "jiu4",
+              "meaningVi": "liền, ngay, thì",
+              "hanViet": "Tựu",
+              "mnemonic": "Dời tới kinh thành (京) cao thì lập tức (尤) nên việc → 'liền, ngay' = 就."
+            },
+            {
+              "hanzi": "觉得",
+              "pinyin": "jué de",
+              "rawPinyin": "jue2 de5",
+              "meaningVi": "nghĩ rằng ...",
+              "hanViet": "Giác Đắc"
+            },
+            {
+              "hanzi": "开",
+              "pinyin": "kāi",
+              "rawPinyin": "kai1",
+              "meaningVi": "mở, khai mở",
+              "hanViet": "Khai",
+              "mnemonic": "Hai tay (廾) cùng đẩy thanh chốt (一) → cửa 'mở' toang → 开."
+            },
+            {
+              "hanzi": "开车",
+              "pinyin": "kāi chē",
+              "rawPinyin": "kai1 che1",
+              "meaningVi": "lái xe",
+              "hanViet": "Khai Xa"
+            },
+            {
+              "hanzi": "开会",
+              "pinyin": "kāi huì",
+              "rawPinyin": "kai1 hui4",
+              "meaningVi": "tổ chức cuộc họp",
+              "hanViet": "Khai Hội"
+            },
+            {
+              "hanzi": "开玩笑",
+              "pinyin": "kāi wán xiào",
+              "rawPinyin": "kai1 wan2 xiao4",
+              "meaningVi": "đùa giỡn; chế nhạo; nói đùa",
+              "hanViet": "Khai Ngoạn Tiếu"
+            },
+            {
+              "hanzi": "看",
+              "pinyin": "kān",
+              "rawPinyin": "kan1",
+              "meaningVi": "nhìn, xem, coi",
+              "hanViet": "Khán",
+              "mnemonic": "Đưa bàn tay (手) lên che nắng trên con mắt (目) để 'nhìn' cho rõ → 看."
+            },
+            {
+              "hanzi": "看病",
+              "pinyin": "kàn bìng",
+              "rawPinyin": "kan4 bing4",
+              "meaningVi": "đi khám bệnh",
+              "hanViet": "Khán Bệnh"
+            },
+            {
+              "hanzi": "看到",
+              "pinyin": "kàn dào",
+              "rawPinyin": "kan4 dao4",
+              "meaningVi": "nhìn thấy",
+              "hanViet": "Khán Đáo"
+            },
+            {
+              "hanzi": "看见",
+              "pinyin": "kàn jiàn",
+              "rawPinyin": "kan4 jian4",
+              "meaningVi": "nhìn thấy",
+              "hanViet": "Khán Kiến"
+            },
+            {
+              "hanzi": "考",
+              "pinyin": "kǎo",
+              "rawPinyin": "kao3",
+              "meaningVi": "thi, khảo sát",
+              "hanViet": "Khảo",
+              "mnemonic": "Bậc lão làng (耂) ra câu hỏi hóc (丂) để 'khảo' người trẻ → 考."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u11-numbers-s-grammar",
@@ -10788,7 +12363,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u11-numbers-grammar"
         ],
-        "body": "A + 是 + B — giới thiệu / nhận diện.\n\n我是学生 (wǒ shì xuésheng) — Tôi là học sinh.",
+        "body": "A + 是 + B — giới thiệu / nhận diện.",
+        "grammarReveal": {
+          "summaryVi": "A + 是 + B — giới thiệu / nhận diện.",
+          "exampleHanzi": "我是学生",
+          "examplePinyin": "wǒ shì xuésheng",
+          "exampleVi": "Tôi là học sinh."
+        },
         "hanzi": "我是学生",
         "pinyin": "wǒ shì xuésheng"
       },
@@ -10843,7 +12424,148 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u12-family-vocab"
         ],
-        "body": "· 考试 kǎo shì (Khảo Thí) — dự thi\n· 渴 kě (Khát) — khát nước\n· 课 kè (Khoá) — bài học, tiết học\n· 课本 kè běn (Khoá Bản) — sách giáo khoa\n· 课文 kè wén (Khoá Văn) — bài đọc\n· 口 kǒu (Khẩu) — miệng\n· 块 kuài (Khối) — cục, miếng, đồng\n· 快 kuài (Khoái) — nhanh\n· 来 lái (Lai) — đến, tới\n· 来到 lái dào (Lai Đáo) — đến; tới\n· 老 lǎo (Lão) — già, lớn tuổi\n· 老人 lǎo rén (Lão Nhân) — ông già hoặc bà già\n· 老师 lǎo shī (Lão Sư) — giáo viên\n· 了 le (Liễu) — thông suốt, xong\n· 累 lěi (Luỹ) — chồng chất, tích dồn (lěi)\n· 冷 Lěng (Lãnh) — lạnh, rét\n· 里 lǐ (Lý) — bên trong\n· 里边 lǐ bian (Lý Biên) — bên trong"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "考试",
+              "pinyin": "kǎo shì",
+              "rawPinyin": "kao3 shi4",
+              "meaningVi": "dự thi",
+              "hanViet": "Khảo Thí"
+            },
+            {
+              "hanzi": "渴",
+              "pinyin": "kě",
+              "rawPinyin": "ke3",
+              "meaningVi": "khát nước",
+              "hanViet": "Khát",
+              "mnemonic": "Cạn nước (氵), miệng há kêu (曷) đòi uống → 'khát' = 渴."
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè",
+              "rawPinyin": "ke4",
+              "meaningVi": "bài học, tiết học",
+              "hanViet": "Khoá",
+              "mnemonic": "Thầy dùng lời nói (讠) gặt hái thành quả (果) cho trò → 'bài học' = 课."
+            },
+            {
+              "hanzi": "课本",
+              "pinyin": "kè běn",
+              "rawPinyin": "ke4 ben3",
+              "meaningVi": "sách giáo khoa",
+              "hanViet": "Khoá Bản"
+            },
+            {
+              "hanzi": "课文",
+              "pinyin": "kè wén",
+              "rawPinyin": "ke4 wen2",
+              "meaningVi": "bài đọc",
+              "hanViet": "Khoá Văn"
+            },
+            {
+              "hanzi": "口",
+              "pinyin": "kǒu",
+              "rawPinyin": "kou3",
+              "meaningVi": "miệng",
+              "hanViet": "Khẩu",
+              "mnemonic": "Một ô vuông há ra - vừa là cái 'miệng', vừa là 'cửa, lối ra vào' = 口."
+            },
+            {
+              "hanzi": "块",
+              "pinyin": "kuài",
+              "rawPinyin": "kuai4",
+              "meaningVi": "cục, miếng, đồng",
+              "hanViet": "Khối",
+              "mnemonic": "Nắm đất (土) bị tay bẻ tách (夬) ra → từng 'cục, miếng' = 块."
+            },
+            {
+              "hanzi": "快",
+              "pinyin": "kuài",
+              "rawPinyin": "kuai4",
+              "meaningVi": "nhanh",
+              "hanViet": "Khoái",
+              "mnemonic": "Tim (忄) đập dứt khoát (夬) → lòng phấn chấn, mọi việc trôi 'nhanh' = 快."
+            },
+            {
+              "hanzi": "来",
+              "pinyin": "lái",
+              "rawPinyin": "lai2",
+              "meaningVi": "đến, tới",
+              "hanViet": "Lai",
+              "mnemonic": "Cây lúa (木) trổ hai bông (丷) mời ta lại gặt → 'đến' = 来."
+            },
+            {
+              "hanzi": "来到",
+              "pinyin": "lái dào",
+              "rawPinyin": "lai2 dao4",
+              "meaningVi": "đến; tới",
+              "hanViet": "Lai Đáo"
+            },
+            {
+              "hanzi": "老",
+              "pinyin": "lǎo",
+              "rawPinyin": "lao3",
+              "meaningVi": "già, lớn tuổi",
+              "hanViet": "Lão",
+              "mnemonic": "Cụ già (耂) tay run cầm thìa (匕) ăn cơm → 'già' = 老."
+            },
+            {
+              "hanzi": "老人",
+              "pinyin": "lǎo rén",
+              "rawPinyin": "lao3 ren2",
+              "meaningVi": "ông già hoặc bà già",
+              "hanViet": "Lão Nhân"
+            },
+            {
+              "hanzi": "老师",
+              "pinyin": "lǎo shī",
+              "rawPinyin": "lao3 shi1",
+              "meaningVi": "giáo viên",
+              "hanViet": "Lão Sư"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le",
+              "rawPinyin": "le5",
+              "meaningVi": "thông suốt, xong",
+              "hanViet": "Liễu",
+              "mnemonic": "Chỉ hai nét gọn ghẽ, cong rồi móc dứt khoát → việc đã 'xong, thông suốt' = 了."
+            },
+            {
+              "hanzi": "累",
+              "pinyin": "lěi",
+              "rawPinyin": "lei3",
+              "meaningVi": "chồng chất, tích dồn (lěi)",
+              "hanViet": "Luỹ",
+              "mnemonic": "Ruộng (田) nối ruộng buộc bằng sợi (糸) chồng lớp lớp → 'chồng chất' = 累."
+            },
+            {
+              "hanzi": "冷",
+              "pinyin": "Lěng",
+              "rawPinyin": "Leng3",
+              "meaningVi": "lạnh, rét",
+              "hanViet": "Lãnh",
+              "mnemonic": "Băng giá (冫) ra hiệu lệnh (令) cho cả người run lập cập → 'lạnh' = 冷."
+            },
+            {
+              "hanzi": "里",
+              "pinyin": "lǐ",
+              "rawPinyin": "li3",
+              "meaningVi": "bên trong",
+              "hanViet": "Lý",
+              "mnemonic": "Ruộng (田) nằm trên đất (土) hợp thành xóm làng → chỉ 'bên trong' = 里."
+            },
+            {
+              "hanzi": "里边",
+              "pinyin": "lǐ bian",
+              "rawPinyin": "li3 bian5",
+              "meaningVi": "bên trong",
+              "hanViet": "Lý Biên"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u12-family-s-grammar",
@@ -10851,7 +12573,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u12-family-grammar"
         ],
-        "body": "Thêm 吗 cuối câu khẳng định để hỏi có/không.\n\n你好吗 (nǐ hǎo ma) — Bạn khỏe không?",
+        "body": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+        "grammarReveal": {
+          "summaryVi": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+          "exampleHanzi": "你好吗",
+          "examplePinyin": "nǐ hǎo ma",
+          "exampleVi": "Bạn khỏe không?"
+        },
         "hanzi": "你好吗",
         "pinyin": "nǐ hǎo ma"
       },
@@ -10911,7 +12639,146 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u13-numbers-vocab"
         ],
-        "body": "· 两 liǎng (Lưỡng) — hai\n· 零 líng (Linh) — số không\n· 六 liù (Lục) — sáu, số 6\n· 楼 Lóu (Lâu) — toà nhà, lầu, tầng\n· 楼上 lóu shàng (Lâu Thượng) — tầng trên\n· 楼下 lóu xià (Lâu Hạ) — tầng dưới\n· 路 Lù (Lộ) — đường, con đường, lối đi\n· 路口 lù kǒu (Lộ Khẩu) — giao lộ\n· 路上 lù shang (Lộ Thượng) — ở trên\n· 妈 mā (Ma) — mẹ\n· 妈妈 mā ma — mẹ\n· 马路 mǎ lù (Mã Lộ) — đường phố\n· 马上 mǎ shàng (Mã Thượng) — ngay lập tức\n· 吗 má (Mạ) — trợ từ nghi vấn\n· 买 mǎi (Mãi) — mua\n· 慢 màn (Mạn) — chậm, chậm chạp\n· 忙 máng (Mang) — bận, bận rộn\n· 毛 Máo (mao) — họ [Mao2]"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "两",
+              "pinyin": "liǎng",
+              "rawPinyin": "liang3",
+              "meaningVi": "hai",
+              "hanViet": "Lưỡng",
+              "mnemonic": "Trong khung xe có HAI người ngồi song song - LƯỠNG: hai (đi với lượng từ: 两份, 两百)."
+            },
+            {
+              "hanzi": "零",
+              "pinyin": "líng",
+              "rawPinyin": "ling2",
+              "meaningVi": "số không",
+              "hanViet": "Linh",
+              "mnemonic": "Bộ Vũ 雨 (mưa) rơi từng hạt lẻ tẻ → 'lẻ', 'vụn', và cả số '0'."
+            },
+            {
+              "hanzi": "六",
+              "pinyin": "liù",
+              "rawPinyin": "liu4",
+              "meaningVi": "sáu, số 6",
+              "hanViet": "Lục",
+              "mnemonic": "Cái nắp (亠) đậy trên, hai chân (八) chống dưới → mái nhà nhỏ, con số 'sáu' = 六."
+            },
+            {
+              "hanzi": "楼",
+              "pinyin": "Lóu",
+              "rawPinyin": "Lou2",
+              "meaningVi": "toà nhà, lầu, tầng",
+              "hanViet": "Lâu",
+              "mnemonic": "Khung gỗ (木) dựng chồng tầng như bó lúa (娄) xếp lên → 'lầu cao' = 楼."
+            },
+            {
+              "hanzi": "楼上",
+              "pinyin": "lóu shàng",
+              "rawPinyin": "lou2 shang4",
+              "meaningVi": "tầng trên",
+              "hanViet": "Lâu Thượng"
+            },
+            {
+              "hanzi": "楼下",
+              "pinyin": "lóu xià",
+              "rawPinyin": "lou2 xia4",
+              "meaningVi": "tầng dưới",
+              "hanViet": "Lâu Hạ"
+            },
+            {
+              "hanzi": "路",
+              "pinyin": "Lù",
+              "rawPinyin": "Lu4",
+              "meaningVi": "đường, con đường, lối đi",
+              "hanViet": "Lộ",
+              "mnemonic": "Bàn chân (足) đi theo lối riêng của mỗi người (各) → đạp mòn thành 'con đường' = 路."
+            },
+            {
+              "hanzi": "路口",
+              "pinyin": "lù kǒu",
+              "rawPinyin": "lu4 kou3",
+              "meaningVi": "giao lộ",
+              "hanViet": "Lộ Khẩu"
+            },
+            {
+              "hanzi": "路上",
+              "pinyin": "lù shang",
+              "rawPinyin": "lu4 shang5",
+              "meaningVi": "ở trên",
+              "hanViet": "Lộ Thượng"
+            },
+            {
+              "hanzi": "妈",
+              "pinyin": "mā",
+              "rawPinyin": "ma1",
+              "meaningVi": "mẹ",
+              "hanViet": "Ma",
+              "mnemonic": "Người nữ (女) mà đứa con bật tiếng gọi 'ma' (马 lấy âm) → 'mẹ' = 妈."
+            },
+            {
+              "hanzi": "妈妈",
+              "pinyin": "mā ma",
+              "rawPinyin": "ma1 ma5",
+              "meaningVi": "mẹ"
+            },
+            {
+              "hanzi": "马路",
+              "pinyin": "mǎ lù",
+              "rawPinyin": "ma3 lu4",
+              "meaningVi": "đường phố",
+              "hanViet": "Mã Lộ"
+            },
+            {
+              "hanzi": "马上",
+              "pinyin": "mǎ shàng",
+              "rawPinyin": "ma3 shang4",
+              "meaningVi": "ngay lập tức",
+              "hanViet": "Mã Thượng"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "má",
+              "rawPinyin": "ma2",
+              "meaningVi": "trợ từ nghi vấn",
+              "hanViet": "Mạ",
+              "mnemonic": "Miệng (口) hỏi gấp, lời phóng nhanh như ngựa (马) → 'phải không?' = 吗."
+            },
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi",
+              "rawPinyin": "mai3",
+              "meaningVi": "mua",
+              "hanViet": "Mãi",
+              "mnemonic": "Tay vươn (乛) ra trả tiền, ôm món hàng (头) về nhà → 'mua' = 买."
+            },
+            {
+              "hanzi": "慢",
+              "pinyin": "màn",
+              "rawPinyin": "man4",
+              "meaningVi": "chậm, chậm chạp",
+              "hanViet": "Mạn",
+              "mnemonic": "Trái tim (忄) thong dong, mọi việc cứ kéo dài lê thê (曼) → 'chậm rãi' = 慢."
+            },
+            {
+              "hanzi": "忙",
+              "pinyin": "máng",
+              "rawPinyin": "mang2",
+              "meaningVi": "bận, bận rộn",
+              "hanViet": "Mang",
+              "mnemonic": "Tâm trí (忄) như sắp mất (亡) đi vì xoay không kịp → 'bận rộn' = 忙."
+            },
+            {
+              "hanzi": "毛",
+              "pinyin": "Máo",
+              "rawPinyin": "Mao2",
+              "meaningVi": "họ [Mao2]",
+              "hanViet": "mao"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u13-numbers-s-grammar",
@@ -10919,7 +12786,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u13-numbers-grammar"
         ],
-        "body": "不 + động từ / tính từ — không làm / không …\n\n不是 (bú shì) — không phải",
+        "body": "不 + động từ / tính từ — không làm / không …",
+        "grammarReveal": {
+          "summaryVi": "不 + động từ / tính từ — không làm / không …",
+          "exampleHanzi": "不是",
+          "examplePinyin": "bú shì",
+          "exampleVi": "không phải"
+        },
         "hanzi": "不是",
         "pinyin": "bú shì"
       },
@@ -10981,7 +12854,140 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u14-family-vocab"
         ],
-        "body": "· 没 méi (Một) — không có\n· 没关系 méi guān xi (Một Quan Hệ) — không sao đâu\n· 没什么 méi shén me (Một Thập Ma) — không sao\n· 没事儿 méi shì r (Một Sự Nhi) — có thời gian rảnh\n· 没有 méi yǒu (Một Hữu) — không có\n· 妹 mèi (Muội) — em gái\n· 妹妹 mèi mei — em gái\n· 门 Mén (Môn) — cửa, cổng\n· 门口 mén kǒu (Môn Khẩu) — cửa ra vào\n· 门票 mén piào (Môn Phiếu) — vé (xem kịch, rạp chiếu phim, v.v.)\n· 们 men (Môn) — (đuôi số nhiều)\n· 米饭 mǐ fàn (Mễ Phạn) — đã nấu\n· 面包 miàn bāo (Diện Bao) — bánh mì\n· 面条儿 miàn tiáo r (Diện Điều Nhi) — biến thể er hoá của 麵條\n· 名字 míng zi (Danh Tự) — tên (của người hoặc vật)\n· 明白 míng bai (Minh Bạch) — rõ ràng\n· 明年 míng nián (Minh Niên) — năm sau\n· 明天 míng tiān (Minh Thiên) — ngày mai"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "没",
+              "pinyin": "méi",
+              "rawPinyin": "mei2",
+              "meaningVi": "không có",
+              "hanViet": "Một",
+              "mnemonic": "Cây gậy (殳) rơi chìm mất dưới dòng nước (氵) → 'không còn, không có' = 没."
+            },
+            {
+              "hanzi": "没关系",
+              "pinyin": "méi guān xi",
+              "rawPinyin": "mei2 guan1 xi5",
+              "meaningVi": "không sao đâu",
+              "hanViet": "Một Quan Hệ"
+            },
+            {
+              "hanzi": "没什么",
+              "pinyin": "méi shén me",
+              "rawPinyin": "mei2 shen2 me5",
+              "meaningVi": "không sao",
+              "hanViet": "Một Thập Ma"
+            },
+            {
+              "hanzi": "没事儿",
+              "pinyin": "méi shì r",
+              "rawPinyin": "mei2 shi4 r5",
+              "meaningVi": "có thời gian rảnh",
+              "hanViet": "Một Sự Nhi"
+            },
+            {
+              "hanzi": "没有",
+              "pinyin": "méi yǒu",
+              "rawPinyin": "mei2 you3",
+              "meaningVi": "không có",
+              "hanViet": "Một Hữu"
+            },
+            {
+              "hanzi": "妹",
+              "pinyin": "mèi",
+              "rawPinyin": "mei4",
+              "meaningVi": "em gái",
+              "hanViet": "Muội",
+              "mnemonic": "Người con gái (女) tuổi còn 'chưa' lớn (未) → 'em gái' nhỏ trong nhà = 妹."
+            },
+            {
+              "hanzi": "妹妹",
+              "pinyin": "mèi mei",
+              "rawPinyin": "mei4 mei5",
+              "meaningVi": "em gái"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "Mén",
+              "rawPinyin": "Men2",
+              "meaningVi": "cửa, cổng",
+              "hanViet": "Môn",
+              "mnemonic": "Một chấm-then trên, hai nét dựng làm hai cánh → khung 'cửa' = 门."
+            },
+            {
+              "hanzi": "门口",
+              "pinyin": "mén kǒu",
+              "rawPinyin": "men2 kou3",
+              "meaningVi": "cửa ra vào",
+              "hanViet": "Môn Khẩu"
+            },
+            {
+              "hanzi": "门票",
+              "pinyin": "mén piào",
+              "rawPinyin": "men2 piao4",
+              "meaningVi": "vé (xem kịch, rạp chiếu phim, v.v.)",
+              "hanViet": "Môn Phiếu"
+            },
+            {
+              "hanzi": "们",
+              "pinyin": "men",
+              "rawPinyin": "men5",
+              "meaningVi": "(đuôi số nhiều)",
+              "hanViet": "Môn",
+              "mnemonic": "Một nhóm người (亻) đứng chung một cửa (门) → đuôi số nhiều 'các' = 们."
+            },
+            {
+              "hanzi": "米饭",
+              "pinyin": "mǐ fàn",
+              "rawPinyin": "mi3 fan4",
+              "meaningVi": "đã nấu",
+              "hanViet": "Mễ Phạn"
+            },
+            {
+              "hanzi": "面包",
+              "pinyin": "miàn bāo",
+              "rawPinyin": "mian4 bao1",
+              "meaningVi": "bánh mì",
+              "hanViet": "Diện Bao"
+            },
+            {
+              "hanzi": "面条儿",
+              "pinyin": "miàn tiáo r",
+              "rawPinyin": "mian4 tiao2 r5",
+              "meaningVi": "biến thể er hoá của 麵條",
+              "hanViet": "Diện Điều Nhi"
+            },
+            {
+              "hanzi": "名字",
+              "pinyin": "míng zi",
+              "rawPinyin": "ming2 zi5",
+              "meaningVi": "tên (của người hoặc vật)",
+              "hanViet": "Danh Tự"
+            },
+            {
+              "hanzi": "明白",
+              "pinyin": "míng bai",
+              "rawPinyin": "ming2 bai5",
+              "meaningVi": "rõ ràng",
+              "hanViet": "Minh Bạch"
+            },
+            {
+              "hanzi": "明年",
+              "pinyin": "míng nián",
+              "rawPinyin": "ming2 nian2",
+              "meaningVi": "năm sau",
+              "hanViet": "Minh Niên"
+            },
+            {
+              "hanzi": "明天",
+              "pinyin": "míng tiān",
+              "rawPinyin": "ming2 tian1",
+              "meaningVi": "ngày mai",
+              "hanViet": "Minh Thiên"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u14-family-s-grammar",
@@ -10989,7 +12995,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u14-family-grammar"
         ],
-        "body": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.\n\n很好 (hěn hǎo) — rất tốt / khá tốt",
+        "body": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+        "grammarReveal": {
+          "summaryVi": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+          "exampleHanzi": "很好",
+          "examplePinyin": "hěn hǎo",
+          "exampleVi": "rất tốt / khá tốt"
+        },
         "hanzi": "很好",
         "pinyin": "hěn hǎo"
       },
@@ -11047,7 +13059,142 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u15-numbers-vocab"
         ],
-        "body": "· 拿 ná (Nã) — già, cũ\n· 哪 nǎ (Na) — nào, đâu (nghi vấn)\n· 哪儿 nǎ r (Na Nhi) — ở đâu?\n· 哪里 nǎ lǐ (Na Lý) — ở đâu?\n· 哪些 nǎ xiē (Na Ta) — những cái nào?\n· 那 Nā (Na) — kia, đó\n· 那边 nà bian (Na Biên) — đằng kia\n· 那儿 nà r (Na Nhi) — ở đó\n· 那里 nà li (Na Lý) — ở đó; nơi đó\n· 那些 nà xiē (Na Ta) — những cái đó\n· 奶 nǎi (Nãi) — sữa\n· 奶奶 nǎi nai — bà (bà nội)\n· 男 nán (Nam) — nam giới, con trai\n· 男孩儿 nán hái r (Nam Hài Nhi) — biến thể er hoá của 男孩[nan2 hai2]\n· 男朋友 nán péng you (Nam Bằng Hữu) — bạn trai\n· 男人 nán rén (Nam Nhân) — một người đàn ông\n· 男生 nán shēng (Nam Sinh) — nam sinh\n· 南 Nán (Nam) — hướng Nam"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "拿",
+              "pinyin": "ná",
+              "rawPinyin": "na2",
+              "meaningVi": "già, cũ",
+              "hanViet": "Nã",
+              "mnemonic": "Hợp (合) các ngón của bàn tay (手) lại với nhau → động tác 'cầm, lấy' = 拿."
+            },
+            {
+              "hanzi": "哪",
+              "pinyin": "nǎ",
+              "rawPinyin": "na3",
+              "meaningVi": "nào, đâu (nghi vấn)",
+              "hanViet": "Na",
+              "mnemonic": "Thêm cái miệng (口) vào chữ 'kia' (那) để bật ra câu hỏi → 'cái nào, ở đâu' = 哪."
+            },
+            {
+              "hanzi": "哪儿",
+              "pinyin": "nǎ r",
+              "rawPinyin": "na3 r5",
+              "meaningVi": "ở đâu?",
+              "hanViet": "Na Nhi"
+            },
+            {
+              "hanzi": "哪里",
+              "pinyin": "nǎ lǐ",
+              "rawPinyin": "na3 li3",
+              "meaningVi": "ở đâu?",
+              "hanViet": "Na Lý"
+            },
+            {
+              "hanzi": "哪些",
+              "pinyin": "nǎ xiē",
+              "rawPinyin": "na3 xie1",
+              "meaningVi": "những cái nào?",
+              "hanViet": "Na Ta"
+            },
+            {
+              "hanzi": "那",
+              "pinyin": "Nā",
+              "rawPinyin": "Na1",
+              "meaningVi": "kia, đó",
+              "hanViet": "Na",
+              "mnemonic": "Chỉ về vùng đất xa (冄) bên kia ấp (阝) → 'cái kia, ở đó' = 那."
+            },
+            {
+              "hanzi": "那边",
+              "pinyin": "nà bian",
+              "rawPinyin": "na4 bian5",
+              "meaningVi": "đằng kia",
+              "hanViet": "Na Biên"
+            },
+            {
+              "hanzi": "那儿",
+              "pinyin": "nà r",
+              "rawPinyin": "na4 r5",
+              "meaningVi": "ở đó",
+              "hanViet": "Na Nhi"
+            },
+            {
+              "hanzi": "那里",
+              "pinyin": "nà li",
+              "rawPinyin": "na4 li5",
+              "meaningVi": "ở đó; nơi đó",
+              "hanViet": "Na Lý"
+            },
+            {
+              "hanzi": "那些",
+              "pinyin": "nà xiē",
+              "rawPinyin": "na4 xie1",
+              "meaningVi": "những cái đó",
+              "hanViet": "Na Ta"
+            },
+            {
+              "hanzi": "奶",
+              "pinyin": "nǎi",
+              "rawPinyin": "nai3",
+              "meaningVi": "sữa",
+              "hanViet": "Nãi",
+              "mnemonic": "Người nữ (女) cho con bú, đọc theo 乃 (nǎi) → 'sữa; bà' = 奶."
+            },
+            {
+              "hanzi": "奶奶",
+              "pinyin": "nǎi nai",
+              "rawPinyin": "nai3 nai5",
+              "meaningVi": "bà (bà nội)"
+            },
+            {
+              "hanzi": "男",
+              "pinyin": "nán",
+              "rawPinyin": "nan2",
+              "meaningVi": "nam giới, con trai",
+              "hanViet": "Nam",
+              "mnemonic": "Người dồn sức (力) cày cấy ngoài ruộng (田) → việc của 'đàn ông' = 男."
+            },
+            {
+              "hanzi": "男孩儿",
+              "pinyin": "nán hái r",
+              "rawPinyin": "nan2 hai2 r5",
+              "meaningVi": "biến thể er hoá của 男孩[nan2 hai2]",
+              "hanViet": "Nam Hài Nhi"
+            },
+            {
+              "hanzi": "男朋友",
+              "pinyin": "nán péng you",
+              "rawPinyin": "nan2 peng2 you5",
+              "meaningVi": "bạn trai",
+              "hanViet": "Nam Bằng Hữu"
+            },
+            {
+              "hanzi": "男人",
+              "pinyin": "nán rén",
+              "rawPinyin": "nan2 ren2",
+              "meaningVi": "một người đàn ông",
+              "hanViet": "Nam Nhân"
+            },
+            {
+              "hanzi": "男生",
+              "pinyin": "nán shēng",
+              "rawPinyin": "nan2 sheng1",
+              "meaningVi": "nam sinh",
+              "hanViet": "Nam Sinh"
+            },
+            {
+              "hanzi": "南",
+              "pinyin": "Nán",
+              "rawPinyin": "Nan2",
+              "meaningVi": "hướng Nam",
+              "hanViet": "Nam",
+              "mnemonic": "Trên đỉnh có thập (十), trong khung (冂) giấu một mầm (干) - mặt trời chỉ về hướng ấm = 'Nam'."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u15-numbers-s-grammar",
@@ -11055,7 +13202,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u15-numbers-grammar"
         ],
-        "body": "Số + 个 + danh từ (người/vật thường gặp).\n\n三个人 (sān ge rén) — ba người",
+        "body": "Số + 个 + danh từ (người/vật thường gặp).",
+        "grammarReveal": {
+          "summaryVi": "Số + 个 + danh từ (người/vật thường gặp).",
+          "exampleHanzi": "三个人",
+          "examplePinyin": "sān ge rén",
+          "exampleVi": "ba người"
+        },
         "hanzi": "三个人",
         "pinyin": "sān ge rén"
       },
@@ -11115,7 +13268,145 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u16-family-vocab"
         ],
-        "body": "· 南边 nán bian (Nam Biên) — phía nam\n· 难 nán (Nan) — khó, gian nan\n· 呢 ne (Ni) — trợ từ ngữ khí (hỏi lại / tiếp diễn)\n· 能 Néng (Năng) — có thể, được\n· 你 nǐ (Nễ) — bạn, ngươi\n· 你们 nǐ men (Nễ Môn) — các bạn (số nhiều)\n· 年 Nián (Niên) — năm\n· 您 nín (Nâm) — ngài (bạn - kính ngữ)\n· 牛奶 niú nǎi (Ngưu Nãi) — sữa bò\n· 女 nǚ (Nữ) — nữ, phụ nữ, con gái\n· 女儿 nǚ ér (Nữ Nhi) — con gái\n· 女孩儿 nǚ hái r (Nữ Hài Nhi) — biến thể er hoá của 女孩[nu:3 hai2]\n· 女朋友 nǚ péng you (Nữ Bằng Hữu) — bạn gái\n· 女人 nǚ rén (Nữ Nhân) — phụ nữ\n· 女生 nǚ shēng (Nữ Sinh) — nữ sinh\n· 旁边 páng biān (Bàng Biên) — bên\n· 跑 páo (Bào) — chạy\n· 朋友 péng you (Bằng Hữu) — bạn"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "南边",
+              "pinyin": "nán bian",
+              "rawPinyin": "nan2 bian5",
+              "meaningVi": "phía nam",
+              "hanViet": "Nam Biên"
+            },
+            {
+              "hanzi": "难",
+              "pinyin": "nán",
+              "rawPinyin": "nan2",
+              "meaningVi": "khó, gian nan",
+              "hanViet": "Nan",
+              "mnemonic": "Một bàn tay (又) cố chộp con chim (隹) đang vỗ cánh → bắt được thật 'khó' = 难."
+            },
+            {
+              "hanzi": "呢",
+              "pinyin": "ne",
+              "rawPinyin": "ne5",
+              "meaningVi": "trợ từ ngữ khí (hỏi lại / tiếp diễn)",
+              "hanViet": "Ni",
+              "mnemonic": "Miệng (口) buông một tiếng nhẹ tênh như ni cô (尼) → trợ từ hỏi lại cuối câu = 呢."
+            },
+            {
+              "hanzi": "能",
+              "pinyin": "Néng",
+              "rawPinyin": "Neng2",
+              "meaningVi": "có thể, được",
+              "hanViet": "Năng",
+              "mnemonic": "Con gấu khoẻ: đầu (厶), thân thịt (月), hai chân vồ (匕匕) → đầy sức nên 'có thể làm được' = 能."
+            },
+            {
+              "hanzi": "你",
+              "pinyin": "nǐ",
+              "rawPinyin": "ni3",
+              "meaningVi": "bạn, ngươi",
+              "hanViet": "Nễ",
+              "mnemonic": "Người (亻) đứng đối diện được gọi là 'ngươi' (尔) → 'bạn' = 你."
+            },
+            {
+              "hanzi": "你们",
+              "pinyin": "nǐ men",
+              "rawPinyin": "ni3 men5",
+              "meaningVi": "các bạn (số nhiều)",
+              "hanViet": "Nễ Môn"
+            },
+            {
+              "hanzi": "年",
+              "pinyin": "Nián",
+              "rawPinyin": "Nian2",
+              "meaningVi": "năm",
+              "hanViet": "Niên",
+              "mnemonic": "Người gánh bó lúa (𠂉) trên cái đòn (干) đem về sau mỗi mùa gặt - một mùa là một 'năm' = 年."
+            },
+            {
+              "hanzi": "您",
+              "pinyin": "nín",
+              "rawPinyin": "nin2",
+              "meaningVi": "ngài (bạn - kính ngữ)",
+              "hanViet": "Nâm",
+              "mnemonic": "Đặt chữ 'bạn' (你) lên trên một trái tim (心) → gọi nhau bằng cả tấm lòng = 'ngài' = 您."
+            },
+            {
+              "hanzi": "牛奶",
+              "pinyin": "niú nǎi",
+              "rawPinyin": "niu2 nai3",
+              "meaningVi": "sữa bò",
+              "hanViet": "Ngưu Nãi"
+            },
+            {
+              "hanzi": "女",
+              "pinyin": "nǚ",
+              "rawPinyin": "nü3",
+              "meaningVi": "nữ, phụ nữ, con gái",
+              "hanViet": "Nữ",
+              "mnemonic": "Hình một phụ nữ ngồi vắt tay khoan thai - ba nét gọn → 'nữ' = 女."
+            },
+            {
+              "hanzi": "女儿",
+              "pinyin": "nǚ ér",
+              "rawPinyin": "nü3 er2",
+              "meaningVi": "con gái",
+              "hanViet": "Nữ Nhi"
+            },
+            {
+              "hanzi": "女孩儿",
+              "pinyin": "nǚ hái r",
+              "rawPinyin": "nü3 hai2 r5",
+              "meaningVi": "biến thể er hoá của 女孩[nu:3 hai2]",
+              "hanViet": "Nữ Hài Nhi"
+            },
+            {
+              "hanzi": "女朋友",
+              "pinyin": "nǚ péng you",
+              "rawPinyin": "nü3 peng2 you5",
+              "meaningVi": "bạn gái",
+              "hanViet": "Nữ Bằng Hữu"
+            },
+            {
+              "hanzi": "女人",
+              "pinyin": "nǚ rén",
+              "rawPinyin": "nü3 ren2",
+              "meaningVi": "phụ nữ",
+              "hanViet": "Nữ Nhân"
+            },
+            {
+              "hanzi": "女生",
+              "pinyin": "nǚ shēng",
+              "rawPinyin": "nü3 sheng1",
+              "meaningVi": "nữ sinh",
+              "hanViet": "Nữ Sinh"
+            },
+            {
+              "hanzi": "旁边",
+              "pinyin": "páng biān",
+              "rawPinyin": "pang2 bian1",
+              "meaningVi": "bên",
+              "hanViet": "Bàng Biên"
+            },
+            {
+              "hanzi": "跑",
+              "pinyin": "páo",
+              "rawPinyin": "pao2",
+              "meaningVi": "chạy",
+              "hanViet": "Bào",
+              "mnemonic": "Bàn chân (足) dồn hết sức bọc lại (包) mà bung ra → 'chạy' = 跑."
+            },
+            {
+              "hanzi": "朋友",
+              "pinyin": "péng you",
+              "rawPinyin": "peng2 you5",
+              "meaningVi": "bạn",
+              "hanViet": "Bằng Hữu"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u16-family-s-grammar",
@@ -11123,7 +13414,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u16-family-grammar"
         ],
-        "body": "Hỏi lại / tiếp: …你呢？\n\n我很好，你呢 (wǒ hěn hǎo, nǐ ne) — Tôi khỏe, còn bạn?",
+        "body": "Hỏi lại / tiếp: …你呢？",
+        "grammarReveal": {
+          "summaryVi": "Hỏi lại / tiếp: …你呢？",
+          "exampleHanzi": "我很好，你呢",
+          "examplePinyin": "wǒ hěn hǎo, nǐ ne",
+          "exampleVi": "Tôi khỏe, còn bạn?"
+        },
         "hanzi": "我很好，你呢",
         "pinyin": "wǒ hěn hǎo, nǐ ne"
       },
@@ -11183,7 +13480,145 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u17-greetings-vocab"
         ],
-        "body": "· 票 piào (Phiếu) — vé, phiếu\n· 七 qī (Thất) — bảy, số 7\n· 起 qǐ (Khởi) — đứng dậy, nổi lên, khởi đầu\n· 起床 qǐ chuáng (Khởi Sàng) — thức dậy\n· 起来 qǐ lai (Khởi Lai) — đứng lên; thức dậy\n· 汽车 qì chē (Khí Xa) — xe hơi\n· 前 qián (Tiền) — phía trước\n· 前边 qián bian (Tiền Biên) — phía trước\n· 前天 qián tiān (Tiền Thiên) — ngày hôm kia\n· 钱 Qián (Tiền) — tiền\n· 钱包 qián bāo (Tiền Bao) — ví\n· 请 qǐng (Thỉnh) — mời, xin (lịch sự)\n· 请假 qǐng jià (Thỉnh Giá) — xin nghỉ phép\n· 请进 qǐng jìn (Thỉnh Tiến) — \"mời vào\"\n· 请问 qǐng wèn (Thỉnh Vấn) — xin lỗi, cho tôi hỏi...?\n· 请坐 qǐng zuò (Thỉnh Toạ) — xin mời ngồi\n· 球 qiú (Cầu) — quả bóng\n· 去 qù (Khứ) — đi, đi đến"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "票",
+              "pinyin": "piào",
+              "rawPinyin": "piao4",
+              "meaningVi": "vé, phiếu",
+              "hanViet": "Phiếu",
+              "mnemonic": "Phần trên (覀) như tấm bìa, phần dưới 示 'bày ra' để trình → tờ 'vé' đưa cho người soát = 票."
+            },
+            {
+              "hanzi": "七",
+              "pinyin": "qī",
+              "rawPinyin": "qi1",
+              "meaningVi": "bảy, số 7",
+              "hanViet": "Thất",
+              "mnemonic": "Một ngang bị một nét gập-móc cắt chéo lên → con số 'bảy' = 七."
+            },
+            {
+              "hanzi": "起",
+              "pinyin": "qǐ",
+              "rawPinyin": "qi3",
+              "meaningVi": "đứng dậy, nổi lên, khởi đầu",
+              "hanViet": "Khởi",
+              "mnemonic": "Tự mình (己) cất bước chạy (走) lên → 'đứng dậy, khởi' = 起."
+            },
+            {
+              "hanzi": "起床",
+              "pinyin": "qǐ chuáng",
+              "rawPinyin": "qi3 chuang2",
+              "meaningVi": "thức dậy",
+              "hanViet": "Khởi Sàng"
+            },
+            {
+              "hanzi": "起来",
+              "pinyin": "qǐ lai",
+              "rawPinyin": "qi3 lai5",
+              "meaningVi": "đứng lên; thức dậy",
+              "hanViet": "Khởi Lai"
+            },
+            {
+              "hanzi": "汽车",
+              "pinyin": "qì chē",
+              "rawPinyin": "qi4 che1",
+              "meaningVi": "xe hơi",
+              "hanViet": "Khí Xa"
+            },
+            {
+              "hanzi": "前",
+              "pinyin": "qián",
+              "rawPinyin": "qian2",
+              "meaningVi": "phía trước",
+              "hanViet": "Tiền",
+              "mnemonic": "Mũi thuyền (丷) trên thân thuyền (月) rẽ nước bằng mái chèo (刂) → lướt về phía 'trước' = 前."
+            },
+            {
+              "hanzi": "前边",
+              "pinyin": "qián bian",
+              "rawPinyin": "qian2 bian5",
+              "meaningVi": "phía trước",
+              "hanViet": "Tiền Biên"
+            },
+            {
+              "hanzi": "前天",
+              "pinyin": "qián tiān",
+              "rawPinyin": "qian2 tian1",
+              "meaningVi": "ngày hôm kia",
+              "hanViet": "Tiền Thiên"
+            },
+            {
+              "hanzi": "钱",
+              "pinyin": "Qián",
+              "rawPinyin": "Qian2",
+              "meaningVi": "tiền",
+              "hanViet": "Tiền",
+              "mnemonic": "Kim loại (钅) được cắt ra từng mảnh nhỏ (戋) đem dùng → đồng 'tiền' = 钱."
+            },
+            {
+              "hanzi": "钱包",
+              "pinyin": "qián bāo",
+              "rawPinyin": "qian2 bao1",
+              "meaningVi": "ví",
+              "hanViet": "Tiền Bao"
+            },
+            {
+              "hanzi": "请",
+              "pinyin": "qǐng",
+              "rawPinyin": "qing3",
+              "meaningVi": "mời, xin (lịch sự)",
+              "hanViet": "Thỉnh",
+              "mnemonic": "Dùng lời nói (讠) trong trẻo (青) lễ phép → 'mời, xin' = 请."
+            },
+            {
+              "hanzi": "请假",
+              "pinyin": "qǐng jià",
+              "rawPinyin": "qing3 jia4",
+              "meaningVi": "xin nghỉ phép",
+              "hanViet": "Thỉnh Giá"
+            },
+            {
+              "hanzi": "请进",
+              "pinyin": "qǐng jìn",
+              "rawPinyin": "qing3 jin4",
+              "meaningVi": "\"mời vào\"",
+              "hanViet": "Thỉnh Tiến"
+            },
+            {
+              "hanzi": "请问",
+              "pinyin": "qǐng wèn",
+              "rawPinyin": "qing3 wen4",
+              "meaningVi": "xin lỗi, cho tôi hỏi...?",
+              "hanViet": "Thỉnh Vấn"
+            },
+            {
+              "hanzi": "请坐",
+              "pinyin": "qǐng zuò",
+              "rawPinyin": "qing3 zuo4",
+              "meaningVi": "xin mời ngồi",
+              "hanViet": "Thỉnh Toạ"
+            },
+            {
+              "hanzi": "球",
+              "pinyin": "qiú",
+              "rawPinyin": "qiu2",
+              "meaningVi": "quả bóng",
+              "hanViet": "Cầu",
+              "mnemonic": "Viên ngọc (王) được mài, ai cũng cầu mong (求) → mài tròn thành 'quả cầu/bóng' = 球."
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù",
+              "rawPinyin": "qu4",
+              "meaningVi": "đi, đi đến",
+              "hanViet": "Khứ",
+              "mnemonic": "Rời mảnh đất (土) riêng (厶) của mình mà bước → 'đi' = 去."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u17-greetings-s-grammar",
@@ -11191,7 +13626,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u17-greetings-grammar"
         ],
-        "body": "这 cái này · 那 cái kia (+ danh từ).\n\n这个 (zhè ge) — cái này",
+        "body": "这 cái này · 那 cái kia (+ danh từ).",
+        "grammarReveal": {
+          "summaryVi": "这 cái này · 那 cái kia (+ danh từ).",
+          "exampleHanzi": "这个",
+          "examplePinyin": "zhè ge",
+          "exampleVi": "cái này"
+        },
         "hanzi": "这个",
         "pinyin": "zhè ge"
       },
@@ -11253,7 +13694,144 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u18-family-vocab"
         ],
-        "body": "· 去年 qù nián (Khứ Niên) — năm ngoái\n· 热 rè (Nhiệt) — nóng, nhiệt\n· 人 rén (Nhân) — người\n· 认识 rèn shi (Nhận Thức) — biết\n· 认真 rèn zhēn (Nhận Chân) — tận tâm\n· 日 Rì (Nhật) — ngày\n· 日期 rì qī (Nhật Kỳ) — ngày tháng\n· 肉 ròu (Nhục) — thịt\n· 三 Sān (Tam) — ba (số 3)\n· 山 Shān (Sơn) — núi\n· 商场 shāng chǎng (Thương Trường) — trung tâm mua sắm\n· 商店 shāng diàn (Thương Điếm) — cửa hàng\n· 上 shǎng (Thượng) — trên\n· 上班 shàng bān (Thượng Ban) — đi làm\n· 上边 shàng bian (Thượng Biên) — phía trên\n· 上车 shàng chē (Thượng Xa) — lên (xe buýt, tàu, ô tô, v.v.)\n· 上次 shàng cì (Thượng Thứ) — lần trước\n· 上课 shàng kè (Thượng Khoá) — đi học"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "去年",
+              "pinyin": "qù nián",
+              "rawPinyin": "qu4 nian2",
+              "meaningVi": "năm ngoái",
+              "hanViet": "Khứ Niên"
+            },
+            {
+              "hanzi": "热",
+              "pinyin": "rè",
+              "rawPinyin": "re4",
+              "meaningVi": "nóng, nhiệt",
+              "hanViet": "Nhiệt",
+              "mnemonic": "Tay nắm (执) vật trên lửa (灬) - bị bỏng vì 'nóng' quá → 热."
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén",
+              "rawPinyin": "ren2",
+              "meaningVi": "người",
+              "hanViet": "Nhân",
+              "mnemonic": "Một phẩy một mác dựa vào nhau - như hai chân đứng vững → 'người' = 人."
+            },
+            {
+              "hanzi": "认识",
+              "pinyin": "rèn shi",
+              "rawPinyin": "ren4 shi5",
+              "meaningVi": "biết",
+              "hanViet": "Nhận Thức"
+            },
+            {
+              "hanzi": "认真",
+              "pinyin": "rèn zhēn",
+              "rawPinyin": "ren4 zhen1",
+              "meaningVi": "tận tâm",
+              "hanViet": "Nhận Chân"
+            },
+            {
+              "hanzi": "日",
+              "pinyin": "Rì",
+              "rawPinyin": "Ri4",
+              "meaningVi": "ngày",
+              "hanViet": "Nhật",
+              "mnemonic": "Vòng tròn mặt trời vẽ vuông lại, thêm vạch giữa làm tâm → 'ngày' = 日."
+            },
+            {
+              "hanzi": "日期",
+              "pinyin": "rì qī",
+              "rawPinyin": "ri4 qi1",
+              "meaningVi": "ngày tháng",
+              "hanViet": "Nhật Kỳ"
+            },
+            {
+              "hanzi": "肉",
+              "pinyin": "ròu",
+              "rawPinyin": "rou4",
+              "meaningVi": "thịt",
+              "hanViet": "Nhục",
+              "mnemonic": "Trong khung (冂) treo hai thớ thịt (giống 人 chồng nhau) → miếng 'thịt' = 肉."
+            },
+            {
+              "hanzi": "三",
+              "pinyin": "Sān",
+              "rawPinyin": "San1",
+              "meaningVi": "ba (số 3)",
+              "hanViet": "Tam",
+              "mnemonic": "Ba vạch ngang song song, đếm vạch là ra số → 'ba' = 三. Cùng một lối với 一 (một vạch) và 二 (hai vạch): số nét chính là con số."
+            },
+            {
+              "hanzi": "山",
+              "pinyin": "Shān",
+              "rawPinyin": "Shan1",
+              "meaningVi": "núi",
+              "hanViet": "Sơn",
+              "mnemonic": "Ba đỉnh nhọn nhô lên từ mặt đất → 'núi' = 山."
+            },
+            {
+              "hanzi": "商场",
+              "pinyin": "shāng chǎng",
+              "rawPinyin": "shang1 chang3",
+              "meaningVi": "trung tâm mua sắm",
+              "hanViet": "Thương Trường"
+            },
+            {
+              "hanzi": "商店",
+              "pinyin": "shāng diàn",
+              "rawPinyin": "shang1 dian4",
+              "meaningVi": "cửa hàng",
+              "hanViet": "Thương Điếm"
+            },
+            {
+              "hanzi": "上",
+              "pinyin": "shǎng",
+              "rawPinyin": "shang3",
+              "meaningVi": "trên",
+              "hanViet": "Thượng",
+              "mnemonic": "Một vật (卜) nhô lên cao khỏi vạch mặt đất (一) → 'ở trên' = 上."
+            },
+            {
+              "hanzi": "上班",
+              "pinyin": "shàng bān",
+              "rawPinyin": "shang4 ban1",
+              "meaningVi": "đi làm",
+              "hanViet": "Thượng Ban"
+            },
+            {
+              "hanzi": "上边",
+              "pinyin": "shàng bian",
+              "rawPinyin": "shang4 bian5",
+              "meaningVi": "phía trên",
+              "hanViet": "Thượng Biên"
+            },
+            {
+              "hanzi": "上车",
+              "pinyin": "shàng chē",
+              "rawPinyin": "shang4 che1",
+              "meaningVi": "lên (xe buýt, tàu, ô tô, v.v.)",
+              "hanViet": "Thượng Xa"
+            },
+            {
+              "hanzi": "上次",
+              "pinyin": "shàng cì",
+              "rawPinyin": "shang4 ci4",
+              "meaningVi": "lần trước",
+              "hanViet": "Thượng Thứ"
+            },
+            {
+              "hanzi": "上课",
+              "pinyin": "shàng kè",
+              "rawPinyin": "shang4 ke4",
+              "meaningVi": "đi học",
+              "hanViet": "Thượng Khoá"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u18-family-s-grammar",
@@ -11261,7 +13839,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u18-family-grammar"
         ],
-        "body": "Có … không? — có/không có.\n\n有没有水 (yǒu méi yǒu shuǐ) — Có nước không?",
+        "body": "Có … không? — có/không có.",
+        "grammarReveal": {
+          "summaryVi": "Có … không? — có/không có.",
+          "exampleHanzi": "有没有水",
+          "examplePinyin": "yǒu méi yǒu shuǐ",
+          "exampleVi": "Có nước không?"
+        },
         "hanzi": "有没有水",
         "pinyin": "yǒu méi yǒu shuǐ"
       },
@@ -11321,7 +13905,143 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u19-numbers-vocab"
         ],
-        "body": "· 上网 shàng wǎng (Thượng Võng) — lên mạng\n· 上午 shàng wǔ (Thượng Ngọ) — buổi sáng\n· 上学 shàng xué (Thượng Học) — đi học\n· 少 shǎo (Thiểu) — ít\n· 身上 shēn shang (Thân Thượng) — ở trên\n· 身体 shēn tǐ (Thân Thể) — cơ thể\n· 什么 shén me (Thập Ma) — gì?\n· 生病 shēng bìng (Sinh Bệnh) — bị ốm\n· 生气 shēng qì (Sinh Khí) — nổi giận\n· 生日 shēng rì (Sinh Nhật) — sinh nhật\n· 十 shí (Thập) — mười\n· 时候 shí hou (Thời Hậu) — thời gian\n· 时间 shí jiān (Thời Gian) — thời gian\n· 事 shì (Sự) — việc, sự việc\n· 试 shì (Thí) — thử, kiểm tra\n· 是 shì (Thị) — là, đúng, phải\n· 是不是 shì bù shì (Thị Bất Thị) — có phải hay không\n· 手 shǒu (Thủ) — tay, bàn tay"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "上网",
+              "pinyin": "shàng wǎng",
+              "rawPinyin": "shang4 wang3",
+              "meaningVi": "lên mạng",
+              "hanViet": "Thượng Võng"
+            },
+            {
+              "hanzi": "上午",
+              "pinyin": "shàng wǔ",
+              "rawPinyin": "shang4 wu3",
+              "meaningVi": "buổi sáng",
+              "hanViet": "Thượng Ngọ"
+            },
+            {
+              "hanzi": "上学",
+              "pinyin": "shàng xué",
+              "rawPinyin": "shang4 xue2",
+              "meaningVi": "đi học",
+              "hanViet": "Thượng Học"
+            },
+            {
+              "hanzi": "少",
+              "pinyin": "shǎo",
+              "rawPinyin": "shao3",
+              "meaningVi": "ít",
+              "hanViet": "Thiểu",
+              "mnemonic": "Lấy cái nhỏ (小) gạt bớt thêm một nét (丿) → còn lại 'ít' = 少."
+            },
+            {
+              "hanzi": "身上",
+              "pinyin": "shēn shang",
+              "rawPinyin": "shen1 shang5",
+              "meaningVi": "ở trên",
+              "hanViet": "Thân Thượng"
+            },
+            {
+              "hanzi": "身体",
+              "pinyin": "shēn tǐ",
+              "rawPinyin": "shen1 ti3",
+              "meaningVi": "cơ thể",
+              "hanViet": "Thân Thể"
+            },
+            {
+              "hanzi": "什么",
+              "pinyin": "shén me",
+              "rawPinyin": "shen2 me5",
+              "meaningVi": "gì?",
+              "hanViet": "Thập Ma"
+            },
+            {
+              "hanzi": "生病",
+              "pinyin": "shēng bìng",
+              "rawPinyin": "sheng1 bing4",
+              "meaningVi": "bị ốm",
+              "hanViet": "Sinh Bệnh"
+            },
+            {
+              "hanzi": "生气",
+              "pinyin": "shēng qì",
+              "rawPinyin": "sheng1 qi4",
+              "meaningVi": "nổi giận",
+              "hanViet": "Sinh Khí"
+            },
+            {
+              "hanzi": "生日",
+              "pinyin": "shēng rì",
+              "rawPinyin": "sheng1 ri4",
+              "meaningVi": "sinh nhật",
+              "hanViet": "Sinh Nhật"
+            },
+            {
+              "hanzi": "十",
+              "pinyin": "shí",
+              "rawPinyin": "shi2",
+              "meaningVi": "mười",
+              "hanViet": "Thập",
+              "mnemonic": "Một ngang cắt một sổ thành dấu cộng → số 'mười' trọn = 十."
+            },
+            {
+              "hanzi": "时候",
+              "pinyin": "shí hou",
+              "rawPinyin": "shi2 hou5",
+              "meaningVi": "thời gian",
+              "hanViet": "Thời Hậu"
+            },
+            {
+              "hanzi": "时间",
+              "pinyin": "shí jiān",
+              "rawPinyin": "shi2 jian1",
+              "meaningVi": "thời gian",
+              "hanViet": "Thời Gian"
+            },
+            {
+              "hanzi": "事",
+              "pinyin": "shì",
+              "rawPinyin": "shi4",
+              "meaningVi": "việc, sự việc",
+              "hanViet": "Sự",
+              "mnemonic": "Một tay cầm bút (亅) xuyên qua sổ sách (口 và các vạch) ghi lại → 'việc' = 事."
+            },
+            {
+              "hanzi": "试",
+              "pinyin": "shì",
+              "rawPinyin": "shi4",
+              "meaningVi": "thử, kiểm tra",
+              "hanViet": "Thí",
+              "mnemonic": "Theo lời chỉ (讠) làm đúng một kiểu (式) để 'thử' xem có được không = 试."
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì",
+              "rawPinyin": "shi4",
+              "meaningVi": "là, đúng, phải",
+              "hanViet": "Thị",
+              "mnemonic": "Mặt trời (日) soi điều ngay chính (正) → đó 'là' lẽ phải = 是."
+            },
+            {
+              "hanzi": "是不是",
+              "pinyin": "shì bù shì",
+              "rawPinyin": "shi4 bu4 shi4",
+              "meaningVi": "có phải hay không",
+              "hanViet": "Thị Bất Thị"
+            },
+            {
+              "hanzi": "手",
+              "pinyin": "shǒu",
+              "rawPinyin": "shou3",
+              "meaningVi": "tay, bàn tay",
+              "hanViet": "Thủ",
+              "mnemonic": "Ba ngón (ba ngang) trên cổ tay móc (亅) → 'bàn tay' = 手."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u19-numbers-s-grammar",
@@ -11329,7 +14049,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u19-numbers-grammar"
         ],
-        "body": "在 + nơi / 在 + V — đang làm.\n\n在学校 (zài xuéxiào) — ở trường",
+        "body": "在 + nơi / 在 + V — đang làm.",
+        "grammarReveal": {
+          "summaryVi": "在 + nơi / 在 + V — đang làm.",
+          "exampleHanzi": "在学校",
+          "examplePinyin": "zài xuéxiào",
+          "exampleVi": "ở trường"
+        },
         "hanzi": "在学校",
         "pinyin": "zài xuéxiào"
       },
@@ -11385,7 +14111,148 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u20-numbers-vocab"
         ],
-        "body": "· 手机 shǒu jī (Thủ Cơ) — điện thoại di động\n· 书 Shū (Thư) — sách, viết\n· 书包 shū bāo (Thư Bao) — cặp sách\n· 书店 shū diàn (Thư Điếm) — nhà sách\n· 树 shù (Thụ) — cây, cây cối\n· 谁 shéi (Thuỳ) — ai (nghi vấn)\n· 水 Shuǐ (Thuỷ) — nước\n· 水果 shuǐ guǒ (Thuỷ Quả) — trái cây\n· 睡 shuì (Thuỵ) — ngủ\n· 睡觉 shuì jiào (Thuỵ Giác) — đi ngủ\n· 说 shuì (Thuyết) — nói, nói chuyện\n· 说话 shuō huà (Thuyết Thoại) — nói\n· 四 sì (Tứ) — bốn, số 4\n· 送 sòng (Tống) — giao, tặng, tiễn\n· 岁 suì (Tuế) — tuổi, năm tuổi\n· 他 tā (Tha) — anh ấy\n· 他们 tā men (Tha Môn) — họ\n· 她 tā (Tha) — cô ấy (ngôi thứ ba, nữ)"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "手机",
+              "pinyin": "shǒu jī",
+              "rawPinyin": "shou3 ji1",
+              "meaningVi": "điện thoại di động",
+              "hanViet": "Thủ Cơ"
+            },
+            {
+              "hanzi": "书",
+              "pinyin": "Shū",
+              "rawPinyin": "Shu1",
+              "meaningVi": "sách, viết",
+              "hanViet": "Thư",
+              "mnemonic": "Cây bút (丨) lia một nét cong (乛) thêm chấm → trang 'sách' viết ra = 书."
+            },
+            {
+              "hanzi": "书包",
+              "pinyin": "shū bāo",
+              "rawPinyin": "shu1 bao1",
+              "meaningVi": "cặp sách",
+              "hanViet": "Thư Bao"
+            },
+            {
+              "hanzi": "书店",
+              "pinyin": "shū diàn",
+              "rawPinyin": "shu1 dian4",
+              "meaningVi": "nhà sách",
+              "hanViet": "Thư Điếm"
+            },
+            {
+              "hanzi": "树",
+              "pinyin": "shù",
+              "rawPinyin": "shu4",
+              "meaningVi": "cây, cây cối",
+              "hanViet": "Thụ",
+              "mnemonic": "Cây gỗ (木) do bàn tay (对/寸) trồng ngay ngắn → 'cây xanh' = 树."
+            },
+            {
+              "hanzi": "谁",
+              "pinyin": "shéi",
+              "rawPinyin": "shei2",
+              "meaningVi": "ai (nghi vấn)",
+              "hanViet": "Thuỳ",
+              "mnemonic": "Cất lời (讠) hỏi xem con chim (隹) ấy là của 'ai' → 谁."
+            },
+            {
+              "hanzi": "水",
+              "pinyin": "Shuǐ",
+              "rawPinyin": "Shui3",
+              "meaningVi": "nước",
+              "hanViet": "Thuỷ",
+              "mnemonic": "Dòng nước giữa chảy thẳng, hai bên sóng vỗ → nước = 水."
+            },
+            {
+              "hanzi": "水果",
+              "pinyin": "shuǐ guǒ",
+              "rawPinyin": "shui3 guo3",
+              "meaningVi": "trái cây",
+              "hanViet": "Thuỷ Quả"
+            },
+            {
+              "hanzi": "睡",
+              "pinyin": "shuì",
+              "rawPinyin": "shui4",
+              "meaningVi": "ngủ",
+              "hanViet": "Thuỵ",
+              "mnemonic": "Con mắt (目) mí buông rủ xuống (垂) → díp lại 'ngủ' = 睡."
+            },
+            {
+              "hanzi": "睡觉",
+              "pinyin": "shuì jiào",
+              "rawPinyin": "shui4 jiao4",
+              "meaningVi": "đi ngủ",
+              "hanViet": "Thuỵ Giác"
+            },
+            {
+              "hanzi": "说",
+              "pinyin": "shuì",
+              "rawPinyin": "shui4",
+              "meaningVi": "nói, nói chuyện",
+              "hanViet": "Thuyết",
+              "mnemonic": "Lấy lời nói (讠) làm cho người vui (兑) → 'nói' chuyện = 说."
+            },
+            {
+              "hanzi": "说话",
+              "pinyin": "shuō huà",
+              "rawPinyin": "shuo1 hua4",
+              "meaningVi": "nói",
+              "hanViet": "Thuyết Thoại"
+            },
+            {
+              "hanzi": "四",
+              "pinyin": "sì",
+              "rawPinyin": "si4",
+              "meaningVi": "bốn, số 4",
+              "hanViet": "Tứ",
+              "mnemonic": "Trong khung kín (囗) chia hai vách (儿) thành các ô → con số 'bốn' = 四."
+            },
+            {
+              "hanzi": "送",
+              "pinyin": "sòng",
+              "rawPinyin": "song4",
+              "meaningVi": "giao, tặng, tiễn",
+              "hanViet": "Tống",
+              "mnemonic": "Gói ghém món quà (关) rồi lên đường (辶) mang đi cho người → 'tặng, giao, tiễn' = 送."
+            },
+            {
+              "hanzi": "岁",
+              "pinyin": "suì",
+              "rawPinyin": "sui4",
+              "meaningVi": "tuổi, năm tuổi",
+              "hanViet": "Tuế",
+              "mnemonic": "Mỗi chiều tà (夕) lại vượt thêm một núi (山) thời gian → cộng thêm một 'tuổi' = 岁."
+            },
+            {
+              "hanzi": "他",
+              "pinyin": "tā",
+              "rawPinyin": "ta1",
+              "meaningVi": "anh ấy",
+              "hanViet": "Tha",
+              "mnemonic": "Một người (亻) khác nữa (也) đứng đó → 'anh ấy / người kia' = 他."
+            },
+            {
+              "hanzi": "他们",
+              "pinyin": "tā men",
+              "rawPinyin": "ta1 men5",
+              "meaningVi": "họ",
+              "hanViet": "Tha Môn"
+            },
+            {
+              "hanzi": "她",
+              "pinyin": "tā",
+              "rawPinyin": "ta1",
+              "meaningVi": "cô ấy (ngôi thứ ba, nữ)",
+              "hanViet": "Tha",
+              "mnemonic": "Người nữ (女) được chỉ là 'kia ấy' (也) → ngôi thứ ba nữ 'cô ấy' = 她."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u20-numbers-s-grammar",
@@ -11393,7 +14260,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u20-numbers-grammar"
         ],
-        "body": "V + 了 — đã / vừa xong (khởi động).\n\n吃了 (chī le) — đã ăn",
+        "body": "V + 了 — đã / vừa xong (khởi động).",
+        "grammarReveal": {
+          "summaryVi": "V + 了 — đã / vừa xong (khởi động).",
+          "exampleHanzi": "吃了",
+          "examplePinyin": "chī le",
+          "exampleVi": "đã ăn"
+        },
         "hanzi": "吃了",
         "pinyin": "chī le"
       },
@@ -11451,7 +14324,142 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u21-food-vocab"
         ],
-        "body": "· 她们 tā men (Tha Môn) — họ\n· 太 tài (Thái) — quá, rất\n· 天 tiān (Thiên) — trời, bầu trời\n· 天气 tiān qì (Thiên Khí) — thời tiết\n· 听 yǐn (Thính) — nghe\n· 听到 tīng dào (Thính Đáo) — nghe thấy\n· 听见 tīng jiàn (Thính Kiến) — nghe thấy\n· 听写 tīng xiě (Thính Tả) — viết chính tả\n· 同学 tóng xué (Đồng Học) — học cùng trường\n· 图书馆 tú shū guǎn (Đồ Thư Quán) — thư viện\n· 外 wài (Ngoại) — ngoài, bên ngoài\n· 外边 wài bian (Ngoại Biên) — bên ngoài\n· 外国 wài guó (Ngoại Quốc) — nước ngoài\n· 外语 wài yǔ (Ngoại Ngữ) — ngôn ngữ nước ngoài\n· 玩儿 wán r (Ngoạn Nhi) — chơi\n· 晚 wǎn (Vãn) — muộn, tối\n· 晚饭 wǎn fàn (Vãn Phạn) — bữa tối\n· 晚上 wǎn shang (Vãn Thượng) — buổi tối"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "她们",
+              "pinyin": "tā men",
+              "rawPinyin": "ta1 men5",
+              "meaningVi": "họ",
+              "hanViet": "Tha Môn"
+            },
+            {
+              "hanzi": "太",
+              "pinyin": "tài",
+              "rawPinyin": "tai4",
+              "meaningVi": "quá, rất",
+              "hanViet": "Thái",
+              "mnemonic": "Chữ 大 (to) thêm một chấm (丶) → to đến mức 'quá' = 太."
+            },
+            {
+              "hanzi": "天",
+              "pinyin": "tiān",
+              "rawPinyin": "tian1",
+              "meaningVi": "trời, bầu trời",
+              "hanViet": "Thiên",
+              "mnemonic": "Người to lớn (大) đội thêm một vạch (一) trên đầu - cái gì cao hơn cả người? 'Bầu trời' = 天."
+            },
+            {
+              "hanzi": "天气",
+              "pinyin": "tiān qì",
+              "rawPinyin": "tian1 qi4",
+              "meaningVi": "thời tiết",
+              "hanViet": "Thiên Khí"
+            },
+            {
+              "hanzi": "听",
+              "pinyin": "yǐn",
+              "rawPinyin": "yin3",
+              "meaningVi": "nghe",
+              "hanViet": "Thính",
+              "mnemonic": "Lời từ miệng (口) phát ra, sắc như rìu (斤) khắc vào tai → 'nghe' rõ = 听."
+            },
+            {
+              "hanzi": "听到",
+              "pinyin": "tīng dào",
+              "rawPinyin": "ting1 dao4",
+              "meaningVi": "nghe thấy",
+              "hanViet": "Thính Đáo"
+            },
+            {
+              "hanzi": "听见",
+              "pinyin": "tīng jiàn",
+              "rawPinyin": "ting1 jian4",
+              "meaningVi": "nghe thấy",
+              "hanViet": "Thính Kiến"
+            },
+            {
+              "hanzi": "听写",
+              "pinyin": "tīng xiě",
+              "rawPinyin": "ting1 xie3",
+              "meaningVi": "viết chính tả",
+              "hanViet": "Thính Tả"
+            },
+            {
+              "hanzi": "同学",
+              "pinyin": "tóng xué",
+              "rawPinyin": "tong2 xue2",
+              "meaningVi": "học cùng trường",
+              "hanViet": "Đồng Học"
+            },
+            {
+              "hanzi": "图书馆",
+              "pinyin": "tú shū guǎn",
+              "rawPinyin": "tu2 shu1 guan3",
+              "meaningVi": "thư viện",
+              "hanViet": "Đồ Thư Quán"
+            },
+            {
+              "hanzi": "外",
+              "pinyin": "wài",
+              "rawPinyin": "wai4",
+              "meaningVi": "ngoài, bên ngoài",
+              "hanViet": "Ngoại",
+              "mnemonic": "Đến chiều tối (夕) mà còn ra ngoài đi bói (卜) → việc ở 'bên ngoài' = 外."
+            },
+            {
+              "hanzi": "外边",
+              "pinyin": "wài bian",
+              "rawPinyin": "wai4 bian5",
+              "meaningVi": "bên ngoài",
+              "hanViet": "Ngoại Biên"
+            },
+            {
+              "hanzi": "外国",
+              "pinyin": "wài guó",
+              "rawPinyin": "wai4 guo2",
+              "meaningVi": "nước ngoài",
+              "hanViet": "Ngoại Quốc"
+            },
+            {
+              "hanzi": "外语",
+              "pinyin": "wài yǔ",
+              "rawPinyin": "wai4 yu3",
+              "meaningVi": "ngôn ngữ nước ngoài",
+              "hanViet": "Ngoại Ngữ"
+            },
+            {
+              "hanzi": "玩儿",
+              "pinyin": "wán r",
+              "rawPinyin": "wan2 r5",
+              "meaningVi": "chơi",
+              "hanViet": "Ngoạn Nhi"
+            },
+            {
+              "hanzi": "晚",
+              "pinyin": "wǎn",
+              "rawPinyin": "wan3",
+              "meaningVi": "muộn, tối",
+              "hanViet": "Vãn",
+              "mnemonic": "Mặt trời (日) đã 'miễn' (免) chiếu, lặn mất rồi → trời 'muộn' = 晚."
+            },
+            {
+              "hanzi": "晚饭",
+              "pinyin": "wǎn fàn",
+              "rawPinyin": "wan3 fan4",
+              "meaningVi": "bữa tối",
+              "hanViet": "Vãn Phạn"
+            },
+            {
+              "hanzi": "晚上",
+              "pinyin": "wǎn shang",
+              "rawPinyin": "wan3 shang5",
+              "meaningVi": "buổi tối",
+              "hanViet": "Vãn Thượng"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u21-food-s-grammar",
@@ -11459,7 +14467,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u21-food-grammar"
         ],
-        "body": "A + 是 + B — giới thiệu / nhận diện.\n\n我是学生 (wǒ shì xuésheng) — Tôi là học sinh.",
+        "body": "A + 是 + B — giới thiệu / nhận diện.",
+        "grammarReveal": {
+          "summaryVi": "A + 是 + B — giới thiệu / nhận diện.",
+          "exampleHanzi": "我是学生",
+          "examplePinyin": "wǒ shì xuésheng",
+          "exampleVi": "Tôi là học sinh."
+        },
         "hanzi": "我是学生",
         "pinyin": "wǒ shì xuésheng"
       },
@@ -11519,7 +14533,144 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u22-numbers-vocab"
         ],
-        "body": "· 网上 wǎng shàng (Võng Thượng) — trực tuyến\n· 网友 wǎng yǒu (Võng Hữu) — bạn online\n· 忘 wàng (Vong) — quên\n· 忘记 wàng jì (Vong Ký) — quên\n· 问 wèn (Vấn) — hỏi, hỏi han\n· 我 wǒ (Ngã) — tôi\n· 我们 wǒ men (Ngã Môn) — chúng tôi\n· 五 wǔ (Ngũ) — năm, số 5\n· 午饭 wǔ fàn (Ngọ Phạn) — bữa trưa\n· 洗 xǐ (Tẩy) — rửa, giặt, tắm rửa\n· 洗手间 xǐ shǒu jiān (Tẩy Thủ Gian) — nhà vệ sinh\n· 喜欢 xǐ huan (Hỉ Hoan) — thích\n· 西 Xī (Tây) — phía tây\n· 西边 xī biān (Tây Biên) — phía tây\n· 下 xià (Hạ) — dưới, xuống\n· 下班 xià bān (Hạ Ban) — tan làm\n· 下边 xià bian (Hạ Biên) — ở dưới\n· 下车 xià chē (Hạ Xa) — xuống (xe buýt, tàu, ô tô,...)"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "网上",
+              "pinyin": "wǎng shàng",
+              "rawPinyin": "wang3 shang4",
+              "meaningVi": "trực tuyến",
+              "hanViet": "Võng Thượng"
+            },
+            {
+              "hanzi": "网友",
+              "pinyin": "wǎng yǒu",
+              "rawPinyin": "wang3 you3",
+              "meaningVi": "bạn online",
+              "hanViet": "Võng Hữu"
+            },
+            {
+              "hanzi": "忘",
+              "pinyin": "wàng",
+              "rawPinyin": "wang4",
+              "meaningVi": "quên",
+              "hanViet": "Vong",
+              "mnemonic": "Điều mất (亡) khỏi trái tim (心) → 'quên' = 忘."
+            },
+            {
+              "hanzi": "忘记",
+              "pinyin": "wàng jì",
+              "rawPinyin": "wang4 ji4",
+              "meaningVi": "quên",
+              "hanViet": "Vong Ký"
+            },
+            {
+              "hanzi": "问",
+              "pinyin": "wèn",
+              "rawPinyin": "wen4",
+              "meaningVi": "hỏi, hỏi han",
+              "hanViet": "Vấn",
+              "mnemonic": "Ghé miệng (口) vào trước cánh cửa (门) gọi to để 'hỏi' người trong nhà → 问."
+            },
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ",
+              "rawPinyin": "wo3",
+              "meaningVi": "tôi",
+              "hanViet": "Ngã",
+              "mnemonic": "Tay (扌) nắm cây giáo (戈) giữ lấy bản thân → 'tôi' = 我."
+            },
+            {
+              "hanzi": "我们",
+              "pinyin": "wǒ men",
+              "rawPinyin": "wo3 men5",
+              "meaningVi": "chúng tôi",
+              "hanViet": "Ngã Môn"
+            },
+            {
+              "hanzi": "五",
+              "pinyin": "wǔ",
+              "rawPinyin": "wu3",
+              "meaningVi": "năm, số 5",
+              "hanViet": "Ngũ",
+              "mnemonic": "Giữa trời và đất (二) đan một nét gập chéo → con số 'năm' = 五."
+            },
+            {
+              "hanzi": "午饭",
+              "pinyin": "wǔ fàn",
+              "rawPinyin": "wu3 fan4",
+              "meaningVi": "bữa trưa",
+              "hanViet": "Ngọ Phạn"
+            },
+            {
+              "hanzi": "洗",
+              "pinyin": "xǐ",
+              "rawPinyin": "xi3",
+              "meaningVi": "rửa, giặt, tắm rửa",
+              "hanViet": "Tẩy",
+              "mnemonic": "Lấy nước (氵) dội lên chân đi trước (先) cho sạch bụi đường → 'rửa' = 洗."
+            },
+            {
+              "hanzi": "洗手间",
+              "pinyin": "xǐ shǒu jiān",
+              "rawPinyin": "xi3 shou3 jian1",
+              "meaningVi": "nhà vệ sinh",
+              "hanViet": "Tẩy Thủ Gian"
+            },
+            {
+              "hanzi": "喜欢",
+              "pinyin": "xǐ huan",
+              "rawPinyin": "xi3 huan5",
+              "meaningVi": "thích",
+              "hanViet": "Hỉ Hoan"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "Xī",
+              "rawPinyin": "Xi1",
+              "meaningVi": "phía tây",
+              "hanViet": "Tây",
+              "mnemonic": "Như cái tổ chim (覀) - chim về tổ lúc mặt trời lặn hướng 'tây' → 西."
+            },
+            {
+              "hanzi": "西边",
+              "pinyin": "xī biān",
+              "rawPinyin": "xi1 bian1",
+              "meaningVi": "phía tây",
+              "hanViet": "Tây Biên"
+            },
+            {
+              "hanzi": "下",
+              "pinyin": "xià",
+              "rawPinyin": "xia4",
+              "meaningVi": "dưới, xuống",
+              "hanViet": "Hạ",
+              "mnemonic": "Dưới vạch ngang (一) có nét chỉ thẳng xuống (卜) → 'phía dưới, xuống' = 下."
+            },
+            {
+              "hanzi": "下班",
+              "pinyin": "xià bān",
+              "rawPinyin": "xia4 ban1",
+              "meaningVi": "tan làm",
+              "hanViet": "Hạ Ban"
+            },
+            {
+              "hanzi": "下边",
+              "pinyin": "xià bian",
+              "rawPinyin": "xia4 bian5",
+              "meaningVi": "ở dưới",
+              "hanViet": "Hạ Biên"
+            },
+            {
+              "hanzi": "下车",
+              "pinyin": "xià chē",
+              "rawPinyin": "xia4 che1",
+              "meaningVi": "xuống (xe buýt, tàu, ô tô,...)",
+              "hanViet": "Hạ Xa"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u22-numbers-s-grammar",
@@ -11527,7 +14678,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u22-numbers-grammar"
         ],
-        "body": "Thêm 吗 cuối câu khẳng định để hỏi có/không.\n\n你好吗 (nǐ hǎo ma) — Bạn khỏe không?",
+        "body": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+        "grammarReveal": {
+          "summaryVi": "Thêm 吗 cuối câu khẳng định để hỏi có/không.",
+          "exampleHanzi": "你好吗",
+          "examplePinyin": "nǐ hǎo ma",
+          "exampleVi": "Bạn khỏe không?"
+        },
         "hanzi": "你好吗",
         "pinyin": "nǐ hǎo ma"
       },
@@ -11585,7 +14742,141 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u23-food-vocab"
         ],
-        "body": "· 下次 xià cì (Hạ Thứ) — lần tới\n· 下课 xià kè (Hạ Khoá) — tan học\n· 下午 xià wǔ (Hạ Ngọ) — buổi chiều\n· 下雨 xià yǔ (Hạ Vũ) — trời mưa\n· 先 xiān (Tiên) — trước, đầu tiên\n· 先生 xiān sheng (Tiên Sinh) — giáo viên\n· 现在 xiàn zài (Hiện Tại) — bây giờ\n· 想 xiǎng (Tưởng) — muốn, nghĩ, nhớ\n· 小 xiǎo (Tiểu) — nhỏ\n· 小孩儿 xiǎo hái r (Tiểu Hài Nhi) — biến thể er hoá của 小孩[xiao3 hai2]\n· 小姐 xiǎo jie (Tiểu Tỉ) — cô gái\n· 小朋友 xiǎo péng yǒu (Tiểu Bằng Hữu) — trẻ em\n· 小时 xiǎo shí (Tiểu Thời) — giờ\n· 小学 xiǎo xué (Tiểu Học) — trường tiểu học\n· 小学生 xiǎo xué shēng (Tiểu Học Sinh) — học sinh tiểu học\n· 笑 xiào (Tiếu) — già, cũ\n· 写 xiě (Tả) — viết\n· 谢谢 xiè xie — cảm ơn"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "下次",
+              "pinyin": "xià cì",
+              "rawPinyin": "xia4 ci4",
+              "meaningVi": "lần tới",
+              "hanViet": "Hạ Thứ"
+            },
+            {
+              "hanzi": "下课",
+              "pinyin": "xià kè",
+              "rawPinyin": "xia4 ke4",
+              "meaningVi": "tan học",
+              "hanViet": "Hạ Khoá"
+            },
+            {
+              "hanzi": "下午",
+              "pinyin": "xià wǔ",
+              "rawPinyin": "xia4 wu3",
+              "meaningVi": "buổi chiều",
+              "hanViet": "Hạ Ngọ"
+            },
+            {
+              "hanzi": "下雨",
+              "pinyin": "xià yǔ",
+              "rawPinyin": "xia4 yu3",
+              "meaningVi": "trời mưa",
+              "hanViet": "Hạ Vũ"
+            },
+            {
+              "hanzi": "先",
+              "pinyin": "xiān",
+              "rawPinyin": "xian1",
+              "meaningVi": "trước, đầu tiên",
+              "hanViet": "Tiên",
+              "mnemonic": "Bàn chân người (儿) đặt lên gò đất nhú mầm (土) bước ra → kẻ đi 'trước' = 先."
+            },
+            {
+              "hanzi": "先生",
+              "pinyin": "xiān sheng",
+              "rawPinyin": "xian1 sheng5",
+              "meaningVi": "giáo viên",
+              "hanViet": "Tiên Sinh"
+            },
+            {
+              "hanzi": "现在",
+              "pinyin": "xiàn zài",
+              "rawPinyin": "xian4 zai4",
+              "meaningVi": "bây giờ",
+              "hanViet": "Hiện Tại"
+            },
+            {
+              "hanzi": "想",
+              "pinyin": "xiǎng",
+              "rawPinyin": "xiang3",
+              "meaningVi": "muốn, nghĩ, nhớ",
+              "hanViet": "Tưởng",
+              "mnemonic": "Mắt ngắm cây (相) xong khắc vào trái tim (心) → 'nghĩ tới, muốn' = 想."
+            },
+            {
+              "hanzi": "小",
+              "pinyin": "xiǎo",
+              "rawPinyin": "xiao3",
+              "meaningVi": "nhỏ",
+              "hanViet": "Tiểu",
+              "mnemonic": "Một nét móc ở giữa, hai chấm tí xíu hai bên → vật 'nhỏ bé' = 小."
+            },
+            {
+              "hanzi": "小孩儿",
+              "pinyin": "xiǎo hái r",
+              "rawPinyin": "xiao3 hai2 r5",
+              "meaningVi": "biến thể er hoá của 小孩[xiao3 hai2]",
+              "hanViet": "Tiểu Hài Nhi"
+            },
+            {
+              "hanzi": "小姐",
+              "pinyin": "xiǎo jie",
+              "rawPinyin": "xiao3 jie5",
+              "meaningVi": "cô gái",
+              "hanViet": "Tiểu Tỉ"
+            },
+            {
+              "hanzi": "小朋友",
+              "pinyin": "xiǎo péng yǒu",
+              "rawPinyin": "xiao3 peng2 you3",
+              "meaningVi": "trẻ em",
+              "hanViet": "Tiểu Bằng Hữu"
+            },
+            {
+              "hanzi": "小时",
+              "pinyin": "xiǎo shí",
+              "rawPinyin": "xiao3 shi2",
+              "meaningVi": "giờ",
+              "hanViet": "Tiểu Thời"
+            },
+            {
+              "hanzi": "小学",
+              "pinyin": "xiǎo xué",
+              "rawPinyin": "xiao3 xue2",
+              "meaningVi": "trường tiểu học",
+              "hanViet": "Tiểu Học"
+            },
+            {
+              "hanzi": "小学生",
+              "pinyin": "xiǎo xué shēng",
+              "rawPinyin": "xiao3 xue2 sheng1",
+              "meaningVi": "học sinh tiểu học",
+              "hanViet": "Tiểu Học Sinh"
+            },
+            {
+              "hanzi": "笑",
+              "pinyin": "xiào",
+              "rawPinyin": "xiao4",
+              "meaningVi": "già, cũ",
+              "hanViet": "Tiếu",
+              "mnemonic": "Lá tre (⺮) rung như khi ai đó ngả người (夭) ra mà reo → tiếng 'cười' = 笑."
+            },
+            {
+              "hanzi": "写",
+              "pinyin": "xiě",
+              "rawPinyin": "xie3",
+              "meaningVi": "viết",
+              "hanViet": "Tả",
+              "mnemonic": "Ngồi dưới mái (冖) đưa tay cùng bút (与) chép chữ → 'viết' = 写."
+            },
+            {
+              "hanzi": "谢谢",
+              "pinyin": "xiè xie",
+              "rawPinyin": "xie4 xie5",
+              "meaningVi": "cảm ơn"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u23-food-s-grammar",
@@ -11593,7 +14884,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u23-food-grammar"
         ],
-        "body": "不 + động từ / tính từ — không làm / không …\n\n不是 (bú shì) — không phải",
+        "body": "不 + động từ / tính từ — không làm / không …",
+        "grammarReveal": {
+          "summaryVi": "不 + động từ / tính từ — không làm / không …",
+          "exampleHanzi": "不是",
+          "examplePinyin": "bú shì",
+          "exampleVi": "không phải"
+        },
         "hanzi": "不是",
         "pinyin": "bú shì"
       },
@@ -11649,7 +14946,141 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u24-numbers-vocab"
         ],
-        "body": "· 新 Xīn (Tân) — mới, mới mẻ\n· 新年 xīn nián (Tân Niên) — mới\n· 星期 xīng qī (Tinh Kỳ) — tuần\n· 星期日 Xīng qī rì (Tinh Kỳ Nhật) — chủ nhật\n· 星期天 Xīng qī tiān (Tinh Kỳ Thiên) — Chủ Nhật\n· 行 háng (Hành) — đi, được; thực hành\n· 休息 xiū xi (Hưu Tức) — nghỉ\n· 学 xué (Học) — học\n· 学生 xué sheng (Học Sinh) — học sinh\n· 学习 xué xí (Học Tập) — học\n· 学校 xué xiào (Học Hiệu) — trường học\n· 学院 xué yuàn (Học Viện) — trường cao đẳng\n· 要 yāo (Yếu) — cần, muốn\n· 也 Yě (Dã) — cũng\n· 页 xié — đầu\n· 爷爷 yé ye — ông nội\n· 一 yī (Nhất) — một, số một\n· 一半 yī bàn (Nhất Bán) — một nửa"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "新",
+              "pinyin": "Xīn",
+              "rawPinyin": "Xin1",
+              "meaningVi": "mới, mới mẻ",
+              "hanViet": "Tân",
+              "mnemonic": "Lấy rìu (斤) đốn cây đứng (立 + 木) lấy gỗ tươi → đồ vừa làm còn 'mới' = 新."
+            },
+            {
+              "hanzi": "新年",
+              "pinyin": "xīn nián",
+              "rawPinyin": "xin1 nian2",
+              "meaningVi": "mới",
+              "hanViet": "Tân Niên"
+            },
+            {
+              "hanzi": "星期",
+              "pinyin": "xīng qī",
+              "rawPinyin": "xing1 qi1",
+              "meaningVi": "tuần",
+              "hanViet": "Tinh Kỳ"
+            },
+            {
+              "hanzi": "星期日",
+              "pinyin": "Xīng qī rì",
+              "rawPinyin": "Xing1 qi1 ri4",
+              "meaningVi": "chủ nhật",
+              "hanViet": "Tinh Kỳ Nhật"
+            },
+            {
+              "hanzi": "星期天",
+              "pinyin": "Xīng qī tiān",
+              "rawPinyin": "Xing1 qi1 tian1",
+              "meaningVi": "Chủ Nhật",
+              "hanViet": "Tinh Kỳ Thiên"
+            },
+            {
+              "hanzi": "行",
+              "pinyin": "háng",
+              "rawPinyin": "hang2",
+              "meaningVi": "đi, được; thực hành",
+              "hanViet": "Hành",
+              "mnemonic": "Hai bước chân (彳 và 亍) thay nhau bước → việc 'đi', 'được' = 行."
+            },
+            {
+              "hanzi": "休息",
+              "pinyin": "xiū xi",
+              "rawPinyin": "xiu1 xi5",
+              "meaningVi": "nghỉ",
+              "hanViet": "Hưu Tức"
+            },
+            {
+              "hanzi": "学",
+              "pinyin": "xué",
+              "rawPinyin": "xue2",
+              "meaningVi": "học",
+              "hanViet": "Học",
+              "mnemonic": "Đứa trẻ (子) ngồi dưới mái trường (冖), trên rắc chữ nghĩa → 'học' = 学."
+            },
+            {
+              "hanzi": "学生",
+              "pinyin": "xué sheng",
+              "rawPinyin": "xue2 sheng5",
+              "meaningVi": "học sinh",
+              "hanViet": "Học Sinh"
+            },
+            {
+              "hanzi": "学习",
+              "pinyin": "xué xí",
+              "rawPinyin": "xue2 xi2",
+              "meaningVi": "học",
+              "hanViet": "Học Tập"
+            },
+            {
+              "hanzi": "学校",
+              "pinyin": "xué xiào",
+              "rawPinyin": "xue2 xiao4",
+              "meaningVi": "trường học",
+              "hanViet": "Học Hiệu"
+            },
+            {
+              "hanzi": "学院",
+              "pinyin": "xué yuàn",
+              "rawPinyin": "xue2 yuan4",
+              "meaningVi": "trường cao đẳng",
+              "hanViet": "Học Viện"
+            },
+            {
+              "hanzi": "要",
+              "pinyin": "yāo",
+              "rawPinyin": "yao1",
+              "meaningVi": "cần, muốn",
+              "hanViet": "Yếu",
+              "mnemonic": "Phần che (覀) trên người nữ (女) lo toan → điều 'cần, muốn' = 要."
+            },
+            {
+              "hanzi": "也",
+              "pinyin": "Yě",
+              "rawPinyin": "Ye3",
+              "meaningVi": "cũng",
+              "hanViet": "Dã",
+              "mnemonic": "Chỉ 3 nét uốn lượn rồi móc lên - người ta sao mình 'cũng' vậy = 也."
+            },
+            {
+              "hanzi": "页",
+              "pinyin": "xié",
+              "rawPinyin": "xie2",
+              "meaningVi": "đầu"
+            },
+            {
+              "hanzi": "爷爷",
+              "pinyin": "yé ye",
+              "rawPinyin": "ye2 ye5",
+              "meaningVi": "ông nội"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yī",
+              "rawPinyin": "yi1",
+              "meaningVi": "một, số một",
+              "hanViet": "Nhất",
+              "mnemonic": "Một nét ngang duy nhất, nằm ngang như mặt đất - chữ ít nét nhất tiếng Trung. Cùng lối với 二 (hai vạch) và 三 (ba vạch): đếm vạch là ra số."
+            },
+            {
+              "hanzi": "一半",
+              "pinyin": "yī bàn",
+              "rawPinyin": "yi1 ban4",
+              "meaningVi": "một nửa",
+              "hanViet": "Nhất Bán"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u24-numbers-s-grammar",
@@ -11657,7 +15088,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u24-numbers-grammar"
         ],
-        "body": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.\n\n很好 (hěn hǎo) — rất tốt / khá tốt",
+        "body": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+        "grammarReveal": {
+          "summaryVi": "很 thường đứng trước tính từ, không nhấn “rất” quá mạnh.",
+          "exampleHanzi": "很好",
+          "examplePinyin": "hěn hǎo",
+          "exampleVi": "rất tốt / khá tốt"
+        },
         "hanzi": "很好",
         "pinyin": "hěn hǎo"
       },
@@ -11715,7 +15152,139 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u25-numbers-vocab"
         ],
-        "body": "· 一边 yī biān (Nhất Biên) — một bên\n· 一点儿 yī diǎn r (Nhất Điểm Nhi) — biến thể er hoá của 一點\n· 一会儿 yī huì r (Nhất Hội Nhi) — một lúc\n· 一块儿 yī kuài r (Nhất Khối Nhi) — biến thể er hoá của 一塊\n· 一起 yī qǐ (Nhất Khởi) — ở cùng một nơi\n· 一下儿 yī xià r (Nhất Hạ Nhi) — biến thể er hoá của 一下[yi1 xia4]\n· 一些 yī xiē (Nhất Ta) — một số\n· 一样 yī yàng (Nhất Dạng) — giống\n· 衣服 yī fu (Y Phục) — quần áo\n· 医生 yī shēng (Y Sinh) — bác sĩ\n· 医院 yī yuàn (Y Viện) — bệnh viện\n· 用 yòng (Dụng) — dùng\n· 有 yǒu (Hữu) — có, sở hữu\n· 有的 yǒu de (Hữu Đích) — một số (người...)\n· 有名 yǒu míng (Hữu Danh) — nổi tiếng\n· 有时 yǒu shí (Hữu Thời) — đôi khi\n· 有时候 yǒu shí hou (Hữu Thời Hậu) — đôi khi\n· 有些 yǒu xiē (Hữu Ta) — một số"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "一边",
+              "pinyin": "yī biān",
+              "rawPinyin": "yi1 bian1",
+              "meaningVi": "một bên",
+              "hanViet": "Nhất Biên"
+            },
+            {
+              "hanzi": "一点儿",
+              "pinyin": "yī diǎn r",
+              "rawPinyin": "yi1 dian3 r5",
+              "meaningVi": "biến thể er hoá của 一點",
+              "hanViet": "Nhất Điểm Nhi"
+            },
+            {
+              "hanzi": "一会儿",
+              "pinyin": "yī huì r",
+              "rawPinyin": "yi1 hui4 r5",
+              "meaningVi": "một lúc",
+              "hanViet": "Nhất Hội Nhi"
+            },
+            {
+              "hanzi": "一块儿",
+              "pinyin": "yī kuài r",
+              "rawPinyin": "yi1 kuai4 r5",
+              "meaningVi": "biến thể er hoá của 一塊",
+              "hanViet": "Nhất Khối Nhi"
+            },
+            {
+              "hanzi": "一起",
+              "pinyin": "yī qǐ",
+              "rawPinyin": "yi1 qi3",
+              "meaningVi": "ở cùng một nơi",
+              "hanViet": "Nhất Khởi"
+            },
+            {
+              "hanzi": "一下儿",
+              "pinyin": "yī xià r",
+              "rawPinyin": "yi1 xia4 r5",
+              "meaningVi": "biến thể er hoá của 一下[yi1 xia4]",
+              "hanViet": "Nhất Hạ Nhi"
+            },
+            {
+              "hanzi": "一些",
+              "pinyin": "yī xiē",
+              "rawPinyin": "yi1 xie1",
+              "meaningVi": "một số",
+              "hanViet": "Nhất Ta"
+            },
+            {
+              "hanzi": "一样",
+              "pinyin": "yī yàng",
+              "rawPinyin": "yi1 yang4",
+              "meaningVi": "giống",
+              "hanViet": "Nhất Dạng"
+            },
+            {
+              "hanzi": "衣服",
+              "pinyin": "yī fu",
+              "rawPinyin": "yi1 fu5",
+              "meaningVi": "quần áo",
+              "hanViet": "Y Phục"
+            },
+            {
+              "hanzi": "医生",
+              "pinyin": "yī shēng",
+              "rawPinyin": "yi1 sheng1",
+              "meaningVi": "bác sĩ",
+              "hanViet": "Y Sinh"
+            },
+            {
+              "hanzi": "医院",
+              "pinyin": "yī yuàn",
+              "rawPinyin": "yi1 yuan4",
+              "meaningVi": "bệnh viện",
+              "hanViet": "Y Viện"
+            },
+            {
+              "hanzi": "用",
+              "pinyin": "yòng",
+              "rawPinyin": "yong4",
+              "meaningVi": "dùng",
+              "hanViet": "Dụng",
+              "mnemonic": "Cái khung (冂) có thanh ngang dọc chia ngăn - như đồ vật mang ra 'dùng' = 用."
+            },
+            {
+              "hanzi": "有",
+              "pinyin": "yǒu",
+              "rawPinyin": "you3",
+              "meaningVi": "có, sở hữu",
+              "hanViet": "Hữu",
+              "mnemonic": "Bàn tay (𠂇) cầm chắc miếng thịt (月) → 'có' trong tay = 有."
+            },
+            {
+              "hanzi": "有的",
+              "pinyin": "yǒu de",
+              "rawPinyin": "you3 de5",
+              "meaningVi": "một số (người...)",
+              "hanViet": "Hữu Đích"
+            },
+            {
+              "hanzi": "有名",
+              "pinyin": "yǒu míng",
+              "rawPinyin": "you3 ming2",
+              "meaningVi": "nổi tiếng",
+              "hanViet": "Hữu Danh"
+            },
+            {
+              "hanzi": "有时",
+              "pinyin": "yǒu shí",
+              "rawPinyin": "you3 shi2",
+              "meaningVi": "đôi khi",
+              "hanViet": "Hữu Thời"
+            },
+            {
+              "hanzi": "有时候",
+              "pinyin": "yǒu shí hou",
+              "rawPinyin": "you3 shi2 hou5",
+              "meaningVi": "đôi khi",
+              "hanViet": "Hữu Thời Hậu"
+            },
+            {
+              "hanzi": "有些",
+              "pinyin": "yǒu xiē",
+              "rawPinyin": "you3 xie1",
+              "meaningVi": "một số",
+              "hanViet": "Hữu Ta"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u25-numbers-s-grammar",
@@ -11723,7 +15292,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u25-numbers-grammar"
         ],
-        "body": "Số + 个 + danh từ (người/vật thường gặp).\n\n三个人 (sān ge rén) — ba người",
+        "body": "Số + 个 + danh từ (người/vật thường gặp).",
+        "grammarReveal": {
+          "summaryVi": "Số + 个 + danh từ (người/vật thường gặp).",
+          "exampleHanzi": "三个人",
+          "examplePinyin": "sān ge rén",
+          "exampleVi": "ba người"
+        },
         "hanzi": "三个人",
         "pinyin": "sān ge rén"
       },
@@ -11779,7 +15354,147 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u26-greetings-vocab"
         ],
-        "body": "· 有一些 yǒu yī xiē (Hữu Nhất Ta) — một chút\n· 有用 yǒu yòng (Hữu Dụng) — hữu ích\n· 右 yòu (Hữu) — bên phải, phía phải\n· 右边 yòu bian (Hữu Biên) — bên phải\n· 雨 yǔ (Vũ) — mưa\n· 元 Yuán (Nguyên) — đồng tiền; khởi đầu, gốc\n· 远 yuǎn (Viễn) — xa, xa xôi\n· 月 yuè (Nguyệt) — trăng\n· 再 zài (Tái) — lại, lần nữa\n· 再见 zài jiàn (Tái Kiến) — tạm biệt\n· 在 zài (Tại) — ở, tại; đang\n· 在家 zài jiā (Tại Gia) — ở nhà\n· 早 zǎo (Tảo) — sớm, buổi sáng\n· 早饭 zǎo fàn (Tảo Phạn) — bữa sáng\n· 早上 zǎo shang (Tảo Thượng) — buổi sáng sớm\n· 怎么 zěn me (Chẩm Ma) — như thế nào?\n· 站 zhàn (Trạm) — đứng; trạm, bến\n· 找 zhǎo (Trảo) — tìm, tìm kiếm"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "有一些",
+              "pinyin": "yǒu yī xiē",
+              "rawPinyin": "you3 yi1 xie1",
+              "meaningVi": "một chút",
+              "hanViet": "Hữu Nhất Ta"
+            },
+            {
+              "hanzi": "有用",
+              "pinyin": "yǒu yòng",
+              "rawPinyin": "you3 yong4",
+              "meaningVi": "hữu ích",
+              "hanViet": "Hữu Dụng"
+            },
+            {
+              "hanzi": "右",
+              "pinyin": "yòu",
+              "rawPinyin": "you4",
+              "meaningVi": "bên phải, phía phải",
+              "hanViet": "Hữu",
+              "mnemonic": "Tay (𠂇) phải đưa thức ăn lên miệng (口) → quen dùng tay 'phải' = 右."
+            },
+            {
+              "hanzi": "右边",
+              "pinyin": "yòu bian",
+              "rawPinyin": "you4 bian5",
+              "meaningVi": "bên phải",
+              "hanViet": "Hữu Biên"
+            },
+            {
+              "hanzi": "雨",
+              "pinyin": "yǔ",
+              "rawPinyin": "yu3",
+              "meaningVi": "mưa",
+              "hanViet": "Vũ",
+              "mnemonic": "Đám mây thành khung, bốn giọt nước treo bên trong rơi xuống → 'mưa' = 雨."
+            },
+            {
+              "hanzi": "元",
+              "pinyin": "Yuán",
+              "rawPinyin": "Yuan2",
+              "meaningVi": "đồng tiền; khởi đầu, gốc",
+              "hanViet": "Nguyên",
+              "mnemonic": "Hai vạch (二) gối lên đôi chân người (儿) → chỉ cái 'đứng đầu, gốc', mượn làm đơn vị 'đồng' = 元."
+            },
+            {
+              "hanzi": "远",
+              "pinyin": "yuǎn",
+              "rawPinyin": "yuan3",
+              "meaningVi": "xa, xa xôi",
+              "hanViet": "Viễn",
+              "mnemonic": "Cứ bước đi (辶) hoài về phía cội nguồn (元) tận chân trời → 'xa' = 远."
+            },
+            {
+              "hanzi": "月",
+              "pinyin": "yuè",
+              "rawPinyin": "yue4",
+              "meaningVi": "trăng",
+              "hanViet": "Nguyệt",
+              "mnemonic": "Khung cong như lưỡi liềm, hai vạch trong là bóng → vầng 'trăng' = 月."
+            },
+            {
+              "hanzi": "再",
+              "pinyin": "zài",
+              "rawPinyin": "zai4",
+              "meaningVi": "lại, lần nữa",
+              "hanViet": "Tái",
+              "mnemonic": "Trên một (一) vạch, chồng thêm khung (冂) có vạch xuyên → làm thêm 'một lần nữa' = 再."
+            },
+            {
+              "hanzi": "再见",
+              "pinyin": "zài jiàn",
+              "rawPinyin": "zai4 jian4",
+              "meaningVi": "tạm biệt",
+              "hanViet": "Tái Kiến"
+            },
+            {
+              "hanzi": "在",
+              "pinyin": "zài",
+              "rawPinyin": "zai4",
+              "meaningVi": "ở, tại; đang",
+              "hanViet": "Tại",
+              "mnemonic": "Mầm cây (才) cắm vào đất (土) thì đứng vững một chỗ → 'ở tại' = 在."
+            },
+            {
+              "hanzi": "在家",
+              "pinyin": "zài jiā",
+              "rawPinyin": "zai4 jia1",
+              "meaningVi": "ở nhà",
+              "hanViet": "Tại Gia"
+            },
+            {
+              "hanzi": "早",
+              "pinyin": "zǎo",
+              "rawPinyin": "zao3",
+              "meaningVi": "sớm, buổi sáng",
+              "hanViet": "Tảo",
+              "mnemonic": "Mặt trời (日) vừa lên ngang ngọn cây/cọc (十) → trời còn 'sớm' = 早."
+            },
+            {
+              "hanzi": "早饭",
+              "pinyin": "zǎo fàn",
+              "rawPinyin": "zao3 fan4",
+              "meaningVi": "bữa sáng",
+              "hanViet": "Tảo Phạn"
+            },
+            {
+              "hanzi": "早上",
+              "pinyin": "zǎo shang",
+              "rawPinyin": "zao3 shang5",
+              "meaningVi": "buổi sáng sớm",
+              "hanViet": "Tảo Thượng"
+            },
+            {
+              "hanzi": "怎么",
+              "pinyin": "zěn me",
+              "rawPinyin": "zen3 me5",
+              "meaningVi": "như thế nào?",
+              "hanViet": "Chẩm Ma"
+            },
+            {
+              "hanzi": "站",
+              "pinyin": "zhàn",
+              "rawPinyin": "zhan4",
+              "meaningVi": "đứng; trạm, bến",
+              "hanViet": "Trạm",
+              "mnemonic": "Người đứng (立) chiếm một chỗ (占) cố định → trạm, bến = 站."
+            },
+            {
+              "hanzi": "找",
+              "pinyin": "zhǎo",
+              "rawPinyin": "zhao3",
+              "meaningVi": "tìm, tìm kiếm",
+              "hanViet": "Trảo",
+              "mnemonic": "Một tay (扌) vung cây giáo (戈) bới tìm khắp nơi → 'tìm kiếm' = 找."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u26-greetings-s-grammar",
@@ -11787,7 +15502,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u26-greetings-grammar"
         ],
-        "body": "Hỏi lại / tiếp: …你呢？\n\n我很好，你呢 (wǒ hěn hǎo, nǐ ne) — Tôi khỏe, còn bạn?",
+        "body": "Hỏi lại / tiếp: …你呢？",
+        "grammarReveal": {
+          "summaryVi": "Hỏi lại / tiếp: …你呢？",
+          "exampleHanzi": "我很好，你呢",
+          "examplePinyin": "wǒ hěn hǎo, nǐ ne",
+          "exampleVi": "Tôi khỏe, còn bạn?"
+        },
         "hanzi": "我很好，你呢",
         "pinyin": "wǒ hěn hǎo, nǐ ne"
       },
@@ -11845,7 +15566,142 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u27-time-vocab"
         ],
-        "body": "· 找到 zhǎo dào (Trảo Đáo) — tìm thấy\n· 这 zhè (Giá) — này, cái này\n· 这边 zhè biān (Giá Biên) — bên này\n· 这儿 zhè r (Giá Nhi) — ở đây\n· 这里 zhè lǐ (Giá Lý) — biến thể của 這裡\n· 这些 zhè xiē (Giá Ta) — những... này\n· 着 zhāo (Trước) — dính, chạm tới\n· 真 zhēn (Chân) — thật, chân thật\n· 真的 zhēn de (Chân Đích) — thực sự\n· 正 zhēng (Chính) — ngay thẳng, chính, đúng\n· 正在 zhèng zài (Chính Tại) — đang ở (thời điểm đó)\n· 知道 zhī dào (Tri Đạo) — biết\n· 知识 zhī shi (Tri Thức) — kiến thức\n· 中 Zhōng (Trung) — giữa, trung tâm\n· 中国 Zhōng guó (Trung Quốc) — Trung Quốc\n· 中间 zhōng jiān (Trung Gian) — ở giữa\n· 中文 Zhōng wén (Trung Văn) — ngôn ngữ Trung Quốc\n· 中午 zhōng wǔ (Trung Ngọ) — buổi trưa"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "找到",
+              "pinyin": "zhǎo dào",
+              "rawPinyin": "zhao3 dao4",
+              "meaningVi": "tìm thấy",
+              "hanViet": "Trảo Đáo"
+            },
+            {
+              "hanzi": "这",
+              "pinyin": "zhè",
+              "rawPinyin": "zhe4",
+              "meaningVi": "này, cái này",
+              "hanViet": "Giá",
+              "mnemonic": "Bước chân (辶) dừng ngay chỗ có chữ (文) → chỉ vào 'cái này' đây → 这."
+            },
+            {
+              "hanzi": "这边",
+              "pinyin": "zhè biān",
+              "rawPinyin": "zhe4 bian1",
+              "meaningVi": "bên này",
+              "hanViet": "Giá Biên"
+            },
+            {
+              "hanzi": "这儿",
+              "pinyin": "zhè r",
+              "rawPinyin": "zhe4 r5",
+              "meaningVi": "ở đây",
+              "hanViet": "Giá Nhi"
+            },
+            {
+              "hanzi": "这里",
+              "pinyin": "zhè lǐ",
+              "rawPinyin": "zhe4 li3",
+              "meaningVi": "biến thể của 這裡",
+              "hanViet": "Giá Lý"
+            },
+            {
+              "hanzi": "这些",
+              "pinyin": "zhè xiē",
+              "rawPinyin": "zhe4 xie1",
+              "meaningVi": "những... này",
+              "hanViet": "Giá Ta"
+            },
+            {
+              "hanzi": "着",
+              "pinyin": "zhāo",
+              "rawPinyin": "zhao1",
+              "meaningVi": "dính, chạm tới",
+              "hanViet": "Trước",
+              "mnemonic": "Con dê (⺶) đứng ngay trước mắt (目) - chạm tới, 'dính' vào tầm nhìn = 着."
+            },
+            {
+              "hanzi": "真",
+              "pinyin": "zhēn",
+              "rawPinyin": "zhen1",
+              "meaningVi": "thật, chân thật",
+              "hanViet": "Chân",
+              "mnemonic": "Mười (十) con mắt (目) cùng soi từ hai phía (八) → nhìn ra điều 'thật' = 真."
+            },
+            {
+              "hanzi": "真的",
+              "pinyin": "zhēn de",
+              "rawPinyin": "zhen1 de",
+              "meaningVi": "thực sự",
+              "hanViet": "Chân Đích"
+            },
+            {
+              "hanzi": "正",
+              "pinyin": "zhēng",
+              "rawPinyin": "zheng1",
+              "meaningVi": "ngay thẳng, chính, đúng",
+              "hanViet": "Chính",
+              "mnemonic": "Dừng (止) lại cho ngay ngắn theo một (一) vạch chuẩn → 'ngay thẳng' = 正."
+            },
+            {
+              "hanzi": "正在",
+              "pinyin": "zhèng zài",
+              "rawPinyin": "zheng4 zai4",
+              "meaningVi": "đang ở (thời điểm đó)",
+              "hanViet": "Chính Tại"
+            },
+            {
+              "hanzi": "知道",
+              "pinyin": "zhī dào",
+              "rawPinyin": "zhi1 dao4",
+              "meaningVi": "biết",
+              "hanViet": "Tri Đạo"
+            },
+            {
+              "hanzi": "知识",
+              "pinyin": "zhī shi",
+              "rawPinyin": "zhi1 shi5",
+              "meaningVi": "kiến thức",
+              "hanViet": "Tri Thức"
+            },
+            {
+              "hanzi": "中",
+              "pinyin": "Zhōng",
+              "rawPinyin": "Zhong1",
+              "meaningVi": "giữa, trung tâm",
+              "hanViet": "Trung",
+              "mnemonic": "Một nét sổ (丨) xuyên ngay chính giữa ô vuông (口) → 'giữa, trung' = 中."
+            },
+            {
+              "hanzi": "中国",
+              "pinyin": "Zhōng guó",
+              "rawPinyin": "Zhong1 guo2",
+              "meaningVi": "Trung Quốc",
+              "hanViet": "Trung Quốc"
+            },
+            {
+              "hanzi": "中间",
+              "pinyin": "zhōng jiān",
+              "rawPinyin": "zhong1 jian1",
+              "meaningVi": "ở giữa",
+              "hanViet": "Trung Gian"
+            },
+            {
+              "hanzi": "中文",
+              "pinyin": "Zhōng wén",
+              "rawPinyin": "Zhong1 wen2",
+              "meaningVi": "ngôn ngữ Trung Quốc",
+              "hanViet": "Trung Văn"
+            },
+            {
+              "hanzi": "中午",
+              "pinyin": "zhōng wǔ",
+              "rawPinyin": "zhong1 wu3",
+              "meaningVi": "buổi trưa",
+              "hanViet": "Trung Ngọ"
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u27-time-s-grammar",
@@ -11853,7 +15709,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u27-time-grammar"
         ],
-        "body": "这 cái này · 那 cái kia (+ danh từ).\n\n这个 (zhè ge) — cái này",
+        "body": "这 cái này · 那 cái kia (+ danh từ).",
+        "grammarReveal": {
+          "summaryVi": "这 cái này · 那 cái kia (+ danh từ).",
+          "exampleHanzi": "这个",
+          "examplePinyin": "zhè ge",
+          "exampleVi": "cái này"
+        },
         "hanzi": "这个",
         "pinyin": "zhè ge"
       },
@@ -11911,7 +15773,145 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u28-family-vocab"
         ],
-        "body": "· 中学 zhōng xué (Trung Học) — trường trung học\n· 中学生 zhōng xué shēng (Trung Học Sinh) — học sinh trung học\n· 重 chóng (Trọng) — nặng, hệ trọng\n· 重要 zhòng yào (Trọng Yếu) — quan trọng\n· 住 zhù (Trú) — ở, cư trú\n· 准备 zhǔn bèi (Chuẩn Bị) — sự chuẩn bị\n· 桌子 zhuō zi (Trác Tử) — bàn\n· 字 zì (Tự) — chữ, văn tự\n· 子 zǐ (Tử) — (hậu tố danh từ)\n· 走 zǒu (Tẩu) — đi, đi bộ, bước đi\n· 走路 zǒu lù (Tẩu Lộ) — đi bộ\n· 最 zuì (Tối) — nhất, cực nhất\n· 最好 zuì hǎo (Tối Hảo) — tốt nhất\n· 最后 zuì hòu (Tối Hậu) — cuối cùng\n· 昨天 zuó tiān (Tạc Thiên) — hôm qua\n· 左 Zuǒ (Tả) — bên trái\n· 左边 zuǒ bian (Tả Biên) — bên trái\n· 坐 Zuò (Toạ) — ngồi"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "中学",
+              "pinyin": "zhōng xué",
+              "rawPinyin": "zhong1 xue2",
+              "meaningVi": "trường trung học",
+              "hanViet": "Trung Học"
+            },
+            {
+              "hanzi": "中学生",
+              "pinyin": "zhōng xué shēng",
+              "rawPinyin": "zhong1 xue2 sheng1",
+              "meaningVi": "học sinh trung học",
+              "hanViet": "Trung Học Sinh"
+            },
+            {
+              "hanzi": "重",
+              "pinyin": "chóng",
+              "rawPinyin": "chong2",
+              "meaningVi": "nặng, hệ trọng",
+              "hanViet": "Trọng",
+              "mnemonic": "Gánh nghìn (千) dặm (里) đường thì vai oằn → 'nặng/trọng' = 重."
+            },
+            {
+              "hanzi": "重要",
+              "pinyin": "zhòng yào",
+              "rawPinyin": "zhong4 yao4",
+              "meaningVi": "quan trọng",
+              "hanViet": "Trọng Yếu"
+            },
+            {
+              "hanzi": "住",
+              "pinyin": "zhù",
+              "rawPinyin": "zhu4",
+              "meaningVi": "ở, cư trú",
+              "hanViet": "Trú",
+              "mnemonic": "Người (亻) làm chủ (主) một mái nhà → định cư, 'ở' đó = 住."
+            },
+            {
+              "hanzi": "准备",
+              "pinyin": "zhǔn bèi",
+              "rawPinyin": "zhun3 bei4",
+              "meaningVi": "sự chuẩn bị",
+              "hanViet": "Chuẩn Bị"
+            },
+            {
+              "hanzi": "桌子",
+              "pinyin": "zhuō zi",
+              "rawPinyin": "zhuo1 zi5",
+              "meaningVi": "bàn",
+              "hanViet": "Trác Tử"
+            },
+            {
+              "hanzi": "字",
+              "pinyin": "zì",
+              "rawPinyin": "zi4",
+              "meaningVi": "chữ, văn tự",
+              "hanViet": "Tự",
+              "mnemonic": "Dưới mái nhà (宀) dạy con (子) tập viết → sinh ra 'chữ' = 字."
+            },
+            {
+              "hanzi": "子",
+              "pinyin": "zǐ",
+              "rawPinyin": "zi3",
+              "meaningVi": "(hậu tố danh từ)",
+              "hanViet": "Tử",
+              "mnemonic": "Hình em bé quấn tã, một ngang giang tay → 子, ở đây làm đuôi từ."
+            },
+            {
+              "hanzi": "走",
+              "pinyin": "zǒu",
+              "rawPinyin": "zou3",
+              "meaningVi": "đi, đi bộ, bước đi",
+              "hanViet": "Tẩu",
+              "mnemonic": "Thân người trên đất (土) hạ thấp, hai chân (龰) sải dài về trước → đang 'đi' = 走."
+            },
+            {
+              "hanzi": "走路",
+              "pinyin": "zǒu lù",
+              "rawPinyin": "zou3 lu4",
+              "meaningVi": "đi bộ",
+              "hanViet": "Tẩu Lộ"
+            },
+            {
+              "hanzi": "最",
+              "pinyin": "zuì",
+              "rawPinyin": "zui4",
+              "meaningVi": "nhất, cực nhất",
+              "hanViet": "Tối",
+              "mnemonic": "Nói rằng (曰) cái được chọn lấy (取) là đỉnh → 'nhất' = 最."
+            },
+            {
+              "hanzi": "最好",
+              "pinyin": "zuì hǎo",
+              "rawPinyin": "zui4 hao3",
+              "meaningVi": "tốt nhất",
+              "hanViet": "Tối Hảo"
+            },
+            {
+              "hanzi": "最后",
+              "pinyin": "zuì hòu",
+              "rawPinyin": "zui4 hou4",
+              "meaningVi": "cuối cùng",
+              "hanViet": "Tối Hậu"
+            },
+            {
+              "hanzi": "昨天",
+              "pinyin": "zuó tiān",
+              "rawPinyin": "zuo2 tian1",
+              "meaningVi": "hôm qua",
+              "hanViet": "Tạc Thiên"
+            },
+            {
+              "hanzi": "左",
+              "pinyin": "Zuǒ",
+              "rawPinyin": "Zuo3",
+              "meaningVi": "bên trái",
+              "hanViet": "Tả",
+              "mnemonic": "Bàn tay (𠂇) trái cầm cây thước thợ (工) → tay làm việc là 'bên trái' = 左."
+            },
+            {
+              "hanzi": "左边",
+              "pinyin": "zuǒ bian",
+              "rawPinyin": "zuo3 bian5",
+              "meaningVi": "bên trái",
+              "hanViet": "Tả Biên"
+            },
+            {
+              "hanzi": "坐",
+              "pinyin": "Zuò",
+              "rawPinyin": "Zuo4",
+              "meaningVi": "ngồi",
+              "hanViet": "Toạ",
+              "mnemonic": "Hai người (人 và 人) ngồi đối nhau trên nền đất (土) → 'ngồi' = 坐."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u28-family-s-grammar",
@@ -11919,7 +15919,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u28-family-grammar"
         ],
-        "body": "Có … không? — có/không có.\n\n有没有水 (yǒu méi yǒu shuǐ) — Có nước không?",
+        "body": "Có … không? — có/không có.",
+        "grammarReveal": {
+          "summaryVi": "Có … không? — có/không có.",
+          "exampleHanzi": "有没有水",
+          "examplePinyin": "yǒu méi yǒu shuǐ",
+          "exampleVi": "Có nước không?"
+        },
         "hanzi": "有没有水",
         "pinyin": "yǒu méi yǒu shuǐ"
       },
@@ -11977,7 +15983,26 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u29-unit-29-vocab"
         ],
-        "body": "· 坐下 zuò xia (Toạ Hạ) — ngồi xuống\n· 做 zuò (Tố) — làm, chế biến"
+        "body": "Lật từng thẻ — nghe, đọc nghĩa, rồi Enter qua từ.",
+        "vocabDeck": {
+          "words": [
+            {
+              "hanzi": "坐下",
+              "pinyin": "zuò xia",
+              "rawPinyin": "zuo4 xia5",
+              "meaningVi": "ngồi xuống",
+              "hanViet": "Toạ Hạ"
+            },
+            {
+              "hanzi": "做",
+              "pinyin": "zuò",
+              "rawPinyin": "zuo4",
+              "meaningVi": "làm, chế biến",
+              "hanViet": "Tố",
+              "mnemonic": "Người (亻) cầm que gõ (攵) lên vật cũ (古) để tạo ra cái mới → 'làm' = 做."
+            }
+          ]
+        }
       },
       {
         "id": "hsk1-u29-unit-29-s-grammar",
@@ -11985,7 +16010,13 @@ export const hsk1Lessons: ChapterLesson[] = [
         "teachesConcepts": [
           "hsk1-u29-unit-29-grammar"
         ],
-        "body": "在 + nơi / 在 + V — đang làm.\n\n在学校 (zài xuéxiào) — ở trường",
+        "body": "在 + nơi / 在 + V — đang làm.",
+        "grammarReveal": {
+          "summaryVi": "在 + nơi / 在 + V — đang làm.",
+          "exampleHanzi": "在学校",
+          "examplePinyin": "zài xuéxiào",
+          "exampleVi": "ở trường"
+        },
         "hanzi": "在学校",
         "pinyin": "zài xuéxiào"
       },

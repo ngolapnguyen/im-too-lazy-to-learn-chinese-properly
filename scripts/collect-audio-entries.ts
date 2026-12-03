@@ -4,6 +4,9 @@
  */
 import { writeFileSync } from 'node:fs'
 import { chapters } from '../src/data/chaptersFull'
+import type { NodeType } from '../src/types/game'
+
+const SYLLAB_NODE: NodeType[] = ['AUDIO_MINIMAL_PAIR', 'TONE_SPEAKING_CHECK', 'STRICT_PINYIN_TYPING']
 import wordsDoc from '../data/curriculum/hsk30-l1-words.json' with { type: 'json' }
 import { makeAudioEntryId } from '../src/lib/audioId'
 import { introLessons } from '../src/data/lessons'
@@ -21,6 +24,8 @@ export type AudioCatalogEntry = {
   source: string
   /** Relative under public/audio, e.g. hsk/l1 */
   subdir?: string
+  /** Resolution hint for integrate-audio-cmn */
+  audioPrefer?: 'syllab' | 'hsk' | 'sentence' | 'tatoeba'
 }
 
 const TTS_VOICE = 'zh-CN-XiaoxiaoNeural'
@@ -34,6 +39,7 @@ function add(
     pinyin?: string
     rawPinyin?: string
     subdir?: string
+    audioPrefer?: AudioCatalogEntry['audioPrefer']
   },
 ) {
   const text = speakText.trim()
@@ -49,6 +55,7 @@ function add(
     rate: '-10%',
     source,
     subdir: opts?.subdir,
+    audioPrefer: opts?.audioPrefer,
   })
 }
 
@@ -70,6 +77,7 @@ for (const t of toneChart) {
     hanzi: t.hanzi,
     pinyin: t.pinyin,
     rawPinyin: t.rawPinyin,
+    audioPrefer: 'syllab',
   })
 }
 
@@ -98,6 +106,7 @@ for (const w of hskWords) {
 for (const ch of chapters) {
   const hskSub = ch.track === 'hsk' ? 'hsk/l1' : undefined
   for (const node of ch.nodes) {
+    const preferSyllab = SYLLAB_NODE.includes(node.type)
     const p = node.prompt
     if (p.hanzi) {
       add(entries, p.hanzi, `node:${node.id}:prompt`, {
@@ -105,25 +114,30 @@ for (const ch of chapters) {
         pinyin: p.pinyin,
         rawPinyin: p.rawPinyin,
         subdir: hskSub,
+        audioPrefer: preferSyllab ? 'syllab' : undefined,
       })
     } else if (p.rawPinyin || p.pinyin) {
       const speak = labelToSpeak(p.pinyin ?? p.rawPinyin ?? '')
       add(entries, speak, `node:${node.id}:prompt`, {
         pinyin: p.pinyin,
         rawPinyin: p.rawPinyin,
+        audioPrefer: preferSyllab ? 'syllab' : undefined,
       })
     }
     for (const opt of node.options ?? []) {
       const speak = labelToSpeak(opt.label)
       add(entries, speak, `node:${node.id}:opt:${opt.keyBinding}`, {
-        hanzi: /[\u4e00-\u9fff]/.test(opt.label) ? opt.label : speak,
+        hanzi: opt.hanzi ?? (/[\u4e00-\u9fff]/.test(opt.label) ? opt.label : speak),
         pinyin: /[\u4e00-\u9fff]/.test(opt.label) ? undefined : opt.label,
+        rawPinyin: opt.rawPinyin,
+        audioPrefer: preferSyllab ? 'syllab' : undefined,
       })
     }
     for (const ex of node.explanation.examples) {
       add(entries, ex.hanzi, `node:${node.id}:ex:${ex.hanzi}`, {
         hanzi: ex.hanzi,
         pinyin: ex.pinyin,
+        audioPrefer: 'tatoeba',
       })
     }
     if (node.cloze?.parts.length) {
@@ -133,6 +147,7 @@ for (const ch of chapters) {
           hanzi: full,
           pinyin: node.prompt.pinyin,
           rawPinyin: node.prompt.rawPinyin,
+          audioPrefer: 'tatoeba',
         })
       }
       const gap = node.cloze.parts[node.cloze.blankIndex]
