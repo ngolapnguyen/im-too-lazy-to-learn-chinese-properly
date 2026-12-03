@@ -165,12 +165,12 @@ export function ChapterSelectScreen() {
                 onClick={() => pickChapter(i)}
               >
                 {locked ? <IconLock /> : null} {c.title}
-                {c.comingSoon ? (
+                {c.comingSoon && !/sắp có/i.test(c.title) ? (
                   <span className="chip warn" style={{ fontSize: '0.7rem' }}>
                     sắp có
                   </span>
                 ) : null}
-                {active ? (
+                {active && c.track === 'hsk' && !c.comingSoon ? (
                   <span className="chip" style={{ background: 'var(--ink)', color: 'var(--gold)', borderColor: 'var(--ink)' }}>
                     {stars}/3
                   </span>

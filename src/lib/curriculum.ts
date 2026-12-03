@@ -3,10 +3,10 @@ import type { ChapterLesson, LessonSlide } from '../data/lessons'
 import type { ConceptId } from '../data/concepts'
 import { NODE_TYPE_BASE } from '../data/concepts'
 import { NODE_CONCEPT_REQUIRES } from '../data/nodeConcepts'
-import { hsk1NodeRequires } from '../data/curriculum/generated/hsk1-bundle'
+import { getHsk1NodeRequires } from './hskNodeRequires'
 
 export function nodeRequiresConcepts(node: PuzzleNode): (ConceptId | string)[] {
-  const hsk = hsk1NodeRequires[node.id]
+  const hsk = getHsk1NodeRequires(node.id)
   if (hsk?.length) return [...hsk]
   const explicit = NODE_CONCEPT_REQUIRES[node.id]
   if (explicit) return explicit

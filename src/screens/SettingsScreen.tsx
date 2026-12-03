@@ -143,7 +143,9 @@ export function SettingsScreen() {
               (CC BY / CC BY-SA / CC0); TTS dự phòng: Edge XiaoxiaoNeural
             </li>
           </ul>
-          <p className="t-small faint">Chi tiết: docs/curriculum/SOURCES.md · CVDICT ShareAlike nếu phát hành app.</p>
+          <p className="t-small faint">
+            Bản CV điển từ dùng giấy phép ShareAlike — nếu bạn phát hành lại nội dung từ điển, cần ghi nguồn tương ứng.
+          </p>
         </section>
       </main>
 

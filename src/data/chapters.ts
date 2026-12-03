@@ -4,6 +4,7 @@ import { CHAPTER_NODE_ORDER } from './nodeConcepts'
 import { reorderChapterNodes } from '../lib/curriculum'
 import { hskPlaceholderChapters } from './curriculum/hsk-placeholders'
 import { introChaptersRaw } from './introChapters'
+import { registerHsk1NodeRequires } from '../lib/hskNodeRequires'
 
 function orderChapter(ch: Chapter, orderMap: Record<string, string[]>): Chapter {
   const order = orderMap[ch.id]
@@ -22,10 +23,11 @@ export async function loadHsk1Curriculum(): Promise<{
   chapters: Chapter[]
   lessons: import('./lessons').ChapterLesson[]
 }> {
-  const { hsk1Chapters, hsk1NodeOrder, hsk1Lessons } = await import('./curriculum/generated/hsk1-bundle')
+  const bundle = await import('./curriculum/generated/hsk1-bundle')
+  registerHsk1NodeRequires(bundle.hsk1NodeRequires)
   return {
-    chapters: hsk1Chapters.map((ch) => orderChapter(ch, hsk1NodeOrder)),
-    lessons: hsk1Lessons,
+    chapters: bundle.hsk1Chapters.map((ch) => orderChapter(ch, bundle.hsk1NodeOrder)),
+    lessons: bundle.hsk1Lessons,
   }
 }
 

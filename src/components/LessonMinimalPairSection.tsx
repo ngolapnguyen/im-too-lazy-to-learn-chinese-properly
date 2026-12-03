@@ -73,7 +73,10 @@ export function LessonMinimalPairSection({ drills }: { drills: LessonMinimalPair
               {drill.feedbackVi ?? 'Đúng — nghe lại đáp án rồi vào ải tương tự.'}
             </p>
           ) : (
-            <p className="t-small faint">Chọn 1–4 để thử (không trừ HP). Đúng sẽ hiện gợi ý.</p>
+            <p className="t-small faint">
+              Chọn phím 1–4{keyStyle === 'hjkl' || keyStyle === 'both' ? ' (hoặc H/J/K/L nếu bật trong Cài đặt)' : ''}{' '}
+              — không trừ HP.
+            </p>
           )}
         </div>
       ))}

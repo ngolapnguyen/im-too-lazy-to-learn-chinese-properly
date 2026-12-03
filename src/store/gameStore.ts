@@ -168,7 +168,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     commitPlayerSave({ progress: snapshot, nodeAttempts: s.nodeAttempts })
   },
 
-  selectChapter: (id) => set({ selectedChapterId: id, menuIndex: 0 }),
+  selectChapter: (id) =>
+    set((s) => {
+      const idx = s.chapters.findIndex((c) => c.id === id)
+      return { selectedChapterId: id, menuIndex: idx >= 0 ? idx : 0 }
+    }),
   setScreen: (screen) =>
     set({
       screen,
@@ -184,7 +188,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     }),
 
   enterLesson: (chapterId) => {
-    set({ selectedChapterId: chapterId, screen: 'lesson', menuIndex: 0 })
+    set((s) => {
+      const idx = s.chapters.findIndex((c) => c.id === chapterId)
+      return { selectedChapterId: chapterId, screen: 'lesson', menuIndex: idx >= 0 ? idx : s.menuIndex }
+    })
   },
 
   finishLessonAndStart: () => {
@@ -636,7 +643,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     const cards = await dueWordReviews(20)
     const nodes = buildReviewNodeList(cards)
     if (!nodes.length) {
-      set({ lastMessage: 'Không có thẻ ôn hôm nay — chơi vài ải để bổ sung từ.', screen: 'menu' })
+      set({
+        lastMessage: 'Review hôm nay: chưa có thẻ đến hạn — chơi vài ải HSK để thêm từ.',
+        screen: 'menu',
+      })
       return
     }
     const chapter: Chapter = {

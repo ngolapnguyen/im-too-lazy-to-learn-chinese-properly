@@ -1,4 +1,76 @@
+import type { Page } from '@playwright/test'
 import type { NodeType } from '../src/types/game'
+
+export const PLAYER_SAVE_KEY = 'hvn-player-save-v3'
+export const SETTINGS_KEY = 'chinese-puzzle-settings-v2'
+
+export async function waitForGame(page: Page) {
+  await page.waitForFunction(() => typeof (window as unknown as { __game?: unknown }).__game !== 'undefined', null, {
+    timeout: 60_000,
+  })
+}
+
+export async function bootToMenu(
+  page: Page,
+  settings: Record<string, unknown> = { tutorialComplete: true, lessonsSeen: { 'ch1-zh-z-tones': true } },
+) {
+  await page.goto('/')
+  await page.evaluate(
+    ({ pk, sk, settings: st }) => {
+      localStorage.setItem(
+        pk,
+        JSON.stringify({
+          schemaVersion: 3,
+          settings: { tutorialComplete: true, ...st },
+          progress: {
+            chapterId: '',
+            nodeIndex: 0,
+            hp: 8,
+            combo: 0,
+            bossHp: 5,
+            bossRetries: 0,
+            reviewQueue: [],
+            completedChapters: [],
+            chapterStars: {},
+            lastPlayedAt: Date.now(),
+          },
+          savedAt: Date.now(),
+          nodeAttempts: {},
+        }),
+      )
+      localStorage.setItem(sk, JSON.stringify({ tutorialComplete: true, ...st }))
+    },
+    { pk: PLAYER_SAVE_KEY, sk: SETTINGS_KEY, settings },
+  )
+  await page.reload()
+  await waitForGame(page)
+  await page.evaluate(() => {
+    const g = (window as unknown as { __game: { getState: () => { setScreen: (s: string) => void } } }).__game
+    g.getState().setScreen('menu')
+  })
+  await page.getByRole('navigation', { name: 'Menu chính' }).waitFor({ timeout: 60_000 })
+}
+
+/** E2E-only: jump to intro lesson slide (VITE_E2E=1). */
+export async function e2eGoLesson(page: Page, chapterId: string, slideIndex = 0) {
+  await waitForGame(page)
+  await page.evaluate(
+    ({ chapterId, slideIndex }) => {
+      const settings = (window as unknown as { __settings: { getState: () => { markLessonSlideProgress: (a: string, b: number) => void } } })
+        .__settings
+      settings.getState().markLessonSlideProgress(chapterId, slideIndex)
+      ;(window as unknown as { __game: { getState: () => { enterLesson: (id: string) => void } } }).__game
+        .getState()
+        .enterLesson(chapterId)
+    },
+    { chapterId, slideIndex },
+  )
+  await page.getByText('Sư phụ Lý').waitFor({ timeout: 20_000 })
+}
+
+export async function openIntroLesson(page: Page, slideIndex = 0) {
+  await e2eGoLesson(page, 'ch1-zh-z-tones', slideIndex)
+}
 
 /** ch1-zh-z-tones node indices (must match CHAPTER_NODE_ORDER in src/data/nodeConcepts.ts) */
 export const CH1_NODE_INDEX: Record<string, number> = {

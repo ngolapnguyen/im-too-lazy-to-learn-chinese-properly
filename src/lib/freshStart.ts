@@ -1,5 +1,6 @@
 import type { ProgressSnapshot } from '../types/game'
 import type { GameSettings } from '../types/settings'
+import { getLesson } from '../data/lessons'
 import { loadProgress } from './storage'
 
 const DEFAULT_CHAPTER = 'ch1-zh-z-tones'
@@ -21,5 +22,9 @@ export function isFreshLearner(settings: GameSettings, progress?: ProgressSnapsh
 }
 
 export function chapterLessonComplete(settings: GameSettings, chapterId: string): boolean {
-  return !!settings.lessonsSeen[chapterId]
+  if (settings.lessonsSeen[chapterId]) return true
+  const lesson = getLesson(chapterId)
+  if (!lesson?.slides.length) return false
+  const slideIdx = settings.lessonSlideProgress[chapterId] ?? -1
+  return slideIdx >= lesson.slides.length - 1
 }

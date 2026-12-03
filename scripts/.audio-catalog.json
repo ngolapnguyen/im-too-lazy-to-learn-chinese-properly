@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T02:04:12.484Z",
+  "generatedAt": "2026-12-03T02:57:10.477Z",
   "voices": {
     "fallback": "zh-CN-XiaoxiaoNeural"
   },
-  "count": 1071,
+  "count": 1065,
   "entries": [
     {
       "id": "ài__爱__3d41953b",
@@ -1720,7 +1720,8 @@
       "hanzi": "东西",
       "pinyin": "dōngxi",
       "rate": "-10%",
-      "source": "lesson:ch2-s1"
+      "source": "node:ch2-n02:ex:东西",
+      "audioPrefer": "tatoeba"
     },
     {
       "id": "dòu__读__2ecc73f9",
@@ -2728,7 +2729,8 @@
       "hanzi": "好",
       "pinyin": "hǎo",
       "rate": "-10%",
-      "source": "lesson:ch2-s5"
+      "source": "node:ch1-n03:ex:好",
+      "audioPrefer": "tatoeba"
     },
     {
       "id": "hao2__háo__0e9bf8af",
@@ -4448,14 +4450,6 @@
       "audioPrefer": "tatoeba"
     },
     {
-      "id": "mǎ__马__cdf6448c",
-      "speakText": "马",
-      "hanzi": "马",
-      "pinyin": "mǎ",
-      "rate": "-10%",
-      "source": "lesson:ch1-s5"
-    },
-    {
       "id": "ma1__妈__896ece44",
       "speakText": "妈",
       "hanzi": "妈",
@@ -4925,14 +4919,6 @@
       "subdir": "hsk/l1"
     },
     {
-      "id": "míng__明__3270d2b4",
-      "speakText": "明",
-      "hanzi": "明",
-      "pinyin": "míng",
-      "rate": "-10%",
-      "source": "lesson:ch1-s-structure"
-    },
-    {
       "id": "ming2__明__9a55d926",
       "speakText": "明",
       "hanzi": "明",
@@ -4999,14 +4985,6 @@
       "rate": "-10%",
       "source": "node:ch1-n12:opt:3",
       "audioPrefer": "syllab"
-    },
-    {
-      "id": "mù__木__b6552b2b",
-      "speakText": "木",
-      "hanzi": "木",
-      "pinyin": "mù",
-      "rate": "-10%",
-      "source": "lesson:ch1-s-strokes"
     },
     {
       "id": "mu4__木__5d2db60d",
@@ -5677,14 +5655,6 @@
       "rate": "-10%",
       "source": "hsk:l1:word:女生",
       "subdir": "hsk/l1"
-    },
-    {
-      "id": "nǚér__女儿__da448bee",
-      "speakText": "女儿",
-      "hanzi": "女儿",
-      "pinyin": "nǚ'ér",
-      "rate": "-10%",
-      "source": "lesson:ch2-s3"
     },
     {
       "id": "nǚrén__女人__fdedb929",
@@ -7735,14 +7705,6 @@
       "audioPrefer": "tatoeba"
     },
     {
-      "id": "wǒ-hē-shuǐ__我喝水__bc96aea5",
-      "speakText": "我喝水",
-      "hanzi": "我喝水",
-      "pinyin": "wǒ hē shuǐ",
-      "rate": "-10%",
-      "source": "lesson:ch1-s8"
-    },
-    {
       "id": "wǒ-hěn-hǎo__我很好__dd180e3c",
       "speakText": "我很好",
       "hanzi": "我很好",
@@ -8582,14 +8544,6 @@
       "source": "node:hsk1-u24-numbers-n06:prompt",
       "subdir": "hsk/l1",
       "audioPrefer": "syllab"
-    },
-    {
-      "id": "xiū__休__f15cead0",
-      "speakText": "休",
-      "hanzi": "休",
-      "pinyin": "xiū",
-      "rate": "-10%",
-      "source": "lesson:ch1-s7"
     },
     {
       "id": "xiu1__休__b3091b61",

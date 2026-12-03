@@ -247,7 +247,8 @@ button,input{font:inherit;color:inherit}
 .fb.warn{background:var(--sel-bg);border-color:var(--gold)} .fb.warn .fb-ico{background:var(--gold)} .fb.warn .fb-t{color:var(--gold)}
 
 /* ---------- action footer ---------- */
-.dock{margin-top:auto;background:var(--bg-1);border-top:var(--bw) solid var(--line);position:sticky;bottom:0;z-index:4}
+.screen.is-fluid .lesson-main{padding-bottom:max(6.5rem, calc(env(safe-area-inset-bottom, 0px) + 5.5rem))}
+.dock{margin-top:auto;background:var(--bg-1);border-top:var(--bw) solid var(--line);position:sticky;bottom:0;z-index:4;padding-bottom:max(.65rem, env(safe-area-inset-bottom, 0px))}
 .dock-in{min-height:4.75rem;display:flex;align-items:center;gap:1rem;padding-top:.65rem;padding-bottom:.65rem}
 .hints{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.8125rem;color:var(--t-2);align-items:center}
 .hints span{display:inline-flex;gap:.4rem;align-items:center;white-space:nowrap}

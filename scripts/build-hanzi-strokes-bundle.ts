@@ -13,23 +13,40 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const cachePath = join(root, 'data/hanzi/cache/graphics.txt')
 const outPath = join(root, 'src/data/hanzi/strokes-bundle.json')
 
-const LESSON_CHARS = [
-  '一',
-  '丨',
-  '丿',
-  '丶',
-  '乛',
-  '木',
-  '十',
+const LESSON_CHARS = ['一', '丨', '丿', '丶', '乛', '木', '十', '人', '水', '永', '明', '休']
+
+/** Intro radical deck + common variants */
+const RADICAL_CHARS = [
   '人',
+  '木',
+  '日',
+  '月',
   '水',
-  '永',
-  '明',
-  '休',
+  '火',
+  '土',
+  '女',
+  '子',
+  '口',
+  '目',
+  '手',
+  '心',
+  '竹',
+  '糸',
+  '纟',
+  '言',
+  '讠',
+  '金',
+  '钅',
+  '足',
+  '⻊',
+  '马',
+  '馬',
+  '车',
+  '車',
 ]
 
 function wantedSet(): Set<string> {
-  const s = new Set(LESSON_CHARS)
+  const s = new Set([...LESSON_CHARS, ...RADICAL_CHARS])
   for (const w of (wordsDoc as { words: { hanzi: string }[] }).words) {
     if ([...w.hanzi].length === 1) s.add(w.hanzi)
   }

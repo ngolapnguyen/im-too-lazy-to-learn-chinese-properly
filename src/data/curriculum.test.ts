@@ -7,10 +7,12 @@ import {
   nodeRequiresConcepts,
 } from '../lib/curriculum'
 import { CHAPTER_NODE_ORDER } from './nodeConcepts'
-import { hsk1Chapters, hsk1Lessons, hsk1NodeOrder } from './curriculum/generated/hsk1-bundle'
+import { hsk1Chapters, hsk1Lessons, hsk1NodeOrder, hsk1NodeRequires } from './curriculum/generated/hsk1-bundle'
 import { registerHsk1Lessons } from './lessons'
+import { registerHsk1NodeRequires } from '../lib/hskNodeRequires'
 
 registerHsk1Lessons(hsk1Lessons)
+registerHsk1NodeRequires(hsk1NodeRequires)
 
 const playableChapters = chapters.filter((ch) => !ch.comingSoon && ch.nodes.length > 0)
 

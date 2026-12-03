@@ -56,7 +56,8 @@ describe('audio manifest quality', () => {
     const total = Object.values(m.stats).reduce((a, b) => a + b, 0)
     expect(total).toBeGreaterThanOrEqual(entries.filter((e) => !e.id.endsWith('__male')).length - 5)
     expect(m.stats['human-syllab'] ?? 0).toBeGreaterThan(50)
-    expect(m.stats['human-hsk'] ?? 0).toBeGreaterThan(0)
+    /** Regression guard: db38b18 misclassified HSK clips as syllab (~561). */
+    expect(m.stats['human-hsk'] ?? 0).toBeGreaterThanOrEqual(580)
   })
 
   it('minimal-pair catalog opts prefer human-syllab when rawPinyin set', () => {

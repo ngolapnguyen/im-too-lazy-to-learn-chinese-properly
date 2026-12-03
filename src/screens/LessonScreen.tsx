@@ -18,6 +18,8 @@ import { LessonMinimalPairSection } from '../components/LessonMinimalPairSection
 import { LessonRadicalDeck } from '../components/LessonRadicalDeck'
 import { LessonVocabDeck } from '../components/LessonVocabDeck'
 import { LessonGrammarCard } from '../components/LessonGrammarCard'
+import { LessonConceptDeck } from '../components/LessonConceptDeck'
+import { shouldShowLegacyVocabRow, shouldShowSlideLexiconPanel } from '../lib/lessonSlideLayout'
 import { hydrateLessonDrills } from '../lib/lessonDrills'
 import { LessonUnavailableFallback } from '../components/LessonUnavailableFallback'
 import { isDeferredHskChapterId } from '../lib/saveRepair'
@@ -37,6 +39,7 @@ export function LessonScreen() {
       : rawSaved
   const [idx, setIdx] = useState(resumeIdx)
   const [warmupDone, setWarmupDone] = useState<Record<string, boolean>>({})
+  const [conceptDeckDone, setConceptDeckDone] = useState<Record<string, boolean>>({})
   const [radicalDeckDone, setRadicalDeckDone] = useState<Record<string, boolean>>({})
   const finishLessonAndStart = useGameStore((s) => s.finishLessonAndStart)
   const setScreen = useGameStore((s) => s.setScreen)
@@ -56,6 +59,7 @@ export function LessonScreen() {
         : savedRaw
     setIdx(saved)
     setWarmupDone({})
+    setConceptDeckDone({})
     setRadicalDeckDone({})
   }, [chapterId, lessonSlideProgress, lesson])
 
@@ -83,9 +87,16 @@ export function LessonScreen() {
         }
         return
       }
+      const conceptOk = !slide.conceptDeck || !!conceptDeckDone[slide.id]
       const deckOk = !slide.radicalDeck || radicalDeckDone[slide.radicalDeck.id]
-      const canAdvance = (!slide.warmup || warmupDone[slide.warmup.id]) && deckOk
-      if (slide.radicalDeck && !deckOk) return
+      const canAdvance =
+        (!slide.warmup || warmupDone[slide.warmup.id]) && conceptOk && deckOk
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setScreen('chapter-select')
+        return
+      }
+      if (slide.radicalDeck && !deckOk && e.key !== 'Escape') return
       if (e.key === 'Enter' || e.key === 'ArrowRight') {
         e.preventDefault()
         if (!lesson || !canAdvance) return
@@ -101,11 +112,10 @@ export function LessonScreen() {
         sfxMenuMove()
         setIdx((i) => Math.max(0, i - 1))
       }
-      if (e.key === 'Escape') setScreen('chapter-select')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [slide, idx, lesson, finishLessonAndStart, setScreen, warmupDone])
+  }, [slide, idx, lesson, finishLessonAndStart, setScreen, warmupDone, radicalDeckDone, conceptDeckDone])
 
   if (!chapterId) {
     return <LessonUnavailableFallback chapterId={null} reason="missing-lesson" />
@@ -141,17 +151,30 @@ export function LessonScreen() {
         </div>
       </header>
 
-      <main className="wrap wide" style={{ paddingTop: '1.5rem', paddingBottom: '2rem', flex: 1 }}>
+      <main className="wrap wide lesson-main" style={{ paddingTop: '1.5rem', flex: 1 }}>
         <div className="two-col">
           <nav className="stepper" aria-label="Các bước bài học">
             {lesson.slides.map((s, i) => {
               const done = i < idx
               const cur = i === idx
               return (
-                <div key={s.id} className={`step ${done ? 'done' : ''} ${cur ? 'cur' : ''}`}>
+                <button
+                  key={s.id}
+                  type="button"
+                  className={`step ${done ? 'done' : ''} ${cur ? 'cur' : ''}`}
+                  style={{ width: '100%', textAlign: 'left', border: 'none', background: 'transparent', cursor: 'pointer', font: 'inherit', color: 'inherit' }}
+                  onClick={() => {
+                    const canLeaveRadical =
+                      !lesson.slides[idx]?.radicalDeck ||
+                      radicalDeckDone[lesson.slides[idx]!.radicalDeck!.id]
+                    if (lesson.slides[idx]?.radicalDeck && !canLeaveRadical && i > idx) return
+                    sfxMenuMove()
+                    setIdx(i)
+                  }}
+                >
                   <span className="n">{done ? <IconCheck /> : i + 1}</span>
                   {s.title}
-                </div>
+                </button>
               )
             })}
           </nav>
@@ -165,7 +188,7 @@ export function LessonScreen() {
                   <strong className="t-h3" style={{ display: 'block', marginBottom: '0.35rem' }}>
                     {slide.title}
                   </strong>
-                  {slide.vocabDeck || slide.grammarReveal ? (
+                  {slide.vocabDeck || slide.grammarReveal || slide.conceptDeck ? (
                     <p className="t-small faint" style={{ whiteSpace: 'pre-line' }}>
                       {slide.body}
                     </p>
@@ -182,7 +205,15 @@ export function LessonScreen() {
 
             {slide.grammarReveal ? <LessonGrammarCard grammar={slide.grammarReveal} /> : null}
 
-            {slide.hanzi && (slide.meaningVi || slide.hanViet) ? (
+            {slide.conceptDeck ? (
+              <LessonConceptDeck
+                cards={slide.conceptDeck.cards}
+                title={slide.title}
+                onDeckComplete={() => setConceptDeckDone((d) => ({ ...d, [slide.id]: true }))}
+              />
+            ) : null}
+
+            {shouldShowSlideLexiconPanel(slide) && slide.hanzi ? (
               <section className="panel" data-testid="hsk-lexicon-panel">
                 <HskLexiconRow
                   hanzi={slide.hanzi}
@@ -270,9 +301,14 @@ export function LessonScreen() {
               <section className="panel flat">
                 <LessonRadicalDeck
                   deck={slide.radicalDeck}
-                  onComplete={() =>
-                    setRadicalDeckDone((r) => ({ ...r, [slide.radicalDeck!.id]: true }))
-                  }
+                  onComplete={() => {
+                    const deckId = slide.radicalDeck!.id
+                    setRadicalDeckDone((r) => ({ ...r, [deckId]: true }))
+                    if (lesson && idx < lesson.slides.length - 1) {
+                      sfxMenuMove()
+                      setIdx((i) => i + 1)
+                    }
+                  }}
                 />
               </section>
             ) : null}
@@ -328,8 +364,8 @@ export function LessonScreen() {
               </section>
             ) : null}
 
-            {slide.hanzi && !slide.showToneChart ? (
-              <section className="panel inset vocab-stack">
+            {shouldShowLegacyVocabRow(slide) ? (
+              <section className="panel inset vocab-stack" data-testid="legacy-vocab-row">
                 {slide.strokeOrderHanzi && slide.strokeGallery ? (
                   <StrokeOrder
                     hanzi={slide.strokeOrderHanzi}
@@ -384,10 +420,12 @@ export function LessonScreen() {
             variant="primary"
             disabled={
               !!(slide.warmup && !warmupDone[slide.warmup.id]) ||
+              !!(slide.conceptDeck && !conceptDeckDone[slide.id]) ||
               !!(slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id])
             }
             onClick={() => {
               if (slide.warmup && !warmupDone[slide.warmup.id]) return
+              if (slide.conceptDeck && !conceptDeckDone[slide.id]) return
               if (slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id]) return
               if (idx < lesson.slides.length - 1) setIdx((i) => i + 1)
               else finishLessonAndStart()

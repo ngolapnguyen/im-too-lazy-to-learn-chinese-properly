@@ -35,18 +35,57 @@ function pickHumanKind(entry) {
   if (entry.audioPrefer === 'syllab') return 'syllab'
   if (entry.audioPrefer === 'hsk') return 'hsk'
   if (entry.audioPrefer === 'tatoeba' || entry.audioPrefer === 'sentence') return null
-  if (entry.source?.startsWith('tone:')) return 'syllab'
-  if (entry.source?.includes(':opt:') || entry.source?.includes(':prompt') && isSingleSyllableRaw(entry.rawPinyin)) {
-    return 'syllab'
-  }
   if (entry.source?.startsWith('hsk:l1:word:')) return 'hsk'
   if (entry.subdir === 'hsk/l1' && entry.hanzi) return 'hsk'
+  if (entry.source?.startsWith('lesson:') && entry.hanzi) return 'hsk'
+  if (entry.source?.startsWith('tone:')) return 'syllab'
+  if (entry.hanzi && /[\u4e00-\u9fff]/.test(entry.hanzi)) {
+    if (entry.source?.includes(':opt:') && !entry.hanzi && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
+    return 'hsk'
+  }
+  if (entry.source?.includes(':opt:') && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
+  if (entry.source?.includes(':prompt') && !entry.hanzi && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
   if (!entry.hanzi && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
-  if (entry.hanzi && [...entry.hanzi].length === 1 && isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
-  if (entry.hanzi && /[\u4e00-\u9fff]/.test(entry.hanzi)) return 'hsk'
   if (isSingleSyllableRaw(entry.rawPinyin)) return 'syllab'
-  if (entry.rawPinyin) return 'syllab'
   return null
+}
+
+function splitRawSyllables(raw) {
+  const n = normalizeRaw(raw)
+  if (!n) return []
+  if (n.includes(' ')) {
+    return n.split(/\s+/).filter((s) => /^[a-z]+[1-5]$/.test(s))
+  }
+  const parts = n.match(/[a-z]+[1-5]/g)
+  return parts ?? []
+}
+
+function concatSyllabMp3(jobById, rawParts) {
+  const paths = []
+  for (const raw of rawParts) {
+    const key = `cmn-${raw}.mp3`
+    const job = jobById.get(`syllab:${key}`)
+    if (!job || (job.status !== 'ok' && job.status !== 'cached') || !job.disk) return null
+    paths.push(job.disk)
+  }
+  return paths.length ? paths : null
+}
+
+function ffmpegConcat(paths, dest) {
+  const listPath = `${dest}.list.txt`
+  const list = paths.map((p) => `file '${p.replace(/'/g, "'\\''")}'`).join('\n')
+  writeFileSync(listPath, list, 'utf8')
+  const r = spawnSync(
+    'ffmpeg',
+    ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', dest],
+    { encoding: 'utf8' },
+  )
+  rmSync(listPath, { force: true })
+  if (r.status !== 0 || !existsSync(dest) || statSync(dest).size < MIN_BYTES) {
+    rmSync(dest, { force: true })
+    return false
+  }
+  return true
 }
 
 function wantsTatoeba(entry) {
@@ -116,7 +155,7 @@ function purgeLegacyAudio() {
       if (name.name.endsWith('.mp3')) rmSync(path.join(audioRoot, name.name), { force: true })
       continue
     }
-      if (name.name === 'human' || name.name === 'tts' || name.name === 'tatoeba') continue
+    if (name.name === 'human' || name.name === 'tts' || name.name === 'tatoeba') continue
     rmSync(path.join(audioRoot, name.name), { recursive: true, force: true })
   }
   rmSync(path.join(audioRoot, 'human'), { recursive: true, force: true })
@@ -210,8 +249,35 @@ async function main() {
     }
   }
 
+  mkdirSync(path.join(audioRoot, 'human/composite'), { recursive: true })
+
   for (const entry of entries) {
     if (idToClip.has(entry.id)) continue
+  const rawParts = splitRawSyllables(entry.rawPinyin)
+    if (rawParts.length >= 2) {
+      for (const raw of rawParts) {
+        const key = `cmn-${raw}.mp3`
+        if (!jobById.has(`syllab:${key}`)) {
+          const { disk, url } = localHumanPath('syllab', key)
+          const remote = cmnRemote('syllab', key)
+          const status = await fetchToFile(remote, disk)
+          jobById.set(`syllab:${key}`, { url, status, disk, durationSec: status === 'ok' || status === 'cached' ? ffprobeDurationSec(disk) : null })
+        }
+      }
+      const syllPaths = concatSyllabMp3(jobById, rawParts)
+      if (syllPaths?.length === rawParts.length) {
+        const dest = path.join(audioRoot, 'human/composite', `${entry.id}.mp3`)
+        const rel = `/audio/human/composite/${entry.id}.mp3`
+        if (!existsSync(dest) || statSync(dest).size < MIN_BYTES) {
+          ffmpegConcat(syllPaths, dest)
+        }
+        if (existsSync(dest) && statSync(dest).size >= MIN_BYTES) {
+          idToClip.set(entry.id, { url: rel, source: 'human-syllab' })
+          stats['human-syllab']++
+          continue
+        }
+      }
+    }
     if (!isSingleSyllableRaw(entry.rawPinyin)) continue
     const key = humanKey('syllab', entry)
     if (!key) continue
@@ -230,12 +296,28 @@ async function main() {
     }
   }
 
-  const tatoebaCandidates = entries.filter((e) => wantsTatoeba(e) && !idToClip.has(e.id))
+  let tatoebaCandidates = entries.filter((e) => wantsTatoeba(e) && !idToClip.has(e.id))
   console.log(`Tatoeba lookup for ${tatoebaCandidates.length} example sentences…`)
   for (const entry of tatoebaCandidates) {
     const text = entry.hanzi ?? entry.speakText
     if (!text) continue
     const hit = await findTatoebaSentenceAudio(text)
+    await sleep(120)
+    if (!hit) continue
+    const rel = `/audio/tatoeba/${entry.id}.mp3`
+    const dest = path.join(audioRoot, 'tatoeba', `${entry.id}.mp3`)
+    const status = await fetchToFile(hit.downloadUrl, dest)
+    if (status !== 'ok' && status !== 'cached') continue
+    idToClip.set(entry.id, { url: rel, source: 'tatoeba', license: hit.license, tatoebaId: hit.id })
+    stats.tatoeba++
+  }
+
+  tatoebaCandidates = entries.filter(
+    (e) => !idToClip.has(e.id) && e.hanzi && [...e.hanzi].length > 1 && e.source?.startsWith('hsk:l1:word:'),
+  )
+  console.log(`Tatoeba word fallback for ${tatoebaCandidates.length} HSK phrases…`)
+  for (const entry of tatoebaCandidates) {
+    const hit = await findTatoebaSentenceAudio(entry.hanzi)
     await sleep(120)
     if (!hit) continue
     const rel = `/audio/tatoeba/${entry.id}.mp3`

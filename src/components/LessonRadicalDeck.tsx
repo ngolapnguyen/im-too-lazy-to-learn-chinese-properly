@@ -43,6 +43,7 @@ export function LessonRadicalDeck({
   const [cardIdx, setCardIdx] = useState(0)
   const [quizIdx, setQuizIdx] = useState<number | null>(null)
   const [quizPassed, setQuizPassed] = useState(false)
+  const [quizWrong, setQuizWrong] = useState<string | null>(null)
   const [finished, setFinished] = useState(false)
 
   const card = deck.cards[cardIdx]
@@ -65,6 +66,7 @@ export function LessonRadicalDeck({
       }
       setQuizIdx(null)
       setQuizPassed(false)
+      setQuizWrong(null)
       setCardIdx(Math.min(nextCard, deck.cards.length - 1))
       sfxMenuMove()
       return
@@ -74,6 +76,7 @@ export function LessonRadicalDeck({
     if (atSetEnd && quizzes[setNum]) {
       setQuizIdx(setNum)
       setQuizPassed(false)
+      setQuizWrong(null)
       return
     }
     if (cardIdx >= deck.cards.length - 1) {
@@ -103,8 +106,10 @@ export function LessonRadicalDeck({
     if (opt.hanzi === quiz.correctHanzi) {
       sfxSuccess()
       setQuizPassed(true)
+      setQuizWrong(null)
     } else {
       sfxError()
+      setQuizWrong(binding)
     }
   }
 
@@ -129,6 +134,16 @@ export function LessonRadicalDeck({
     return () => window.removeEventListener('keydown', onKey)
   }, [finished, goNext, inQuiz, quizPassed, quiz])
 
+  if (finished) {
+    return (
+      <div className="panel stack" data-testid="radical-deck-complete" style={{ gap: '0.75rem' }}>
+        <p className="t-body" style={{ color: 'var(--jade)' }}>
+          Xong {deck.cards.length} bộ thủ · Enter hoặc nút Tiếp để sang phần kế.
+        </p>
+      </div>
+    )
+  }
+
   if (inQuiz && quiz) {
     return (
       <div className="panel stack" style={{ gap: '1rem' }} data-testid="radical-quiz">
@@ -142,13 +157,24 @@ export function LessonRadicalDeck({
               key={c.keyBinding}
               binding={c.keyBinding}
               keyStyle={keyStyle}
-              state={quizPassed && c.hanzi === quiz.correctHanzi ? 'correct' : 'default'}
+              state={
+                quizPassed && c.hanzi === quiz.correctHanzi
+                  ? 'correct'
+                  : quizWrong === c.keyBinding
+                    ? 'wrong'
+                    : 'default'
+              }
               mainText={c.hanzi}
               hanzi
               onSelect={() => pickQuiz(c.keyBinding)}
             />
           ))}
         </AnswerGrid>
+        {quizWrong ? (
+          <p className="t-small" style={{ color: 'var(--rose)' }} role="status">
+            Sai — thử lại (phím 1–4).
+          </p>
+        ) : null}
         {quizPassed ? (
           <p className="t-small" style={{ color: 'var(--jade)' }}>
             Đúng — Enter để tiếp tục.
