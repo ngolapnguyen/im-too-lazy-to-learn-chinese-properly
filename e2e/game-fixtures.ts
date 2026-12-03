@@ -85,14 +85,54 @@ async function quickCheckDone(page: Page) {
   return quick.evaluate((el) => el.classList.contains('ok')).catch(() => false)
 }
 
+async function conceptDeckReadyToLeave(page: Page): Promise<boolean> {
+  if (!(await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false))) return true
+  if (await page.locator('.concept-deck-collapsed').isVisible().catch(() => false)) return true
+  const counter = (await page.getByTestId('slide-deck-counter').textContent()) ?? ''
+  const m = counter.match(/(\d+)\/(\d+)/)
+  if (!m) return false
+  if (Number(m[1]) < Number(m[2])) return false
+  if (!(await quickCheckDone(page))) return false
+  return true
+}
+
+async function finishWarmupOnSlide(page: Page) {
+  const warmup = page.locator('[data-testid="lesson-warmup"]')
+  if (!(await warmup.isVisible().catch(() => false))) return
+  if (await warmup.getByText(/^✓/).isVisible().catch(() => false)) return
+  const text = await warmup.innerText().catch(() => '')
+  const keys = text.match(/\[([^\]]+)\]/)?.[1]?.split(/,\s*/) ?? []
+  for (const raw of keys) {
+    const key = raw.trim().replace(/^Space$/i, ' ')
+    await page.keyboard.press(key.length === 1 ? key : key)
+    await page.waitForTimeout(60)
+    if (await warmup.getByText(/^✓/).isVisible().catch(() => false)) return
+  }
+}
+
+async function lessonSlideReadyToLeave(page: Page): Promise<boolean> {
+  const dockNext = page.getByTestId('lesson-dock-next')
+  if (!(await dockNext.isEnabled().catch(() => false))) return false
+  if (!(await conceptDeckReadyToLeave(page))) return false
+  const warmup = page.locator('[data-testid="lesson-warmup"]')
+  if (await warmup.isVisible().catch(() => false)) {
+    if (!(await warmup.getByText(/^✓/).isVisible().catch(() => false))) return false
+  }
+  return true
+}
+
 /** Finish concept-deck / quick-check on the current lesson slide (keyboard only). */
 export async function finishConceptDeckOnSlide(page: Page) {
   const dockNext = page.getByTestId('lesson-dock-next')
   const deckNext = page.getByTestId('concept-deck-next')
-  const deadline = Date.now() + 45_000
+  const deadline = Date.now() + 90_000
   while (Date.now() < deadline) {
-    if (await dockNext.isEnabled().catch(() => false)) return
-    if (!(await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false))) return
+    await finishWarmupOnSlide(page)
+    if (await lessonSlideReadyToLeave(page)) return
+    if (!(await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false))) {
+      await finishWarmupOnSlide(page)
+      return
+    }
 
     if (!(await quickCheckDone(page))) {
       const hint =
@@ -105,7 +145,8 @@ export async function finishConceptDeckOnSlide(page: Page) {
         await page.waitForTimeout(60)
         if (await quickCheckDone(page)) break
       }
-      if (await dockNext.isEnabled().catch(() => false)) return
+      await finishWarmupOnSlide(page)
+      if (await lessonSlideReadyToLeave(page)) return
       continue
     }
 
@@ -118,11 +159,13 @@ export async function finishConceptDeckOnSlide(page: Page) {
     }
     await page.keyboard.press('Enter')
     await page.waitForTimeout(50)
-    if (await dockNext.isEnabled().catch(() => false)) return
+    await finishWarmupOnSlide(page)
+    if (await lessonSlideReadyToLeave(page)) return
     if (await deckNext.isEnabled().catch(() => false)) {
       await deckNext.click({ timeout: 2000 }).catch(() => {})
       await page.waitForTimeout(80)
-      if (await dockNext.isEnabled().catch(() => false)) return
+      await finishWarmupOnSlide(page)
+      if (await lessonSlideReadyToLeave(page)) return
     }
   }
 }

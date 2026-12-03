@@ -21,7 +21,7 @@ export function HskLexiconRow({
     <div className="stack" style={{ gap: '0.65rem' }}>
       <VocabRow hanzi={hanzi} pinyin={pinyin ?? ''} rawPinyin={pinyin} meaningVi={meaningVi ?? ''} />
       {[...hanzi].length === 1 && hasHanziStrokes(hanzi) ? (
-        <StrokeOrder hanzi={hanzi} compact className="stroke-order--lexicon" />
+        <StrokeOrder hanzi={hanzi} compact fitLesson className="stroke-order--radical-inline" />
       ) : null}
       {hanViet ? (
         <p className="t-small">

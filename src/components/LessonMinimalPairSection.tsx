@@ -26,13 +26,13 @@ export function LessonMinimalPairSection({ drills }: { drills: LessonMinimalPair
   }
 
   return (
-    <div className="stack" style={{ gap: '1.25rem' }} data-testid="lesson-minimal-pairs">
+    <div className="stack lesson-minimal-pairs-compact" style={{ gap: '0.5rem' }} data-testid="lesson-minimal-pairs">
       {drills.map((drill) => (
-        <div key={drill.id} className="panel inset stack" style={{ gap: '0.75rem' }}>
-          {drill.title ? <h4 className="t-h3">{drill.title}</h4> : null}
-          <div className="row" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div key={drill.id} className="panel inset stack" style={{ gap: '0.35rem' }}>
+          {drill.title ? <h4 className="t-h3 lesson-minimal-pairs-compact__title">{drill.title}</h4> : null}
+          <div className="row lesson-minimal-pairs-compact__prompt" style={{ flexWrap: 'wrap', gap: '0.35rem' }}>
             <SpeakerButton
-              size="lg"
+              size="sm"
               hanzi={drill.prompt.hanzi}
               pinyin={drill.prompt.pinyin}
               rawPinyin={drill.prompt.rawPinyin}
@@ -43,7 +43,7 @@ export function LessonMinimalPairSection({ drills }: { drills: LessonMinimalPair
               {drill.prompt.hanzi} · {drill.prompt.meaningVi ?? ''}
             </span>
           </div>
-          <AnswerGrid variant="grid">
+          <AnswerGrid variant="grid2">
             {drill.options.map((o) => {
               const tone = toneFromPinyin(o.label)
               const showHint = revealed[drill.id]

@@ -17,7 +17,7 @@ export function IconSpeakerOff() {
 
 export function IconCheck() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
       <path d="M5 13l4 4L19 7" />
     </svg>
   )
@@ -25,7 +25,7 @@ export function IconCheck() {
 
 export function IconX() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   )
@@ -33,7 +33,7 @@ export function IconX() {
 
 export function IconArrow() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   )

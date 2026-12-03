@@ -98,6 +98,19 @@ export function LessonConceptDeck({
 
   if (!card) return null
 
+  if (deckFinished) {
+    return (
+      <div
+        className="panel lesson-deck-panel concept-deck-compact concept-deck-collapsed"
+        data-testid="lesson-concept-deck"
+      >
+        <p className="t-small muted" style={{ margin: 0, display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+          <IconCheck /> Đã xem xong ý chính ({cards.length} thẻ) · Tiếp / Enter ở dock.
+        </p>
+      </div>
+    )
+  }
+
   const quizOk = !card.quickCheck || checkDone[card.id]
   const onLastCard = idx >= cards.length - 1
   const navHint =

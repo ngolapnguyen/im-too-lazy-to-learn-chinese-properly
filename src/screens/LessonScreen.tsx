@@ -62,14 +62,14 @@ export function LessonScreen() {
         ? Math.max(0, Math.min(savedRaw, lesson.slides.length - 1))
         : savedRaw
     setIdx(saved)
-    setWarmupDone({})
-    setConceptDeckDone({})
-    setRadicalDeckDone({})
   }, [chapterId, lessonSlideProgress, lesson])
 
   useEffect(() => {
+    setWarmupDone({})
+    setConceptDeckDone({})
+    setRadicalDeckDone({})
     setStrokeGalleryTab('practice')
-  }, [idx])
+  }, [chapterId, idx])
 
   useEffect(() => {
     if (!lesson?.slides.length) return
@@ -86,6 +86,12 @@ export function LessonScreen() {
   const deckOk = !slide?.radicalDeck || !slide || radicalDeckDone[slide.radicalDeck.id]
   const showPostConceptPanels =
     !slide?.conceptDeck || slide.radicalDeck || (slide && !!conceptDeckDone[slide.id])
+  const hideFinishedConceptDeck = Boolean(
+    slide?.conceptDeck &&
+      slide &&
+      !!conceptDeckDone[slide.id] &&
+      (slide.showToneChart || slide.radicalCompose || slide.strokeOrderHanzi || slide.strokeGallery),
+  )
   const canAdvanceSlide =
     slide &&
     lesson &&
@@ -216,7 +222,7 @@ export function LessonScreen() {
             })}
           </nav>
 
-          <div className="lesson-stage">
+          <div className="lesson-stage" data-testid="lesson-stage">
             <div className={`npc ${compactMentor ? 'npc--lesson-compact' : ''}`}>
               <PixelArt name="master" className="sprite" />
               <div className="bubble">
@@ -248,7 +254,7 @@ export function LessonScreen() {
 
             {slide.grammarReveal ? <LessonGrammarCard grammar={slide.grammarReveal} /> : null}
 
-            {slide.conceptDeck && !slide.radicalDeck ? (
+            {slide.conceptDeck && !slide.radicalDeck && !hideFinishedConceptDeck ? (
               <LessonConceptDeck
                 cards={slide.conceptDeck.cards}
                 title={slide.title}
@@ -271,7 +277,7 @@ export function LessonScreen() {
               </section>
             ) : null}
 
-            {slide.showToneChart ? (
+            {slide.showToneChart && showPostConceptPanels ? (
               <div className="stack lesson-stack-compact tone-lesson-compact">
                 <section className="panel" style={{ flex: '0 0 auto' }}>
                   <ToneChart
@@ -398,6 +404,7 @@ export function LessonScreen() {
                       labelVi="Luyện nét — , ."
                       keyboardEnabled
                       fitLesson
+                      className="stroke-order--radical-inline"
                     />
                     <p className="t-small faint" style={{ margin: 0 }}>
                       <kbd className="key inline">R</kbd> phát lại · <kbd className="key inline">Space</kbd> ·{' '}
@@ -424,7 +431,12 @@ export function LessonScreen() {
 
             {slide.strokeOrderHanzi && !slide.strokeGallery && showPostConceptPanels ? (
               <section className="panel" data-testid="stroke-order-panel">
-                <StrokeOrder hanzi={slide.strokeOrderHanzi} fitLesson />
+                <StrokeOrder
+                  hanzi={slide.strokeOrderHanzi}
+                  fitLesson
+                  keyboardEnabled
+                  className="stroke-order--radical-inline"
+                />
               </section>
             ) : null}
 
@@ -487,11 +499,7 @@ export function LessonScreen() {
                     ? `Khởi động: gõ ${slide.warmup.acceptKeys.join(', ')}`
                     : undefined
             }
-            disabled={
-              !!(slide.warmup && !warmupDone[slide.warmup.id]) ||
-              !!(slide.conceptDeck && !slide.radicalDeck && !conceptDeckDone[slide.id]) ||
-              !!(slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id])
-            }
+            disabled={!canAdvanceSlide}
             onClick={() => {
               if (slide.warmup && !warmupDone[slide.warmup.id]) return
               if (slide.conceptDeck && !slide.radicalDeck && !conceptDeckDone[slide.id]) return
@@ -511,7 +519,7 @@ export function LessonScreen() {
 
 function WarmupBlock({ warmup, done }: { warmup: LessonWarmup; done: boolean }) {
   return (
-    <div className="callout jade t-body" role="status" aria-live="polite">
+    <div className="callout jade t-body" role="status" aria-live="polite" data-testid="lesson-warmup">
       <p className="t-cap" style={{ color: 'var(--jade)', marginBottom: '0.35rem' }}>
         Khởi động — không HP
       </p>

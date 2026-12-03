@@ -211,11 +211,17 @@ export function LessonRadicalDeck({
 
   return deckShell(
     <div className="radical-card-layout" data-testid="radical-card">
-      <div className="radical-card-layout__primary">
+      <div className="radical-card-layout__hero">
         <div className="radical-card-hanzi hanzi t-hanzi-xl" lang="zh-Hans">
           {card.hanzi}
         </div>
-        <StrokeOrder hanzi={card.hanzi} labelVi="Thứ tự nét" keyboardEnabled fitLesson />
+        <StrokeOrder
+          hanzi={card.hanzi}
+          labelVi="Thứ tự nét"
+          keyboardEnabled
+          fitLesson
+          className="stroke-order--radical-inline"
+        />
       </div>
       <div className="radical-card-layout__meta">
         <div className="row" style={{ gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>

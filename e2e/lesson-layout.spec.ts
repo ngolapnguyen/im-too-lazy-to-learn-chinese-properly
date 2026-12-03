@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { bootToMenu, e2eGoLesson, finishConceptDeckOnSlide } from './game-fixtures'
+import { assertLessonPanelsNotClipping, assertLessonStageInteractives } from './lesson-stage-layout-assertions'
 
 test.describe('lesson layout regression', () => {
   test('tone lesson chart + table spacing @1280', async ({ page }) => {
@@ -21,26 +22,10 @@ test.describe('lesson layout regression', () => {
     })
     expect(axis.lum).toBeGreaterThan(0.35)
 
-    const rows = page.locator('[data-testid="tone-vocab-table"] tbody tr')
-    const count = await rows.count()
-    expect(count).toBeGreaterThanOrEqual(4)
-    const boxes: { top: number; bottom: number }[] = []
-    for (let i = 0; i < count; i++) {
-      const box = await rows.nth(i).boundingBox()
-      if (box) boxes.push({ top: box.y, bottom: box.y + box.height })
-    }
-    for (let i = 1; i < boxes.length; i++) {
-      expect(boxes[i]!.top - boxes[i - 1]!.bottom).toBeGreaterThanOrEqual(2)
-    }
-
-    const spk = page.locator('[data-testid="tone-vocab-table"] .spk').first()
-    const hanzi = page.locator('[data-testid="tone-vocab-table"] .hanzi').first()
-    const hb = await hanzi.boundingBox()
-    const sb = await spk.boundingBox()
-    expect(hb && sb).toBeTruthy()
-    if (hb && sb) {
-      expect(sb.x - (hb.x + hb.width)).toBeGreaterThan(8)
-    }
+    await assertLessonPanelsNotClipping(page)
+    await assertLessonStageInteractives(page)
+    await expect(page.locator('[data-testid="tone-vocab-table"] .spk')).toHaveCount(5)
+    await expect(page.locator('[data-testid="tone-vocab-table"] tbody tr')).toHaveCount(5)
 
     await page.screenshot({
       path: '/opt/cursor/artifacts/hvq-screens/lesson-tone-1280x800.png',

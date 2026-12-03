@@ -1,7 +1,14 @@
 import './hsk-lessons-setup'
 import { test, expect, type Page } from '@playwright/test'
 import { getLesson } from '../src/data/lessons'
-import { bootToMenu, e2eGoLesson, bootPlayingNode, CH1_LAYOUT_NODES } from './game-fixtures'
+import {
+  bootToMenu,
+  e2eGoLesson,
+  bootPlayingNode,
+  CH1_LAYOUT_NODES,
+  finishConceptDeckOnSlide,
+} from './game-fixtures'
+import { assertLessonPanelsNotClipping, assertLessonStageInteractives } from './lesson-stage-layout-assertions'
 
 const VIEWPORTS = [
   { width: 1024, height: 594 },
@@ -38,10 +45,18 @@ async function visitLessonSlides(page: Page, chapterId: string) {
     throw new Error(`visitLessonSlides: no lesson data for ${chapterId} (register HSK lessons in e2e setup)`)
   }
   for (let i = 0; i < lesson.slides.length; i++) {
-    await e2eGoLesson(page, chapterId, i)
-    await page.waitForSelector('.lesson-shell', { timeout: 20_000 })
-    await assertNoPageScroll(page)
-    await assertLessonActionsVisible(page)
+    const slideTitle = lesson.slides[i]?.title ?? `index ${i}`
+    try {
+      await e2eGoLesson(page, chapterId, i)
+      await page.waitForSelector('.lesson-shell', { timeout: 20_000 })
+      await finishConceptDeckOnSlide(page)
+      await assertNoPageScroll(page)
+      await assertLessonActionsVisible(page)
+      await assertLessonPanelsNotClipping(page)
+      await assertLessonStageInteractives(page)
+    } catch (err) {
+      throw new Error(`${chapterId} slide ${i} (${slideTitle}): ${err instanceof Error ? err.message : err}`)
+    }
   }
 }
 
@@ -123,8 +138,11 @@ async function captureSlideScreenshots(
   await bootToMenu(page)
   for (const [idx, tag] of slides) {
     await e2eGoLesson(page, chapterId, idx)
+    await finishConceptDeckOnSlide(page)
     await assertNoPageScroll(page)
     await assertLessonActionsVisible(page)
+    await assertLessonPanelsNotClipping(page)
+    await assertLessonStageInteractives(page)
     await page.screenshot({
       path: `/opt/cursor/artifacts/hvq-screens/viewport-${chapterId}-${tag}-${viewportTag}.png`,
       fullPage: false,
