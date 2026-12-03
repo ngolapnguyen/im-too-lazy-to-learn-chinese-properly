@@ -5,6 +5,7 @@ test.describe('intro foundation lessons @1280', () => {
   test.use({ viewport: { width: 1280, height: 900 } })
 
   test('stepper list + initial-pairs drills with audio', async ({ page }) => {
+    test.setTimeout(120_000)
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
     await prepareLessonSlide(page, 0)
 

@@ -65,6 +65,11 @@ button,input{font:inherit;color:inherit}
 
 /* ---------- layout ---------- */
 .screen{min-height:100vh;display:flex;flex-direction:column}
+.learning-shell{height:100dvh;max-height:100dvh;min-height:0;overflow:hidden}
+.learning-shell>.hud{flex:none}
+.learning-shell>.dock{flex:none;margin-top:0;position:relative}
+.learning-shell .hud--tight .hud-in{height:3.1rem;gap:.75rem;padding:0}
+.learning-shell .dock--tight .dock-in{min-height:3.35rem;padding-top:.45rem;padding-bottom:.45rem}
 .wrap{width:100%;max-width:var(--w-content);margin:0 auto;padding:0 1.5rem}
 .wrap.wide{max-width:var(--w-wide)}
 .screen.is-fluid .wrap,.screen.is-fluid .wrap.wide{max-width:none;width:100%}
@@ -247,7 +252,63 @@ button,input{font:inherit;color:inherit}
 .fb.warn{background:var(--sel-bg);border-color:var(--gold)} .fb.warn .fb-ico{background:var(--gold)} .fb.warn .fb-t{color:var(--gold)}
 
 /* ---------- action footer ---------- */
-.screen.is-fluid .lesson-main{padding-bottom:max(6.5rem, calc(env(safe-area-inset-bottom, 0px) + 5.5rem))}
+.learning-shell.lesson-shell .lesson-main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:0.35rem 0 0;margin:0}
+.learning-shell.lesson-shell .lesson-layout{flex:1;min-height:0;overflow:hidden;gap:0.75rem 1rem;align-items:stretch}
+.learning-shell.lesson-shell .stepper{overflow-y:auto;overflow-x:hidden;max-height:100%;padding-right:0.25rem;min-height:0}
+.learning-shell.lesson-shell .lesson-stage{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;overflow:hidden;gap:0.35rem}
+.learning-shell.lesson-shell .lesson-stage__body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.learning-shell.lesson-shell .lesson-stage__body>.panel,.learning-shell.lesson-shell .lesson-stage__body>.stack{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.learning-shell.lesson-shell .lesson-deck-panel{gap:0.5rem;padding:0.65rem 0.85rem;flex:1;min-height:0;overflow:hidden}
+.learning-shell.lesson-shell .stack.lesson-stack-compact{gap:0.5rem;flex:1;min-height:0;overflow:hidden}
+.npc--lesson-compact{align-items:center;gap:0.55rem}
+.npc--lesson-compact svg.sprite{width:2.75rem}
+.npc--lesson-compact .bubble{padding:0.45rem 0.75rem}
+.npc--lesson-compact .bubble::before,.npc--lesson-compact .bubble::after{display:none}
+.npc--lesson-compact .bubble .who{display:inline;margin-right:0.35rem;margin-bottom:0}
+.npc--lesson-compact .bubble .lesson-mentor-title{display:inline;font-size:0.9375rem;font-weight:700}
+.npc--lesson-compact .bubble .lesson-mentor-body{display:none}
+.radical-card-layout{display:grid;grid-template-columns:minmax(7.5rem,clamp(8rem,26vw,11rem)) minmax(0,1fr);gap:0.5rem 0.85rem;align-items:start;min-height:0;flex:1;overflow:hidden}
+.radical-card-layout__primary{display:flex;flex-direction:column;align-items:center;gap:0.35rem;min-width:0}
+.radical-card-layout__meta{display:flex;flex-direction:column;gap:0.25rem;min-width:0;min-height:0;overflow:hidden}
+.radical-card-hanzi{font-size:clamp(2.75rem,8vh,4.25rem);line-height:1;color:var(--gold);text-align:center}
+.radical-card-layout .stroke-order--fit-lesson{width:100%;gap:0.35rem}
+.radical-card-layout .stroke-order--fit-lesson .stroke-order__tile{width:min(100%,clamp(5.25rem,19dvh,9rem))}
+.radical-card-layout .stroke-order--fit-lesson .stroke-order__hanzi{font-size:1.35rem}
+.radical-card-layout .stroke-order--fit-lesson .stroke-order__controls{gap:0.25rem}
+.radical-card-layout .stroke-order--fit-lesson .stroke-order__controls .btn{font-size:0.75rem;padding:0.2rem 0.45rem}
+.radical-card-layout .stroke-order--fit-lesson .stroke-order__speed{display:none}
+.radical-card-examples{margin-top:0.25rem;min-height:0;flex-shrink:0}
+.radical-card-examples .row{gap:0.45rem;flex-wrap:nowrap;overflow:hidden}
+.radical-card-examples .panel.inset{padding:0.35rem 0.55rem;min-width:5.5rem;flex:1 1 0}
+.radical-card-examples .hanzi{font-size:1.35rem!important}
+.lesson-inline-tabs{display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.35rem}
+.lesson-inline-tabs .seg-row{padding:0.25rem 0.55rem;font-size:0.8125rem}
+.game-shell .game-stage{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:0.5rem;padding-top:0.35rem;padding-bottom:0}
+.game-shell .game-stage__play{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.game-shell .game-stage__play [data-testid="quiz-body"]{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.tone-lesson-compact .tbl.lesson{font-size:0.8125rem}
+.tone-lesson-compact .tbl.lesson td,.tone-lesson-compact .tbl.lesson th{padding:0.25rem 0.35rem}
+.tone-lesson-compact .tbl.lesson .hanzi{font-size:1.25rem!important}
+.vocab-deck-layout{display:grid;grid-template-columns:minmax(5rem,auto) minmax(0,1fr);gap:0.65rem 1rem;align-items:start}
+.vocab-deck-layout .vocab-deck-hanzi{font-size:clamp(2.5rem,7vh,3.75rem);line-height:1}
+.concept-deck-compact{gap:0.5rem!important}
+.concept-deck-compact .t-body{font-size:0.9375rem;line-height:1.35;max-height:6.5rem;overflow:hidden}
+.learning-shell .concept-deck-compact [data-testid="concept-deck-keyboard-hints"]{display:none}
+.learning-shell .lesson-vocab-nav{display:none}
+@media (max-height:700px){
+  .learning-shell.lesson-shell .hud--tight .hud-in{height:2.75rem}
+  .learning-shell.lesson-shell .dock--tight .dock-in{min-height:3rem}
+  .radical-card-layout{grid-template-columns:minmax(6.5rem,9rem) minmax(0,1fr)}
+  .radical-card-examples .panel.inset:nth-child(n+3){display:none}
+  .tone-lesson-compact .tone-col-note{display:none}
+  .concept-deck-compact .t-body{max-height:4.5rem}
+}
+.learning-shell>main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+@media (max-width:820px){
+  .radical-card-layout{grid-template-columns:1fr}
+  .radical-card-layout__primary{flex-direction:row;justify-content:flex-start;align-items:flex-start}
+  .radical-card-layout .stroke-order--fit-lesson{align-items:flex-start}
+}
 .dock{margin-top:auto;background:var(--bg-1);border-top:var(--bw) solid var(--line);position:sticky;bottom:0;z-index:4;padding-bottom:max(.65rem, env(safe-area-inset-bottom, 0px))}
 .dock-in{min-height:4.75rem;display:flex;align-items:center;gap:1rem;padding-top:.65rem;padding-bottom:.65rem}
 .hints{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.8125rem;color:var(--t-2);align-items:center}
@@ -298,6 +359,8 @@ table.tbl.lesson{border-collapse:separate;border-spacing:0 .35rem}
 
 /* ---------- stroke order (makemeahanzi) ---------- */
 .stroke-order{display:flex;flex-direction:column;align-items:center;gap:.65rem;width:100%}
+.stroke-order--fit-lesson{align-items:stretch}
+.stroke-order--fit-lesson .stroke-order__tile{width:min(100%,clamp(5.5rem,22dvh,10rem))}
 .stroke-order__tile{position:relative;width:min(100%,14rem);aspect-ratio:1;background:var(--bg-2);border:var(--bw) solid var(--edge);box-shadow:var(--sh-1),var(--sh-in);padding:.35rem}
 .stroke-order--compact .stroke-order__tile{width:5.5rem}
 .stroke-order__svg{width:100%;height:100%;display:block}

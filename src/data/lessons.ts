@@ -324,7 +324,8 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch1-s7',
         title: 'Ghép bộ thủ',
         teachesConcepts: ['radical-craft'],
-        body: 'Luyện ghép trong ải RADICAL_CRAFT.',
+        body:
+          'Ghép bộ thủ: ghép các bộ nhỏ thành chữ hoàn chỉnh (ví dụ 亻 + 木 = 休). Bạn sẽ học cách đọc ghép và luyện ghép trong ải.',
         conceptDeck: {
           cards: [
             {
@@ -338,8 +339,9 @@ export const introLessons: ChapterLesson[] = [
             },
             {
               id: 'ch1-s7-c2',
-              titleVi: 'Trong ải',
-              bodyVi: 'Gõ phím bộ theo thứ tự trái → phải / trên → dưới.',
+              titleVi: 'Trong ải ghép bộ',
+              bodyVi:
+                'Ải «Ghép bộ thủ»: bạn chọn từng bộ theo thứ tự trái → phải (hoặc trên → dưới), giống đọc chữ thật. Học: nhận vị trí bộ trước khi đoán nghĩa.',
             },
           ],
         },
@@ -355,13 +357,15 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch1-s8',
         title: 'Ngữ pháp & dạng ải',
         teachesConcepts: ['grammar-svo', 'cloze-typing', 'token-reorder', 'syntax-hunt', 'tone-speaking', 'visual-glyphs', 'pinyin-typing', 'tone-audio'],
-        body: 'SVO · cloze · sắp xếp · săn cú pháp.',
+        body:
+          'Ngữ pháp cơ bản: sắp xếp từ thành câu đúng, điền từ còn thiếu, sửa chỗ sai. Bạn sẽ biết các dạng thử trong bản đồ ải.',
         conceptDeck: {
           cards: [
             {
               id: 'ch1-s8-c1',
-              titleVi: 'SVO',
-              bodyVi: 'Chủ ngữ – Động từ – Tân ngữ, giống tiếng Việt.',
+              titleVi: 'Thứ tự câu (chủ–động–tân)',
+              bodyVi:
+                'Câu Hán thường theo chủ ngữ → động từ → tân ngữ (gọi tắt là SVO), gần giống tiếng Việt. Học: nhận ai làm gì với cái gì.',
               hanzi: '我喝水',
               pinyin: 'wǒ hē shuǐ',
               rawPinyin: 'wo3 he1 shui3',
@@ -369,8 +373,9 @@ export const introLessons: ChapterLesson[] = [
             },
             {
               id: 'ch1-s8-c2',
-              titleVi: 'Các dạng ải',
-              bodyVi: 'Cloze gõ từ · sắp thứ tự token · săn mẫu câu · luyện nói thanh.',
+              titleVi: 'Các dạng ải sắp tới',
+              bodyVi:
+                'Trong ải bạn sẽ: điền từ còn thiếu trong câu, sắp lại thứ tự từ, tìm chỗ sai ngữ pháp, nghe–nói thanh, nhận mặt chữ. Không cần thuật ngữ — chỉ làm theo hướng dẫn từng ải.',
               quickCheck: {
                 promptVi: 'Bấm [Enter] — sẵn sàng vào bản đồ?',
                 acceptKeys: ['Enter'],
@@ -424,7 +429,7 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch2-s2',
         title: 'd / t',
         teachesConcepts: ['d-t'],
-        body: 'Aspiration giống b/p.',
+        body: 'Âm d và t: giống b/p — một cái có «hơi», một cái không. Nghe và so sánh hai ví dụ.',
         conceptDeck: {
           cards: [
             {
@@ -484,8 +489,8 @@ export const introLessons: ChapterLesson[] = [
             },
             {
               id: 'ch2-s-structure-c2',
-              titleVi: 'Trước ải RADICAL_CRAFT',
-              bodyVi: 'Xác định bộ ở đâu: trái? trên? bọc?',
+              titleVi: 'Trước ải ghép bộ',
+              bodyVi: 'Trong ải ghép bộ: xác định bộ nằm trái, trên hay bọc ngoài — rồi chọn đúng thứ tự.',
               quickCheck: {
                 promptVi: 'Bấm [1] — bộ thường ở bên trái?',
                 acceptKeys: ['1'],
@@ -499,7 +504,7 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch2-s-tone',
         title: 'Nói thanh 3',
         teachesConcepts: ['tone-speaking', 'tones-chart'],
-        body: 'Space + đường cong.',
+        body: 'Luyện nói thanh: giữ phím Space và đọc theo đường cong cao–thấp của thanh.',
         conceptDeck: {
           cards: [
             {
@@ -565,7 +570,7 @@ export const introLessons: ChapterLesson[] = [
         id: 'ch2-s5',
         title: 'Ghép chữ',
         teachesConcepts: ['radical-craft', 'token-reorder', 'grammar-svo'],
-        body: 'Ghép bộ — ví dụ 好.',
+        body: 'Ghép bộ thủ thành chữ mới — ví dụ 女 + 子 = 好 (tốt). Xem sơ đồ rồi vào ải luyện tay.',
         conceptDeck: {
           cards: [
             {

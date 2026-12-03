@@ -44,18 +44,18 @@ export function LessonVocabDeck({ words, title }: { words: LessonVocabWord[]; ti
   const singleChar = [...word.hanzi].length === 1
 
   return (
-    <div className="panel stack" data-testid="lesson-vocab-deck" style={{ gap: '1rem' }}>
+    <div className="panel stack lesson-deck-panel" data-testid="lesson-vocab-deck">
       <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <span className="chip sky">{title ?? 'Từ mới'}</span>
         <span className="t-small muted">
           {idx + 1}/{words.length} · ← →
         </span>
       </div>
-      <div className="row" style={{ gap: '1.25rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-        <span className="hanzi t-hanzi-xl" lang="zh-Hans" style={{ fontSize: 'clamp(3rem, 10vw, 5rem)' }}>
+      <div className="vocab-deck-layout">
+        <span className="hanzi vocab-deck-hanzi t-hanzi-xl" lang="zh-Hans">
           {word.hanzi}
         </span>
-        <div className="stack grow" style={{ gap: '0.35rem', minWidth: '12rem' }}>
+        <div className="stack grow" style={{ gap: '0.25rem', minWidth: 0 }}>
           <div className="row" style={{ gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <span className="t-pinyin t-h3">{word.pinyin}</span>
             <SpeakerButton hanzi={word.hanzi} rawPinyin={word.rawPinyin} pinyin={word.pinyin} size="lg" />
@@ -69,8 +69,10 @@ export function LessonVocabDeck({ words, title }: { words: LessonVocabWord[]; ti
           {word.mnemonic ? <p className="t-small faint">💡 {word.mnemonic}</p> : null}
         </div>
       </div>
-      {singleChar ? <StrokeOrder hanzi={word.hanzi} labelVi="Thứ tự nét" compact keyboardEnabled={false} /> : null}
-      <div className="row" style={{ gap: '0.5rem' }}>
+      {singleChar ? (
+        <StrokeOrder hanzi={word.hanzi} labelVi="Thứ tự nét" compact keyboardEnabled={false} fitLesson />
+      ) : null}
+      <div className="row lesson-vocab-nav" style={{ gap: '0.5rem' }}>
         <button type="button" className="seg-row" disabled={idx <= 0} onClick={() => setIdx((i) => Math.max(0, i - 1))}>
           Trước
         </button>

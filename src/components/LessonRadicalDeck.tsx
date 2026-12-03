@@ -35,10 +35,12 @@ function buildQuizzes(deck: LessonRadicalDeck): LessonRadicalQuiz[] {
 export function LessonRadicalDeck({
   deck,
   slideTitle,
+  deckLayerId = 'lesson.radical-deck',
   onComplete,
 }: {
   deck: LessonRadicalDeck
   slideTitle?: string
+  deckLayerId?: string
   onComplete: () => void
 }) {
   const keyStyle = useSettingsStore((s) => s.keyStyle)
@@ -118,7 +120,7 @@ export function LessonRadicalDeck({
   }
 
   useKeyLayer(
-    'lesson.radical-deck',
+    deckLayerId,
     KEY_LAYER_PRIORITY.radicalDeck,
     (e) => {
       if (finished) return false
@@ -143,7 +145,7 @@ export function LessonRadicalDeck({
   )
 
   const deckShell = (children: ReactNode) => (
-    <div className="panel stack" data-testid="lesson-radical-deck" style={{ gap: '1rem' }}>
+    <div className="panel stack lesson-deck-panel" data-testid="lesson-radical-deck">
       <DeckHeader
         chip={slideTitle ?? deck.title}
         introHintVi={deck.introHintVi}
@@ -156,7 +158,7 @@ export function LessonRadicalDeck({
 
   if (finished) {
     return (
-      <div className="panel stack" data-testid="lesson-radical-deck" style={{ gap: '0.75rem' }}>
+      <div className="panel stack lesson-deck-panel" data-testid="lesson-radical-deck">
         <DeckHeader
           chip={slideTitle ?? deck.title}
           introHintVi={deck.introHintVi}
@@ -210,55 +212,49 @@ export function LessonRadicalDeck({
   if (!card) return null
 
   return deckShell(
-    <div className="stack" style={{ gap: '1.25rem' }} data-testid="radical-card">
-      <div className="row" style={{ gap: '1.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-        <div
-          className="hanzi t-hanzi-xl"
-          lang="zh-Hans"
-          style={{
-            fontSize: 'clamp(4rem, 12vw, 6.5rem)',
-            lineHeight: 1,
-            color: 'var(--gold)',
-            minWidth: '5rem',
-            textAlign: 'center',
-          }}
-        >
+    <div className="radical-card-layout" data-testid="radical-card">
+      <div className="radical-card-layout__primary">
+        <div className="radical-card-hanzi hanzi t-hanzi-xl" lang="zh-Hans">
           {card.hanzi}
         </div>
-        <div className="stack grow" style={{ gap: '0.5rem', minWidth: '14rem' }}>
-          <div className="row" style={{ gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span className="t-pinyin t-h3">{card.pinyin}</span>
-            <SpeakerButton hanzi={card.hanzi} pinyin={card.pinyin} rawPinyin={card.rawPinyin} size="lg" />
-          </div>
-          {card.hanViet ? (
-            <p>
-              <span className="muted">Hán-Việt:</span> <b>{card.hanViet}</b>
-            </p>
-          ) : null}
-          <p className="t-body">{card.meaningVi}</p>
-          <p className="t-small faint">{card.mnemonic}</p>
-        </div>
+        <StrokeOrder hanzi={card.hanzi} labelVi="Thứ tự nét" keyboardEnabled fitLesson />
       </div>
-      <StrokeOrder hanzi={card.hanzi} labelVi="Thứ tự nét" keyboardEnabled />
-      <div>
-        <p className="t-cap faint" style={{ marginBottom: '0.5rem' }}>
-          Chữ có bộ này
+      <div className="radical-card-layout__meta">
+        <div className="row" style={{ gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className="t-pinyin t-h3">{card.pinyin}</span>
+          <SpeakerButton hanzi={card.hanzi} pinyin={card.pinyin} rawPinyin={card.rawPinyin} size="lg" />
+        </div>
+        {card.hanViet ? (
+          <p className="t-small" style={{ margin: 0 }}>
+            <span className="muted">Hán-Việt:</span> <b>{card.hanViet}</b>
+          </p>
+        ) : null}
+        <p className="t-body" style={{ margin: 0, lineHeight: 1.35 }}>
+          {card.meaningVi}
         </p>
-        <div className="row" style={{ gap: '1rem', flexWrap: 'wrap' }}>
-          {card.examples.map((ex) => (
-            <div key={ex.hanzi} className="panel inset" style={{ padding: '0.65rem 1rem', minWidth: '7rem' }}>
-              <span className="hanzi" style={{ fontSize: '1.75rem' }}>
-                {ex.hanzi.split('').map((ch, i) => (
-                  <span key={i} style={i === ex.radicalAt ? { color: 'var(--red)' } : undefined}>
-                    {ch}
-                  </span>
-                ))}
-              </span>
-              <div className="t-small muted">
-                {ex.pinyin} · {ex.meaningVi}
+        <p className="t-small faint" style={{ margin: 0, lineHeight: 1.3 }}>
+          {card.mnemonic}
+        </p>
+        <div className="radical-card-examples">
+          <p className="t-cap faint" style={{ margin: '0 0 0.25rem' }}>
+            Chữ có bộ này
+          </p>
+          <div className="row">
+            {card.examples.map((ex) => (
+              <div key={ex.hanzi} className="panel inset">
+                <span className="hanzi">
+                  {ex.hanzi.split('').map((ch, i) => (
+                    <span key={i} style={i === ex.radicalAt ? { color: 'var(--red)' } : undefined}>
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+                <div className="t-small muted">
+                  {ex.pinyin} · {ex.meaningVi}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </div>,

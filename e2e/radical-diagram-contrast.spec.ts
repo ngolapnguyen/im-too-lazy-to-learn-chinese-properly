@@ -7,7 +7,7 @@ test.describe('radical diagram contrast', () => {
   test('hanzi meets contrast on DS tiles', async ({ page }) => {
     test.setTimeout(60_000)
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
-    await prepareLessonSlide(page, 4)
+    await prepareLessonSlide(page, 7)
     await expect(page.getByTestId('radical-diagram')).toBeVisible({ timeout: 8_000 })
 
     const minRatio = await page.evaluate(() => {

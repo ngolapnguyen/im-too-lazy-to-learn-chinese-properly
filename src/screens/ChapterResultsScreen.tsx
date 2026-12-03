@@ -47,7 +47,7 @@ export function ChapterResultsScreen() {
   )
 
   return (
-    <div className="screen pos-rel" style={{ overflow: 'hidden' }}>
+    <div className="screen learning-shell pos-rel" style={{ overflow: 'hidden' }}>
       <div className="title-scene" style={{ opacity: 0.55 }}>
         <SceneBackdrop width={320} height={200} pagoda moon={false} />
       </div>

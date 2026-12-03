@@ -79,29 +79,55 @@ export async function openIntroLesson(page: Page, slideIndex = 0) {
   await e2eGoLesson(page, 'ch1-zh-z-tones', slideIndex)
 }
 
-/** Jump to lesson slide and complete concept-deck quick-check on current slide if present. */
-export async function prepareLessonSlide(page: Page, slideIndex: number, chapterId = 'ch1-zh-z-tones') {
-  await e2eGoLesson(page, chapterId, slideIndex)
-  const deck = page.getByTestId('lesson-concept-deck')
-  for (let i = 0; i < 5; i++) {
+/** Finish concept-deck / quick-check on the current lesson slide (keyboard only). */
+export async function finishConceptDeckOnSlide(page: Page) {
+  const dockNext = page.getByTestId('lesson-dock-next')
+  for (let attempt = 0; attempt < 24; attempt++) {
+    if (await dockNext.isEnabled().catch(() => false)) return
+
+    if (!(await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false))) return
+
     const quick = page.getByTestId('concept-quick-check')
     if (await quick.isVisible().catch(() => false)) {
       const done = await quick.evaluate((el) => el.classList.contains('ok')).catch(() => false)
       if (!done) {
-        for (const key of ['3', '1', 'Enter'] as const) {
-          await page.keyboard.press(key)
+        const hint = await quick.innerText().catch(() => '')
+        const keys = hint.match(/\[([^\]]+)\]/)?.[1]?.split(/,\s*/) ?? ['Enter', '1', '3']
+        for (const raw of keys) {
+          const key = raw.trim().replace(/^Space$/i, ' ')
+          await page.keyboard.press(key === ' ' ? ' ' : key)
           await page.waitForTimeout(80)
           if (await quick.evaluate((el) => el.classList.contains('ok')).catch(() => false)) break
         }
+        if (await dockNext.isEnabled().catch(() => false)) return
+        continue
       }
-      break
     }
-    if (!(await deck.isVisible().catch(() => false))) break
-    const tiếp = deck.getByRole('button', { name: 'Tiếp' })
-    if (!(await tiếp.isEnabled().catch(() => false))) break
-    await tiếp.click()
-    await page.waitForTimeout(60)
+
+    const counter = (await page.getByTestId('slide-deck-counter').textContent()) ?? ''
+    const [, cur, total] = counter.match(/(\d+)\/(\d+)/) ?? []
+    if (cur && total && Number(cur) < Number(total)) {
+      await page.keyboard.press('ArrowRight')
+      await page.waitForTimeout(60)
+      continue
+    }
+    await page.keyboard.press('Enter')
+    await page.waitForTimeout(80)
+    if (await dockNext.isEnabled().catch(() => false)) return
   }
+  await page
+    .waitForFunction(
+      () =>
+        !(document.querySelector('[data-testid="lesson-dock-next"]') as HTMLButtonElement | null)?.disabled,
+      { timeout: 15_000 },
+    )
+    .catch(() => {})
+}
+
+/** Jump to lesson slide and complete concept-deck quick-check on current slide if present. */
+export async function prepareLessonSlide(page: Page, slideIndex: number, chapterId = 'ch1-zh-z-tones') {
+  await e2eGoLesson(page, chapterId, slideIndex)
+  await finishConceptDeckOnSlide(page)
 }
 
 /** Finish radical deck on current slide (assumes slide with radicalDeck). */
@@ -160,6 +186,25 @@ export function chapterNodeIndex(_chapterId: string, nodeId: string): number {
   const i = CH1_NODE_INDEX[nodeId]
   if (i === undefined) throw new Error(`unknown fixture node ${nodeId}`)
   return i
+}
+
+export async function bootPlayingNode(page: Page, nodeId: string, screen: 'playing' | 'boss' = 'playing') {
+  await waitForGame(page)
+  const nodeIndex = chapterNodeIndex('ch1-zh-z-tones', nodeId)
+  await page.evaluate(
+    ({ nodeIndex: ni, screen: scr }) => {
+      const st = (window as unknown as { __settings: { getState: () => { markLessonSeen: (id: string) => void } } }).__settings
+      const g = (window as unknown as { __game: { getState: () => { selectChapter: (id: string) => void; startChapterAt: (n: number) => void } } }).__game
+      st.getState().markLessonSeen('ch1-zh-z-tones')
+      g.getState().selectChapter('ch1-zh-z-tones')
+      g.getState().startChapterAt(ni)
+      if (scr === 'boss') {
+        ;(window as unknown as { __game: { setState: (p: object) => void } }).__game.setState({ screen: 'boss' })
+      }
+    },
+    { nodeIndex, screen },
+  )
+  await page.waitForSelector('[data-testid="quiz-body"], [data-testid="content-column"]', { timeout: 25_000 })
 }
 
 export const CH1_LAYOUT_NODES: { type: NodeType; nodeId: string }[] = [

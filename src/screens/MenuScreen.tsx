@@ -11,6 +11,8 @@ import { loadProgress } from '../lib/storage'
 import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
 import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 import { hintLinesForContext } from '../lib/keymap/catalog'
+import { nodeTypeLabel } from '../lib/nodeMeta'
+import type { NodeType } from '../types/game'
 export function MenuScreen() {
   const chapters = useGameStore((s) => s.chapters)
   const menuIndex = useGameStore((s) => s.menuIndex)
@@ -50,7 +52,7 @@ export function MenuScreen() {
     }
     const ch = chapters.find((c) => c.id === p.chapterId)
     const node = ch?.nodes[p.nodeIndex]
-    const label = node?.type?.replace(/_/g, ' ').toLowerCase() ?? `Node ${p.nodeIndex + 1}`
+    const label = node?.type ? nodeTypeLabel(node.type as NodeType) : `Ải ${p.nodeIndex + 1}`
     return `${ch?.title ?? p.chapterId} · ${label}`
   }, [])
 

@@ -3,16 +3,26 @@ import type { LessonConceptCard } from '../data/lessons'
 import { VocabRow } from '../ds/VocabRow'
 import { sfxMenuMove, sfxSuccess } from '../lib/sfx'
 import { IconCheck } from '../ds/icons'
+import { hintLinesForContext } from '../lib/keymap/catalog'
 import { KEY_LAYER_PRIORITY } from '../lib/keymap/router'
 import { useKeyLayer } from '../lib/keymap/useKeyLayer'
 
 type Props = {
   cards: LessonConceptCard[]
   title?: string
+  deckLayerId?: string
+  /** Parent marked deck complete — release Enter/→ so lesson.slide can Vào ải */
+  deckFinished?: boolean
   onDeckComplete?: () => void
 }
 
-export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
+export function LessonConceptDeck({
+  cards,
+  title,
+  deckLayerId = 'lesson.concept-deck',
+  deckFinished = false,
+  onDeckComplete,
+}: Props) {
   const [idx, setIdx] = useState(0)
   const [checkDone, setCheckDone] = useState<Record<string, boolean>>({})
   const card = cards[idx]
@@ -26,23 +36,33 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
   }, [cards, onDeckComplete])
 
   useKeyLayer(
-    'lesson.concept-deck',
+    deckLayerId,
     KEY_LAYER_PRIORITY.conceptDeck,
     (e) => {
       if (!card) return false
-      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+      const key = e.key.toLowerCase()
       if (card.quickCheck && !checkDone[card.id]) {
         const keys = card.quickCheck.acceptKeys.map((k) => k.toLowerCase())
-        if (keys.includes(key) || (e.code === 'Space' && keys.includes(' '))) {
+        const isAccept = keys.includes(key) || (e.code === 'Space' && keys.includes(' '))
+        if (isAccept) {
           e.preventDefault()
           sfxSuccess()
           setCheckDone((d) => ({ ...d, [card.id]: true }))
+          if (idx >= cards.length - 1) onDeckComplete?.()
+          return true
+        }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Enter') {
+          e.preventDefault()
           return true
         }
         return false
       }
       const quizOk = !card.quickCheck || checkDone[card.id]
       if (!quizOk) return false
+      const onLastCard = idx >= cards.length - 1
+      if (deckFinished && onLastCard && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+        return false
+      }
       if (e.key === 'ArrowRight') {
         e.preventDefault()
         if (idx < cards.length - 1) {
@@ -73,22 +93,31 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
       }
       return false
     },
-    Boolean(card),
+    Boolean(card) && !deckFinished,
   )
 
   if (!card) return null
 
   const quizOk = !card.quickCheck || checkDone[card.id]
+  const onLastCard = idx >= cards.length - 1
+  const navHint =
+    card.quickCheck && !quizOk
+      ? `Gõ [${card.quickCheck.acceptKeys.join(', ')}] trước · rồi → / Enter`
+      : onLastCard && deckFinished
+        ? 'Enter — Vào ải (dock)'
+        : onLastCard
+          ? '→ / Enter xong deck · sau đó Enter Vào ải'
+          : '← → thẻ · Enter thẻ sau'
 
   return (
-    <div className="panel stack" data-testid="lesson-concept-deck" style={{ gap: '1rem' }}>
+    <div className="panel stack lesson-deck-panel concept-deck-compact" data-testid="lesson-concept-deck">
       <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <span className="chip sky">{title ?? 'Ý chính'}</span>
         <span className="t-small muted" data-testid="slide-deck-nav-hint">
           <span data-testid="slide-deck-counter">
             {idx + 1}/{cards.length}
           </span>
-          {' · ← → thẻ · Enter xác nhận'}
+          {` · ${navHint}`}
         </span>
       </div>
       <h3 className="t-h3">{card.titleVi}</h3>
@@ -115,22 +144,34 @@ export function LessonConceptDeck({ cards, title, onDeckComplete }: Props) {
           )}
         </div>
       ) : null}
-      <div className="row" style={{ gap: '0.5rem' }}>
-        <button type="button" className="seg-row" disabled={idx <= 0} onClick={() => setIdx((i) => Math.max(0, i - 1))}>
+      <div className="row concept-deck-nav" style={{ gap: '0.5rem' }}>
+        <button
+          type="button"
+          className="btn ghost sm"
+          data-testid="concept-deck-prev"
+          disabled={idx <= 0}
+          onClick={() => setIdx((i) => Math.max(0, i - 1))}
+        >
           Trước
         </button>
         <button
           type="button"
-          className="seg-row"
-          disabled={idx >= cards.length - 1 || !quizOk}
+          className="btn ghost sm"
+          data-testid="concept-deck-next"
+          disabled={!quizOk}
+          title={!quizOk ? `Trả lời nhanh trước (${card.quickCheck?.acceptKeys.join(', ')})` : undefined}
           onClick={() => {
+            if (!quizOk) return
             if (idx < cards.length - 1) setIdx((i) => i + 1)
             else onDeckComplete?.()
           }}
         >
-          Tiếp
+          {onLastCard ? 'Xong deck' : 'Tiếp'}
         </button>
       </div>
+      <p className="t-small faint" data-testid="concept-deck-keyboard-hints" style={{ margin: 0 }}>
+        {hintLinesForContext('lesson.concept-deck').join(' · ')}
+      </p>
     </div>
   )
 }

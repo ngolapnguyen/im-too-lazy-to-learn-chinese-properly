@@ -44,6 +44,7 @@ export function LessonScreen() {
   const [warmupDone, setWarmupDone] = useState<Record<string, boolean>>({})
   const [conceptDeckDone, setConceptDeckDone] = useState<Record<string, boolean>>({})
   const [radicalDeckDone, setRadicalDeckDone] = useState<Record<string, boolean>>({})
+  const [strokeGalleryTab, setStrokeGalleryTab] = useState<'practice' | 'basics' | 'rules'>('practice')
   const finishLessonAndStart = useGameStore((s) => s.finishLessonAndStart)
   const setScreen = useGameStore((s) => s.setScreen)
   const markLessonSlideProgress = useSettingsStore((s) => s.markLessonSlideProgress)
@@ -67,6 +68,10 @@ export function LessonScreen() {
   }, [chapterId, lessonSlideProgress, lesson])
 
   useEffect(() => {
+    setStrokeGalleryTab('practice')
+  }, [idx])
+
+  useEffect(() => {
     if (!lesson?.slides.length) return
     if (idx > lesson.slides.length - 1) {
       setIdx(lesson.slides.length - 1)
@@ -79,6 +84,8 @@ export function LessonScreen() {
 
   const conceptOk = !slide?.conceptDeck || slide?.radicalDeck || !slide || !!conceptDeckDone[slide.id]
   const deckOk = !slide?.radicalDeck || !slide || radicalDeckDone[slide.radicalDeck.id]
+  const showPostConceptPanels =
+    !slide?.conceptDeck || slide.radicalDeck || (slide && !!conceptDeckDone[slide.id])
   const canAdvanceSlide =
     slide &&
     lesson &&
@@ -157,10 +164,18 @@ export function LessonScreen() {
   }
 
   const chTitle = lesson.title
+  const compactMentor = Boolean(
+    slide.radicalDeck ||
+      slide.strokeGallery ||
+      slide.showToneChart ||
+      slide.vocabDeck ||
+      slide.conceptDeck ||
+      slide.minimalPairDrills?.length,
+  )
 
   return (
-    <div className="screen is-fluid">
-      <header className="hud">
+    <div className="screen is-fluid learning-shell lesson-shell">
+      <header className="hud hud--tight">
         <div className="wrap wide hud-in">
           <div className="hud-meta">
             <b>{lesson.title}</b>
@@ -173,8 +188,8 @@ export function LessonScreen() {
         </div>
       </header>
 
-      <main className="wrap wide lesson-main" style={{ paddingTop: '1.5rem', flex: 1 }}>
-        <div className="two-col">
+      <main className="wrap wide lesson-main">
+        <div className="two-col lesson-layout">
           <nav className="stepper" aria-label="Các bước bài học">
             {lesson.slides.map((s, i) => {
               const done = i < idx
@@ -201,26 +216,32 @@ export function LessonScreen() {
             })}
           </nav>
 
-          <div className="stack" style={{ gap: '1rem' }}>
-            <div className="npc">
+          <div className="lesson-stage">
+            <div className={`npc ${compactMentor ? 'npc--lesson-compact' : ''}`}>
               <PixelArt name="master" className="sprite" />
               <div className="bubble">
                 <div className="who">Sư phụ Lý</div>
                 <div className="t-body">
-                  <strong className="t-h3" style={{ display: 'block', marginBottom: '0.35rem' }}>
+                  <strong
+                    className={compactMentor ? 'lesson-mentor-title' : 't-h3'}
+                    style={compactMentor ? undefined : { display: 'block', marginBottom: '0.35rem' }}
+                  >
                     {slide.title}
                   </strong>
-                  {slide.vocabDeck || slide.grammarReveal || slide.conceptDeck ? (
-                    <p className="t-small faint" style={{ whiteSpace: 'pre-line' }}>
-                      {slide.body}
-                    </p>
-                  ) : (
-                    <span style={{ whiteSpace: 'pre-line' }}>{slide.body}</span>
-                  )}
+                  <span className="lesson-mentor-body">
+                    {slide.vocabDeck || slide.grammarReveal || slide.conceptDeck ? (
+                      <p className="t-small faint" style={{ whiteSpace: 'pre-line', margin: compactMentor ? 0 : undefined }}>
+                        {slide.body}
+                      </p>
+                    ) : (
+                      <span style={{ whiteSpace: 'pre-line' }}>{slide.body}</span>
+                    )}
+                  </span>
                 </div>
               </div>
             </div>
 
+            <div className="lesson-stage__body">
             {slide.vocabDeck ? (
               <LessonVocabDeck words={slide.vocabDeck.words} title={slide.title} />
             ) : null}
@@ -231,6 +252,8 @@ export function LessonScreen() {
               <LessonConceptDeck
                 cards={slide.conceptDeck.cards}
                 title={slide.title}
+                deckLayerId={`lesson.concept-deck.${slide.id}`}
+                deckFinished={!!conceptDeckDone[slide.id]}
                 onDeckComplete={() => setConceptDeckDone((d) => ({ ...d, [slide.id]: true }))}
               />
             ) : null}
@@ -249,8 +272,8 @@ export function LessonScreen() {
             ) : null}
 
             {slide.showToneChart ? (
-              <>
-                <section className="panel">
+              <div className="stack lesson-stack-compact tone-lesson-compact">
+                <section className="panel" style={{ flex: '0 0 auto' }}>
                   <ToneChart
                     focusIndex={idx === 1 ? 3 : undefined}
                     onToneKey={(n) => {
@@ -259,7 +282,7 @@ export function LessonScreen() {
                     }}
                   />
                 </section>
-                <section className="panel">
+                <section className="panel" style={{ flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }}>
                   <div className="panel-title">
                     <h2 className="t-h2" style={{ margin: 0 }}>
                       Nghe thử cùng âm “ma”
@@ -273,7 +296,7 @@ export function LessonScreen() {
                         <th>Đường</th>
                         <th>Hán</th>
                         <th>Nghĩa</th>
-                        <th>Ghi chú</th>
+                        <th className="tone-col-note">Ghi chú</th>
                         <th />
                       </tr>
                     </thead>
@@ -298,7 +321,7 @@ export function LessonScreen() {
                             {row.hanzi}
                           </td>
                           <td>{row.meaningVi}</td>
-                          <td className="muted t-small">{row.label}</td>
+                          <td className="muted t-small tone-col-note">{row.label}</td>
                           <td style={{ textAlign: 'right' }}>
                             <SpeakerButton
                               size="sm"
@@ -316,13 +339,14 @@ export function LessonScreen() {
                     tương ứng.
                   </p>
                 </section>
-              </>
+              </div>
             ) : null}
 
             {slide.radicalDeck ? (
                 <LessonRadicalDeck
                   deck={slide.radicalDeck}
                   slideTitle={slide.title}
+                  deckLayerId={`lesson.radical-deck.${slide.id}`}
                   onComplete={() => {
                     const deckId = slide.radicalDeck!.id
                     setRadicalDeckDone((r) => ({ ...r, [deckId]: true }))
@@ -340,55 +364,68 @@ export function LessonScreen() {
               </section>
             ) : null}
 
-            {slide.radicalCompose ? (
-              <section className="panel">
+            {slide.radicalCompose && showPostConceptPanels ? (
+              <section className="panel" data-testid="radical-compose-panel">
                 <RadicalComposition {...slide.radicalCompose} caption={slide.radicalCompose.caption} />
               </section>
             ) : null}
 
             {slide.strokeGallery ? (
-              <section className="panel stack" style={{ gap: '1.25rem' }}>
-                <h3 className="t-h3" style={{ margin: 0 }}>
-                  Vẽ từng nét
-                </h3>
-                {slide.strokeOrderHanzi ? (
-                  <StrokeOrder
-                    hanzi={slide.strokeOrderHanzi}
-                    labelVi="Luyện nét — dùng , . để từng bước"
-                    keyboardEnabled
-                  />
+              <section className="panel stack lesson-stack-compact" style={{ gap: '0.5rem' }}>
+                <div className="lesson-inline-tabs" role="tablist">
+                  {(
+                    [
+                      ['practice', 'Luyện nét'],
+                      ['basics', 'Nét cơ bản'],
+                      ['rules', 'Ví dụ quy tắc'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="tab"
+                      aria-selected={strokeGalleryTab === id}
+                      className={`seg-row ${strokeGalleryTab === id ? 'sel' : ''}`}
+                      onClick={() => setStrokeGalleryTab(id)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {strokeGalleryTab === 'practice' && slide.strokeOrderHanzi ? (
+                  <>
+                    <StrokeOrder
+                      hanzi={slide.strokeOrderHanzi}
+                      labelVi="Luyện nét — , ."
+                      keyboardEnabled
+                      fitLesson
+                    />
+                    <p className="t-small faint" style={{ margin: 0 }}>
+                      <kbd className="key inline">R</kbd> phát lại · <kbd className="key inline">Space</kbd> ·{' '}
+                      <kbd className="key inline">,</kbd>/<kbd className="key inline">.</kbd>
+                    </p>
+                  </>
                 ) : null}
-                <p className="t-small faint">
-                  Điều khiển: <kbd className="key inline">R</kbd> phát lại · <kbd className="key inline">Space</kbd>{' '}
-                  tạm dừng · <kbd className="key inline">,</kbd>
-                  <kbd className="key inline">.</kbd> lùi/tiến nét (không dùng ←→ trang).
-                </p>
-                <div>
-                  <p className="t-cap faint" style={{ marginBottom: '0.5rem' }}>
-                    Nét cơ bản
-                  </p>
+                {strokeGalleryTab === 'basics' ? (
                   <div className="stroke-order-gallery stroke-order-gallery--basics">
                     {slide.strokeGallery.basics.map((b) => (
                       <StrokeOrder key={b.hanzi} hanzi={b.hanzi} labelVi={b.labelVi} compact />
                     ))}
                   </div>
-                </div>
-                <div>
-                  <p className="t-cap faint" style={{ marginBottom: '0.5rem' }}>
-                    Ví dụ quy tắc
-                  </p>
+                ) : null}
+                {strokeGalleryTab === 'rules' ? (
                   <div className="stroke-order-gallery">
                     {slide.strokeGallery.examples.map((ex) => (
                       <StrokeOrder key={ex.hanzi} hanzi={ex.hanzi} labelVi={ex.captionVi} compact />
                     ))}
                   </div>
-                </div>
+                ) : null}
               </section>
             ) : null}
 
-            {slide.strokeOrderHanzi && !slide.strokeGallery ? (
-              <section className="panel">
-                <StrokeOrder hanzi={slide.strokeOrderHanzi} />
+            {slide.strokeOrderHanzi && !slide.strokeGallery && showPostConceptPanels ? (
+              <section className="panel" data-testid="stroke-order-panel">
+                <StrokeOrder hanzi={slide.strokeOrderHanzi} fitLesson />
               </section>
             ) : null}
 
@@ -419,23 +456,38 @@ export function LessonScreen() {
             ) : null}
 
             {slide.warmup ? <WarmupBlock warmup={slide.warmup} done={!!warmupDone[slide.warmup.id]} /> : null}
+            </div>
           </div>
         </div>
       </main>
 
-      <footer className="dock">
+      <footer className="dock dock--tight">
         <div className="wrap wide dock-in">
           <div className="hints" data-testid="lesson-dock-hints">
-            {hintLinesForContext('lesson.slide').map((line) => (
-              <span key={line}>{line.split('—')[0]?.trim()}</span>
-            ))}
+            {idx >= lesson.slides.length - 1 && canAdvanceSlide ? (
+              <span data-testid="lesson-dock-enter-arena-hint">Enter — Vào ải</span>
+            ) : (
+              hintLinesForContext('lesson.slide').map((line) => (
+                <span key={line}>{line.split('—')[0]?.trim()}</span>
+              ))
+            )}
           </div>
           <div style={{ flex: 1 }} />
-          <DsButton variant="ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))}>
+          <DsButton variant="ghost" data-testid="lesson-dock-back" onClick={() => setIdx((i) => Math.max(0, i - 1))}>
             Quay lại
           </DsButton>
           <DsButton
             variant="primary"
+            data-testid="lesson-dock-next"
+            title={
+              slide.conceptDeck && !slide.radicalDeck && !conceptDeckDone[slide.id]
+                ? 'Xong hết thẻ concept (→ / Enter) trước khi sang slide'
+                : slide.radicalDeck && !radicalDeckDone[slide.radicalDeck.id]
+                  ? 'Hoàn tất bộ thủ / quiz trước'
+                  : slide.warmup && !warmupDone[slide.warmup.id]
+                    ? `Khởi động: gõ ${slide.warmup.acceptKeys.join(', ')}`
+                    : undefined
+            }
             disabled={
               !!(slide.warmup && !warmupDone[slide.warmup.id]) ||
               !!(slide.conceptDeck && !slide.radicalDeck && !conceptDeckDone[slide.id]) ||

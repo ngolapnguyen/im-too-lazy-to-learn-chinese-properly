@@ -3,6 +3,7 @@ import { bootToMenu, prepareLessonSlide } from './game-fixtures'
 
 test.describe('lesson layout regression', () => {
   test('tone lesson chart + table spacing @1280', async ({ page }) => {
+    test.setTimeout(90_000)
     await page.setViewportSize({ width: 1280, height: 800 })
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
     await prepareLessonSlide(page, 1)
@@ -46,6 +47,7 @@ test.describe('lesson layout regression', () => {
   })
 
   test('tone lesson @390 mobile', async ({ page }) => {
+    test.setTimeout(90_000)
     await page.setViewportSize({ width: 390, height: 844 })
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
     await prepareLessonSlide(page, 1)

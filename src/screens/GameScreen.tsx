@@ -144,7 +144,7 @@ export function GameScreen() {
   const progressDone = Math.min(nodeIndex, progressTotal - 1)
 
   return (
-    <div className="screen is-fluid">
+    <div className="screen is-fluid learning-shell game-shell">
       <GameHud
         timePct={timePct}
         timeLimitMs={limitMs}
@@ -166,7 +166,7 @@ export function GameScreen() {
         </div>
       ) : null}
 
-      <main className="wrap stack" style={{ flex: 1, paddingTop: '1rem', paddingBottom: '1rem' }} data-testid="content-column">
+      <main className="wrap game-stage" data-testid="content-column">
         <NodeHead
           type={(isReviewing ? displayNode : playNode)!.type as NodeType}
           done={progressDone}
@@ -177,7 +177,10 @@ export function GameScreen() {
         {isReviewing ? (
           <NodeReviewPanel ref={reviewFocusRef} node={displayNode} attempt={nodeAttempts[displayNode.id]} />
         ) : (
-          <div className={isBoss ? 'answers' : undefined} style={isBoss ? { gap: '0.5rem' } : undefined}>
+          <div
+            className={`game-stage__play ${isBoss ? 'answers' : ''}`}
+            style={isBoss ? { gap: '0.5rem' } : undefined}
+          >
             <NodeRenderer
               node={playNode!}
               timeLimitSec={limitMs ? Math.round(limitMs / 1000) : undefined}

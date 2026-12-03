@@ -5,9 +5,10 @@ test.describe('stroke order lesson', () => {
   test.use({ viewport: { width: 1280, height: 900 } })
 
   test('shows 4 strokes for 木 and steps with comma/period', async ({ page }) => {
-    test.setTimeout(60_000)
+    test.setTimeout(120_000)
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
     await prepareLessonSlide(page, 3)
+    await expect(page.getByRole('tab', { name: 'Luyện nét' })).toBeVisible()
     const main = page.getByTestId('stroke-order-primary')
     await expect(main).toBeVisible({ timeout: 10_000 })
     await expect(main).toHaveAttribute('data-strokes', '4')

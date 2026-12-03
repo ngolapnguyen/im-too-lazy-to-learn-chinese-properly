@@ -59,7 +59,7 @@ export function TutorialScreen() {
   )
 
   return (
-    <div className="screen">
+    <div className="screen learning-shell">
       <header className="hud">
         <div className="wrap hud-in">
           <div className="brand px">Hướng dẫn</div>

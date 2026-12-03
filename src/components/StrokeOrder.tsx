@@ -17,12 +17,15 @@ export function StrokeOrder({
   hanzi,
   labelVi,
   compact = false,
+  fitLesson = false,
   keyboardEnabled = !compact,
   className = '',
 }: {
   hanzi: string
   labelVi?: string
   compact?: boolean
+  /** Shorter tile + tighter controls for in-lesson decks. */
+  fitLesson?: boolean
   /** When true, R/Space/,/. control this instance (off for compact gallery tiles). */
   keyboardEnabled?: boolean
   className?: string
@@ -128,7 +131,7 @@ export function StrokeOrder({
   return (
     <div
       ref={rootRef}
-      className={`stroke-order ${compact ? 'stroke-order--compact' : ''} ${className}`.trim()}
+      className={`stroke-order ${compact ? 'stroke-order--compact' : ''} ${fitLesson ? 'stroke-order--fit-lesson' : ''} ${className}`.trim()}
       data-testid={keyboardEnabled ? 'stroke-order-primary' : 'stroke-order'}
       data-hanzi={hanzi}
       data-strokes={n}

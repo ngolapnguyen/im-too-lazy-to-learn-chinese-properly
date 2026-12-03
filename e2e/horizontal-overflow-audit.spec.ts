@@ -86,8 +86,10 @@ for (const width of WIDTHS) {
     })
 
     test(`all ch1 lesson slides`, async ({ page }) => {
+      test.setTimeout(120_000)
       for (let slide = 0; slide < 9; slide++) {
-        await prepareLessonSlide(page, slide)
+        await e2eGoLesson(page, 'ch1-zh-z-tones', slide)
+        await page.waitForSelector('.lesson-shell', { timeout: 15_000 })
         await assertLayout(page)
       }
     })

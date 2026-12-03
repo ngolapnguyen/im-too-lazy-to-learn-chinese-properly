@@ -1,6 +1,8 @@
 import type { Chapter } from '../types/game'
 import { getLesson } from '../data/lessons'
 import { minLessonSlideForNode } from './curriculum'
+import { nodeTypeLabel } from './nodeMeta'
+import type { NodeType } from '../types/game'
 
 export type MapNodeState = 'done' | 'cur' | 'lock' | 'boss'
 
@@ -47,7 +49,9 @@ export function chapterMapNodes(
     ...playIndices.slice(0, 3).map((nodeIndex, i) => ({
       key: `node-${nodeIndex}`,
       label: `Ải ${i + 1}`,
-      sub: ch.nodes[nodeIndex]?.type?.replace(/_/g, ' ') ?? `Node ${nodeIndex + 1}`,
+      sub: ch.nodes[nodeIndex]?.type
+        ? nodeTypeLabel(ch.nodes[nodeIndex]!.type as NodeType)
+        : `Ải ${nodeIndex + 1}`,
       action: 'play' as const,
       nodeIndex,
     })),

@@ -33,9 +33,9 @@ function ensureInstalled() {
 }
 
 export const KEY_LAYER_PRIORITY = {
+  conceptDeck: 125,
   stroke: 120,
   radicalDeck: 110,
-  conceptDeck: 110,
   vocabDeck: 110,
   toneChart: 105,
   playingPaused: 150,

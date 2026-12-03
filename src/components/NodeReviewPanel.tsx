@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
-import type { NodeAttemptRecord, PuzzleNode } from '../types/game'
+import type { NodeAttemptRecord, NodeType, PuzzleNode } from '../types/game'
+import { nodeTypeLabel } from '../lib/nodeMeta'
 import { SpeakerButton } from '../ds/SpeakerButton'
 
 export const NodeReviewPanel = forwardRef<
@@ -15,7 +16,7 @@ export const NodeReviewPanel = forwardRef<
       style={{ gap: '.75rem', outline: 'none' }}
     >
       <div className="t-cap faint">Xem lại · chỉ đọc — không đổi đáp án</div>
-      <div className="t-h3">{node.prompt.meaningVi ?? node.type.replace(/_/g, ' ')}</div>
+      <div className="t-h3">{node.prompt.meaningVi ?? nodeTypeLabel(node.type as NodeType)}</div>
       {node.prompt.hanzi ? (
         <div className="row" style={{ gap: '1rem', alignItems: 'center' }}>
           <span className="hanzi t-hanzi-l">{node.prompt.hanzi}</span>
