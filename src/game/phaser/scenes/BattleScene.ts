@@ -99,7 +99,8 @@ export class BattleScene extends Phaser.Scene {
     const floorY = barTop - 14
     const postX = W / 2 + Math.min(90, W * 0.06)
     const postTop = top + 28
-    const postH = floorY - postTop
+    const fighterH = 132
+    const postH = Math.min(floorY - postTop, fighterH * 1.12)
     const armIn = Math.min(130, W * 0.1)
     const armOut = Math.min(225, W * 0.17)
     return { W, H, top, barTop, floorY, postX, postTop, postH, armIn, armOut, playerX: postX - armOut - 150 }
@@ -174,11 +175,22 @@ export class BattleScene extends Phaser.Scene {
     this.relayout()
     this.scale.on('resize', () => this.relayout())
     this.init_.bridge.toGame.on((cmd) => {
-      if (cmd.type === 'pause') this.paused = true
-      if (cmd.type === 'resume') this.paused = false
+      if (cmd.type === 'pause') this.setPaused(true)
+      if (cmd.type === 'resume') this.setPaused(false)
       if (cmd.type === 'quit') this.finish('quit')
     })
     this.init_.bridge.toShell.emit({ type: 'ready' })
+  }
+
+  private setPaused(v: boolean) {
+    this.paused = v
+    if (v) {
+      this.tweens.pauseAll()
+      this.time.paused = true
+    } else {
+      this.tweens.resumeAll()
+      this.time.paused = false
+    }
   }
 
   private relayout() {

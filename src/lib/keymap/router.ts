@@ -38,6 +38,7 @@ export const KEY_LAYER_PRIORITY = {
   radicalDeck: 110,
   vocabDeck: 110,
   toneChart: 105,
+  playingGame: 155,
   playingPaused: 150,
   playingQuiz: 100,
   playingReview: 95,

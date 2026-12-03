@@ -121,12 +121,23 @@ export class FightScene extends Phaser.Scene {
     this.relayout()
     this.scale.on('resize', () => this.relayout())
     this.init_.bridge.toGame.on((cmd) => {
-      if (cmd.type === 'pause') this.paused = true
-      if (cmd.type === 'resume') this.paused = false
+      if (cmd.type === 'pause') this.setPaused(true)
+      if (cmd.type === 'resume') this.setPaused(false)
       if (cmd.type === 'quit') this.finish(true)
     })
     this.banner('TỈ VÕ!', C.gold, 64, 1000)
     this.init_.bridge.toShell.emit({ type: 'ready' })
+  }
+
+  private setPaused(v: boolean) {
+    this.paused = v
+    if (v) {
+      this.tweens.pauseAll()
+      this.time.paused = true
+    } else {
+      this.tweens.resumeAll()
+      this.time.paused = false
+    }
   }
 
   private relayout() {
@@ -278,6 +289,28 @@ export class FightScene extends Phaser.Scene {
     this.tweens.add({ targets: t, y: y - 60, alpha: 0, duration: 900, ease: 'Cubic.Out', onComplete: () => t.destroy() })
   }
 
+  private bannerKo() {
+    const L = this.L()
+    const b = this.add
+      .text(L.W / 2, Math.max(72, L.floorY * 0.26), 'K.O.', {
+        fontFamily: FONT.VI_PIXEL,
+        fontSize: '96px',
+        color: C.red,
+        resolution: this.init_.dpr,
+        stroke: '#0d0b14',
+        strokeThickness: 8,
+      })
+      .setOrigin(0.5)
+      .setDepth(65)
+    this.tweens.chain({
+      targets: b,
+      tweens: [
+        { scale: { from: 1.6, to: 1 }, alpha: { from: 0, to: 1 }, duration: 200, ease: 'Back.Out' },
+        { alpha: 0, delay: 1100, duration: 250, onComplete: () => b.destroy() },
+      ],
+    })
+  }
+
   private banner(s: string, color: string, size = 56, hold = 600) {
     const L = this.L()
     const b = this.add
@@ -405,11 +438,14 @@ export class FightScene extends Phaser.Scene {
       {
         const win = winner === 'player'
         const loser = win ? this.ai : this.player
+        this.t.aiTitle.setVisible(false)
+        this.t.aiState.setVisible(false)
+        this.t.aiMove.setText('')
         this.tweens.killTweensOf(loser)
         loser.clearTint()
         this.tweens.add({ targets: loser, angle: win ? 90 : -90, y: loser.y - 4, alpha: 0.85, duration: 500, ease: 'Bounce.Out' })
         this.cameras.main.shake(400, 0.012)
-        this.banner('K.O.', C.red, 120, 1100)
+        this.bannerKo()
         if (win) sfx.win()
         this.time.delayedCall(1700, () => this.finish(false))
       }

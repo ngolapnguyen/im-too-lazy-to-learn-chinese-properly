@@ -280,7 +280,9 @@ function answer(d: Duel, index: number) {
     s.lockedUntil = s.t + AFTER_HIT_MS + extraLock
   } else {
     const heavy = q.heavy
-    const { dealt } = damagePlayer(d, heavy ? DAMAGE.heavy : DAMAGE.wrong)
+    const wrongScale = d.spec.wrongDamageScale ?? 1
+    const raw = heavy ? DAMAGE.heavy : Math.round(DAMAGE.wrong * wrongScale)
+    const { dealt } = damagePlayer(d, raw)
     s.combo = 0
     s.superMeter = Math.max(0, s.superMeter - 25)
     if (heavy) s.aiCharge = 0
