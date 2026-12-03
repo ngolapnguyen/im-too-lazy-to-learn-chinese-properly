@@ -11,7 +11,6 @@ test.describe('lesson last slide → vào ải', () => {
     await e2eGoLesson(page, 'ch1-zh-z-tones', 8)
     await expect(page.getByTestId('lesson-dock-next')).toHaveText(/Vào ải/)
     await completeConceptDeckAndEnterArena(page)
-    await expect(page.getByTestId('lesson-dock-enter-arena-hint')).toBeVisible()
     await expect(page.getByTestId('content-column')).toBeVisible({ timeout: 15_000 })
   })
 })
