@@ -1,3 +1,4 @@
+import './hsk-lessons-setup'
 import { test, expect, type Page } from '@playwright/test'
 import { getLesson } from '../src/data/lessons'
 import { bootToMenu, e2eGoLesson, bootPlayingNode, CH1_LAYOUT_NODES } from './game-fixtures'
@@ -34,8 +35,7 @@ async function assertLessonActionsVisible(page: Page) {
 async function visitLessonSlides(page: Page, chapterId: string) {
   const lesson = getLesson(chapterId)
   if (!lesson) {
-    test.skip(true, `no lesson for ${chapterId}`)
-    return
+    throw new Error(`visitLessonSlides: no lesson data for ${chapterId} (register HSK lessons in e2e setup)`)
   }
   for (let i = 0; i < lesson.slides.length; i++) {
     await e2eGoLesson(page, chapterId, i)

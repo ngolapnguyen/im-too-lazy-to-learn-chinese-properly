@@ -1,3 +1,4 @@
+import './hsk-lessons-setup'
 import { test, expect } from '@playwright/test'
 import { getLesson } from '../src/data/lessons'
 import {
@@ -22,22 +23,18 @@ async function finishMinimalPairsOnSlide(page: import('@playwright/test').Page) 
 }
 
 async function completeSlideKeyboard(page: import('@playwright/test').Page) {
-  const stepTitle = (await page.locator('.stepper .step.cur').textContent()) ?? ''
   const dockNext = page.getByTestId('lesson-dock-next')
   for (let attempt = 0; attempt < 80; attempt++) {
     if (await dockNext.isEnabled().catch(() => false)) return
 
-    if (/bộ thủ|nhận diện/i.test(stepTitle)) {
-      await finishRadicalDeckOnSlide(page)
-      if (await dockNext.isEnabled().catch(() => false)) return
-      continue
-    }
     if (await page.getByTestId('lesson-concept-deck').isVisible().catch(() => false)) {
       await finishConceptDeckOnSlide(page)
+      if (await dockNext.isEnabled().catch(() => false)) return
       continue
     }
     if (await page.getByTestId('lesson-radical-deck').isVisible().catch(() => false)) {
       await finishRadicalDeckOnSlide(page)
+      if (await dockNext.isEnabled().catch(() => false)) return
       continue
     }
     await finishMinimalPairsOnSlide(page)
@@ -52,6 +49,7 @@ async function completeSlideKeyboard(page: import('@playwright/test').Page) {
     await page.waitForTimeout(60)
     if (await dockNext.isEnabled().catch(() => false)) return
   }
+  const stepTitle = (await page.locator('.stepper .step.cur').textContent()) ?? ''
   throw new Error(`completeSlideKeyboard: dock stuck on «${stepTitle.trim()}»`)
 }
 
@@ -116,9 +114,11 @@ test.describe('keyboard-only lesson walkthrough', () => {
     await bootToMenu(page)
     const lesson = getLesson('ch1-zh-z-tones')!
     for (let slide = 0; slide < lesson.slides.length; slide++) {
-      await e2eGoLesson(page, 'ch1-zh-z-tones', slide)
-      await completeSlideKeyboard(page)
-      await expect(page.getByTestId('lesson-dock-next')).toBeEnabled()
+      await test.step(`ch1 slide ${slide} (${lesson.slides[slide]?.title ?? slide})`, async () => {
+        await e2eGoLesson(page, 'ch1-zh-z-tones', slide)
+        await completeSlideKeyboard(page)
+        await expect(page.getByTestId('lesson-dock-next')).toBeEnabled()
+      })
     }
   })
 

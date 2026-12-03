@@ -1,12 +1,14 @@
 import { test, expect } from '@playwright/test'
-import { bootToMenu, prepareLessonSlide } from './game-fixtures'
+import { bootToMenu, e2eGoLesson, finishConceptDeckOnSlide } from './game-fixtures'
 
 test.describe('lesson layout regression', () => {
   test('tone lesson chart + table spacing @1280', async ({ page }) => {
     test.setTimeout(180_000)
     await page.setViewportSize({ width: 1280, height: 800 })
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
-    await prepareLessonSlide(page, 1)
+    await e2eGoLesson(page, 'ch1-zh-z-tones', 1)
+    await finishConceptDeckOnSlide(page)
+    await expect(page.getByTestId('lesson-dock-next')).toBeEnabled()
     await page.keyboard.press('3')
     await expect(page.getByTestId('tone-chart-panel')).toBeVisible()
     await expect(page.getByTestId('tone-vocab-table')).toBeVisible()
@@ -50,7 +52,9 @@ test.describe('lesson layout regression', () => {
     test.setTimeout(180_000)
     await page.setViewportSize({ width: 390, height: 844 })
     await bootToMenu(page, { tutorialComplete: true, lessonsSeen: {} })
-    await prepareLessonSlide(page, 1)
+    await e2eGoLesson(page, 'ch1-zh-z-tones', 1)
+    await finishConceptDeckOnSlide(page)
+    await expect(page.getByTestId('lesson-dock-next')).toBeEnabled()
     await page.keyboard.press('3')
     await expect(page.getByTestId('tone-chart-panel')).toBeVisible()
     await page.screenshot({
