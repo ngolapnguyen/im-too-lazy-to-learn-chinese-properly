@@ -100,6 +100,8 @@ export async function finishConceptDeckOnSlide(page: Page) {
           if (await quick.evaluate((el) => el.classList.contains('ok')).catch(() => false)) break
         }
         if (await dockNext.isEnabled().catch(() => false)) return
+        await page.waitForTimeout(120)
+        if (await dockNext.isEnabled().catch(() => false)) return
         continue
       }
     }

@@ -345,7 +345,6 @@ export function LessonScreen() {
             {slide.radicalDeck ? (
                 <LessonRadicalDeck
                   deck={slide.radicalDeck}
-                  slideTitle={slide.title}
                   deckLayerId={`lesson.radical-deck.${slide.id}`}
                   onComplete={() => {
                     const deckId = slide.radicalDeck!.id

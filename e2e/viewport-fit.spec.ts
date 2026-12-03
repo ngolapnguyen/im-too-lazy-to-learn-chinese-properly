@@ -104,37 +104,40 @@ for (const viewport of VIEWPORTS) {
   })
 }
 
-test.describe('viewport screenshots', () => {
-  test.use({ viewport: { width: 1024, height: 594 } })
+const CH1_SCREENSHOT_SLIDES: [number, string][] = [
+  [0, 'concept'],
+  [1, 'tone'],
+  [3, 'strokes'],
+  [5, 'minimal-pair'],
+  [6, 'radical'],
+  [7, 'compose'],
+  [8, 'grammar'],
+]
 
-  test('radical slide @1024x594', async ({ page }) => {
-    await bootToMenu(page)
-    await e2eGoLesson(page, 'ch1-zh-z-tones', 6)
+async function captureSlideScreenshots(
+  page: Page,
+  viewportTag: string,
+  chapterId: string,
+  slides: [number, string][],
+) {
+  await bootToMenu(page)
+  for (const [idx, tag] of slides) {
+    await e2eGoLesson(page, chapterId, idx)
     await assertNoPageScroll(page)
+    await assertLessonActionsVisible(page)
     await page.screenshot({
-      path: '/opt/cursor/artifacts/hvq-screens/viewport-radical-1024x594.png',
+      path: `/opt/cursor/artifacts/hvq-screens/viewport-${chapterId}-${tag}-${viewportTag}.png`,
       fullPage: false,
     })
-  })
-})
+  }
+}
 
-test.describe('viewport screenshots @1366x768', () => {
-  test.use({ viewport: { width: 1366, height: 768 } })
-
-  test('sample slides', async ({ page }) => {
-    await bootToMenu(page)
-    const samples: [number, string][] = [
-      [0, 'concept'],
-      [1, 'tone'],
-      [6, 'radical'],
-    ]
-    for (const [idx, tag] of samples) {
-      await e2eGoLesson(page, 'ch1-zh-z-tones', idx)
-      await assertNoPageScroll(page)
-      await page.screenshot({
-        path: `/opt/cursor/artifacts/hvq-screens/viewport-ch1-${tag}-1366x768.png`,
-        fullPage: false,
-      })
-    }
+for (const vp of VIEWPORTS) {
+  test.describe(`viewport screenshots ${vp.width}x${vp.height}`, () => {
+    test.use({ viewport: vp })
+    test(`ch1 sample slides`, async ({ page }) => {
+      test.setTimeout(180_000)
+      await captureSlideScreenshots(page, `${vp.width}x${vp.height}`, 'ch1-zh-z-tones', CH1_SCREENSHOT_SLIDES)
+    })
   })
-})
+}

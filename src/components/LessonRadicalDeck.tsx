@@ -34,12 +34,10 @@ function buildQuizzes(deck: LessonRadicalDeck): LessonRadicalQuiz[] {
 
 export function LessonRadicalDeck({
   deck,
-  slideTitle,
   deckLayerId = 'lesson.radical-deck',
   onComplete,
 }: {
   deck: LessonRadicalDeck
-  slideTitle?: string
   deckLayerId?: string
   onComplete: () => void
 }) {
@@ -147,7 +145,7 @@ export function LessonRadicalDeck({
   const deckShell = (children: ReactNode) => (
     <div className="panel stack lesson-deck-panel" data-testid="lesson-radical-deck">
       <DeckHeader
-        chip={slideTitle ?? deck.title}
+        chip={deck.title}
         introHintVi={deck.introHintVi}
         counter={inQuiz ? `Quiz ${quizIdx! + 1}/${quizzes.length}` : `Bộ ${cardIdx + 1}/${deck.cards.length}`}
         navHint={inQuiz ? '1–4 chọn · Enter xác nhận' : '← → bộ · Enter tiếp'}
@@ -160,7 +158,7 @@ export function LessonRadicalDeck({
     return (
       <div className="panel stack lesson-deck-panel" data-testid="lesson-radical-deck">
         <DeckHeader
-          chip={slideTitle ?? deck.title}
+          chip={deck.title}
           introHintVi={deck.introHintVi}
           counter={`Hoàn tất ${deck.cards.length}/${deck.cards.length}`}
           navHint="Enter hoặc Tiếp (dock)"
