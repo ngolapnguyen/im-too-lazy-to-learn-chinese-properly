@@ -12,6 +12,7 @@ export default defineConfig({
           if (id.includes('audioManifest.json')) return 'audio-manifest'
           if (id.includes('strokes-bundle.json')) return 'hanzi-strokes'
           if (id.includes('hsk30-l1-words.json')) return 'hsk-lexicon'
+          if (id.includes('node_modules/phaser')) return 'phaser'
           if (id.includes('node_modules/framer-motion')) return 'motion'
           if (id.includes('/src/screens/')) return 'screens'
           if (id.includes('/src/components/nodes/')) return 'game-nodes'

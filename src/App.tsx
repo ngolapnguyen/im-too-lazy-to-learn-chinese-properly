@@ -19,6 +19,8 @@ import { ChapterResultsScreen } from './screens/ChapterResultsScreen'
 import { TutorialScreen } from './screens/TutorialScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+import { GamePlayRoute } from './screens/GamePlayRoute'
+import { GameResultsScreen } from './screens/GameResultsScreen'
 
 export default function App() {
   const screen = useGameStore((s) => s.screen)
@@ -106,6 +108,12 @@ export default function App() {
       break
     case 'chapter-results':
       content = <ChapterResultsScreen />
+      break
+    case 'game-play':
+      content = <GamePlayRoute />
+      break
+    case 'game-results':
+      content = <GameResultsScreen />
       break
     default:
       content = <MenuScreen />
